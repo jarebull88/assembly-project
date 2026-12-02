@@ -81,7 +81,10 @@ export class Stage {
     const fill = new THREE.DirectionalLight(0xffffff, 0.9);
     fill.position.set(-2.5, 1.2, 1.5);
     this.scene.add(fill);
-    const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ color: THEME.floor }));
+    // el suelo se dibuja «un poco detrás»: así el contorno y las aristas de las piezas
+    // apoyadas en él (que están a su misma altura) siempre quedan por delante
+    const floorMat = new THREE.MeshLambertMaterial({ color: THEME.floor, polygonOffset: true, polygonOffsetFactor: 2, polygonOffsetUnits: 6 });
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), floorMat);
     floor.rotation.x = -Math.PI / 2;
     floor.receiveShadow = true;
     this.scene.add(floor);

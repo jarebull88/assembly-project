@@ -59,6 +59,8 @@ export function toneMaterial(tone: Tone): THREE.MeshLambertMaterial {
     m.transparent = true; m.opacity = 0; m.depthWrite = false; m.side = THREE.DoubleSide;
   }
   if (tone === 'lens') m.emissive = new THREE.Color(0, 0, 0);
+  // superficies de apoyo (manta): detrás de las piezas que descansan encima, como el suelo
+  if (tone === 'soft') { m.polygonOffset = true; m.polygonOffsetFactor = 2; m.polygonOffsetUnits = 6; }
   m.userData.base = m.color.clone();
   m.userData.tone = tone;
   return m;
