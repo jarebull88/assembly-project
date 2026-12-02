@@ -12,10 +12,15 @@ import { DEG, clamp, evaluate, posterTime, restPose, stepActions, type Frame, ty
 export interface FrameInfo { step: number; t: number; duration: number; playing: boolean }
 type ArrowAction = Extract<Action, { do: 'arrow' }>;
 
+/** pausa al final de cada paso en modo secuencia (s) */
+const SEQ_HOLD = 0.6;
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export class Stage {
   onFrame?: (i: FrameInfo) => void;
+  /** modo secuencia (reproducir todo): se llama al terminar cada paso en lugar de repetirlo */
+  onStepEnd?: () => void;
+  sequence = false;
   /** traducción de claves de etiquetas */
   translate: (key: string) => string = k => k;
 
@@ -206,15 +211,22 @@ export class Stage {
     this.raf = requestAnimationFrame(this.loop);
     const dt = Math.min(this.clock.getDelta(), 0.05);
     if (!this.product) return;
+    if (this.playing) {
+      const d = this.product.steps[this.cur].duration;
+      this.t += dt * this.speed;
+      if (!this.sequence) this.t %= d;
+      else if (this.t >= d + SEQ_HOLD) { this.t = d + SEQ_HOLD; this.onStepEnd?.(); }
+    }
+    // tras onStepEnd el paso puede haber cambiado: se lee de nuevo
     const step = this.product.steps[this.cur];
-    if (this.playing) this.t = (this.t + dt * this.speed) % step.duration;
-    const frame = evaluate(this.product, step, this.t, this.rest);
+    const tt = Math.min(this.t, step.duration);
+    const frame = evaluate(this.product, step, tt, this.rest);
     this.apply(frame);
     this.updateCamera(dt);
     this.scene.updateMatrixWorld();
     this.updateLabels(frame);
     this.renderer.render(this.scene, this.cam);
-    this.onFrame?.({ step: this.cur, t: this.t, duration: step.duration, playing: this.playing });
+    this.onFrame?.({ step: this.cur, t: tt, duration: step.duration, playing: this.playing });
   };
 
   private apply(f: Frame) {

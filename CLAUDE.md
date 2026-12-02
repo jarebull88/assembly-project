@@ -35,6 +35,7 @@ Referencia completa: **`docs/formato-producto.md`**. Fuente de verdad: `src/engi
 
 - **La animación manda.** Ocupa toda la pantalla. Encima solo: número de paso (02/06), barra de progreso fina y una línea de instrucción con anterior/siguiente.
 - **Piezas con miniatura y visor 3D.** En el paso de comprobar la caja (`"inventory": true`) hay una tira de miniaturas sobre la barra; en los demás pasos, las piezas del detalle llevan miniatura. Al tocar una se abre la pieza sola en grande en 3D (se puede girar) con su nombre, código IKEA y cantidad («×10 en la caja» / «×2 en este paso»). Todo se genera desde el modelo: no hay que dibujar miniaturas.
+- **Reproducir todo.** Desde el menú, los pasos se encadenan en una sola secuencia (cada paso una vez, pausa breve, la cámara viaja al siguiente encuadre), como un vídeo del montaje. Arriba aparece «■ Montaje completo» para detenerlo. Base para exportar a vídeo.
 - **Controles que se descubren** si el usuario los pide: al tocar la línea de instrucción, detalle, avisos y piezas del paso; en el menú (⋯), pausa/repetir, velocidad, centrar vista, idioma y enlace a la tienda. Si el paso tiene avisos, la línea muestra un icono para que no pasen desapercibidos.
 - **Estética minimalista y técnica**, tipo plano o ficha de ingeniería.
 - **Mobile-first y responsive de verdad**: gestos (arrastrar para girar, pellizcar para hacer zoom, deslizar para cambiar de paso), áreas táctiles de 44 px como mínimo y orientación vertical y horizontal.
@@ -59,6 +60,10 @@ Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; 
 3. **Biblioteca IKEA:** herrajes más frecuentes por código y generadores de tablero/tubo. Empezada: 7 herrajes con código verificado (`library/parts/ikea-hardware.ts`).
 4. ✅ **Segundo producto:** RAGGBERG banco zapatero (`products/ikea-20611127`): 14 pasos + comprobación de piezas, solo con datos y herrajes nuevos en la biblioteca.
 5. Nombre, dominio e identidad visual definitivos.
+
+Pendiente, sin fecha:
+- **Exportar el montaje a MP4** (para YouTube) a partir de «Reproducir todo»: renderizado fotograma a fotograma, 1080p, con textos y etiquetas incrustados.
+- **Piezas más realistas** (espigas estriadas, roscas, cantos redondeados…) a partir de fotos que aportará Jorge, sin salir del estilo blanco y técnico: más detalle geométrico, no texturas.
 
 ## Referencias
 

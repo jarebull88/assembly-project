@@ -42,7 +42,10 @@
     "openPart": "Ver {name} en 3D",
     "prevPart": "Pieza anterior",
     "nextPart": "Pieza siguiente",
-    "dragPart": "Arrastra para girar la pieza"
+    "dragPart": "Arrastra para girar la pieza",
+    "playAll": "Reproducir todo el montaje",
+    "stopAll": "Detener la reproducción completa",
+    "playingAll": "Montaje completo"
   },
   "lib": {
     "ikea-101345": "Espiga",

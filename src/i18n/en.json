@@ -42,7 +42,10 @@
     "openPart": "View {name} in 3D",
     "prevPart": "Previous part",
     "nextPart": "Next part",
-    "dragPart": "Drag to rotate the part"
+    "dragPart": "Drag to rotate the part",
+    "playAll": "Play the whole assembly",
+    "stopAll": "Stop full playback",
+    "playingAll": "Full assembly"
   },
   "lib": {
     "ikea-101345": "Dowel",

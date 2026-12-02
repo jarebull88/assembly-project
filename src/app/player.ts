@@ -32,6 +32,7 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
         <div class="top-row">
           <a class="ibtn" href="#/" data-i18n-label="player.back">${ICON.back}</a>
           <div class="ident"><b></b><span class="mono"></span></div>
+          <button class="all-pill" hidden>${ICON.stop}<span></span></button>
           <div class="counter mono" aria-live="polite"></div>
           <button class="ibtn menu-btn" aria-haspopup="dialog" aria-expanded="false" data-i18n-label="player.menu">${ICON.menu}</button>
         </div>
@@ -173,6 +174,9 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
     const playing = stage.isPlaying;
     menu.innerHTML = `
       <div class="menu-head"><b>${t('player.menu')}</b><button class="ibtn" data-act="close" aria-label="${t('player.close')}">${ICON.close}</button></div>
+      <div class="menu-row">
+        <button class="mbtn wide primary" data-act="all">${playAll ? ICON.stop : ICON.playAll}<span>${t(playAll ? 'player.stopAll' : 'player.playAll')}</span></button>
+      </div>
       <div class="menu-row two">
         <button class="mbtn" data-act="play">${playing ? ICON.pause : ICON.play}<span>${t(playing ? 'player.pause' : 'player.play')}</span></button>
         <button class="mbtn" data-act="replay">${ICON.replay}<span>${t('player.replay')}</span></button>
@@ -189,6 +193,33 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
       <p class="hint">${t('player.hint')}</p>`;
     menu.querySelector('.lang-slot')!.append(langSelect());
   };
+
+  /* ---------- reproducir todo: los pasos encadenados como un vídeo ---------- */
+  let playAll = false;
+  const paintAll = () => {
+    const pill = $('.all-pill');
+    pill.hidden = !playAll;
+    pill.querySelector('span')!.textContent = t('player.playingAll');
+    pill.setAttribute('aria-label', t('player.stopAll'));
+    if (!menu.hidden) paintMenu();
+  };
+  function startAll() {
+    playAll = true;
+    stage.sequence = true;
+    stage.play();
+    go(0);
+    paintAll();
+  }
+  function stopAll() {
+    playAll = false;
+    stage.sequence = false;
+    paintAll();
+  }
+  stage.onStepEnd = () => {
+    if (stage.step < total - 1) go(stage.step + 1);
+    else stopAll(); // el último paso se queda en bucle
+  };
+  $('.all-pill').onclick = stopAll;
 
   /* ---------- navegación ---------- */
   const go = (i: number, fromHash = false) => {
@@ -220,6 +251,7 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
       case 'play': stage.toggle(); paintMenu(); break;
       case 'replay': stage.replay(); paintMenu(); break;
       case 'center': stage.recenter(); break;
+      case 'all': if (playAll) stopAll(); else { startAll(); closeMenu(); } break;
     }
   });
 
@@ -272,7 +304,7 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
     if (b) b.style.transform = `scaleX(${Math.min(1, time / duration)})`;
   };
 
-  const offLang = onLang(() => { paintStatic(); paintStep(); if (!menu.hidden) paintMenu(); if (!pv.hidden) paintPart(); stage.relabel(); });
+  const offLang = onLang(() => { paintStatic(); paintStep(); paintAll(); if (!menu.hidden) paintMenu(); if (!pv.hidden) paintPart(); stage.relabel(); });
 
   paintStatic();
   stage.load(P, stepIndex(stepId));

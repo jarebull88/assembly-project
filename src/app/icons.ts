@@ -8,6 +8,8 @@ export const ICON = {
   close: s('<path d="M6 6l12 12M18 6L6 18"/>'),
   play: s('<path d="M8 5l11 7-11 7z" fill="currentColor"/>'),
   pause: s('<path d="M8 5v14M16 5v14"/>'),
+  playAll: s('<path d="M3 6h11M3 12h7M3 18h7"/><path d="M14 11l7 4.5-7 4.5z" fill="currentColor"/>'),
+  stop: s('<rect x="6" y="6" width="12" height="12" rx="1" fill="currentColor"/>'),
   replay: s('<path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/>'),
   center: s('<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/>'),
   info: s('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
