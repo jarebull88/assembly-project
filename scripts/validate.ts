@@ -60,7 +60,7 @@ for (const dir of dirs) {
   const part = (ctx: string, id?: string) => { if (id && !ids.has(id)) err(where, `${ctx}: pieza desconocida "${id}"`); };
 
   // claves de texto que el producto necesita
-  const keys = new Set<string>(['subtitle']);
+  const keys = new Set<string>(['subtitle', ...p.assembly.tools]);
   const checkActions = (ctx: string, actions: Product['steps'][number]['actions']) => actions.forEach((a, i) => {
     const c = `${ctx} acción ${i} (${a.do})`;
     if ('part' in a && a.part) (Array.isArray(a.part) ? a.part : [a.part]).forEach(x => part(c, x));

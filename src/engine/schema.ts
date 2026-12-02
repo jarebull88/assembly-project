@@ -181,6 +181,8 @@ export const product = z.object({
     wallFix: z.boolean().default(false),
     /** módulos que se montan aparte (cajones, puertas, estantes con herrajes) */
     modules: z.number().int().min(0).default(0),
+    /** herramientas que no vienen en la caja ni salen en el modelo (claves de texto: tools.level…) */
+    tools: z.array(z.string()).default([]),
     difficulty: z.number().int().min(1).max(5).optional(),
   }).strict().default({}),
   model: z.array(modelNode).min(1),
@@ -203,6 +205,7 @@ export const productText = z.object({
   parts: z.record(z.string()).default({}),
   labels: z.record(z.string()).default({}),
   notes: z.record(z.string()).default({}),
+  tools: z.record(z.string()).default({}),
   steps: z.record(z.object({ title: z.string(), detail: z.string().default('') }).strict()),
 }).strict();
 

@@ -3,6 +3,7 @@
  * Todas las medidas en metros. Origen en la base de la pieza salvo que se indique.
  */
 import * as THREE from 'three';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { styledMesh } from '../src/engine/style';
 import { define } from './types';
 
@@ -107,6 +108,15 @@ export const generators = [
       const n = Math.floor((p.h - p.pitch) / p.pitch);
       for (let k = 0; k <= n; k++) { const r = tm.clone(); r.position.y = p.pitch * (0.75 + k); g.add(r); }
       return g;
+    },
+  }),
+  define({
+    id: 'gen:hole-row', category: 'generator',
+    description: 'Fila de agujeros para baldas (estanterías, armarios): count, pitch (separación), r; vertical, mirando a +Z desde y=0',
+    defaults: { count: 20, pitch: 0.032, r: 0.0025 },
+    build: (p, c) => {
+      const holes = Array.from({ length: p.count }, (_, i) => new THREE.CircleGeometry(p.r, 10).translate(0, i * p.pitch, 0));
+      return styledMesh(mergeGeometries(holes), { tone: p.tone ?? c.tone ?? 'dark', outline: false, edges: false, shadow: false, decal: true });
     },
   }),
   define({

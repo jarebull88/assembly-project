@@ -34,7 +34,7 @@ export function extraTools(e: Entry): string[] {
     if (n.children) walk(n.children);
   });
   walk(e.product.model);
-  return [...out.values()];
+  return [...out.values(), ...e.product.assembly.tools.map(k => pt(e.texts, k))];
 }
 
 /** contenido de la caja: piezas del paso de inventario */

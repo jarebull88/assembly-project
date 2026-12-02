@@ -1,0 +1,124 @@
+{
+  "subtitle": "Wardrobe frame, white stained oak effect, 100x58x236 cm",
+  "parts": {
+    "frame": "Folded frame (sides and back)",
+    "top": "Top panel",
+    "bottom": "Bottom panel",
+    "plinth-front": "Plinth",
+    "plinth-back": "Rear plinth"
+  },
+  "labels": {
+    "max-22": "Max. 22 mm"
+  },
+  "tools": {
+    "screwdriver": "flat screwdriver",
+    "level": "spirit level",
+    "ladder": "step ladder"
+  },
+  "notes": {
+    "two-people": "Two people are needed: the panels are over 2 m tall.",
+    "tools": "Not included: flat screwdriver, spirit level, step ladder, and screws and plugs suitable for your wall.",
+    "tape": "Peel the tape off upwards. Don't cut it with scissors or a knife: you may damage the panels.",
+    "feet-lowest": "Before fitting them, turn the base of each leg to its lowest position.",
+    "plinth-side": "Make sure the plinth's finished side faces outwards.",
+    "top-panel": "Hold the panel with both hands while fitting it so it doesn't fall into the wardrobe.",
+    "level": "Check with the level that the wardrobe is straight, on top and on the side.",
+    "spacer": "Maximum gap between the wardrobe and the wall: 22 mm (for the skirting board).",
+    "wall-fix": "Fix the wardrobe to the wall so it can't tip over. Screws and plugs are not included: choose ones suitable for your wall and ask for advice if unsure.",
+    "join-frames": "If you join two PAX frames: drill a Ø 5 mm hole in hole 5 and join them with screws 100402 and sleeves 100644 (included)."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts",
+      "detail": "Tap a part to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "Lift the folded pack up, two people together",
+      "detail": "Stand it up carefully without removing the tape yet."
+    },
+    "paso-2": {
+      "title": "Peel off both tapes, pulling upwards",
+      "detail": "No scissors or knives."
+    },
+    "paso-3": {
+      "title": "Open the first side panel",
+      "detail": "Swing it out until it is at a right angle to the back."
+    },
+    "paso-4": {
+      "title": "Open the other side panel",
+      "detail": "The frame now stands up, open at the front."
+    },
+    "paso-5": {
+      "title": "Hook the 4 legs onto the side panels",
+      "detail": "Fit them into the slots at the bottom and push them down."
+    },
+    "paso-6": {
+      "title": "Fit the clips on the rear legs",
+      "detail": "One on each rear leg, pressing in."
+    },
+    "paso-7": {
+      "title": "Lower the rear plinth onto the legs",
+      "detail": "It fits between the two rear legs."
+    },
+    "paso-8": {
+      "title": "Fit the front plinth",
+      "detail": "Slide it in from the front and lower it until it clicks into the legs."
+    },
+    "paso-9": {
+      "title": "Fit the front plinth clips",
+      "detail": "One at each end."
+    },
+    "paso-10": {
+      "title": "Fit the bottom panel brackets",
+      "detail": "In the lower holes of the back."
+    },
+    "paso-11": {
+      "title": "Fit corner fitting R at the top right",
+      "detail": "Push it onto the pins of the right side panel."
+    },
+    "paso-12": {
+      "title": "Fit corner fitting L at the top left",
+      "detail": "Push it onto the pins of the left side panel."
+    },
+    "paso-13": {
+      "title": "Fit the top panel",
+      "detail": "Insert it tilted, raise it to the pins and push it back."
+    },
+    "paso-14": {
+      "title": "Push both corner fittings up to lock them",
+      "detail": "The top must be flush with the side panels."
+    },
+    "paso-15": {
+      "title": "Turn the front top panel fittings",
+      "detail": "Until they click into the holes under the top panel."
+    },
+    "paso-16": {
+      "title": "Level the wardrobe with the Allen key",
+      "detail": "Turn the legs from above until it is straight."
+    },
+    "paso-17": {
+      "title": "Put the dowels in the front legs",
+      "detail": "In the top hole of each leg."
+    },
+    "paso-18": {
+      "title": "Screw the wall spacers into the fittings",
+      "detail": "Until they touch the wall, no more than 22 mm."
+    },
+    "paso-19": {
+      "title": "Fix the wardrobe to the wall",
+      "detail": "With a washer and a suitable screw in each corner fitting."
+    },
+    "paso-20": {
+      "title": "Fit the corner fitting covers",
+      "detail": "Push them on until they click."
+    },
+    "paso-21": {
+      "title": "Fit the bottom panel",
+      "detail": "Lower it until it rests on the brackets and clicks."
+    },
+    "fin": {
+      "title": "Frame assembled",
+      "detail": "You can now add PAX doors, shelves or drawers."
+    }
+  }
+}

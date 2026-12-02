@@ -73,6 +73,13 @@ El **subtítulo** (`Banco zapatero, pino, 60x35x45 cm`) va en `i18n/<lang>.json 
 
 Biblioteca disponible: `library/index.ts` (cada entrada tiene `description` y `defaults`).
 
+### Técnicas útiles
+
+- **Piezas que vienen unidas y se despliegan** (p. ej. PAX): un grupo «bisagra» en el eje de giro con la pieza dentro; un estado (`folded`) gira la bisagra y una acción `rotate` la abre.
+- **Pared** para los pasos de fijación: un `gen:box` con `material: soft`, oculto por defecto y mostrado con un estado. No lo pongas en el paso final: con el giro automático la cámara pasa por detrás y la tapa.
+- **Filas de agujeros** de estanterías y armarios: `gen:hole-row` (count, pitch, r).
+- **Herramientas que no vienen ni se modelan** (nivel, escalera): `assembly.tools` con claves de texto (`tools.level`).
+
 ## Cámaras y estados
 
 ```json

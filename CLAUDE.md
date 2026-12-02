@@ -63,6 +63,7 @@ Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; 
 2. **Web:** ✅ portada, buscador, página de guía (ficha) indexable, i18n con URL por idioma, enlaces por paso, sitemap. Falta: PWA, dominio y despliegue.
 3. **Biblioteca IKEA:** herrajes más frecuentes por código y generadores de tablero/tubo. Empezada: 7 herrajes con código verificado (`library/parts/ikea-hardware.ts`).
 4. ✅ **Segundo producto:** RAGGBERG banco zapatero (`products/ikea-20611127`): 14 pasos + comprobación de piezas, solo con datos y herrajes nuevos en la biblioteca.
+   ✅ **Tercer producto:** PAX estructura 100x58x236 (`products/ikea-60458208`): 21 pasos, dos personas, fijación a la pared, estructura plegada (bisagras en el modelo), 14 herrajes nuevos y generador de filas de agujeros.
 5. Nombre, dominio e identidad visual definitivos.
 
 Pendiente, sin fecha:

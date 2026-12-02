@@ -1,0 +1,2274 @@
+{
+  "id": "ikea-60458208",
+  "brand": "IKEA",
+  "name": "PAX",
+  "reference": "60458208",
+  "category": "furniture",
+  "media": {
+    "photo": "photo.jpg",
+    "dimensions": "dimensions.jpg"
+  },
+  "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-efecto-roble-tinte-blanco-60458208/",
+  "manual": "AA-2174072-9",
+  "dimensions": {
+    "width_cm": 100,
+    "depth_cm": 58,
+    "height_cm": 236
+  },
+  "assembly": {
+    "people": 2,
+    "wallFix": true,
+    "tools": [
+      "tools.screwdriver",
+      "tools.level",
+      "tools.ladder"
+    ]
+  },
+  "model": [
+    {
+      "id": "wall",
+      "use": "gen:box",
+      "params": {
+        "w": 2.6,
+        "h": 2.7,
+        "d": 0.02,
+        "outline": false
+      },
+      "material": "soft",
+      "pos": [0, 1.35, -0.032],
+      "visible": false
+    },
+    {
+      "id": "wardrobe",
+      "use": "group",
+      "children": [
+        {
+          "id": "frame",
+          "use": "group",
+          "children": [
+            {
+              "id": "hinge-l",
+              "use": "group",
+              "pos": [-0.499, 0, 0],
+              "children": [
+                {
+                  "id": "side-l",
+                  "use": "group",
+                  "pos": [0.009, 0, 0],
+                  "children": [
+                    {
+                      "id": "side-l-panel",
+                      "use": "gen:box",
+                      "params": {
+                        "w": 0.018,
+                        "h": 2.364,
+                        "d": 0.58
+                      },
+                      "pos": [0, 1.182, 0.29]
+                    },
+                    {
+                      "id": "side-l-holes-f",
+                      "use": "gen:hole-row",
+                      "params": {
+                        "count": 68,
+                        "pitch": 0.032,
+                        "r": 0.0025
+                      },
+                      "pos": [0.0092, 0.12, 0.543],
+                      "rot": [0, 90, 0]
+                    },
+                    {
+                      "id": "side-l-holes-b",
+                      "use": "gen:hole-row",
+                      "params": {
+                        "count": 68,
+                        "pitch": 0.032,
+                        "r": 0.0025
+                      },
+                      "pos": [0.0092, 0.12, 0.037],
+                      "rot": [0, 90, 0]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "hinge-r",
+              "use": "group",
+              "pos": [0.499, 0, 0],
+              "children": [
+                {
+                  "id": "side-r",
+                  "use": "group",
+                  "pos": [-0.009, 0, 0],
+                  "children": [
+                    {
+                      "id": "side-r-panel",
+                      "use": "gen:box",
+                      "params": {
+                        "w": 0.018,
+                        "h": 2.364,
+                        "d": 0.58
+                      },
+                      "pos": [0, 1.182, 0.29]
+                    },
+                    {
+                      "id": "side-r-holes-f",
+                      "use": "gen:hole-row",
+                      "params": {
+                        "count": 68,
+                        "pitch": 0.032,
+                        "r": 0.0025
+                      },
+                      "pos": [-0.0092, 0.12, 0.543],
+                      "rot": [0, -90, 0]
+                    },
+                    {
+                      "id": "side-r-holes-b",
+                      "use": "gen:hole-row",
+                      "params": {
+                        "count": 68,
+                        "pitch": 0.032,
+                        "r": 0.0025
+                      },
+                      "pos": [-0.0092, 0.12, 0.037],
+                      "rot": [0, -90, 0]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "back",
+              "use": "gen:box",
+              "params": {
+                "w": 0.962,
+                "h": 2.28,
+                "d": 0.003
+              },
+              "pos": [0, 1.21, 0.0015]
+            },
+            {
+              "id": "strap-1",
+              "use": "gen:box",
+              "params": {
+                "w": 1.02,
+                "h": 0.05,
+                "d": 0.046
+              },
+              "material": "dark",
+              "pos": [0, 0.6, -0.018],
+              "visible": false
+            },
+            {
+              "id": "strap-2",
+              "use": "gen:box",
+              "params": {
+                "w": 1.02,
+                "h": 0.05,
+                "d": 0.046
+              },
+              "material": "dark",
+              "pos": [0, 1.75, -0.018],
+              "visible": false
+            }
+          ]
+        },
+        {
+          "id": "top",
+          "use": "group",
+          "pos": [0, 2.355, 0.29],
+          "children": [
+            {
+              "id": "top-board",
+              "use": "gen:box",
+              "params": {
+                "w": 0.962,
+                "h": 0.018,
+                "d": 0.56
+              }
+            }
+          ]
+        },
+        {
+          "id": "bottom",
+          "use": "group",
+          "pos": [0, 0.077, 0.29],
+          "children": [
+            {
+              "id": "bottom-board",
+              "use": "gen:box",
+              "params": {
+                "w": 0.962,
+                "h": 0.018,
+                "d": 0.56
+              }
+            }
+          ]
+        },
+        {
+          "id": "plinth-front",
+          "use": "group",
+          "pos": [0, 0.036, 0.545],
+          "children": [
+            {
+              "id": "plinth-front-board",
+              "use": "gen:box",
+              "params": {
+                "w": 0.962,
+                "h": 0.066,
+                "d": 0.016
+              }
+            }
+          ]
+        },
+        {
+          "id": "plinth-back",
+          "use": "group",
+          "pos": [0, 0.036, 0.06],
+          "children": [
+            {
+              "id": "plinth-back-board",
+              "use": "gen:box",
+              "params": {
+                "w": 0.962,
+                "h": 0.066,
+                "d": 0.016
+              }
+            }
+          ]
+        },
+        {
+          "id": "foot-fl",
+          "use": "lib:ikea-10108698",
+          "pos": [-0.466, 0.04, 0.53]
+        },
+        {
+          "id": "foot-fr",
+          "use": "lib:ikea-10108698",
+          "pos": [0.466, 0.04, 0.53],
+          "rot": [0, 180, 0]
+        },
+        {
+          "id": "foot-bl",
+          "use": "lib:ikea-10108698",
+          "pos": [-0.466, 0.04, 0.075]
+        },
+        {
+          "id": "foot-br",
+          "use": "lib:ikea-10108698",
+          "pos": [0.466, 0.04, 0.075],
+          "rot": [0, 180, 0]
+        },
+        {
+          "id": "clip-l",
+          "use": "lib:ikea-10042526",
+          "pos": [-0.447, 0.045, 0.075]
+        },
+        {
+          "id": "clip-r",
+          "use": "lib:ikea-10042526",
+          "pos": [0.447, 0.045, 0.075],
+          "rot": [0, 180, 0]
+        },
+        {
+          "id": "fclip-l",
+          "use": "lib:ikea-10120505",
+          "pos": [-0.44, 0.05, 0.53]
+        },
+        {
+          "id": "fclip-r",
+          "use": "lib:ikea-10120505",
+          "pos": [0.44, 0.05, 0.53],
+          "rot": [0, 180, 0]
+        },
+        {
+          "id": "brk-l",
+          "use": "lib:ikea-10046278",
+          "pos": [-0.25, 0.06, 0.013]
+        },
+        {
+          "id": "brk-r",
+          "use": "lib:ikea-10046278",
+          "pos": [0.25, 0.06, 0.013]
+        },
+        {
+          "id": "cf-l",
+          "use": "lib:ikea-10042612",
+          "pos": [-0.454, 2.31, 0.025]
+        },
+        {
+          "id": "cf-r",
+          "use": "lib:ikea-10042625",
+          "pos": [0.454, 2.31, 0.025]
+        },
+        {
+          "id": "cov-l",
+          "use": "lib:ikea-10042610",
+          "pos": [-0.454, 2.31, 0.046]
+        },
+        {
+          "id": "cov-r",
+          "use": "lib:ikea-10042610",
+          "pos": [0.454, 2.31, 0.046]
+        },
+        {
+          "id": "tf-l",
+          "use": "lib:ikea-10042543",
+          "pos": [-0.3, 2.338, 0.53]
+        },
+        {
+          "id": "tf-r",
+          "use": "lib:ikea-10042543",
+          "pos": [0.3, 2.338, 0.53],
+          "rot": [0, 180, 0]
+        },
+        {
+          "id": "dw-l",
+          "use": "lib:ikea-101349",
+          "pos": [-0.466, 0.085, 0.53]
+        },
+        {
+          "id": "dw-r",
+          "use": "lib:ikea-101349",
+          "pos": [0.466, 0.085, 0.53]
+        },
+        {
+          "id": "ws-l",
+          "use": "lib:ikea-10046275",
+          "pos": [-0.448, 2.298, 0.005],
+          "rot": [-90, 0, 0]
+        },
+        {
+          "id": "ws-r",
+          "use": "lib:ikea-10046275",
+          "pos": [0.448, 2.298, 0.005],
+          "rot": [-90, 0, 0]
+        },
+        {
+          "id": "wa-l",
+          "use": "lib:ikea-100823",
+          "pos": [-0.448, 2.298, 0.046],
+          "rot": [90, 0, 0]
+        },
+        {
+          "id": "wa-r",
+          "use": "lib:ikea-100823",
+          "pos": [0.448, 2.298, 0.046],
+          "rot": [90, 0, 0]
+        },
+        {
+          "id": "allen",
+          "use": "lib:ikea-10094315",
+          "pos": [0.466, 0.079, 0.53],
+          "visible": false
+        },
+        {
+          "id": "show-foot",
+          "use": "lib:ikea-10108698",
+          "pos": [0.05, 0.1, 1.0],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-clip",
+          "use": "lib:ikea-10042526",
+          "pos": [0.22, 0.075, 1.0],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-fclip",
+          "use": "lib:ikea-10120505",
+          "pos": [0.36, 0.044, 1.0],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-brk",
+          "use": "lib:ikea-10046278",
+          "pos": [0.5, 0.04, 1.0],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-cf-l",
+          "use": "lib:ikea-10042612",
+          "pos": [0.66, 0.088, 1.0],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-cf-r",
+          "use": "lib:ikea-10042625",
+          "pos": [0.84, 0.088, 1.0],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-cov",
+          "use": "lib:ikea-10042610",
+          "pos": [1.02, 0.088, 0.98],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-tf",
+          "use": "lib:ikea-10042543",
+          "pos": [0.05, 0.075, 1.3],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-ws",
+          "use": "lib:ikea-10046275",
+          "pos": [0.22, 0.0, 1.3],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-wa",
+          "use": "lib:ikea-100823",
+          "pos": [0.36, 0.0, 1.3],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-dw",
+          "use": "lib:ikea-101349",
+          "pos": [0.5, 0.01, 1.3],
+          "rot": [0, 0, 90],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-screw",
+          "use": "lib:ikea-100402",
+          "pos": [0.66, 0.012, 1.3],
+          "rot": [0, 0, 90],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-sleeve",
+          "use": "lib:ikea-100644",
+          "pos": [0.84, 0.015, 1.3],
+          "rot": [0, 0, 90],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-allen",
+          "use": "lib:ikea-10094315",
+          "pos": [1.0, 0.006, 1.36],
+          "rot": [-90, 0, 0],
+          "scale": 2.5,
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "cameras": {
+    "parts": {
+      "pos": [0.2, 3.5, 3.0],
+      "target": [0.05, 0, 0.12]
+    },
+    "lift": {
+      "pos": [3.6, 2.1, 4.4],
+      "target": [0, 0.85, 0.7]
+    },
+    "stack": {
+      "pos": [2.5, 1.7, 3.8],
+      "target": [0, 1.15, 0]
+    },
+    "unfold": {
+      "pos": [2.6, 2.3, 4.4],
+      "target": [0, 1.1, 0.25]
+    },
+    "feet": {
+      "pos": [0.95, 0.55, 1.55],
+      "target": [0, 0.08, 0.32]
+    },
+    "feet-back": {
+      "pos": [0.55, 0.75, 1.35],
+      "target": [0, 0.06, 0.12]
+    },
+    "corner-r": {
+      "pos": [0.05, 1.95, 1.0],
+      "target": [0.42, 2.3, 0.06]
+    },
+    "corner-l": {
+      "pos": [-0.05, 1.95, 1.0],
+      "target": [-0.42, 2.3, 0.06]
+    },
+    "corners": {
+      "pos": [0, 1.8, 1.5],
+      "target": [0, 2.24, 0.08]
+    },
+    "top": {
+      "pos": [1.7, 1.9, 2.6],
+      "target": [0, 1.95, 0.3]
+    },
+    "top-front": {
+      "pos": [0.3, 1.8, 1.6],
+      "target": [0, 2.32, 0.5]
+    },
+    "level": {
+      "pos": [0.15, 0.62, 1.25],
+      "target": [0.42, 0.09, 0.52]
+    },
+    "level-both": {
+      "pos": [0.6, 0.6, 1.7],
+      "target": [0, 0.08, 0.5]
+    },
+    "bottom": {
+      "pos": [1.0, 1.2, 1.8],
+      "target": [0, 0.3, 0.3]
+    },
+    "done": {
+      "pos": [3.3, 2.1, 4.7],
+      "target": [0, 1.15, 0.3],
+      "autoRotate": 10
+    }
+  },
+  "states": {
+    "bare": {
+      "nodes": {
+        "foot-fl": {
+          "visible": false
+        },
+        "foot-fr": {
+          "visible": false
+        },
+        "foot-bl": {
+          "visible": false
+        },
+        "foot-br": {
+          "visible": false
+        },
+        "clip-l": {
+          "visible": false
+        },
+        "clip-r": {
+          "visible": false
+        },
+        "plinth-back": {
+          "visible": false
+        },
+        "plinth-front": {
+          "visible": false
+        },
+        "fclip-l": {
+          "visible": false
+        },
+        "fclip-r": {
+          "visible": false
+        },
+        "brk-l": {
+          "visible": false
+        },
+        "brk-r": {
+          "visible": false
+        },
+        "cf-r": {
+          "visible": false
+        },
+        "cf-l": {
+          "visible": false
+        },
+        "top": {
+          "visible": false
+        },
+        "tf-l": {
+          "visible": false
+        },
+        "tf-r": {
+          "visible": false
+        },
+        "dw-l": {
+          "visible": false
+        },
+        "dw-r": {
+          "visible": false
+        },
+        "ws-l": {
+          "visible": false
+        },
+        "ws-r": {
+          "visible": false
+        },
+        "wa-l": {
+          "visible": false
+        },
+        "wa-r": {
+          "visible": false
+        },
+        "cov-l": {
+          "visible": false
+        },
+        "cov-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        }
+      }
+    },
+    "folded": {
+      "nodes": {
+        "hinge-l": {
+          "rot": [0, 90, 0]
+        },
+        "hinge-r": {
+          "pos": [0.499, 0, -0.018],
+          "rot": [0, -90, 0]
+        }
+      }
+    },
+    "wall": {
+      "nodes": {
+        "wall": {
+          "visible": true
+        }
+      }
+    },
+    "hw-feet": {
+      "nodes": {
+        "foot-fl": {
+          "visible": true
+        },
+        "foot-fr": {
+          "visible": true
+        },
+        "foot-bl": {
+          "visible": true
+        },
+        "foot-br": {
+          "visible": true
+        }
+      }
+    },
+    "hw-clips-back": {
+      "nodes": {
+        "clip-l": {
+          "visible": true
+        },
+        "clip-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-plinth-back": {
+      "nodes": {
+        "plinth-back": {
+          "visible": true
+        }
+      }
+    },
+    "hw-plinth-front": {
+      "nodes": {
+        "plinth-front": {
+          "visible": true
+        }
+      }
+    },
+    "hw-clips-front": {
+      "nodes": {
+        "fclip-l": {
+          "visible": true
+        },
+        "fclip-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-brackets": {
+      "nodes": {
+        "brk-l": {
+          "visible": true
+        },
+        "brk-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-cf-r": {
+      "nodes": {
+        "cf-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-cf-l": {
+      "nodes": {
+        "cf-l": {
+          "visible": true
+        }
+      }
+    },
+    "hw-top": {
+      "nodes": {
+        "top": {
+          "visible": true
+        }
+      }
+    },
+    "hw-top-fittings": {
+      "nodes": {
+        "tf-l": {
+          "visible": true
+        },
+        "tf-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-dowels": {
+      "nodes": {
+        "dw-l": {
+          "visible": true
+        },
+        "dw-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-spacers": {
+      "nodes": {
+        "ws-l": {
+          "visible": true
+        },
+        "ws-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-washers": {
+      "nodes": {
+        "wa-l": {
+          "visible": true
+        },
+        "wa-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-covers": {
+      "nodes": {
+        "cov-l": {
+          "visible": true
+        },
+        "cov-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-bottom": {
+      "nodes": {
+        "bottom": {
+          "visible": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "piezas",
+      "duration": 10,
+      "camera": "parts",
+      "inventory": true,
+      "use": [
+        "bare",
+        "folded"
+      ],
+      "state": {
+        "frame": {
+          "pos": [-0.75, 0, -1.15],
+          "rot": [90, 0, 0]
+        },
+        "top": {
+          "visible": true,
+          "pos": [0.55, 0.009, -0.55]
+        },
+        "bottom": {
+          "visible": true,
+          "pos": [0.55, 0.009, 0.12]
+        },
+        "plinth-front": {
+          "visible": true,
+          "pos": [0.55, 0.008, 0.58],
+          "rot": [-90, 0, 0]
+        },
+        "plinth-back": {
+          "visible": true,
+          "pos": [0.55, 0.008, 0.7],
+          "rot": [-90, 0, 0]
+        },
+        "show-foot": {
+          "visible": true
+        },
+        "show-clip": {
+          "visible": true
+        },
+        "show-fclip": {
+          "visible": true
+        },
+        "show-brk": {
+          "visible": true
+        },
+        "show-cf-l": {
+          "visible": true
+        },
+        "show-cf-r": {
+          "visible": true
+        },
+        "show-cov": {
+          "visible": true
+        },
+        "show-tf": {
+          "visible": true
+        },
+        "show-ws": {
+          "visible": true
+        },
+        "show-wa": {
+          "visible": true
+        },
+        "show-dw": {
+          "visible": true
+        },
+        "show-screw": {
+          "visible": true
+        },
+        "show-sleeve": {
+          "visible": true
+        },
+        "show-allen": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "highlight",
+          "part": "frame",
+          "t": [0.3, 1.6]
+        },
+        {
+          "do": "highlight",
+          "part": "top",
+          "t": [1.6, 2.6]
+        },
+        {
+          "do": "highlight",
+          "part": "bottom",
+          "t": [2.6, 3.6]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "plinth-front",
+            "plinth-back"
+          ],
+          "t": [3.6, 4.6]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "show-foot",
+            "show-clip",
+            "show-fclip",
+            "show-brk",
+            "show-cf-l",
+            "show-cf-r",
+            "show-cov"
+          ],
+          "t": [4.6, 6.4]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "show-tf",
+            "show-ws",
+            "show-wa",
+            "show-dw",
+            "show-screw",
+            "show-sleeve",
+            "show-allen"
+          ],
+          "t": [6.4, 8.2]
+        },
+        {
+          "do": "label",
+          "text": "parts.frame",
+          "at": [-0.75, 0.06, 0.1],
+          "t": [0, 10]
+        },
+        {
+          "do": "label",
+          "text": "parts.top",
+          "at": [0.55, 0.03, -0.55],
+          "t": [0, 10]
+        },
+        {
+          "do": "label",
+          "text": "parts.bottom",
+          "at": [0.55, 0.03, 0.12],
+          "t": [0, 10]
+        },
+        {
+          "do": "label",
+          "text": "parts.plinth-front",
+          "at": [0.55, 0.03, 0.64],
+          "t": [0, 10]
+        }
+      ],
+      "parts": [
+        {
+          "part": "frame",
+          "qty": 1
+        },
+        {
+          "part": "top",
+          "qty": 1
+        },
+        {
+          "part": "bottom",
+          "qty": 1
+        },
+        {
+          "part": "plinth-front",
+          "qty": 2
+        },
+        {
+          "part": "show-foot",
+          "qty": 4
+        },
+        {
+          "part": "show-clip",
+          "qty": 2
+        },
+        {
+          "part": "show-fclip",
+          "qty": 2
+        },
+        {
+          "part": "show-brk",
+          "qty": 2
+        },
+        {
+          "part": "show-cf-l",
+          "qty": 1
+        },
+        {
+          "part": "show-cf-r",
+          "qty": 1
+        },
+        {
+          "part": "show-cov",
+          "qty": 2
+        },
+        {
+          "part": "show-tf",
+          "qty": 2
+        },
+        {
+          "part": "show-ws",
+          "qty": 2
+        },
+        {
+          "part": "show-wa",
+          "qty": 2
+        },
+        {
+          "part": "show-dw",
+          "qty": 2
+        },
+        {
+          "part": "show-screw",
+          "qty": 2
+        },
+        {
+          "part": "show-sleeve",
+          "qty": 2
+        },
+        {
+          "part": "show-allen",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.two-people"
+        },
+        {
+          "type": "info",
+          "text": "notes.tools"
+        }
+      ]
+    },
+    {
+      "id": "paso-1",
+      "duration": 5,
+      "camera": "lift",
+      "use": [
+        "bare",
+        "folded"
+      ],
+      "state": {
+        "frame": {
+          "rot": [90, 0, 0]
+        },
+        "strap-1": {
+          "visible": true
+        },
+        "strap-2": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "rotate",
+          "part": "frame",
+          "axis": "x",
+          "to": 0,
+          "t": [0.8, 3.6]
+        },
+        {
+          "do": "arrow",
+          "type": "arc",
+          "at": [0.62, 0, 0],
+          "rot": [0, -90, 0],
+          "radius": 1.3,
+          "from": 12,
+          "to": 72,
+          "thickness": 0.012,
+          "t": [0.3, 3.6]
+        }
+      ],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.two-people"
+        }
+      ]
+    },
+    {
+      "id": "paso-2",
+      "duration": 4.5,
+      "camera": "stack",
+      "use": [
+        "bare",
+        "folded"
+      ],
+      "state": {
+        "strap-1": {
+          "visible": true
+        },
+        "strap-2": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "highlight",
+          "part": "strap-1",
+          "t": [0.3, 1.9]
+        },
+        {
+          "do": "move",
+          "part": "strap-1",
+          "by": [0, 0.25, 0],
+          "t": [0.8, 1.7]
+        },
+        {
+          "do": "hide",
+          "part": "strap-1",
+          "t": [1.6, 1.9]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.56, 0.62, -0.02],
+          "length": 0.14,
+          "t": [0.3, 1.7]
+        },
+        {
+          "do": "highlight",
+          "part": "strap-2",
+          "t": [2.0, 3.6]
+        },
+        {
+          "do": "move",
+          "part": "strap-2",
+          "by": [0, 0.25, 0],
+          "t": [2.5, 3.4]
+        },
+        {
+          "do": "hide",
+          "part": "strap-2",
+          "t": [3.3, 3.6]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.56, 1.77, -0.02],
+          "length": 0.14,
+          "t": [2.0, 3.4]
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.tape"
+        }
+      ]
+    },
+    {
+      "id": "paso-3",
+      "duration": 5,
+      "camera": "unfold",
+      "use": [
+        "bare",
+        "folded"
+      ],
+      "actions": [
+        {
+          "do": "move",
+          "part": "hinge-r",
+          "to": [0.499, 0, 0],
+          "t": [0.6, 1.0]
+        },
+        {
+          "do": "rotate",
+          "part": "hinge-r",
+          "axis": "y",
+          "to": 0,
+          "t": [0.8, 3.2]
+        },
+        {
+          "do": "arrow",
+          "type": "arc",
+          "at": [0.499, 1.3, 0],
+          "rot": [90, 0, 0],
+          "radius": 0.45,
+          "from": 172,
+          "to": 102,
+          "thickness": 0.01,
+          "t": [0.4, 3.2]
+        }
+      ]
+    },
+    {
+      "id": "paso-4",
+      "duration": 5,
+      "camera": "unfold",
+      "use": [
+        "bare",
+        "folded"
+      ],
+      "state": {
+        "hinge-r": {
+          "pos": [0.499, 0, 0],
+          "rot": [0, 0, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "rotate",
+          "part": "hinge-l",
+          "axis": "y",
+          "to": 0,
+          "t": [0.8, 3.2]
+        },
+        {
+          "do": "arrow",
+          "type": "arc",
+          "at": [-0.499, 1.3, 0],
+          "rot": [90, 0, 0],
+          "radius": 0.45,
+          "from": 8,
+          "to": 78,
+          "thickness": 0.01,
+          "t": [0.4, 3.2]
+        }
+      ]
+    },
+    {
+      "id": "paso-5",
+      "duration": 5.2,
+      "camera": "feet",
+      "use": [
+        "bare"
+      ],
+      "state": {
+        "foot-fl": {
+          "visible": true,
+          "pos": [-0.4008, 0.075, 0.53]
+        },
+        "foot-fr": {
+          "visible": true,
+          "pos": [0.4008, 0.075, 0.53]
+        },
+        "foot-bl": {
+          "visible": true,
+          "pos": [-0.4008, 0.075, 0.075]
+        },
+        "foot-br": {
+          "visible": true,
+          "pos": [0.4008, 0.075, 0.075]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "foot-fl",
+          "to": [-0.466, 0.04, 0.53],
+          "t": [0.6, 1.4]
+        },
+        {
+          "do": "highlight",
+          "part": "foot-fl",
+          "t": [0.4, 1.8]
+        },
+        {
+          "do": "insert",
+          "part": "foot-fr",
+          "to": [0.466, 0.04, 0.53],
+          "t": [1.65, 2.45]
+        },
+        {
+          "do": "highlight",
+          "part": "foot-fr",
+          "t": [1.45, 2.85]
+        },
+        {
+          "do": "insert",
+          "part": "foot-bl",
+          "to": [-0.466, 0.04, 0.075],
+          "t": [2.7, 3.5]
+        },
+        {
+          "do": "highlight",
+          "part": "foot-bl",
+          "t": [2.5, 3.9]
+        },
+        {
+          "do": "insert",
+          "part": "foot-br",
+          "to": [0.466, 0.04, 0.075],
+          "t": [3.75, 4.55]
+        },
+        {
+          "do": "highlight",
+          "part": "foot-br",
+          "t": [3.55, 4.95]
+        }
+      ],
+      "parts": [
+        {
+          "part": "foot-fl",
+          "qty": 4
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.feet-lowest"
+        }
+      ]
+    },
+    {
+      "id": "paso-6",
+      "duration": 3.4,
+      "camera": "feet-back",
+      "use": [
+        "bare",
+        "hw-feet"
+      ],
+      "state": {
+        "clip-l": {
+          "visible": true,
+          "pos": [-0.39, 0.045, 0.075]
+        },
+        "clip-r": {
+          "visible": true,
+          "pos": [0.39, 0.045, 0.075]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "clip-l",
+          "to": [-0.447, 0.045, 0.075],
+          "t": [0.6, 1.4]
+        },
+        {
+          "do": "highlight",
+          "part": "clip-l",
+          "t": [0.4, 1.8]
+        },
+        {
+          "do": "insert",
+          "part": "clip-r",
+          "to": [0.447, 0.045, 0.075],
+          "t": [1.65, 2.45]
+        },
+        {
+          "do": "highlight",
+          "part": "clip-r",
+          "t": [1.45, 2.85]
+        }
+      ],
+      "parts": [
+        {
+          "part": "clip-l",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "paso-7",
+      "duration": 4.2,
+      "camera": "feet-back",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back"
+      ],
+      "state": {
+        "plinth-back": {
+          "visible": true,
+          "pos": [0, 0.42, 0.06]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "plinth-back",
+          "to": [0, 0.036, 0.06],
+          "t": [0.8, 2.8]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "clip-l",
+            "clip-r"
+          ],
+          "t": [2.2, 3.6]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [-0.3, 0.62, 0.06],
+          "rot": [180, 0, 0],
+          "length": 0.15,
+          "t": [0.3, 2.8]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.3, 0.62, 0.06],
+          "rot": [180, 0, 0],
+          "length": 0.15,
+          "t": [0.3, 2.8]
+        }
+      ],
+      "parts": [
+        {
+          "part": "plinth-back",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-8",
+      "duration": 4.5,
+      "camera": "feet",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back"
+      ],
+      "state": {
+        "plinth-front": {
+          "visible": true,
+          "pos": [0, 0.2, 0.78]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "plinth-front",
+          "to": [0, 0.2, 0.545],
+          "t": [0.6, 1.8]
+        },
+        {
+          "do": "insert",
+          "part": "plinth-front",
+          "to": [0, 0.036, 0.545],
+          "t": [2.0, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "foot-fl",
+            "foot-fr"
+          ],
+          "t": [1.8, 3.6]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.0, 0.42, 0.6],
+          "rot": [180, 0, 0],
+          "length": 0.12,
+          "t": [1.8, 3.2]
+        }
+      ],
+      "parts": [
+        {
+          "part": "plinth-front",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.plinth-side"
+        }
+      ]
+    },
+    {
+      "id": "paso-9",
+      "duration": 3.4,
+      "camera": "feet",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front"
+      ],
+      "state": {
+        "fclip-l": {
+          "visible": true,
+          "pos": [-0.38, 0.05, 0.53]
+        },
+        "fclip-r": {
+          "visible": true,
+          "pos": [0.38, 0.05, 0.53]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "fclip-l",
+          "to": [-0.44, 0.05, 0.53],
+          "t": [0.6, 1.4]
+        },
+        {
+          "do": "highlight",
+          "part": "fclip-l",
+          "t": [0.4, 1.8]
+        },
+        {
+          "do": "insert",
+          "part": "fclip-r",
+          "to": [0.44, 0.05, 0.53],
+          "t": [1.65, 2.45]
+        },
+        {
+          "do": "highlight",
+          "part": "fclip-r",
+          "t": [1.45, 2.85]
+        }
+      ],
+      "parts": [
+        {
+          "part": "fclip-l",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "paso-10",
+      "duration": 3.4,
+      "camera": "feet-back",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front"
+      ],
+      "state": {
+        "brk-l": {
+          "visible": true,
+          "pos": [-0.25, 0.14, 0.013]
+        },
+        "brk-r": {
+          "visible": true,
+          "pos": [0.25, 0.14, 0.013]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "brk-l",
+          "to": [-0.25, 0.06, 0.013],
+          "t": [0.6, 1.4]
+        },
+        {
+          "do": "highlight",
+          "part": "brk-l",
+          "t": [0.4, 1.8]
+        },
+        {
+          "do": "insert",
+          "part": "brk-r",
+          "to": [0.25, 0.06, 0.013],
+          "t": [1.65, 2.45]
+        },
+        {
+          "do": "highlight",
+          "part": "brk-r",
+          "t": [1.45, 2.85]
+        }
+      ],
+      "parts": [
+        {
+          "part": "brk-l",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "paso-11",
+      "duration": 3.8,
+      "camera": "corner-r",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets"
+      ],
+      "state": {
+        "cf-r": {
+          "visible": true,
+          "pos": [0.39, 2.31, 0.025]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "cf-r",
+          "to": [0.454, 2.31, 0.025],
+          "t": [0.8, 1.8]
+        },
+        {
+          "do": "highlight",
+          "part": "cf-r",
+          "t": [0.6, 2.2]
+        },
+        {
+          "do": "label",
+          "text": "lib.ikea-10042625",
+          "at": [0.454, 2.36, 0.03],
+          "t": [0.6, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "cf-r",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-12",
+      "duration": 3.8,
+      "camera": "corner-l",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r"
+      ],
+      "state": {
+        "cf-l": {
+          "visible": true,
+          "pos": [-0.39, 2.31, 0.025]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "cf-l",
+          "to": [-0.454, 2.31, 0.025],
+          "t": [0.8, 1.8]
+        },
+        {
+          "do": "highlight",
+          "part": "cf-l",
+          "t": [0.6, 2.2]
+        },
+        {
+          "do": "label",
+          "text": "lib.ikea-10042612",
+          "at": [-0.454, 2.36, 0.03],
+          "t": [0.6, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "cf-l",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-13",
+      "duration": 5.5,
+      "camera": "top",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r",
+        "hw-cf-l"
+      ],
+      "state": {
+        "top": {
+          "visible": true,
+          "pos": [0, 1.9, 0.42],
+          "rot": [-28, 0, 0]
+        },
+        "cf-l": {
+          "pos": [-0.454, 2.298, 0.025]
+        },
+        "cf-r": {
+          "pos": [0.454, 2.298, 0.025]
+        }
+      },
+      "actions": [
+        {
+          "do": "lay",
+          "part": "top",
+          "to": {
+            "pos": [0, 2.355, 0.305],
+            "rot": [0, 0, 0]
+          },
+          "t": [0.8, 3.2]
+        },
+        {
+          "do": "slide",
+          "part": "top",
+          "to": [0, 2.355, 0.29],
+          "t": [3.5, 4.2]
+        },
+        {
+          "do": "highlight",
+          "part": "top",
+          "t": [0.5, 4.5]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.62, 1.75, 0.45],
+          "length": 0.25,
+          "t": [0.3, 3.0]
+        }
+      ],
+      "parts": [
+        {
+          "part": "top",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.top-panel"
+        }
+      ]
+    },
+    {
+      "id": "paso-14",
+      "duration": 3.6,
+      "camera": "corners",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r",
+        "hw-cf-l",
+        "hw-top"
+      ],
+      "state": {
+        "cf-l": {
+          "pos": [-0.454, 2.298, 0.025]
+        },
+        "cf-r": {
+          "pos": [0.454, 2.298, 0.025]
+        }
+      },
+      "actions": [
+        {
+          "do": "move",
+          "part": "cf-l",
+          "to": [-0.454, 2.31, 0.025],
+          "t": [0.8, 1.6]
+        },
+        {
+          "do": "move",
+          "part": "cf-r",
+          "to": [0.454, 2.31, 0.025],
+          "t": [0.8, 1.6]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "cf-l",
+            "cf-r"
+          ],
+          "t": [0.5, 2.2]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [-0.39, 2.17, 0.05],
+          "length": 0.1,
+          "t": [0.3, 1.8]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.39, 2.17, 0.05],
+          "length": 0.1,
+          "t": [0.3, 1.8]
+        }
+      ]
+    },
+    {
+      "id": "paso-15",
+      "duration": 3.6,
+      "camera": "top-front",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r",
+        "hw-cf-l",
+        "hw-top"
+      ],
+      "state": {
+        "tf-l": {
+          "visible": true,
+          "rot": [-90, 0, 0]
+        },
+        "tf-r": {
+          "visible": true,
+          "rot": [-90, 180, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "rotate",
+          "part": "tf-l",
+          "axis": "x",
+          "to": 0,
+          "t": [0.6, 1.6]
+        },
+        {
+          "do": "rotate",
+          "part": "tf-r",
+          "axis": "x",
+          "to": 0,
+          "t": [0.6, 1.6]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "tf-l",
+            "tf-r"
+          ],
+          "t": [0.4, 2.2]
+        }
+      ],
+      "parts": [
+        {
+          "part": "tf-l",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "paso-16",
+      "duration": 4.6,
+      "camera": "level",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r",
+        "hw-cf-l",
+        "hw-top",
+        "hw-top-fittings",
+        "wall"
+      ],
+      "actions": [
+        {
+          "do": "show",
+          "part": "allen",
+          "t": [0.4, 0.7]
+        },
+        {
+          "do": "screw",
+          "part": "allen",
+          "axis": "y",
+          "turns": 2,
+          "t": [1.0, 3.4]
+        },
+        {
+          "do": "highlight",
+          "part": "foot-fr",
+          "t": [0.8, 3.6]
+        },
+        {
+          "do": "hide",
+          "part": "allen",
+          "t": [3.8, 4.2]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.38, 0.13, 0.6],
+          "length": 0.08,
+          "t": [0.8, 3.4]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.38, 0.13, 0.6],
+          "rot": [180, 0, 0],
+          "length": 0.08,
+          "t": [0.8, 3.4]
+        }
+      ],
+      "parts": [
+        {
+          "part": "allen",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.level"
+        }
+      ]
+    },
+    {
+      "id": "paso-17",
+      "duration": 3.4,
+      "camera": "level-both",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r",
+        "hw-cf-l",
+        "hw-top",
+        "hw-top-fittings",
+        "wall"
+      ],
+      "state": {
+        "dw-l": {
+          "visible": true,
+          "pos": [-0.466, 0.16, 0.53]
+        },
+        "dw-r": {
+          "visible": true,
+          "pos": [0.466, 0.16, 0.53]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dw-l",
+          "to": [-0.466, 0.085, 0.53],
+          "t": [0.6, 1.4]
+        },
+        {
+          "do": "highlight",
+          "part": "dw-l",
+          "t": [0.4, 1.8]
+        },
+        {
+          "do": "insert",
+          "part": "dw-r",
+          "to": [0.466, 0.085, 0.53],
+          "t": [1.65, 2.45]
+        },
+        {
+          "do": "highlight",
+          "part": "dw-r",
+          "t": [1.45, 2.85]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dw-l",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "paso-18",
+      "duration": 4.6,
+      "camera": "corners",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r",
+        "hw-cf-l",
+        "hw-top",
+        "hw-top-fittings",
+        "hw-dowels",
+        "wall"
+      ],
+      "state": {
+        "ws-l": {
+          "visible": true,
+          "pos": [-0.448, 2.298, 0.05]
+        },
+        "ws-r": {
+          "visible": true,
+          "pos": [0.448, 2.298, 0.05]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "ws-l",
+          "to": [-0.448, 2.298, 0.005],
+          "t": [0.6, 1.7999999999999998]
+        },
+        {
+          "do": "screw",
+          "part": "ws-l",
+          "axis": "y",
+          "turns": 3,
+          "t": [0.6, 1.7999999999999998]
+        },
+        {
+          "do": "highlight",
+          "part": "ws-l",
+          "t": [0.39999999999999997, 2.1]
+        },
+        {
+          "do": "insert",
+          "part": "ws-r",
+          "to": [0.448, 2.298, 0.005],
+          "t": [2.1, 3.3]
+        },
+        {
+          "do": "screw",
+          "part": "ws-r",
+          "axis": "y",
+          "turns": 3,
+          "t": [2.1, 3.3]
+        },
+        {
+          "do": "highlight",
+          "part": "ws-r",
+          "t": [1.9000000000000001, 3.6]
+        },
+        {
+          "do": "label",
+          "text": "labels.max-22",
+          "at": [0.448, 2.36, 0.0],
+          "t": [2.2, 4.4]
+        }
+      ],
+      "parts": [
+        {
+          "part": "ws-l",
+          "qty": 2
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.spacer"
+        }
+      ]
+    },
+    {
+      "id": "paso-19",
+      "duration": 4.4,
+      "camera": "corners",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r",
+        "hw-cf-l",
+        "hw-top",
+        "hw-top-fittings",
+        "hw-dowels",
+        "hw-spacers",
+        "wall"
+      ],
+      "state": {
+        "wa-l": {
+          "visible": true,
+          "pos": [-0.448, 2.298, 0.12]
+        },
+        "wa-r": {
+          "visible": true,
+          "pos": [0.448, 2.298, 0.12]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "wa-l",
+          "to": [-0.448, 2.298, 0.046],
+          "t": [0.6, 1.4]
+        },
+        {
+          "do": "highlight",
+          "part": "wa-l",
+          "t": [0.4, 1.8]
+        },
+        {
+          "do": "insert",
+          "part": "wa-r",
+          "to": [0.448, 2.298, 0.046],
+          "t": [1.65, 2.45]
+        },
+        {
+          "do": "highlight",
+          "part": "wa-r",
+          "t": [1.45, 2.85]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [-0.448, 2.298, 0.22],
+          "rot": [-90, 0, 0],
+          "length": 0.12,
+          "t": [2.6, 4.2]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.448, 2.298, 0.22],
+          "rot": [-90, 0, 0],
+          "length": 0.12,
+          "t": [2.6, 4.2]
+        }
+      ],
+      "parts": [
+        {
+          "part": "wa-l",
+          "qty": 2
+        }
+      ],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.wall-fix"
+        }
+      ]
+    },
+    {
+      "id": "paso-20",
+      "duration": 3.8,
+      "camera": "corners",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r",
+        "hw-cf-l",
+        "hw-top",
+        "hw-top-fittings",
+        "hw-dowels",
+        "hw-spacers",
+        "hw-washers",
+        "wall"
+      ],
+      "state": {
+        "cov-l": {
+          "visible": true,
+          "pos": [-0.454, 2.31, 0.12]
+        },
+        "cov-r": {
+          "visible": true,
+          "pos": [0.454, 2.31, 0.12]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "cov-l",
+          "to": [-0.454, 2.31, 0.046],
+          "t": [0.6, 1.4]
+        },
+        {
+          "do": "highlight",
+          "part": "cov-l",
+          "t": [0.4, 1.8]
+        },
+        {
+          "do": "insert",
+          "part": "cov-r",
+          "to": [0.454, 2.31, 0.046],
+          "t": [1.65, 2.45]
+        },
+        {
+          "do": "highlight",
+          "part": "cov-r",
+          "t": [1.45, 2.85]
+        },
+        {
+          "do": "click",
+          "at": [-0.454, 2.37, 0.06],
+          "t": [1.4, 2.2]
+        },
+        {
+          "do": "click",
+          "at": [0.454, 2.37, 0.06],
+          "t": [2.45, 3.25]
+        }
+      ],
+      "parts": [
+        {
+          "part": "cov-l",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "paso-21",
+      "duration": 4.2,
+      "camera": "bottom",
+      "use": [
+        "bare",
+        "hw-feet",
+        "hw-clips-back",
+        "hw-plinth-back",
+        "hw-plinth-front",
+        "hw-clips-front",
+        "hw-brackets",
+        "hw-cf-r",
+        "hw-cf-l",
+        "hw-top",
+        "hw-top-fittings",
+        "hw-dowels",
+        "hw-spacers",
+        "hw-washers",
+        "hw-covers",
+        "wall"
+      ],
+      "state": {
+        "bottom": {
+          "visible": true,
+          "pos": [0, 0.55, 0.29]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "bottom",
+          "to": [0, 0.077, 0.29],
+          "t": [0.8, 2.8]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "brk-l",
+            "brk-r"
+          ],
+          "t": [2.2, 3.6]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.0, 0.8, 0.5],
+          "rot": [180, 0, 0],
+          "length": 0.15,
+          "t": [0.3, 2.8]
+        },
+        {
+          "do": "click",
+          "at": [0.3, 0.12, 0.56],
+          "t": [2.8, 3.8]
+        }
+      ],
+      "parts": [
+        {
+          "part": "bottom",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "duration": 14,
+      "camera": "done",
+      "actions": [],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.join-frames"
+        }
+      ]
+    }
+  ]
+}

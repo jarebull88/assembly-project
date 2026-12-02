@@ -1,0 +1,124 @@
+{
+  "subtitle": "Estructura armario, efecto roble tinte blanco, 100x58x236 cm",
+  "parts": {
+    "frame": "Estructura plegada (laterales y trasera)",
+    "top": "Tablero superior",
+    "bottom": "Fondo",
+    "plinth-front": "Zócalo",
+    "plinth-back": "Zócalo trasero"
+  },
+  "labels": {
+    "max-22": "Máx. 22 mm"
+  },
+  "tools": {
+    "screwdriver": "destornillador plano",
+    "level": "nivel",
+    "ladder": "escalera"
+  },
+  "notes": {
+    "two-people": "Hacen falta dos personas: los paneles miden más de 2 m.",
+    "tools": "No incluidos: destornillador plano, nivel, escalera, y tornillos y tacos para la pared adecuados a tu pared.",
+    "tape": "Despega la cinta tirando hacia arriba. No la cortes con tijeras ni cúter: puedes dañar los paneles.",
+    "feet-lowest": "Antes de colocarlas, gira la base de cada pata hasta dejarla lo más baja posible.",
+    "plinth-side": "Fíjate en que el zócalo quede con la cara buena hacia fuera.",
+    "top-panel": "Sujeta el tablero con las dos manos mientras lo encajas: que no caiga dentro del armario.",
+    "level": "Comprueba con el nivel que el armario está recto, por arriba y de lado.",
+    "spacer": "Separación máxima entre el armario y la pared: 22 mm (por el rodapié).",
+    "wall-fix": "Fija el armario a la pared para que no pueda volcar. Los tornillos y tacos no vienen incluidos: elige los adecuados para tu pared y, si dudas, pide consejo.",
+    "join-frames": "Si unes dos estructuras PAX: taladra un agujero de Ø 5 mm en el agujero 5 y únelas con los tornillos 100402 y los casquillos 100644 (incluidos)."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas",
+      "detail": "Toca una pieza para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Levanta entre dos el paquete plegado",
+      "detail": "Ponlo de pie con cuidado, sin quitar todavía la cinta."
+    },
+    "paso-2": {
+      "title": "Despega las dos cintas tirando hacia arriba",
+      "detail": "Sin tijeras ni cúter."
+    },
+    "paso-3": {
+      "title": "Abre el primer lateral",
+      "detail": "Gíralo hacia fuera hasta que quede en ángulo recto con la trasera."
+    },
+    "paso-4": {
+      "title": "Abre el otro lateral",
+      "detail": "La estructura queda de pie, abierta por delante."
+    },
+    "paso-5": {
+      "title": "Engancha las 4 patas en los laterales",
+      "detail": "Encájalas en las ranuras de abajo y empújalas hacia abajo."
+    },
+    "paso-6": {
+      "title": "Pon los clips en las patas de atrás",
+      "detail": "Uno en cada pata trasera, presionando."
+    },
+    "paso-7": {
+      "title": "Baja el zócalo trasero sobre las patas",
+      "detail": "Encaja entre las dos patas traseras."
+    },
+    "paso-8": {
+      "title": "Coloca el zócalo delantero",
+      "detail": "Mételo por delante y bájalo hasta que encaje en las patas."
+    },
+    "paso-9": {
+      "title": "Pon los clips del zócalo delantero",
+      "detail": "Uno en cada extremo."
+    },
+    "paso-10": {
+      "title": "Coloca los soportes del fondo",
+      "detail": "En los agujeros de abajo de la trasera."
+    },
+    "paso-11": {
+      "title": "Pon el herraje de esquina R arriba a la derecha",
+      "detail": "Encájalo en los pivotes del lateral derecho."
+    },
+    "paso-12": {
+      "title": "Pon el herraje de esquina L arriba a la izquierda",
+      "detail": "Encájalo en los pivotes del lateral izquierdo."
+    },
+    "paso-13": {
+      "title": "Encaja el tablero superior",
+      "detail": "Mételo inclinado, súbelo hasta los pivotes y empújalo hacia atrás."
+    },
+    "paso-14": {
+      "title": "Sube los dos herrajes de esquina para bloquearlos",
+      "detail": "El tablero debe quedar enrasado con los laterales."
+    },
+    "paso-15": {
+      "title": "Gira las fijaciones delanteras del tablero",
+      "detail": "Hasta que encajen en los agujeros por debajo del tablero."
+    },
+    "paso-16": {
+      "title": "Nivela el armario con la llave Allen",
+      "detail": "Gira las patas desde arriba hasta que quede recto."
+    },
+    "paso-17": {
+      "title": "Pon las espigas en las patas delanteras",
+      "detail": "En el agujero de arriba de cada pata."
+    },
+    "paso-18": {
+      "title": "Enrosca los separadores de pared en los herrajes",
+      "detail": "Hasta que toquen la pared, sin pasar de 22 mm."
+    },
+    "paso-19": {
+      "title": "Fija el armario a la pared",
+      "detail": "Con una arandela y un tornillo adecuado en cada herraje de esquina."
+    },
+    "paso-20": {
+      "title": "Pon las tapas de los herrajes de esquina",
+      "detail": "Encájalas hasta oír clic."
+    },
+    "paso-21": {
+      "title": "Coloca el fondo",
+      "detail": "Bájalo hasta que apoye en los soportes y encaje."
+    },
+    "fin": {
+      "title": "Estructura montada",
+      "detail": "Ya puedes añadir puertas, baldas o cajones PAX."
+    }
+  }
+}

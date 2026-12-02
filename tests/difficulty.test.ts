@@ -18,7 +18,7 @@ describe('dificultad', () => {
     expect(d.level).toBe(1);
   });
   it('con el mismo número de pasos y piezas, dos personas, módulos, pared y gran tamaño lo suben a difícil', () => {
-    const big = { ...bench, product: { ...bench.product, dimensions: { width_cm: 100, height_cm: 236, depth_cm: 60 }, assembly: { people: 2, wallFix: true, modules: 4 } } };
+    const big = { ...bench, product: { ...bench.product, dimensions: { width_cm: 100, height_cm: 236, depth_cm: 60 }, assembly: { people: 2, wallFix: true, modules: 4, tools: [] } } };
     expect(difficulty(big).level).toBeGreaterThanOrEqual(4);
   });
   it('el nivel se puede forzar a mano', () => {

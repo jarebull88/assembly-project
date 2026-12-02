@@ -1,0 +1,22 @@
+# PAX estructura 100x58x236: notas de trabajo
+
+- **Nombre:** PAX · **Subtítulo (es):** Estructura armario, efecto roble tinte blanco, 100x58x236 cm
+- **Referencia:** 60458208 (604.582.08) · **Manual:** AA-2174072-9 (24 páginas; el PDF se borra al terminar)
+- **Montaje:** 2 personas, fijación a la pared obligatoria. No incluidos: destornillador plano, nivel, escalera, tornillos y tacos de pared.
+- **Medidas (plano):** exterior 99,8 × 58 × 236,4 cm; interior 96,2 cm de ancho, 57,7 cm de fondo, 226 cm de alto.
+
+## Pasos (21 + aviso de unión de dos estructuras)
+
+1 levantar el paquete plegado · 2 despegar la cinta · 3–4 abrir los laterales · 5 patas ×4 · 6 clips traseros · 7 zócalo trasero · 8 zócalo delantero · 9 clips delanteros · 10 soportes del fondo · 11 herraje esquina R · 12 herraje esquina L · 13 tablero superior · 14 bloquear herrajes · 15 fijaciones delanteras del tablero · 16 nivelar · 17 espigas en patas · 18 separadores de pared (máx. 22 mm) · 19 fijar a la pared · 20 tapas (clic) · 21 fondo. Página 23 (opcional): unir dos estructuras con 100402 + 100644.
+
+## Herrajes (página 6)
+
+10046278 ×2 · 10042543 ×2 (var. 10046300, 10046304) · 100823 ×2 · 10046275 ×2 · 100644 ×2 · 100402 ×2 · 101349 ×2 · 10042612 L ×1 (var. 10046271, 10046292) · 10042625 R ×1 (var. 10046294, 10046295) · 10094315 llave Allen ×1 · 10042610 ×2 (var. 10046296, 10046297) · 10108698 patas ×4 · 10042526 ×2 · 10120505 ×2.
+
+## Modelado y simplificaciones
+
+- La estructura viene plegada: los laterales cuelgan de dos «bisagras» (nodos `hinge-l`, `hinge-r`) en las esquinas traseras; el estado `folded` los deja plegados detrás de la trasera.
+- Coordenadas: trasera en z = 0, frente en z = 0,58; tableros de 18 mm, trasera de 3 mm.
+- **Colores de los plásticos sin confirmar:** patas, clips, herrajes de esquina y tapas van en blanco. Si alguno es gris o negro, se cambia en `library/parts/ikea-pax.ts`.
+- Los herrajes son formas simplificadas (pendiente de mejorar con fotos).
+- No se animan personas ni la escalera; se indican en los avisos.
