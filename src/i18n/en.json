@@ -1,6 +1,8 @@
 {
   "langName": "English",
-  "common": { "click": "Click!" },
+  "common": {
+    "click": "Click!"
+  },
   "home": {
     "tagline": "Step-by-step 3D assembly",
     "search": "Search by name or reference",
@@ -8,7 +10,11 @@
     "empty": "No product matches.",
     "count": "{n} guides"
   },
-  "categories": { "lighting": "Lighting", "storage": "Storage", "furniture": "Furniture" },
+  "categories": {
+    "lighting": "Lighting",
+    "storage": "Storage",
+    "furniture": "Furniture"
+  },
   "player": {
     "back": "Back to home",
     "menu": "Options",
@@ -29,6 +35,28 @@
     "reference": "Ref.",
     "hint": "Drag to rotate · pinch to zoom",
     "notFound": "This guide doesn't exist.",
-    "error": "The 3D viewer couldn't load."
+    "error": "The 3D viewer couldn't load.",
+    "inBox": "{n} in the box",
+    "needed": "{n} in this step",
+    "code": "Code {code}",
+    "openPart": "View {name} in 3D",
+    "prevPart": "Previous part",
+    "nextPart": "Next part",
+    "dragPart": "Drag to rotate the part"
+  },
+  "lib": {
+    "ikea-101345": "Dowel",
+    "ikea-118331": "Cam bolt",
+    "ikea-106720": "Cam lock",
+    "ikea-100214": "Screw",
+    "ikea-100092": "Allen key",
+    "ikea-121030": "Key handle",
+    "ikea-153548": "Glide strip",
+    "screwdriver-flat": "Flat screwdriver",
+    "washer": "Washer",
+    "lock-washer": "Lock washer",
+    "hex-nut": "Nut",
+    "open-wrench": "Wrench",
+    "gu10-bulb": "GU10 bulb"
   }
 }

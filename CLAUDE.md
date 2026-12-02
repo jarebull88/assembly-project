@@ -34,6 +34,7 @@ Referencia completa: **`docs/formato-producto.md`**. Fuente de verdad: `src/engi
 ## Principios de UX
 
 - **La animación manda.** Ocupa toda la pantalla. Encima solo: número de paso (02/06), barra de progreso fina y una línea de instrucción con anterior/siguiente.
+- **Piezas con miniatura y visor 3D.** En el paso de comprobar la caja (`"inventory": true`) hay una tira de miniaturas sobre la barra; en los demás pasos, las piezas del detalle llevan miniatura. Al tocar una se abre la pieza sola en grande en 3D (se puede girar) con su nombre, código IKEA y cantidad («×10 en la caja» / «×2 en este paso»). Todo se genera desde el modelo: no hay que dibujar miniaturas.
 - **Controles que se descubren** si el usuario los pide: al tocar la línea de instrucción, detalle, avisos y piezas del paso; en el menú (⋯), pausa/repetir, velocidad, centrar vista, idioma y enlace a la tienda. Si el paso tiene avisos, la línea muestra un icono para que no pasen desapercibidos.
 - **Estética minimalista y técnica**, tipo plano o ficha de ingeniería.
 - **Mobile-first y responsive de verdad**: gestos (arrastrar para girar, pellizcar para hacer zoom, deslizar para cambiar de paso), áreas táctiles de 44 px como mínimo y orientación vertical y horizontal.
@@ -55,8 +56,8 @@ Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; 
 
 1. ✅ **Base del sistema:** estructura del repo, formato de producto (con validación de esquema), motor con las acciones básicas, reproductor con la nueva UX. Lámpara migrada al formato de datos (`products/ikea-40608505`).
 2. **Web:** portada, buscador, ficha de producto, i18n, PWA, enlaces por paso.
-3. **Biblioteca IKEA:** herrajes más frecuentes por código y generadores de tablero/tubo.
-4. **Segundo producto:** RAGGBERG banco zapatero (`products/ikea-20611127`, manual ya aportado; ver `NOTAS.md`) para validar que añadir productos es solo aportar datos.
+3. **Biblioteca IKEA:** herrajes más frecuentes por código y generadores de tablero/tubo. Empezada: 7 herrajes con código verificado (`library/parts/ikea-hardware.ts`).
+4. ✅ **Segundo producto:** RAGGBERG banco zapatero (`products/ikea-20611127`): 14 pasos + comprobación de piezas, solo con datos y herrajes nuevos en la biblioteca.
 5. Nombre, dominio e identidad visual definitivos.
 
 ## Referencias
@@ -87,3 +88,5 @@ docs/               formato de producto
 ```
 
 - `npm run dev` · `npm run validate` · `npm test` · `npm run typecheck` · `npm run build`
+- `npm run build:single` → `preview/guias-montaje.html` (todo en un archivo) para la vista previa en claude.ai (Artifact privado; se republica en el mismo enlace).
+- Nombres de herrajes compartidos entre productos: `src/i18n/<lang>.json → lib.<pieza>` (p. ej. `lib.ikea-118331`).

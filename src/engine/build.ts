@@ -24,11 +24,19 @@ export function buildModel(model: ModelNode[], root: THREE.Object3D): Map<string
       const params = { ...entry.defaults, ...n.params };
       obj.add(entry.build(params, { tone: n.material && isTone(n.material) ? n.material : undefined }));
     }
+    if (n.use !== 'group' && LIBRARY.get(n.use)?.category === 'tool') obj.userData.tool = true;
     parent.add(obj);
     out.set(n.id, { id: n.id, obj, meshes: [] });
     n.children?.forEach(c => walk(c, obj));
   };
   model.forEach(n => walk(n, root));
-  out.forEach(b => b.obj.traverse(o => { if ((o as THREE.Mesh).isMesh && o.userData.styled) b.meshes.push(o as THREE.Mesh); }));
+  // las mallas de un nodo incluyen sus descendientes, salvo herramientas colgadas de él
+  // (un destornillador hijo de una excéntrica no se tiñe al resaltar la excéntrica)
+  const collect = (b: BuiltNode, o: THREE.Object3D) => {
+    if (o !== b.obj && o.userData.tool) return;
+    if ((o as THREE.Mesh).isMesh && o.userData.styled) b.meshes.push(o as THREE.Mesh);
+    o.children.forEach(c => collect(b, c));
+  };
+  out.forEach(b => collect(b, b.obj));
   return out;
 }

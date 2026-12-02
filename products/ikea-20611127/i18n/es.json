@@ -1,0 +1,82 @@
+{
+  "subtitle": "Banco zapatero, pino, 60x35x45 cm",
+  "parts": {
+    "side-a": "Lateral",
+    "top": "Tablero superior",
+    "slats": "Balda de listones",
+    "shelf-front": "Larguero",
+    "apron": "Travesaño"
+  },
+  "labels": {},
+  "notes": {
+    "soft-surface": "Monta el banco sobre una alfombra o una manta para no rayarlo. Necesitas un destornillador plano (no incluido).",
+    "rods-flush": "Empuja hasta que los largueros toquen los listones: las varillas deben quedar dentro, sin asomar.",
+    "no-stack": "No apiles un banco encima de otro."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas",
+      "detail": "Toca una pieza para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Enrosca a mano los 6 pernos en los laterales",
+      "detail": "Con los laterales tumbados, la cara de los agujeros hacia arriba."
+    },
+    "paso-2": {
+      "title": "Encaja las regletas en el canto inferior de los laterales",
+      "detail": "Presiona con la mano hasta que entren los pivotes."
+    },
+    "paso-3": {
+      "title": "Pon las espigas en los largueros y el travesaño",
+      "detail": "Una en cada extremo: 6 en total."
+    },
+    "paso-4": {
+      "title": "Une los largueros a los listones de la balda",
+      "detail": "Empuja los dos largueros a la vez hacia los listones."
+    },
+    "paso-5": {
+      "title": "Coloca la balda sobre un lateral tumbado",
+      "detail": "Las espigas y los pernos entran en los agujeros de la balda."
+    },
+    "paso-6": {
+      "title": "Mete las 2 excéntricas de la balda y gíralas",
+      "detail": "Con el destornillador plano, hasta que agarren el perno."
+    },
+    "paso-7": {
+      "title": "Coloca el travesaño en el lateral",
+      "detail": "En la parte de atrás, junto al tablero superior."
+    },
+    "paso-8": {
+      "title": "Mete la excéntrica del travesaño y gírala",
+      "detail": "Igual que las de la balda."
+    },
+    "paso-9": {
+      "title": "Pon las 4 espigas en el tablero superior",
+      "detail": "Dos en cada extremo."
+    },
+    "paso-10": {
+      "title": "Coloca el tablero superior en el lateral",
+      "detail": ""
+    },
+    "paso-11": {
+      "title": "Pon el otro lateral encima",
+      "detail": "Las espigas y los pernos deben entrar a la vez."
+    },
+    "paso-12": {
+      "title": "Mete y gira las 3 excéntricas de este lateral",
+      "detail": "Dos en la balda y una en el travesaño."
+    },
+    "paso-13": {
+      "title": "Atornilla el tablero con la llave Allen",
+      "detail": "Mete la llave en el mango por el extremo marcado y aprieta los 2 tornillos."
+    },
+    "paso-14": {
+      "title": "Pon el banco de pie y atornilla el otro lateral",
+      "detail": "Otros 2 tornillos, igual que antes."
+    },
+    "fin": {
+      "title": "Banco montado",
+      "detail": "Arrastra para verlo desde cualquier ángulo."
+    }
+  }
+}

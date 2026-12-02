@@ -7,11 +7,12 @@ import { generators } from './generators';
 import { hardware } from './parts/hardware';
 import { electrical } from './parts/electrical';
 import { ps2026 } from './parts/ikea-ps-2026';
+import { ikeaHardware } from './parts/ikea-hardware';
 import type { LibEntry } from './types';
 
 export type { LibEntry, BuildCtx } from './types';
 
-const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ps2026];
+const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ps2026, ...ikeaHardware];
 
 export const LIBRARY = new Map<string, LibEntry>();
 for (const e of all) {

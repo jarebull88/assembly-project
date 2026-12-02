@@ -1,0 +1,2418 @@
+{
+  "id": "ikea-20611127",
+  "brand": "IKEA",
+  "name": "RAGGBERG",
+  "reference": "20611127",
+  "category": "furniture",
+  "media": {
+    "photo": "photo.jpg",
+    "dimensions": "dimensions.jpg"
+  },
+  "officialUrl": "https://www.ikea.com/es/es/p/raggberg-banco-zapatero-pino-20611127/",
+  "manual": "AA-2550268-2",
+  "dimensions": {
+    "width_cm": 60,
+    "depth_cm": 35,
+    "height_cm": 45,
+    "shelf_height_cm": 16
+  },
+  "model": [
+    {
+      "id": "blanket",
+      "use": "gen:box",
+      "params": {
+        "w": 1.6,
+        "h": 0.012,
+        "d": 1.0,
+        "outline": false
+      },
+      "material": "soft",
+      "pos": [0, 0.006, 0],
+      "visible": false
+    },
+    {
+      "id": "bench",
+      "use": "group",
+      "children": [
+        {
+          "id": "side-a",
+          "use": "group",
+          "pos": [0.291, 0, 0],
+          "children": [
+            {
+              "id": "side-a-panel",
+              "use": "gen:box",
+              "params": {
+                "w": 0.018,
+                "h": 0.444,
+                "d": 0.35
+              },
+              "pos": [0, 0.228, 0]
+            },
+            {
+              "id": "side-a-hole1",
+              "use": "gen:disc",
+              "params": {
+                "r": 0.005
+              },
+              "pos": [0.0092, 0.441, 0.12],
+              "rot": [0, 90, 0]
+            },
+            {
+              "id": "side-a-hole2",
+              "use": "gen:disc",
+              "params": {
+                "r": 0.005
+              },
+              "pos": [0.0092, 0.441, -0.12],
+              "rot": [0, 90, 0]
+            },
+            {
+              "id": "bolt-a1",
+              "use": "lib:ikea-118331",
+              "pos": [-0.009, 0.166, 0.166],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "bolt-a2",
+              "use": "lib:ikea-118331",
+              "pos": [-0.009, 0.166, -0.166],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "bolt-a3",
+              "use": "lib:ikea-118331",
+              "pos": [-0.009, 0.398, -0.166],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "glide-a1",
+              "use": "lib:ikea-153548",
+              "pos": [0, 0.006, 0.14],
+              "rot": [0, 90, 0]
+            },
+            {
+              "id": "glide-a2",
+              "use": "lib:ikea-153548",
+              "pos": [0, 0.006, -0.14],
+              "rot": [0, 90, 0]
+            },
+            {
+              "id": "screw-a1",
+              "use": "lib:ikea-100214",
+              "pos": [0.009, 0.441, 0.12],
+              "rot": [0, 0, -90]
+            },
+            {
+              "id": "screw-a2",
+              "use": "lib:ikea-100214",
+              "pos": [0.009, 0.441, -0.12],
+              "rot": [0, 0, -90]
+            },
+            {
+              "id": "tool-a",
+              "use": "group",
+              "pos": [0.009, 0.441, 0.12],
+              "rot": [0, 0, -90],
+              "visible": false,
+              "children": [
+                {
+                  "id": "key-a",
+                  "use": "lib:ikea-100092"
+                },
+                {
+                  "id": "handle-a",
+                  "use": "lib:ikea-121030",
+                  "pos": [0.04, 0.07, 0]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "side-b",
+          "use": "group",
+          "pos": [-0.291, 0, 0],
+          "children": [
+            {
+              "id": "side-b-panel",
+              "use": "gen:box",
+              "params": {
+                "w": 0.018,
+                "h": 0.444,
+                "d": 0.35
+              },
+              "pos": [0, 0.228, 0]
+            },
+            {
+              "id": "side-b-hole1",
+              "use": "gen:disc",
+              "params": {
+                "r": 0.005
+              },
+              "pos": [-0.0092, 0.441, 0.12],
+              "rot": [0, -90, 0]
+            },
+            {
+              "id": "side-b-hole2",
+              "use": "gen:disc",
+              "params": {
+                "r": 0.005
+              },
+              "pos": [-0.0092, 0.441, -0.12],
+              "rot": [0, -90, 0]
+            },
+            {
+              "id": "bolt-b1",
+              "use": "lib:ikea-118331",
+              "pos": [0.009, 0.166, 0.166],
+              "rot": [0, 0, -90]
+            },
+            {
+              "id": "bolt-b2",
+              "use": "lib:ikea-118331",
+              "pos": [0.009, 0.166, -0.166],
+              "rot": [0, 0, -90]
+            },
+            {
+              "id": "bolt-b3",
+              "use": "lib:ikea-118331",
+              "pos": [0.009, 0.398, -0.166],
+              "rot": [0, 0, -90]
+            },
+            {
+              "id": "glide-b1",
+              "use": "lib:ikea-153548",
+              "pos": [0, 0.006, 0.14],
+              "rot": [0, 90, 0]
+            },
+            {
+              "id": "glide-b2",
+              "use": "lib:ikea-153548",
+              "pos": [0, 0.006, -0.14],
+              "rot": [0, 90, 0]
+            },
+            {
+              "id": "screw-b1",
+              "use": "lib:ikea-100214",
+              "pos": [-0.009, 0.441, 0.12],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "screw-b2",
+              "use": "lib:ikea-100214",
+              "pos": [-0.009, 0.441, -0.12],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "tool-b",
+              "use": "group",
+              "pos": [-0.009, 0.441, 0.12],
+              "rot": [0, 0, 90],
+              "visible": false,
+              "children": [
+                {
+                  "id": "key-b",
+                  "use": "lib:ikea-100092"
+                },
+                {
+                  "id": "handle-b",
+                  "use": "lib:ikea-121030",
+                  "pos": [0.04, 0.07, 0]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "shelf",
+          "use": "group",
+          "children": [
+            {
+              "id": "shelf-front",
+              "use": "group",
+              "pos": [0, 0.195, 0.166],
+              "children": [
+                {
+                  "id": "shelf-front-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.07,
+                    "d": 0.018
+                  }
+                },
+                {
+                  "id": "dowel-f1",
+                  "use": "lib:ikea-101345",
+                  "pos": [0.282, 0.015, 0],
+                  "rot": [0, 0, 90]
+                },
+                {
+                  "id": "dowel-f2",
+                  "use": "lib:ikea-101345",
+                  "pos": [-0.282, 0.015, 0],
+                  "rot": [0, 0, 90]
+                },
+                {
+                  "id": "cam-f1",
+                  "use": "lib:ikea-106720",
+                  "pos": [0.248, -0.035, 0],
+                  "rot": [180, 0, 0],
+                  "children": [
+                    {
+                      "id": "sd-f1",
+                      "use": "lib:screwdriver-flat",
+                      "visible": false
+                    }
+                  ]
+                },
+                {
+                  "id": "cam-f2",
+                  "use": "lib:ikea-106720",
+                  "pos": [-0.248, -0.035, 0],
+                  "rot": [180, 0, 0],
+                  "children": [
+                    {
+                      "id": "sd-f2",
+                      "use": "lib:screwdriver-flat",
+                      "visible": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "shelf-back",
+              "use": "group",
+              "pos": [0, 0.195, -0.166],
+              "children": [
+                {
+                  "id": "shelf-back-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.07,
+                    "d": 0.018
+                  }
+                },
+                {
+                  "id": "dowel-b1",
+                  "use": "lib:ikea-101345",
+                  "pos": [0.282, 0.015, 0],
+                  "rot": [0, 0, 90]
+                },
+                {
+                  "id": "dowel-b2",
+                  "use": "lib:ikea-101345",
+                  "pos": [-0.282, 0.015, 0],
+                  "rot": [0, 0, 90]
+                },
+                {
+                  "id": "cam-b1",
+                  "use": "lib:ikea-106720",
+                  "pos": [0.248, -0.035, 0],
+                  "rot": [180, 0, 0],
+                  "children": [
+                    {
+                      "id": "sd-b1",
+                      "use": "lib:screwdriver-flat",
+                      "visible": false
+                    }
+                  ]
+                },
+                {
+                  "id": "cam-b2",
+                  "use": "lib:ikea-106720",
+                  "pos": [-0.248, -0.035, 0],
+                  "rot": [180, 0, 0],
+                  "children": [
+                    {
+                      "id": "sd-b2",
+                      "use": "lib:screwdriver-flat",
+                      "visible": false
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "slats",
+              "use": "group",
+              "children": [
+                {
+                  "id": "slat-1",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.03,
+                    "d": 0.02
+                  },
+                  "pos": [0, 0.205, -0.1374]
+                },
+                {
+                  "id": "slat-2",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.03,
+                    "d": 0.02
+                  },
+                  "pos": [0, 0.205, -0.0981]
+                },
+                {
+                  "id": "slat-3",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.03,
+                    "d": 0.02
+                  },
+                  "pos": [0, 0.205, -0.0589]
+                },
+                {
+                  "id": "slat-4",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.03,
+                    "d": 0.02
+                  },
+                  "pos": [0, 0.205, -0.0197]
+                },
+                {
+                  "id": "slat-5",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.03,
+                    "d": 0.02
+                  },
+                  "pos": [0, 0.205, 0.0196]
+                },
+                {
+                  "id": "slat-6",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.03,
+                    "d": 0.02
+                  },
+                  "pos": [0, 0.205, 0.0589]
+                },
+                {
+                  "id": "slat-7",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.03,
+                    "d": 0.02
+                  },
+                  "pos": [0, 0.205, 0.0981]
+                },
+                {
+                  "id": "slat-8",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.564,
+                    "h": 0.03,
+                    "d": 0.02
+                  },
+                  "pos": [0, 0.205, 0.1373]
+                },
+                {
+                  "id": "rods",
+                  "use": "group",
+                  "children": [
+                    {
+                      "id": "rod-1",
+                      "use": "gen:cylinder",
+                      "params": {
+                        "r": 0.005,
+                        "h": 0.326,
+                        "axis": "z"
+                      },
+                      "pos": [-0.2, 0.205, -0.163]
+                    },
+                    {
+                      "id": "rod-2",
+                      "use": "gen:cylinder",
+                      "params": {
+                        "r": 0.005,
+                        "h": 0.326,
+                        "axis": "z"
+                      },
+                      "pos": [0, 0.205, -0.163]
+                    },
+                    {
+                      "id": "rod-3",
+                      "use": "gen:cylinder",
+                      "params": {
+                        "r": 0.005,
+                        "h": 0.326,
+                        "axis": "z"
+                      },
+                      "pos": [0.2, 0.205, -0.163]
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "apron",
+          "use": "group",
+          "pos": [0, 0.412, -0.166],
+          "children": [
+            {
+              "id": "apron-board",
+              "use": "gen:box",
+              "params": {
+                "w": 0.564,
+                "h": 0.04,
+                "d": 0.018
+              }
+            },
+            {
+              "id": "dowel-a1",
+              "use": "lib:ikea-101345",
+              "pos": [0.282, 0.01, 0],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "dowel-a2",
+              "use": "lib:ikea-101345",
+              "pos": [-0.282, 0.01, 0],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "cam-a1",
+              "use": "lib:ikea-106720",
+              "pos": [0.248, -0.02, 0],
+              "rot": [180, 0, 0],
+              "children": [
+                {
+                  "id": "sd-a1",
+                  "use": "lib:screwdriver-flat",
+                  "visible": false
+                }
+              ]
+            },
+            {
+              "id": "cam-a2",
+              "use": "lib:ikea-106720",
+              "pos": [-0.248, -0.02, 0],
+              "rot": [180, 0, 0],
+              "children": [
+                {
+                  "id": "sd-a2",
+                  "use": "lib:screwdriver-flat",
+                  "visible": false
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "top",
+          "use": "group",
+          "pos": [0, 0.441, 0],
+          "children": [
+            {
+              "id": "top-board",
+              "use": "gen:box",
+              "params": {
+                "w": 0.564,
+                "h": 0.018,
+                "d": 0.35
+              }
+            },
+            {
+              "id": "top-d1",
+              "use": "lib:ikea-101345",
+              "pos": [0.282, 0, 0.1],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "top-d2",
+              "use": "lib:ikea-101345",
+              "pos": [0.282, 0, -0.1],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "top-d3",
+              "use": "lib:ikea-101345",
+              "pos": [-0.282, 0, 0.1],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "top-d4",
+              "use": "lib:ikea-101345",
+              "pos": [-0.282, 0, -0.1],
+              "rot": [0, 0, 90]
+            }
+          ]
+        },
+        {
+          "id": "show-bolt",
+          "use": "lib:ikea-118331",
+          "pos": [-0.45, 0.009, 0.32],
+          "rot": [0, 0, 90],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-dowel",
+          "use": "lib:ikea-101345",
+          "pos": [-0.58, 0.01, 0.32],
+          "rot": [0, 0, 90],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-cam",
+          "use": "lib:ikea-106720",
+          "pos": [-0.7, 0.03, 0.32],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-screw",
+          "use": "lib:ikea-100214",
+          "pos": [0.4, 0.0125, 0.32],
+          "rot": [0, 0, 90],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-glide",
+          "use": "lib:ikea-153548",
+          "pos": [0.62, 0.015, 0.32],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-key",
+          "use": "lib:ikea-100092",
+          "pos": [0.42, 0.006, 0.5],
+          "rot": [-90, 0, 0],
+          "scale": 2.5,
+          "visible": false
+        },
+        {
+          "id": "show-handle",
+          "use": "lib:ikea-121030",
+          "pos": [0.64, 0.015, 0.47],
+          "rot": [-90, 0, 0],
+          "scale": 2.5,
+          "visible": false
+        }
+      ]
+    }
+  ],
+  "cameras": {
+    "parts": {
+      "pos": [0, 1.75, 1.35],
+      "target": [0, 0, 0.05]
+    },
+    "flat": {
+      "pos": [0.25, 0.85, 0.95],
+      "target": [0, 0.02, 0]
+    },
+    "flat3": {
+      "pos": [0.3, 0.8, 0.75],
+      "target": [0, 0.02, -0.02]
+    },
+    "shelf": {
+      "pos": [0.6, 0.6, 0.8],
+      "target": [0, 0.06, 0]
+    },
+    "side": {
+      "pos": [-0.9, 0.95, 1.25],
+      "target": [0, 0.36, 0]
+    },
+    "cams-a": {
+      "pos": [-0.95, 0.55, -0.7],
+      "target": [0.03, 0.12, -0.05]
+    },
+    "cams-b": {
+      "pos": [-1.0, 0.95, -0.7],
+      "target": [0.03, 0.5, -0.05]
+    },
+    "screws-b": {
+      "pos": [-0.35, 1.15, 0.75],
+      "target": [0.15, 0.6, 0]
+    },
+    "flip": {
+      "pos": [1.0, 0.8, 1.1],
+      "target": [0.05, 0.28, 0]
+    },
+    "done": {
+      "pos": [0.95, 0.7, 1.05],
+      "target": [0, 0.22, 0],
+      "autoRotate": 12
+    }
+  },
+  "states": {
+    "bare": {
+      "nodes": {
+        "bolt-a1": {
+          "visible": false
+        },
+        "bolt-a2": {
+          "visible": false
+        },
+        "bolt-a3": {
+          "visible": false
+        },
+        "bolt-b1": {
+          "visible": false
+        },
+        "bolt-b2": {
+          "visible": false
+        },
+        "bolt-b3": {
+          "visible": false
+        },
+        "glide-a1": {
+          "visible": false
+        },
+        "glide-a2": {
+          "visible": false
+        },
+        "glide-b1": {
+          "visible": false
+        },
+        "glide-b2": {
+          "visible": false
+        },
+        "dowel-f1": {
+          "visible": false
+        },
+        "dowel-f2": {
+          "visible": false
+        },
+        "dowel-b1": {
+          "visible": false
+        },
+        "dowel-b2": {
+          "visible": false
+        },
+        "dowel-a1": {
+          "visible": false
+        },
+        "dowel-a2": {
+          "visible": false
+        },
+        "top-d1": {
+          "visible": false
+        },
+        "top-d2": {
+          "visible": false
+        },
+        "top-d3": {
+          "visible": false
+        },
+        "top-d4": {
+          "visible": false
+        },
+        "cam-f1": {
+          "visible": false
+        },
+        "cam-b1": {
+          "visible": false
+        },
+        "cam-a1": {
+          "visible": false
+        },
+        "cam-f2": {
+          "visible": false
+        },
+        "cam-b2": {
+          "visible": false
+        },
+        "cam-a2": {
+          "visible": false
+        },
+        "screw-b1": {
+          "visible": false
+        },
+        "screw-b2": {
+          "visible": false
+        },
+        "screw-a1": {
+          "visible": false
+        },
+        "screw-a2": {
+          "visible": false
+        }
+      }
+    },
+    "hw-bolts": {
+      "nodes": {
+        "bolt-a1": {
+          "visible": true
+        },
+        "bolt-a2": {
+          "visible": true
+        },
+        "bolt-a3": {
+          "visible": true
+        },
+        "bolt-b1": {
+          "visible": true
+        },
+        "bolt-b2": {
+          "visible": true
+        },
+        "bolt-b3": {
+          "visible": true
+        }
+      }
+    },
+    "hw-glides": {
+      "nodes": {
+        "glide-a1": {
+          "visible": true
+        },
+        "glide-a2": {
+          "visible": true
+        },
+        "glide-b1": {
+          "visible": true
+        },
+        "glide-b2": {
+          "visible": true
+        }
+      }
+    },
+    "hw-dowels": {
+      "nodes": {
+        "dowel-f1": {
+          "visible": true
+        },
+        "dowel-f2": {
+          "visible": true
+        },
+        "dowel-b1": {
+          "visible": true
+        },
+        "dowel-b2": {
+          "visible": true
+        },
+        "dowel-a1": {
+          "visible": true
+        },
+        "dowel-a2": {
+          "visible": true
+        }
+      }
+    },
+    "hw-top-dowels": {
+      "nodes": {
+        "top-d1": {
+          "visible": true
+        },
+        "top-d2": {
+          "visible": true
+        },
+        "top-d3": {
+          "visible": true
+        },
+        "top-d4": {
+          "visible": true
+        }
+      }
+    },
+    "hw-cams-rails-a": {
+      "nodes": {
+        "cam-f1": {
+          "visible": true
+        },
+        "cam-b1": {
+          "visible": true
+        }
+      }
+    },
+    "hw-cam-apron-a": {
+      "nodes": {
+        "cam-a1": {
+          "visible": true
+        }
+      }
+    },
+    "hw-cams-b": {
+      "nodes": {
+        "cam-f2": {
+          "visible": true
+        },
+        "cam-b2": {
+          "visible": true
+        },
+        "cam-a2": {
+          "visible": true
+        }
+      }
+    },
+    "hw-screws-b": {
+      "nodes": {
+        "screw-b1": {
+          "visible": true
+        },
+        "screw-b2": {
+          "visible": true
+        }
+      }
+    },
+    "hw-screws-a": {
+      "nodes": {
+        "screw-a1": {
+          "visible": true
+        },
+        "screw-a2": {
+          "visible": true
+        }
+      }
+    },
+    "on-side": {
+      "nodes": {
+        "bench": {
+          "pos": [-0.225, 0.312, 0],
+          "rot": [0, 0, -90]
+        },
+        "blanket": {
+          "visible": true
+        }
+      }
+    },
+    "flat-sides": {
+      "nodes": {
+        "side-a": {
+          "pos": [-0.225, 0.021, 0.2],
+          "rot": [0, 0, -90]
+        },
+        "side-b": {
+          "pos": [0.225, 0.021, -0.2],
+          "rot": [0, 0, 90]
+        },
+        "shelf": {
+          "visible": false
+        },
+        "apron": {
+          "visible": false
+        },
+        "top": {
+          "visible": false
+        },
+        "blanket": {
+          "visible": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "piezas",
+      "duration": 10,
+      "camera": "parts",
+      "inventory": true,
+      "use": [
+        "bare"
+      ],
+      "state": {
+        "side-a": {
+          "pos": [0.3, 0.009, -0.05],
+          "rot": [0, 0, -90]
+        },
+        "side-b": {
+          "pos": [-0.3, 0.009, -0.05],
+          "rot": [0, 0, 90]
+        },
+        "top": {
+          "pos": [0, 0.009, -0.05]
+        },
+        "shelf": {
+          "pos": [0, -0.19, 0.42]
+        },
+        "shelf-front": {
+          "pos": [0, 0.199, -0.74],
+          "rot": [-90, 0, 0]
+        },
+        "shelf-back": {
+          "pos": [0, 0.199, -0.83],
+          "rot": [-90, 0, 0]
+        },
+        "apron": {
+          "pos": [0, 0.009, -0.5],
+          "rot": [-90, 0, 0]
+        },
+        "show-bolt": {
+          "visible": true
+        },
+        "show-dowel": {
+          "visible": true
+        },
+        "show-cam": {
+          "visible": true
+        },
+        "show-screw": {
+          "visible": true
+        },
+        "show-glide": {
+          "visible": true
+        },
+        "show-key": {
+          "visible": true
+        },
+        "show-handle": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "highlight",
+          "part": [
+            "side-a",
+            "side-b"
+          ],
+          "t": [0.3, 1.3]
+        },
+        {
+          "do": "highlight",
+          "part": "top",
+          "t": [1.3, 2.3]
+        },
+        {
+          "do": "highlight",
+          "part": "slats",
+          "t": [2.3, 3.3]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "shelf-front",
+            "shelf-back"
+          ],
+          "t": [3.3, 4.3]
+        },
+        {
+          "do": "highlight",
+          "part": "apron",
+          "t": [4.3, 5.3]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "show-bolt",
+            "show-dowel",
+            "show-cam"
+          ],
+          "t": [5.3, 6.8]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "show-screw",
+            "show-glide",
+            "show-key",
+            "show-handle"
+          ],
+          "t": [6.8, 8.3]
+        },
+        {
+          "do": "label",
+          "text": "parts.side-a",
+          "at": [0.525, 0.03, -0.05],
+          "t": [0, 10]
+        },
+        {
+          "do": "label",
+          "text": "parts.side-a",
+          "at": [-0.525, 0.03, -0.05],
+          "t": [0, 10]
+        },
+        {
+          "do": "label",
+          "text": "parts.top",
+          "at": [0, 0.03, -0.05],
+          "t": [0, 10]
+        },
+        {
+          "do": "label",
+          "text": "parts.slats",
+          "at": [0, 0.04, 0.42],
+          "t": [0, 10]
+        },
+        {
+          "do": "label",
+          "text": "parts.shelf-front",
+          "at": [0, 0.02, -0.355],
+          "t": [0, 10]
+        },
+        {
+          "do": "label",
+          "text": "parts.apron",
+          "at": [0, 0.02, -0.52],
+          "t": [0, 10]
+        }
+      ],
+      "parts": [
+        {
+          "part": "side-a",
+          "qty": 2
+        },
+        {
+          "part": "top",
+          "qty": 1
+        },
+        {
+          "part": "slats",
+          "qty": 1
+        },
+        {
+          "part": "shelf-front",
+          "qty": 2
+        },
+        {
+          "part": "apron",
+          "qty": 1
+        },
+        {
+          "part": "show-bolt",
+          "qty": 6
+        },
+        {
+          "part": "show-dowel",
+          "qty": 10
+        },
+        {
+          "part": "show-cam",
+          "qty": 6
+        },
+        {
+          "part": "show-screw",
+          "qty": 4
+        },
+        {
+          "part": "show-glide",
+          "qty": 4
+        },
+        {
+          "part": "show-key",
+          "qty": 1
+        },
+        {
+          "part": "show-handle",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.soft-surface"
+        }
+      ]
+    },
+    {
+      "id": "paso-1",
+      "duration": 5.5,
+      "camera": "flat",
+      "use": [
+        "bare",
+        "flat-sides"
+      ],
+      "state": {
+        "bolt-a1": {
+          "visible": true,
+          "pos": [-0.034, 0.166, 0.166]
+        },
+        "bolt-a2": {
+          "visible": true,
+          "pos": [-0.034, 0.166, -0.166]
+        },
+        "bolt-a3": {
+          "visible": true,
+          "pos": [-0.034, 0.398, -0.166]
+        },
+        "bolt-b1": {
+          "visible": true,
+          "pos": [0.034, 0.166, 0.166]
+        },
+        "bolt-b2": {
+          "visible": true,
+          "pos": [0.034, 0.166, -0.166]
+        },
+        "bolt-b3": {
+          "visible": true,
+          "pos": [0.034, 0.398, -0.166]
+        }
+      },
+      "actions": [
+        {
+          "do": "screw",
+          "part": "bolt-a1",
+          "axis": "x",
+          "turns": 3,
+          "advance": 0.025,
+          "t": [0.6, 2.4]
+        },
+        {
+          "do": "screw",
+          "part": "bolt-a2",
+          "axis": "x",
+          "turns": 3,
+          "advance": 0.025,
+          "t": [0.6, 2.4]
+        },
+        {
+          "do": "screw",
+          "part": "bolt-a3",
+          "axis": "x",
+          "turns": 3,
+          "advance": 0.025,
+          "t": [0.6, 2.4]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "bolt-a1",
+            "bolt-a2",
+            "bolt-a3"
+          ],
+          "t": [0.39999999999999997, 2.6]
+        },
+        {
+          "do": "arrow",
+          "type": "arc",
+          "in": "side-a",
+          "at": [-0.075, 0.166, 0.166],
+          "rot": [0, 90, 0],
+          "radius": 0.02,
+          "from": 20,
+          "to": 300,
+          "thickness": 0.0025,
+          "t": [0.39999999999999997, 2.6]
+        },
+        {
+          "do": "screw",
+          "part": "bolt-b1",
+          "axis": "x",
+          "turns": 3,
+          "advance": -0.025,
+          "t": [2.8, 4.6]
+        },
+        {
+          "do": "screw",
+          "part": "bolt-b2",
+          "axis": "x",
+          "turns": 3,
+          "advance": -0.025,
+          "t": [2.8, 4.6]
+        },
+        {
+          "do": "screw",
+          "part": "bolt-b3",
+          "axis": "x",
+          "turns": 3,
+          "advance": -0.025,
+          "t": [2.8, 4.6]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "bolt-b1",
+            "bolt-b2",
+            "bolt-b3"
+          ],
+          "t": [2.5999999999999996, 4.8]
+        },
+        {
+          "do": "arrow",
+          "type": "arc",
+          "in": "side-b",
+          "at": [0.075, 0.166, 0.166],
+          "rot": [0, 90, 0],
+          "radius": 0.02,
+          "from": 20,
+          "to": 300,
+          "thickness": 0.0025,
+          "t": [2.5999999999999996, 4.8]
+        }
+      ],
+      "parts": [
+        {
+          "part": "bolt-a1",
+          "qty": 6
+        }
+      ]
+    },
+    {
+      "id": "paso-2",
+      "duration": 4.5,
+      "camera": "flat",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "flat-sides"
+      ],
+      "state": {
+        "glide-a1": {
+          "visible": true,
+          "pos": [0, -0.044, 0.14]
+        },
+        "glide-a2": {
+          "visible": true,
+          "pos": [0, -0.044, -0.14]
+        },
+        "glide-b1": {
+          "visible": true,
+          "pos": [0, -0.044, 0.14]
+        },
+        "glide-b2": {
+          "visible": true,
+          "pos": [0, -0.044, -0.14]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "glide-a1",
+          "to": [0, 0.006, 0.14],
+          "t": [0.6, 1.6]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "in": "side-a",
+          "at": [0, -0.13, 0.14],
+          "length": 0.06,
+          "thickness": 0.004,
+          "t": [0.3, 1.6]
+        },
+        {
+          "do": "insert",
+          "part": "glide-a2",
+          "to": [0, 0.006, -0.14],
+          "t": [0.6, 1.6]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "in": "side-a",
+          "at": [0, -0.13, -0.14],
+          "length": 0.06,
+          "thickness": 0.004,
+          "t": [0.3, 1.6]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "glide-a1",
+            "glide-a2"
+          ],
+          "t": [0.39999999999999997, 2.0]
+        },
+        {
+          "do": "insert",
+          "part": "glide-b1",
+          "to": [0, 0.006, 0.14],
+          "t": [2.2, 3.2]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "in": "side-b",
+          "at": [0, -0.13, 0.14],
+          "length": 0.06,
+          "thickness": 0.004,
+          "t": [1.9000000000000001, 3.2]
+        },
+        {
+          "do": "insert",
+          "part": "glide-b2",
+          "to": [0, 0.006, -0.14],
+          "t": [2.2, 3.2]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "in": "side-b",
+          "at": [0, -0.13, -0.14],
+          "length": 0.06,
+          "thickness": 0.004,
+          "t": [1.9000000000000001, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "glide-b1",
+            "glide-b2"
+          ],
+          "t": [2.0, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "glide-a1",
+          "qty": 4
+        }
+      ]
+    },
+    {
+      "id": "paso-3",
+      "duration": 4,
+      "camera": "flat3",
+      "use": [
+        "bare"
+      ],
+      "state": {
+        "side-a": {
+          "visible": false
+        },
+        "side-b": {
+          "visible": false
+        },
+        "slats": {
+          "visible": false
+        },
+        "top": {
+          "visible": false
+        },
+        "blanket": {
+          "visible": true
+        },
+        "shelf-front": {
+          "pos": [0, 0.021, 0.15],
+          "rot": [-90, 0, 0]
+        },
+        "shelf-back": {
+          "pos": [0, 0.021, 0],
+          "rot": [-90, 0, 0]
+        },
+        "apron": {
+          "pos": [0, 0.021, -0.15],
+          "rot": [-90, 0, 0]
+        },
+        "dowel-f1": {
+          "visible": true,
+          "pos": [0.332, 0.015, 0]
+        },
+        "dowel-f2": {
+          "visible": true,
+          "pos": [-0.332, 0.015, 0]
+        },
+        "dowel-b1": {
+          "visible": true,
+          "pos": [0.332, 0.015, 0]
+        },
+        "dowel-b2": {
+          "visible": true,
+          "pos": [-0.332, 0.015, 0]
+        },
+        "dowel-a1": {
+          "visible": true,
+          "pos": [0.332, 0.01, 0]
+        },
+        "dowel-a2": {
+          "visible": true,
+          "pos": [-0.332, 0.01, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dowel-f1",
+          "to": [0.282, 0.015, 0],
+          "t": [0.6, 1.2999999999999998]
+        },
+        {
+          "do": "insert",
+          "part": "dowel-f2",
+          "to": [-0.282, 0.015, 0],
+          "t": [0.6, 1.2999999999999998]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dowel-f1",
+            "dowel-f2"
+          ],
+          "t": [0.39999999999999997, 1.6]
+        },
+        {
+          "do": "insert",
+          "part": "dowel-b1",
+          "to": [0.282, 0.015, 0],
+          "t": [1.4, 2.0999999999999996]
+        },
+        {
+          "do": "insert",
+          "part": "dowel-b2",
+          "to": [-0.282, 0.015, 0],
+          "t": [1.4, 2.0999999999999996]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dowel-b1",
+            "dowel-b2"
+          ],
+          "t": [1.2, 2.4]
+        },
+        {
+          "do": "insert",
+          "part": "dowel-a1",
+          "to": [0.282, 0.01, 0],
+          "t": [2.2, 2.9000000000000004]
+        },
+        {
+          "do": "insert",
+          "part": "dowel-a2",
+          "to": [-0.282, 0.01, 0],
+          "t": [2.2, 2.9000000000000004]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dowel-a1",
+            "dowel-a2"
+          ],
+          "t": [2.0, 3.2]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dowel-f1",
+          "qty": 6
+        }
+      ]
+    },
+    {
+      "id": "paso-4",
+      "duration": 5,
+      "camera": "shelf",
+      "use": [
+        "bare",
+        "hw-dowels"
+      ],
+      "state": {
+        "side-a": {
+          "visible": false
+        },
+        "side-b": {
+          "visible": false
+        },
+        "apron": {
+          "visible": false
+        },
+        "top": {
+          "visible": false
+        },
+        "blanket": {
+          "visible": true
+        },
+        "shelf": {
+          "pos": [0, -0.148, 0]
+        },
+        "shelf-front": {
+          "pos": [0, 0.195, 0.3]
+        },
+        "shelf-back": {
+          "pos": [0, 0.195, -0.3]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "shelf-front",
+          "to": [0, 0.195, 0.166],
+          "t": [0.8, 2.6]
+        },
+        {
+          "do": "insert",
+          "part": "shelf-back",
+          "to": [0, 0.195, -0.166],
+          "t": [0.8, 2.6]
+        },
+        {
+          "do": "highlight",
+          "part": "rods",
+          "t": [0.5, 2.9]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "in": "shelf",
+          "at": [0.12, 0.25, 0.46],
+          "rot": [-90, 0, 0],
+          "length": 0.1,
+          "t": [0.3, 2.6]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "in": "shelf",
+          "at": [-0.12, 0.25, -0.46],
+          "rot": [90, 0, 0],
+          "length": 0.1,
+          "t": [0.3, 2.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "shelf-front",
+          "qty": 2
+        },
+        {
+          "part": "slats",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.rods-flush"
+        }
+      ]
+    },
+    {
+      "id": "paso-5",
+      "duration": 4.5,
+      "camera": "side",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "hw-glides",
+        "hw-dowels",
+        "on-side"
+      ],
+      "state": {
+        "side-b": {
+          "visible": false
+        },
+        "apron": {
+          "visible": false
+        },
+        "top": {
+          "visible": false
+        },
+        "shelf": {
+          "pos": [-0.3, 0, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "shelf",
+          "to": [0, 0, 0],
+          "t": [0.8, 3.0]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "bolt-a1",
+            "bolt-a2",
+            "dowel-f1",
+            "dowel-b1"
+          ],
+          "t": [0.4, 3.3]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.16, 0.85, 0.05],
+          "rot": [180, 0, 0],
+          "length": 0.15,
+          "t": [0.3, 3.0]
+        }
+      ]
+    },
+    {
+      "id": "paso-6",
+      "duration": 4.8,
+      "camera": "cams-a",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "hw-glides",
+        "hw-dowels",
+        "on-side"
+      ],
+      "state": {
+        "side-b": {
+          "visible": false
+        },
+        "apron": {
+          "visible": false
+        },
+        "top": {
+          "visible": false
+        },
+        "cam-f1": {
+          "pos": [0.248, -0.065, 0]
+        },
+        "cam-b1": {
+          "pos": [0.248, -0.065, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "show",
+          "part": "cam-f1",
+          "t": [0.3, 0.6]
+        },
+        {
+          "do": "highlight",
+          "part": "cam-f1",
+          "t": [0.3, 2.5]
+        },
+        {
+          "do": "insert",
+          "part": "cam-f1",
+          "to": [0.248, -0.035, 0],
+          "t": [0.6, 1.1]
+        },
+        {
+          "do": "show",
+          "part": "sd-f1",
+          "t": [1.1, 1.3]
+        },
+        {
+          "do": "screw",
+          "part": "cam-f1",
+          "axis": "y",
+          "turns": 0.5,
+          "t": [1.35, 2.1]
+        },
+        {
+          "do": "hide",
+          "part": "sd-f1",
+          "t": [2.15, 2.3499999999999996]
+        },
+        {
+          "do": "show",
+          "part": "cam-b1",
+          "t": [2.5, 2.8]
+        },
+        {
+          "do": "highlight",
+          "part": "cam-b1",
+          "t": [2.5, 4.7]
+        },
+        {
+          "do": "insert",
+          "part": "cam-b1",
+          "to": [0.248, -0.035, 0],
+          "t": [2.8, 3.3]
+        },
+        {
+          "do": "show",
+          "part": "sd-b1",
+          "t": [3.3, 3.5]
+        },
+        {
+          "do": "screw",
+          "part": "cam-b1",
+          "axis": "y",
+          "turns": 0.5,
+          "t": [3.55, 4.3]
+        },
+        {
+          "do": "hide",
+          "part": "sd-b1",
+          "t": [4.35, 4.55]
+        }
+      ],
+      "parts": [
+        {
+          "part": "cam-f1",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "paso-7",
+      "duration": 4.5,
+      "camera": "side",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "hw-glides",
+        "hw-dowels",
+        "on-side",
+        "hw-cams-rails-a"
+      ],
+      "state": {
+        "side-b": {
+          "visible": false
+        },
+        "top": {
+          "visible": false
+        },
+        "apron": {
+          "pos": [-0.3, 0.412, -0.166]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "apron",
+          "to": [0, 0.412, -0.166],
+          "t": [0.8, 3.0]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "bolt-a3",
+            "dowel-a1"
+          ],
+          "t": [0.4, 3.3]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.19, 0.85, -0.3],
+          "rot": [180, 0, 0],
+          "length": 0.15,
+          "t": [0.3, 3.0]
+        }
+      ],
+      "parts": [
+        {
+          "part": "apron",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-8",
+      "duration": 3,
+      "camera": "cams-a",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "hw-glides",
+        "hw-dowels",
+        "on-side",
+        "hw-cams-rails-a"
+      ],
+      "state": {
+        "side-b": {
+          "visible": false
+        },
+        "top": {
+          "visible": false
+        },
+        "cam-a1": {
+          "pos": [0.248, -0.05, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "show",
+          "part": "cam-a1",
+          "t": [0.4, 0.7]
+        },
+        {
+          "do": "highlight",
+          "part": "cam-a1",
+          "t": [0.4, 2.6]
+        },
+        {
+          "do": "insert",
+          "part": "cam-a1",
+          "to": [0.248, -0.02, 0],
+          "t": [0.7, 1.2000000000000002]
+        },
+        {
+          "do": "show",
+          "part": "sd-a1",
+          "t": [1.2000000000000002, 1.4]
+        },
+        {
+          "do": "screw",
+          "part": "cam-a1",
+          "axis": "y",
+          "turns": 0.5,
+          "t": [1.4500000000000002, 2.2]
+        },
+        {
+          "do": "hide",
+          "part": "sd-a1",
+          "t": [2.25, 2.4499999999999997]
+        }
+      ],
+      "parts": [
+        {
+          "part": "cam-a1",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-9",
+      "duration": 3.5,
+      "camera": "flat3",
+      "use": [
+        "bare"
+      ],
+      "state": {
+        "side-a": {
+          "visible": false
+        },
+        "side-b": {
+          "visible": false
+        },
+        "shelf": {
+          "visible": false
+        },
+        "apron": {
+          "visible": false
+        },
+        "blanket": {
+          "visible": true
+        },
+        "top": {
+          "pos": [0, 0.021, 0]
+        },
+        "top-d1": {
+          "visible": true,
+          "pos": [0.332, 0, 0.1]
+        },
+        "top-d2": {
+          "visible": true,
+          "pos": [0.332, 0, -0.1]
+        },
+        "top-d3": {
+          "visible": true,
+          "pos": [-0.332, 0, 0.1]
+        },
+        "top-d4": {
+          "visible": true,
+          "pos": [-0.332, 0, -0.1]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "top-d1",
+          "to": [0.282, 0, 0.1],
+          "t": [0.6, 1.2999999999999998]
+        },
+        {
+          "do": "insert",
+          "part": "top-d2",
+          "to": [0.282, 0, -0.1],
+          "t": [0.6, 1.2999999999999998]
+        },
+        {
+          "do": "insert",
+          "part": "top-d3",
+          "to": [-0.282, 0, 0.1],
+          "t": [1.6, 2.3]
+        },
+        {
+          "do": "insert",
+          "part": "top-d4",
+          "to": [-0.282, 0, -0.1],
+          "t": [1.6, 2.3]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "top-d1",
+            "top-d2"
+          ],
+          "t": [0.4, 1.6]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "top-d3",
+            "top-d4"
+          ],
+          "t": [1.4, 2.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "top-d1",
+          "qty": 4
+        }
+      ]
+    },
+    {
+      "id": "paso-10",
+      "duration": 4.5,
+      "camera": "side",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "hw-glides",
+        "hw-dowels",
+        "on-side",
+        "hw-cams-rails-a",
+        "hw-cam-apron-a",
+        "hw-top-dowels"
+      ],
+      "state": {
+        "side-b": {
+          "visible": false
+        },
+        "top": {
+          "pos": [-0.3, 0.441, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "top",
+          "to": [0, 0.441, 0],
+          "t": [0.8, 3.0]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "top-d1",
+            "top-d2"
+          ],
+          "t": [0.4, 3.3]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.36, 0.85, 0.1],
+          "rot": [180, 0, 0],
+          "length": 0.15,
+          "t": [0.3, 3.0]
+        }
+      ],
+      "parts": [
+        {
+          "part": "top",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-11",
+      "duration": 4.5,
+      "camera": "side",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "hw-glides",
+        "hw-dowels",
+        "on-side",
+        "hw-cams-rails-a",
+        "hw-cam-apron-a",
+        "hw-top-dowels"
+      ],
+      "state": {
+        "side-b": {
+          "pos": [-0.591, 0, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "side-b",
+          "to": [-0.291, 0, 0],
+          "t": [0.8, 3.0]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dowel-f2",
+            "dowel-b2",
+            "dowel-a2",
+            "top-d3",
+            "top-d4",
+            "bolt-b1",
+            "bolt-b2",
+            "bolt-b3"
+          ],
+          "t": [0.4, 3.3]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "at": [0.34, 1.1, 0.1],
+          "rot": [180, 0, 0],
+          "length": 0.15,
+          "t": [0.3, 3.0]
+        }
+      ],
+      "parts": [
+        {
+          "part": "side-a",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-12",
+      "duration": 6.8,
+      "camera": "cams-b",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "hw-glides",
+        "hw-dowels",
+        "on-side",
+        "hw-cams-rails-a",
+        "hw-cam-apron-a",
+        "hw-top-dowels"
+      ],
+      "state": {
+        "cam-f2": {
+          "pos": [-0.248, -0.065, 0]
+        },
+        "cam-b2": {
+          "pos": [-0.248, -0.065, 0]
+        },
+        "cam-a2": {
+          "pos": [-0.248, -0.05, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "show",
+          "part": "cam-f2",
+          "t": [0.3, 0.6]
+        },
+        {
+          "do": "highlight",
+          "part": "cam-f2",
+          "t": [0.3, 2.5]
+        },
+        {
+          "do": "insert",
+          "part": "cam-f2",
+          "to": [-0.248, -0.035, 0],
+          "t": [0.6, 1.1]
+        },
+        {
+          "do": "show",
+          "part": "sd-f2",
+          "t": [1.1, 1.3]
+        },
+        {
+          "do": "screw",
+          "part": "cam-f2",
+          "axis": "y",
+          "turns": 0.5,
+          "t": [1.35, 2.1]
+        },
+        {
+          "do": "hide",
+          "part": "sd-f2",
+          "t": [2.15, 2.3499999999999996]
+        },
+        {
+          "do": "show",
+          "part": "cam-b2",
+          "t": [2.4, 2.6999999999999997]
+        },
+        {
+          "do": "highlight",
+          "part": "cam-b2",
+          "t": [2.4, 4.6]
+        },
+        {
+          "do": "insert",
+          "part": "cam-b2",
+          "to": [-0.248, -0.035, 0],
+          "t": [2.6999999999999997, 3.2]
+        },
+        {
+          "do": "show",
+          "part": "sd-b2",
+          "t": [3.2, 3.4]
+        },
+        {
+          "do": "screw",
+          "part": "cam-b2",
+          "axis": "y",
+          "turns": 0.5,
+          "t": [3.45, 4.2]
+        },
+        {
+          "do": "hide",
+          "part": "sd-b2",
+          "t": [4.25, 4.449999999999999]
+        },
+        {
+          "do": "show",
+          "part": "cam-a2",
+          "t": [4.5, 4.8]
+        },
+        {
+          "do": "highlight",
+          "part": "cam-a2",
+          "t": [4.5, 6.7]
+        },
+        {
+          "do": "insert",
+          "part": "cam-a2",
+          "to": [-0.248, -0.02, 0],
+          "t": [4.8, 5.3]
+        },
+        {
+          "do": "show",
+          "part": "sd-a2",
+          "t": [5.3, 5.5]
+        },
+        {
+          "do": "screw",
+          "part": "cam-a2",
+          "axis": "y",
+          "turns": 0.5,
+          "t": [5.55, 6.3]
+        },
+        {
+          "do": "hide",
+          "part": "sd-a2",
+          "t": [6.35, 6.55]
+        }
+      ],
+      "parts": [
+        {
+          "part": "cam-f1",
+          "qty": 3
+        }
+      ]
+    },
+    {
+      "id": "paso-13",
+      "duration": 5.8,
+      "camera": "screws-b",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "hw-glides",
+        "hw-dowels",
+        "on-side",
+        "hw-cams-rails-a",
+        "hw-cam-apron-a",
+        "hw-top-dowels",
+        "hw-cams-b"
+      ],
+      "state": {
+        "screw-b1": {
+          "visible": true,
+          "pos": [-0.049, 0.441, 0.12]
+        },
+        "screw-b2": {
+          "visible": true,
+          "pos": [-0.049, 0.441, -0.12]
+        },
+        "tool-b": {
+          "pos": [-0.049, 0.441, 0.12]
+        }
+      },
+      "actions": [
+        {
+          "do": "show",
+          "part": "tool-b",
+          "t": [0.3, 0.6]
+        },
+        {
+          "do": "highlight",
+          "part": "screw-b1",
+          "t": [0.6, 2.6999999999999997]
+        },
+        {
+          "do": "screw",
+          "part": "screw-b1",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.04,
+          "t": [0.8, 2.5]
+        },
+        {
+          "do": "screw",
+          "part": "tool-b",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.04,
+          "t": [0.8, 2.5]
+        },
+        {
+          "do": "move",
+          "part": "tool-b",
+          "to": [-0.049, 0.441, -0.12],
+          "t": [2.6999999999999997, 3.1999999999999997]
+        },
+        {
+          "do": "highlight",
+          "part": "screw-b2",
+          "t": [3.1999999999999997, 5.3]
+        },
+        {
+          "do": "screw",
+          "part": "screw-b2",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.04,
+          "t": [3.4, 5.1]
+        },
+        {
+          "do": "screw",
+          "part": "tool-b",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.04,
+          "t": [3.4, 5.1]
+        },
+        {
+          "do": "hide",
+          "part": "tool-b",
+          "t": [5.3, 5.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "screw-b1",
+          "qty": 2
+        },
+        {
+          "part": "show-key",
+          "qty": 1
+        },
+        {
+          "part": "show-handle",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-14",
+      "duration": 8.4,
+      "camera": "flip",
+      "use": [
+        "bare",
+        "hw-bolts",
+        "hw-glides",
+        "hw-dowels",
+        "on-side",
+        "hw-cams-rails-a",
+        "hw-cam-apron-a",
+        "hw-top-dowels",
+        "hw-cams-b",
+        "hw-screws-b"
+      ],
+      "state": {
+        "screw-a1": {
+          "visible": true,
+          "pos": [0.049, 0.441, 0.12]
+        },
+        "screw-a2": {
+          "visible": true,
+          "pos": [0.049, 0.441, -0.12]
+        },
+        "tool-a": {
+          "pos": [0.049, 0.441, 0.12]
+        }
+      },
+      "actions": [
+        {
+          "do": "lay",
+          "part": "bench",
+          "to": {
+            "pos": [0, 0.012, 0],
+            "rot": [0, 0, 0]
+          },
+          "t": [0.5, 2.5]
+        },
+        {
+          "do": "arrow",
+          "type": "arc",
+          "at": [0, 0.3, 0.3],
+          "radius": 0.5,
+          "from": 75,
+          "to": 150,
+          "thickness": 0.007,
+          "t": [0.2, 2.5]
+        },
+        {
+          "do": "show",
+          "part": "tool-a",
+          "t": [2.8, 3.0999999999999996]
+        },
+        {
+          "do": "highlight",
+          "part": "screw-a1",
+          "t": [3.0999999999999996, 5.199999999999999]
+        },
+        {
+          "do": "screw",
+          "part": "screw-a1",
+          "axis": "x",
+          "turns": 4,
+          "advance": -0.04,
+          "t": [3.3, 5.0]
+        },
+        {
+          "do": "screw",
+          "part": "tool-a",
+          "axis": "x",
+          "turns": 4,
+          "advance": -0.04,
+          "t": [3.3, 5.0]
+        },
+        {
+          "do": "move",
+          "part": "tool-a",
+          "to": [0.049, 0.441, -0.12],
+          "t": [5.199999999999999, 5.699999999999999]
+        },
+        {
+          "do": "highlight",
+          "part": "screw-a2",
+          "t": [5.699999999999999, 7.8]
+        },
+        {
+          "do": "screw",
+          "part": "screw-a2",
+          "axis": "x",
+          "turns": 4,
+          "advance": -0.04,
+          "t": [5.9, 7.6]
+        },
+        {
+          "do": "screw",
+          "part": "tool-a",
+          "axis": "x",
+          "turns": 4,
+          "advance": -0.04,
+          "t": [5.9, 7.6]
+        },
+        {
+          "do": "hide",
+          "part": "tool-a",
+          "t": [7.8, 8.1]
+        }
+      ],
+      "parts": [
+        {
+          "part": "screw-a1",
+          "qty": 2
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "duration": 14,
+      "camera": "done",
+      "actions": [],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.no-stack"
+        }
+      ]
+    }
+  ]
+}

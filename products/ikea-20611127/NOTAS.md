@@ -1,6 +1,6 @@
-# RAGGBERG (pendiente: segundo producto, fase 4)
+# RAGGBERG: notas de trabajo
 
-Aún no tiene `product.json`; el validador la omite.
+Producto montado en `product.json` (16 pantallas: piezas, 14 pasos, fin). Estas notas recogen el análisis del manual.
 
 - **Nombre:** RAGGBERG
 - **Subtítulo (es):** Banco zapatero, pino, 60x35x45 cm
@@ -45,6 +45,13 @@ Aún no tiene `product.json`; el validador la omite.
 
 Aviso final: no apilar un banco sobre otro.
 
-## Pendiente de aportar
+## Imágenes
 
-- `media/dimensions.png`: el plano de medidas como archivo (llegó solo como imagen en el chat)
+- `media/photo.jpg`: foto de la ficha (portada y buscador)
+- `media/dimensions.jpg`: plano de medidas
+
+## Simplificaciones del modelo
+
+- Grosor de tableros 18 mm (no figura en la ficha). Travesaño de 4 cm de alto para que quepan espiga y perno.
+- Excéntricas en el canto inferior de largueros y travesaño (para que se vean al montarlas).
+- El paso 13 no anima cómo se mete la llave en el mango; se explica en el texto.

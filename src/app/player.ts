@@ -5,6 +5,7 @@
  * ajustes (velocidad, pausa, idioma, centrar) en el menú.
  */
 import { SITE_NAME, SPEEDS } from '../config';
+import { PartViewer, buildPartPreview, findNode, partCode } from '../engine/partview';
 import { Stage } from '../engine/stage';
 import { formatRef, onLang, pt, t } from '../i18n';
 import { ICON } from './icons';
@@ -37,6 +38,7 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
       </header>
       <footer class="hud-bottom">
         <section class="sheet" hidden></section>
+        <div class="strip" hidden></div>
         <div class="bar">
           <button class="ibtn prev" data-i18n-label="player.prev">${ICON.prev}</button>
           <button class="instr" aria-expanded="false">
@@ -46,10 +48,24 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
         </div>
       </footer>
       <div class="menu" role="dialog" aria-modal="false" hidden></div>
+      <div class="pv" role="dialog" aria-modal="true" aria-labelledby="pv-name" hidden>
+        <div class="pv-card">
+          <div class="pv-head">
+            <div class="pv-title"><b id="pv-name"></b><span class="mono pv-code"></span></div>
+            <button class="ibtn pv-close" data-i18n-label="player.close">${ICON.close}</button>
+          </div>
+          <div class="pv-stage"></div>
+          <div class="pv-foot">
+            <button class="ibtn pv-prev" data-i18n-label="player.prevPart">${ICON.prev}</button>
+            <div class="pv-qty"></div>
+            <button class="ibtn pv-next" data-i18n-label="player.nextPart">${ICON.next}</button>
+          </div>
+        </div>
+      </div>
     </div>`;
 
   const $ = <T extends HTMLElement>(s: string) => root.querySelector(s) as T;
-  const player = $('.player'), sheet = $('.sheet'), menu = $('.menu'), instr = $('.instr');
+  const player = $('.player'), sheet = $('.sheet'), menu = $('.menu'), instr = $('.instr'), strip = $('.strip'), pv = $('.pv');
   const segs = [...root.querySelectorAll<HTMLElement>('.progress b')];
 
   let stage: Stage;
@@ -64,6 +80,64 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
   // en desarrollo: window.__stage.seek(3.2) para revisar un instante concreto
   if (import.meta.env.DEV) (window as unknown as { __stage: Stage }).__stage = stage;
   let speed = 1;
+
+  /* ---------- piezas: nombre, código, miniatura y visor 3D ---------- */
+  const viewer = new PartViewer();
+  const thumbs = new Map<string, string>();
+  const partName = (id: string) => {
+    const k = `parts.${id}`, v = pt(texts, k);
+    if (v !== k) return v;
+    const use = findNode(P.model, id)?.use ?? '';
+    return use.startsWith('lib:') ? t(`lib.${use.slice(4)}`) : id;
+  };
+  const thumbOf = (id: string) => {
+    if (!thumbs.has(id)) {
+      const obj = buildPartPreview(P.model, id);
+      thumbs.set(id, obj ? viewer.thumbnail(obj) : '');
+    }
+    return thumbs.get(id)!;
+  };
+  /** las miniaturas se generan después de pintar, para no frenar el cambio de paso */
+  const fillThumbs = () => setTimeout(() => {
+    root.querySelectorAll<HTMLImageElement>('img[data-thumb]').forEach(img => {
+      const src = thumbOf(img.dataset.thumb!);
+      if (src) img.src = src;
+      img.removeAttribute('data-thumb');
+    });
+  }, 30);
+  const partButton = (p: { part: string; qty: number }, i: number, compact: boolean) => {
+    const name = partName(p.part), code = partCode(P.model, p.part);
+    const cached = thumbs.get(p.part);
+    return `<button class="pitem${compact ? ' compact' : ''}" data-pi="${i}" aria-label="${t('player.openPart', { name })} · ×${p.qty}">
+      <img alt="" ${cached ? `src="${cached}"` : `data-thumb="${p.part}"`}>
+      ${compact ? '' : `<span class="pname">${name}${code ? `<small class="mono">${code}</small>` : ''}</span>`}
+      <span class="mono pqty">×${p.qty}</span>
+    </button>`;
+  };
+  let pvIndex = -1;
+  const paintPart = () => {
+    const s = P.steps[stage.step], p = s.parts[pvIndex];
+    if (!p) return;
+    const code = partCode(P.model, p.part);
+    $('#pv-name').textContent = partName(p.part);
+    $('.pv-code').textContent = code ? t('player.code', { code }) : '';
+    $('.pv-qty').textContent = t(s.inventory ? 'player.inBox' : 'player.needed', { n: `×${p.qty}` });
+    ($('.pv-prev') as HTMLButtonElement).disabled = pvIndex === 0;
+    ($('.pv-next') as HTMLButtonElement).disabled = pvIndex === s.parts.length - 1;
+    const obj = buildPartPreview(P.model, p.part);
+    if (!obj) return;
+    if (pv.hidden) { pv.hidden = false; viewer.open($('.pv-stage'), obj); } else viewer.show(obj);
+  };
+  const openPart = (i: number) => { pvIndex = i; closeMenu(); paintPart(); ($('.pv-close') as HTMLElement).focus(); };
+  const closePart = () => { if (pv.hidden) return; pv.hidden = true; viewer.close(); pvIndex = -1; };
+  $('.pv-close').onclick = closePart;
+  $('.pv-prev').onclick = () => { if (pvIndex > 0) { pvIndex--; paintPart(); } };
+  $('.pv-next').onclick = () => { if (pvIndex < P.steps[stage.step].parts.length - 1) { pvIndex++; paintPart(); } };
+  pv.addEventListener('click', e => { if (e.target === pv) closePart(); });
+  const onPartClick = (e: Event) => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pi]');
+    if (b) openPart(+b.dataset.pi!);
+  };
 
   /* ---------- pintar textos (también al cambiar de idioma) ---------- */
   const paintStatic = () => {
@@ -84,7 +158,13 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
     sheet.innerHTML = `
       ${pt(texts, `steps.${s.id}.detail`) ? `<p class="detail">${pt(texts, `steps.${s.id}.detail`)}</p>` : ''}
       ${s.notes.map(n => `<p class="note ${n.type}">${n.type === 'warning' ? ICON.warning : ICON.info}<span>${pt(texts, n.text)}</span></p>`).join('')}
-      ${s.parts.length ? `<h2>${t('player.parts')}</h2><ul class="parts">${s.parts.map(p => `<li>${pt(texts, `parts.${p.part}`)}<span class="mono">×${p.qty}</span></li>`).join('')}</ul>` : ''}`;
+      ${s.parts.length ? `<h2>${t('player.parts')}</h2><div class="parts">${s.parts.map((p, i) => partButton(p, i, false)).join('')}</div>` : ''}`;
+    // paso de comprobar la caja: tira de miniaturas siempre visible
+    strip.hidden = !s.inventory || !s.parts.length;
+    strip.innerHTML = s.inventory ? s.parts.map((p, i) => partButton(p, i, true)).join('') : '';
+    strip.setAttribute('aria-label', t('player.parts'));
+    fillThumbs();
+    measure();
     ($('.prev') as HTMLButtonElement).disabled = i === 0;
     ($('.next') as HTMLButtonElement).disabled = i === total - 1;
     segs.forEach((b, k) => { b.style.transform = `scaleX(${k < i ? 1 : 0})`; });
@@ -113,6 +193,7 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
   /* ---------- navegación ---------- */
   const go = (i: number, fromHash = false) => {
     if (i < 0 || i >= total) return;
+    closePart();
     stage.setStep(i);
     closeSheet();
     paintStep();
@@ -127,6 +208,8 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
   $('.prev').onclick = () => go(stage.step - 1);
   $('.next').onclick = () => go(stage.step + 1);
   instr.onclick = () => (sheet.hidden ? openSheet() : closeSheet());
+  sheet.addEventListener('click', onPartClick);
+  strip.addEventListener('click', onPartClick);
   $('.menu-btn').onclick = () => (menu.hidden ? openMenu() : closeMenu());
   menu.addEventListener('click', e => {
     const b = (e.target as HTMLElement).closest('button');
@@ -160,6 +243,12 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
   const onKey = (e: KeyboardEvent) => {
     const tag = (e.target as HTMLElement).tagName;
     if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
+    if (!pv.hidden) {
+      if (e.key === 'Escape') closePart();
+      else if (e.key === 'ArrowRight') ($('.pv-next') as HTMLButtonElement).click();
+      else if (e.key === 'ArrowLeft') ($('.pv-prev') as HTMLButtonElement).click();
+      return;
+    }
     if (e.key === 'ArrowRight') go(stage.step + 1);
     else if (e.key === 'ArrowLeft') go(stage.step - 1);
     else if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); stage.toggle(); if (!menu.hidden) paintMenu(); }
@@ -173,9 +262,9 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
   addEventListener('hashchange', onHash);
 
   /* ---------- encuadre: el modelo se centra en el hueco entre barras ---------- */
-  const measure = () => stage.setInsets($('.hud-top').offsetHeight, $('.bar').offsetHeight + 16);
+  function measure() { stage.setInsets($('.hud-top').offsetHeight, $('.bar').offsetHeight + (strip.hidden ? 0 : strip.offsetHeight + 8) + 16); }
   const ro = new ResizeObserver(measure);
-  ro.observe($('.hud-top')); ro.observe($('.bar'));
+  ro.observe($('.hud-top')); ro.observe($('.bar')); ro.observe(strip);
 
   // progreso del bucle en el segmento actual
   stage.onFrame = ({ step, t: time, duration }) => {
@@ -183,7 +272,7 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
     if (b) b.style.transform = `scaleX(${Math.min(1, time / duration)})`;
   };
 
-  const offLang = onLang(() => { paintStatic(); paintStep(); if (!menu.hidden) paintMenu(); stage.relabel(); });
+  const offLang = onLang(() => { paintStatic(); paintStep(); if (!menu.hidden) paintMenu(); if (!pv.hidden) paintPart(); stage.relabel(); });
 
   paintStatic();
   stage.load(P, stepIndex(stepId));
@@ -195,6 +284,7 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
     ro.disconnect();
     removeEventListener('keydown', onKey);
     removeEventListener('hashchange', onHash);
+    viewer.dispose();
     stage.dispose();
   };
 }

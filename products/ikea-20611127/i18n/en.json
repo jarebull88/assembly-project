@@ -1,0 +1,82 @@
+{
+  "subtitle": "Shoe bench, pine, 60x35x45 cm",
+  "parts": {
+    "side-a": "Side panel",
+    "top": "Top panel",
+    "slats": "Slatted shelf",
+    "shelf-front": "Rail",
+    "apron": "Back rail"
+  },
+  "labels": {},
+  "notes": {
+    "soft-surface": "Assemble the bench on a rug or blanket so it doesn't get scratched. You need a flat screwdriver (not included).",
+    "rods-flush": "Push until the rails touch the slats: the rods must sit inside, not stick out.",
+    "no-stack": "Do not stack one bench on top of another."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts",
+      "detail": "Tap a part to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "Screw the 6 cam bolts into the side panels by hand",
+      "detail": "With the panels lying down, holes facing up."
+    },
+    "paso-2": {
+      "title": "Press the glide strips into the bottom edge of the sides",
+      "detail": "Push by hand until the pins go in."
+    },
+    "paso-3": {
+      "title": "Put the dowels into the rails and the back rail",
+      "detail": "One at each end: 6 in total."
+    },
+    "paso-4": {
+      "title": "Join the rails to the shelf slats",
+      "detail": "Push both rails towards the slats at the same time."
+    },
+    "paso-5": {
+      "title": "Place the shelf on a side panel lying down",
+      "detail": "The dowels and bolts go into the holes in the shelf."
+    },
+    "paso-6": {
+      "title": "Insert the 2 shelf cam locks and turn them",
+      "detail": "With the flat screwdriver, until they grip the bolt."
+    },
+    "paso-7": {
+      "title": "Place the back rail on the side panel",
+      "detail": "At the back, next to the top panel."
+    },
+    "paso-8": {
+      "title": "Insert the back rail cam lock and turn it",
+      "detail": "Same as the shelf ones."
+    },
+    "paso-9": {
+      "title": "Put the 4 dowels into the top panel",
+      "detail": "Two at each end."
+    },
+    "paso-10": {
+      "title": "Place the top panel on the side panel",
+      "detail": ""
+    },
+    "paso-11": {
+      "title": "Put the other side panel on top",
+      "detail": "The dowels and bolts must go in together."
+    },
+    "paso-12": {
+      "title": "Insert and turn the 3 cam locks on this side",
+      "detail": "Two in the shelf and one in the back rail."
+    },
+    "paso-13": {
+      "title": "Screw the top in with the Allen key",
+      "detail": "Fit the key into the handle at the marked end and tighten the 2 screws."
+    },
+    "paso-14": {
+      "title": "Stand the bench up and screw the other side",
+      "detail": "Another 2 screws, as before."
+    },
+    "fin": {
+      "title": "Bench assembled",
+      "detail": "Drag to see it from any angle."
+    }
+  }
+}

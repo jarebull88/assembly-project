@@ -1,6 +1,8 @@
 {
   "langName": "Español",
-  "common": { "click": "¡Clic!" },
+  "common": {
+    "click": "¡Clic!"
+  },
   "home": {
     "tagline": "Montaje paso a paso en 3D",
     "search": "Buscar por nombre o referencia",
@@ -8,7 +10,11 @@
     "empty": "No hay ningún producto que coincida.",
     "count": "{n} guías"
   },
-  "categories": { "lighting": "Iluminación", "storage": "Almacenaje", "furniture": "Muebles" },
+  "categories": {
+    "lighting": "Iluminación",
+    "storage": "Almacenaje",
+    "furniture": "Muebles"
+  },
   "player": {
     "back": "Volver al inicio",
     "menu": "Opciones",
@@ -29,6 +35,28 @@
     "reference": "Ref.",
     "hint": "Arrastra para girar · pellizca para acercar",
     "notFound": "Esta guía no existe.",
-    "error": "No se pudo cargar el visor 3D."
+    "error": "No se pudo cargar el visor 3D.",
+    "inBox": "{n} en la caja",
+    "needed": "{n} en este paso",
+    "code": "Código {code}",
+    "openPart": "Ver {name} en 3D",
+    "prevPart": "Pieza anterior",
+    "nextPart": "Pieza siguiente",
+    "dragPart": "Arrastra para girar la pieza"
+  },
+  "lib": {
+    "ikea-101345": "Espiga",
+    "ikea-118331": "Perno",
+    "ikea-106720": "Excéntrica",
+    "ikea-100214": "Tornillo",
+    "ikea-100092": "Llave Allen",
+    "ikea-121030": "Mango para la llave",
+    "ikea-153548": "Regleta",
+    "screwdriver-flat": "Destornillador plano",
+    "washer": "Arandela",
+    "lock-washer": "Arandela dentada",
+    "hex-nut": "Tuerca",
+    "open-wrench": "Llave fija",
+    "gu10-bulb": "Bombilla GU10"
   }
 }

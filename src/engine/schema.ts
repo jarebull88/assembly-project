@@ -138,7 +138,13 @@ export const step = z.object({
   use: z.array(z.string()).default([]),
   state: z.record(id, nodeOverride).default({}),
   actions: z.array(action).default([]),
+  /**
+   * Piezas del paso. El nombre sale de parts.<id> (textos del producto) o, para
+   * herrajes de la biblioteca, de lib.<pieza> (textos comunes, src/i18n).
+   */
   parts: z.array(z.object({ part: id, qty: z.number().int().positive() }).strict()).default([]),
+  /** paso de comprobar el contenido de la caja: muestra la tira de miniaturas */
+  inventory: z.boolean().default(false),
   notes: z.array(note).default([]),
   /** instante que se muestra en pausa o con movimiento reducido (por defecto 0,75 × duración) */
   poster: z.number().optional(),

@@ -78,6 +78,11 @@ Un estado es una pose con nombre (y, si hace falta, acciones fijas como un cable
 
 Un paso por viñeta del manual. Para el instante `t` se aplica: reposo del modelo → estados `use` → `state` → acciones.
 
+- `parts`: piezas del paso con cantidad. El nombre sale de `parts.<id>` en los textos del producto o, si el nodo usa un herraje de la biblioteca, de `lib.<pieza>` en `src/i18n/<lang>.json` (compartido por todos los productos). El código IKEA se toma de la biblioteca.
+- `inventory: true`: paso de comprobar la caja. Muestra la tira de miniaturas y la cantidad se lee «en la caja».
+- La miniatura y el visor 3D de cada pieza se generan del modelo: el nodo con sus hijos, sin herrajes/herramientas montados ni nodos ocultos por defecto. Para enseñar un herraje suelto en la mesa (paso de piezas) se usa un nodo propio oculto por defecto (p. ej. `show-bolt`, con `scale` para que se vea).
+- Herramientas (`category: tool`) colgadas de una pieza (destornillador hijo de una excéntrica) no se tiñen al resaltar la pieza.
+
 Textos del paso en `i18n/<lang>.json → steps.<id>.title` (la línea de instrucción, corta) y `detail` (se ve al tocar la línea).
 
 ## Acciones

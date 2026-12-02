@@ -45,7 +45,10 @@ for (const dir of dirs) {
 
   // piezas del modelo
   const ids = new Set<string>();
+  const uses = new Map<string, string>();
+  const partNames: { part: string; lib?: string }[] = [];
   const walk = (n: ModelNode) => {
+    uses.set(n.id, n.use);
     if (ids.has(n.id)) err(where, `id de pieza repetido: ${n.id}`);
     ids.add(n.id);
     if (n.use !== 'group' && !LIBRARY.has(n.use)) err(where, `"${n.use}" no existe en la biblioteca (pieza ${n.id})`);
@@ -77,7 +80,11 @@ for (const dir of dirs) {
     checkActions(`paso ${s.id}`, s.actions);
     s.actions.forEach(a => { if (a.t[1] > s.duration + 0.001 && a.do !== 'cable') err(where, `paso ${s.id}: acción ${a.do} termina después de la duración`); });
     keys.add(`steps.${s.id}.title`);
-    s.parts.forEach(x => { part(`paso ${s.id} piezas`, x.part); keys.add(`parts.${x.part}`); });
+    s.parts.forEach(x => {
+      part(`paso ${s.id} piezas`, x.part);
+      const use = uses.get(x.part);
+      partNames.push({ part: x.part, lib: use?.startsWith('lib:') ? `lib.${use.slice(4)}` : undefined });
+    });
     s.notes.forEach(n => keys.add(n.text));
   }
 
@@ -91,6 +98,9 @@ for (const dir of dirs) {
     const tp = productText.safeParse(readJson(file));
     if (!tp.success) { tp.error.issues.forEach(i => err(`${where}/i18n/${l}.json`, `${i.path.join('.')}: ${i.message}`)); continue; }
     for (const k of keys) if (get(tp.data, k) === undefined && get(ui[l], k) === undefined) err(`${where}/i18n/${l}.json`, `falta "${k}"`);
+    for (const { part: id, lib } of partNames)
+      if (get(tp.data, `parts.${id}`) === undefined && !(lib && get(ui[l], lib) !== undefined))
+        err(`${where}/i18n/${l}.json`, `falta el nombre de la pieza "${id}" (parts.${id}${lib ? ` o ${lib} en src/i18n` : ''})`);
   }
 }
 
