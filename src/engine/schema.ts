@@ -170,6 +170,19 @@ export const product = z.object({
   officialUrl: z.string().url().optional(),
   manual: z.string().optional(),
   dimensions: z.record(z.number()).default({}),
+  /**
+   * Datos de montaje que no se deducen del modelo (para la dificultad y la ficha).
+   * El nivel se calcula en src/app/difficulty.ts; `difficulty` lo fuerza (1–5).
+   */
+  assembly: z.object({
+    /** personas necesarias (el manual lo indica con el dibujo de dos personas) */
+    people: z.number().int().min(1).max(4).default(1),
+    /** hay que fijarlo a la pared */
+    wallFix: z.boolean().default(false),
+    /** módulos que se montan aparte (cajones, puertas, estantes con herrajes) */
+    modules: z.number().int().min(0).default(0),
+    difficulty: z.number().int().min(1).max(5).optional(),
+  }).strict().default({}),
   model: z.array(modelNode).min(1),
   cameras: z.record(camera).default({}),
   states: z.record(z.object({

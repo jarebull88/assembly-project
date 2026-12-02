@@ -41,6 +41,21 @@ svg { width: 22px; height: 22px; flex: none; }
   font-variant-numeric: tabular-nums; letter-spacing: 0.02em; padding: 4px 6px; white-space: nowrap;
 }
 
+/* medidor de dificultad: barras crecientes, en tinta (el acento se reserva para resaltar piezas) */
+.difficulty { display: inline-flex; align-items: flex-end; gap: 10px; }
+.diff-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
+.diff-bars i { width: 7px; background: var(--line); }
+.diff-bars i:nth-child(1) { height: 30%; } .diff-bars i:nth-child(2) { height: 47%; } .diff-bars i:nth-child(3) { height: 64%; }
+.diff-bars i:nth-child(4) { height: 82%; } .diff-bars i:nth-child(5) { height: 100%; }
+.diff-bars i.on { background: var(--ink); }
+.diff-label { display: flex; flex-direction: column; font-weight: 600; font-size: 15px; line-height: 1.1; }
+.diff-label small { font: 500 11px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+.difficulty.compact { gap: 5px; align-items: center; }
+.difficulty.compact .diff-bars { height: 12px; gap: 2px; }
+.difficulty.compact .diff-bars i { width: 4px; }
+.difficulty.compact .diff-label { font-size: 12px; font-weight: 500; color: var(--ink); }
+.hero-txt .difficulty { margin-top: 14px; }
+
 /* ---------- cabecera y pie del sitio ---------- */
 .site-head {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1080px; margin: 0 auto;

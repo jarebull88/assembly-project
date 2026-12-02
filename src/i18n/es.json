@@ -110,5 +110,25 @@
     "mediaTitle": "Fotos y medidas",
     "aboutTitle": "Sobre esta guía",
     "model3d": "Modelo 3D de {name} montado: arrastra para girarlo"
+  },
+  "difficulty": {
+    "label": "Dificultad",
+    "levels": {
+      "1": "Muy fácil",
+      "2": "Fácil",
+      "3": "Medio",
+      "4": "Difícil",
+      "5": "Especialista"
+    },
+    "faqQ": "¿Es difícil montar {name}?",
+    "faqA": "Dificultad: {level}. {facts}.",
+    "steps": "{n} pasos",
+    "items": "{n} piezas y herrajes",
+    "onePerson": "lo puede montar una persona",
+    "people": "hacen falta {n} personas",
+    "tools": "necesitas además {list}",
+    "wallFix": "hay que fijarlo a la pared",
+    "modules": "lleva {n} módulos que se montan aparte",
+    "size": "es grande (hasta {n} cm)"
   }
 }

@@ -8,6 +8,7 @@ import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
 import { mediaUrl } from './catalog';
 import { ICON } from './icons';
+import { difficulty, manualSteps, type Difficulty } from './difficulty';
 import { extraTools, inventory, isTool, partCode, partName } from './parts';
 import { absolute, fullName, guidePath, homePath, href, playerHref, slugify } from './routes';
 
@@ -43,6 +44,28 @@ const siteFoot = () => `
     <p><b>${esc(SITE_NAME)}</b> · ${esc(t('home.tagline'))}</p>
   </footer>`;
 
+/** medidor de dificultad: cinco barras crecientes y el nivel */
+function meter(d: Difficulty, compact = false) {
+  const level = t(`difficulty.levels.${d.level}`);
+  return `<span class="difficulty${compact ? ' compact' : ''}" role="img" aria-label="${esc(`${t('difficulty.label')}: ${level} (${d.level}/5)`)}">
+    <span class="diff-bars" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= d.level ? ' class="on"' : ''}></i>`).join('')}</span>
+    <span class="diff-label" aria-hidden="true">${compact ? '' : `<small>${esc(t('difficulty.label'))}</small>`}${esc(level)}</span>
+  </span>`;
+}
+
+/** frase con los motivos de la dificultad (pregunta frecuente) */
+function difficultyFacts(d: Difficulty) {
+  return [
+    t('difficulty.steps', { n: d.steps }),
+    d.items ? t('difficulty.items', { n: d.items }) : '',
+    d.people > 1 ? t('difficulty.people', { n: d.people }) : t('difficulty.onePerson'),
+    d.tools.length ? t('difficulty.tools', { list: d.tools.join(', ').toLowerCase() }) : '',
+    d.wallFix ? t('difficulty.wallFix') : '',
+    d.modules ? t('difficulty.modules', { n: d.modules }) : '',
+    d.size >= 150 ? t('difficulty.size', { n: d.size }) : '',
+  ].filter(Boolean).join(', ');
+}
+
 const allLangs = (fn: (l: Lang) => string) => Object.fromEntries(LANGS.map(l => [l, fn(l)])) as Record<Lang, string>;
 
 /* ---------- portada ---------- */
@@ -60,7 +83,7 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
         <div class="card-txt">
           <b>${esc(e.product.name)}</b>
           <span>${esc(sub)}</span>
-          <small><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${formatRef(e.product.reference)}">${formatRef(e.product.reference)}</span> <span>${esc(t(`categories.${e.product.category}`))}</span></small>
+          <small><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${formatRef(e.product.reference)}">${formatRef(e.product.reference)}</span> <span>${esc(t(`categories.${e.product.category}`))}</span>${meter(difficulty(e), true)}</small>
         </div>
       </a></li>`;
   }).join('');
@@ -97,8 +120,8 @@ export function guidePage(e: Entry, lang: Lang): Page {
   const sub = pt(e.texts, 'subtitle');
   const subLc = sub.charAt(0).toLowerCase() + sub.slice(1); // a mitad de frase
   const ref = formatRef(P.reference);
-  // pasos del manual: sin la comprobación de piezas ni la pantalla final
-  const numbered = P.steps.filter((s, i) => !s.inventory && i < P.steps.length - 1).length;
+  const numbered = manualSteps(e);
+  const diff = difficulty(e);
   const path = guidePath(e, lang);
   const canonical = absolute(path);
   const alternates = allLangs(l => guidePath(e, l));
@@ -114,7 +137,9 @@ export function guidePage(e: Entry, lang: Lang): Page {
   const pad = (n: number) => String(n).padStart(2, '0');
 
   // preguntas frecuentes generadas a partir de los datos
-  const faq: { q: string; a: string }[] = [];
+  const faq: { q: string; a: string }[] = [
+    { q: t('difficulty.faqQ', { name }), a: t('difficulty.faqA', { level: t(`difficulty.levels.${diff.level}`).toLowerCase(), facts: difficultyFacts(diff) }) },
+  ];
   if (tools.length || extra.length) faq.push({
     q: t('seo.faqToolsQ', { name }),
     a: [tools.length ? t('seo.faqToolsIncluded', { list: tools.join(', ') }) : '', extra.length ? t('seo.faqToolsExtra', { list: extra.join(', ') }) : ''].filter(Boolean).join(' '),
@@ -177,6 +202,7 @@ export function guidePage(e: Entry, lang: Lang): Page {
           <h1>${esc(P.name)}</h1>
           <p class="sub">${esc(sub)}</p>
           <p class="ref"><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${ref}">${ref}</span></p>
+          ${meter(diff)}
           <div class="cta">
             <a class="btn primary" href="${playerHref(e, lang, firstStep)}" data-play="${firstStep}">${ICON.play}<span>${esc(t('seo.start'))}</span></a>
             <a class="btn" href="${playerHref(e, lang, firstStep)}" data-play-all>${ICON.playAll}<span>${esc(t('seo.playAll'))}</span></a>

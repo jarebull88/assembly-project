@@ -110,5 +110,25 @@
     "mediaTitle": "Photos and dimensions",
     "aboutTitle": "About this guide",
     "model3d": "3D model of {name} assembled: drag to rotate it"
+  },
+  "difficulty": {
+    "label": "Difficulty",
+    "levels": {
+      "1": "Very easy",
+      "2": "Easy",
+      "3": "Medium",
+      "4": "Hard",
+      "5": "Expert"
+    },
+    "faqQ": "Is {name} hard to assemble?",
+    "faqA": "Difficulty: {level}. {facts}.",
+    "steps": "{n} steps",
+    "items": "{n} parts and fittings",
+    "onePerson": "one person can assemble it",
+    "people": "{n} people are needed",
+    "tools": "you also need {list}",
+    "wallFix": "it must be fixed to the wall",
+    "modules": "it has {n} modules assembled separately",
+    "size": "it is large (up to {n} cm)"
   }
 }
