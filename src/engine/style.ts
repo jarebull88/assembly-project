@@ -22,6 +22,8 @@ export const TONES = {
   metal: '#dfe1e4',
   dark: '#9a9da2',
   cable: '#3a3a3d',
+  /** plástico negro o gris oscuro (mangos, tapas) */
+  black: '#454549',
   soft: '#e9ebee',
   lens: '#f7f5ee',
   beam: '#fff3c4',

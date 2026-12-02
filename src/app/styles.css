@@ -82,6 +82,7 @@ svg { width: 22px; height: 22px; flex: none; }
 .card-txt { display: flex; flex-direction: column; min-width: 0; }
 .card-txt b { font-weight: 600; }
 .card-txt span { color: var(--ink); font-size: 14px; }
+.card-txt .ref-badge { color: #fff; font-size: 12px; }
 .card-txt small { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--mute); font-size: 12px; margin-top: 6px; }
 .empty { color: var(--mute); padding: 24px 0; }
 

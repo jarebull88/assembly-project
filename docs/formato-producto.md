@@ -45,7 +45,7 @@ El **subtítulo** (`Banco zapatero, pino, 60x35x45 cm`) va en `i18n/<lang>.json 
 ```
 
 - `use`: `group` (solo agrupa / pivote), `gen:<generador>` (pieza por medidas) o `lib:<pieza>` (pieza modelada de la biblioteca).
-- `material`: **tono técnico**, nunca un color de producto: `body` (blanco, por defecto), `metal`, `dark` (agujeros, ranuras), `cable`, `soft` (manta).
+- `material`: **tono técnico**, nunca un color de producto: `body` (blanco, por defecto), `metal`, `dark` (agujeros, ranuras), `cable`, `black` (plástico negro o gris oscuro), `soft` (manta).
 - La jerarquía define los pivotes: rotar `arm` mueve todo lo que cuelga de él.
 - La posición del modelo es la del **producto montado**. Cada paso parte de ahí.
 

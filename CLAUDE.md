@@ -47,7 +47,7 @@ Referencia completa: **`docs/formato-producto.md`**. Fuente de verdad: `src/engi
 
 ## Estilo 3D
 
-Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; tonos técnicos `body`, `metal`, `dark`, `cable`, `soft`), **contorno negro** (inverted hull en espacio de pantalla, ~1,7 px) y **aristas marcadas** (EdgesGeometry, umbral ~28°). Flechas negras como las del manual. Fondo tipo papel con rejilla técnica de 10 cm y sombra suave. Un único color de acento para resaltar con intención. Todo en `src/engine/style.ts`.
+Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; tonos técnicos `body`, `metal`, `dark`, `cable`, `black`, `soft`), **contorno negro** (inverted hull en espacio de pantalla, ~1,7 px) y **aristas marcadas** (EdgesGeometry, umbral ~28°). Flechas negras como las del manual. Fondo tipo papel con rejilla técnica de 10 cm y sombra suave. Un único color de acento para resaltar con intención. Todo en `src/engine/style.ts`.
 
 ## Stack propuesto
 
