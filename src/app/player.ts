@@ -117,7 +117,7 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
     closeSheet();
     paintStep();
     const hash = `#/g/${P.id}/${P.steps[i].id}`;
-    if (!fromHash && location.hash !== hash) history.replaceState(null, '', hash);
+    if (!fromHash && location.hash !== hash) { try { history.replaceState(null, '', hash); } catch { /* entorno aislado */ } }
   };
   const openSheet = () => { if (!sheet.innerHTML.trim()) return; sheet.hidden = false; instr.setAttribute('aria-expanded', 'true'); player.classList.add('sheet-open'); measure(); };
   const closeSheet = () => { sheet.hidden = true; instr.setAttribute('aria-expanded', 'false'); player.classList.remove('sheet-open'); measure(); };

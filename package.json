@@ -9,7 +9,8 @@
     "preview": "vite preview",
     "validate": "tsx scripts/validate.ts",
     "typecheck": "tsc --noEmit",
-    "test": "vitest run"
+    "test": "vitest run",
+    "build:single": "vite build --mode single && node scripts/build-single.mjs"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.1.0",
