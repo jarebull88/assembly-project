@@ -4,23 +4,25 @@
  * anterior/siguiente. Detalles del paso (piezas, avisos) al tocar la línea;
  * ajustes (velocidad, pausa, idioma, centrar) en el menú.
  */
-import { SITE_NAME, SPEEDS } from '../config';
-import { PartViewer, buildPartPreview, findNode, partCode } from '../engine/partview';
+import { SPEEDS } from '../config';
+import { PartViewer, buildPartPreview } from '../engine/partview';
 import { Stage } from '../engine/stage';
-import { formatRef, onLang, pt, t } from '../i18n';
+import { formatRef, pt, t } from '../i18n';
+import type { Entry } from './catalog';
+import { partCode as codeOf, partName as nameOf } from './parts';
+import { HASH_MODE, INTRO_STEP, guidePath, href, parseLocation, playerHref } from './routes';
 import { ICON } from './icons';
-import { CATALOG } from './products';
-import { langSelect } from './ui';
+import { LANGS, type Lang } from '../config';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-export function renderPlayer(root: HTMLElement, id: string, stepId?: string): () => void {
-  const entry = CATALOG.get(id);
-  if (!entry) {
-    root.innerHTML = `<main class="notfound"><p>${t('player.notFound')}</p><a href="#/">${t('player.back')}</a></main>`;
-    return () => {};
-  }
-  const { product: P, texts } = entry;
+export interface PlayerOptions { onClose: () => void; playAll?: boolean }
+
+export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId: string | undefined, opts: PlayerOptions): () => void {
+  const { texts } = entry;
+  // paso cero: el producto montado (igual que el último paso, sin avisos), antes de empezar
+  const last = entry.product.steps[entry.product.steps.length - 1];
+  const P = { ...entry.product, steps: [{ ...last, id: INTRO_STEP, notes: [], parts: [], inventory: false }, ...entry.product.steps] };
   const total = P.steps.length;
   const stepIndex = (sid?: string) => Math.max(0, P.steps.findIndex(s => s.id === sid));
 
@@ -30,7 +32,7 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
       <header class="hud-top">
         <div class="progress">${P.steps.map(() => '<i><b></b></i>').join('')}</div>
         <div class="top-row">
-          <a class="ibtn" href="#/" data-i18n-label="player.back">${ICON.back}</a>
+          <button class="ibtn back-btn" data-i18n-label="player.backGuide">${ICON.back}</button>
           <div class="ident"><b></b><span class="mono"></span></div>
           <button class="all-pill" hidden>${ICON.stop}<span></span></button>
           <div class="counter mono" aria-live="polite"></div>
@@ -85,12 +87,8 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
   /* ---------- piezas: nombre, código, miniatura y visor 3D ---------- */
   const viewer = new PartViewer();
   const thumbs = new Map<string, string>();
-  const partName = (id: string) => {
-    const k = `parts.${id}`, v = pt(texts, k);
-    if (v !== k) return v;
-    const use = findNode(P.model, id)?.use ?? '';
-    return use.startsWith('lib:') ? t(`lib.${use.slice(4)}`) : id;
-  };
+  const partName = (id: string) => nameOf(entry, id);
+  const partCode = (_m: unknown, id: string) => codeOf(entry, id);
   const thumbOf = (id: string) => {
     if (!thumbs.has(id)) {
       const obj = buildPartPreview(P.model, id);
@@ -142,7 +140,6 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
 
   /* ---------- pintar textos (también al cambiar de idioma) ---------- */
   const paintStatic = () => {
-    document.title = `${P.name} · ${SITE_NAME}`;
     root.querySelectorAll<HTMLElement>('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nLabel!)));
     $('.ident b').textContent = P.name;
     $('.ident span').textContent = formatRef(P.reference);
@@ -191,7 +188,20 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
       <div class="menu-row"><span class="mlabel">${t('player.language')}</span><span class="lang-slot"></span></div>
       ${P.officialUrl ? `<a class="mlink" href="${P.officialUrl}" target="_blank" rel="noopener">${t('player.official')} ${ICON.external}</a>` : ''}
       <p class="hint">${t('player.hint')}</p>`;
-    menu.querySelector('.lang-slot')!.append(langSelect());
+    // cambiar de idioma es ir a la misma guía (y paso) en el otro idioma
+    const sel = document.createElement('select');
+    sel.setAttribute('aria-label', t('player.language'));
+    sel.className = 'lang-select mono';
+    for (const l of LANGS) {
+      const o = document.createElement('option');
+      o.value = l; o.textContent = l.toUpperCase(); o.selected = l === lang;
+      sel.append(o);
+    }
+    sel.addEventListener('change', () => {
+      const l = sel.value as Lang, st = P.steps[stage.step].id;
+      location.href = HASH_MODE ? playerHref(entry, l, st) : `${href(guidePath(entry, l))}#${st}`;
+    });
+    menu.querySelector('.lang-slot')!.append(sel);
   };
 
   /* ---------- reproducir todo: los pasos encadenados como un vídeo ---------- */
@@ -221,14 +231,23 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
   };
   $('.all-pill').onclick = stopAll;
 
+  /** fundido breve al cambiar de paso: evita el salto brusco de una escena a otra */
+  const fade = () => {
+    const c = $('.stage canvas');
+    c.classList.remove('fade-in');
+    void c.offsetWidth;
+    c.classList.add('fade-in');
+  };
+
   /* ---------- navegación ---------- */
   const go = (i: number, fromHash = false) => {
     if (i < 0 || i >= total) return;
     closePart();
+    fade();
     stage.setStep(i);
     closeSheet();
     paintStep();
-    const hash = `#/g/${P.id}/${P.steps[i].id}`;
+    const hash = playerHref(entry, lang, P.steps[i].id);
     if (!fromHash && location.hash !== hash) { try { history.replaceState(null, '', hash); } catch { /* entorno aislado */ } }
   };
   const openSheet = () => { if (!sheet.innerHTML.trim()) return; sheet.hidden = false; instr.setAttribute('aria-expanded', 'true'); player.classList.add('sheet-open'); measure(); };
@@ -288,8 +307,8 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
   };
   addEventListener('keydown', onKey);
   const onHash = () => {
-    const m = location.hash.match(/^#\/g\/([^/]+)\/?([^/]*)$/);
-    if (m && m[1] === P.id) { const i = stepIndex(m[2]); if (i !== stage.step) go(i, true); }
+    const r = parseLocation(location);
+    if (r.kind === 'guide' && r.ref === P.reference && r.stepId) { const i = stepIndex(r.stepId); if (i !== stage.step) go(i, true); }
   };
   addEventListener('hashchange', onHash);
 
@@ -304,15 +323,15 @@ export function renderPlayer(root: HTMLElement, id: string, stepId?: string): ()
     if (b) b.style.transform = `scaleX(${Math.min(1, time / duration)})`;
   };
 
-  const offLang = onLang(() => { paintStatic(); paintStep(); paintAll(); if (!menu.hidden) paintMenu(); if (!pv.hidden) paintPart(); stage.relabel(); });
+  $('.back-btn').onclick = () => opts.onClose();
 
   paintStatic();
   stage.load(P, stepIndex(stepId));
   go(stage.step, true);
   measure();
+  if (opts.playAll) startAll();
 
   return () => {
-    offLang();
     ro.disconnect();
     removeEventListener('keydown', onKey);
     removeEventListener('hashchange', onHash);

@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "npm run validate && tsc --noEmit && vite build",
+    "build": "npm run validate && tsc --noEmit && vite build && tsx scripts/prerender.ts",
     "preview": "vite preview",
     "validate": "tsx scripts/validate.ts",
     "typecheck": "tsc --noEmit",

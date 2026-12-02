@@ -4,33 +4,96 @@ import '@fontsource/ibm-plex-sans/600.css';
 import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './styles.css';
-import { getLang } from '../i18n';
-import { renderHome } from './home';
-import { renderPlayer } from './player';
+import '../i18n/load';
+import { setLang } from '../i18n';
+import { HASH_MODE, INTRO_STEP, guidePath, parseLocation, type Route } from './routes';
 
 /**
- * Rutas con hash (funciona en cualquier hosting estático):
- *   #/                       portada
- *   #/g/<producto>/<paso>    guía, con enlace propio por paso (QR en caja o tienda)
+ * Arranque. En la web publicada cada página llega ya generada (scripts/prerender.ts)
+ * y aquí solo se activan el buscador y el reproductor. En desarrollo y en la vista
+ * previa de un solo archivo, la página se genera en el navegador.
+ * El reproductor 3D (Three.js) se descarga solo al abrirlo.
  */
 const app = document.getElementById('app')!;
-document.documentElement.lang = getLang();
-let cleanup: (() => void) | undefined;
-let currentGuide = '';
+let route: Route = parseLocation(location);
+let closePlayer: (() => void) | undefined;
+let playerStep: string | undefined;
+let playAllNext = false;
 
-function route() {
-  const [, kind, id, stepId] = location.hash.replace(/^#\/?/, '/').split('/');
-  if (kind === 'g' && id) {
-    // cambiar de paso dentro de la misma guía no recarga el reproductor
-    if (currentGuide === id && cleanup) return;
-    cleanup?.();
-    currentGuide = id;
-    cleanup = renderPlayer(app, id, stepId);
-  } else {
-    cleanup?.();
-    currentGuide = '';
-    cleanup = renderHome(app);
+const pageKey = (r: Route) => (r.kind === 'guide' ? `guide:${r.ref}:${r.lang}` : `${r.kind === 'home' ? 'home' : '404'}:${r.lang}`);
+
+async function render() {
+  route = parseLocation(location);
+  setLang(route.lang);
+  const key = pageKey(route);
+  if (app.dataset.page !== key) {
+    closePlayerNow();
+    const [{ homePage, guidePage, notFoundPage }, { CATALOG }, { findByRef }] = await Promise.all([import('./pages'), import('./products'), import('./routes')]);
+    const entry = route.kind === 'guide' ? findByRef(CATALOG, route.ref) : undefined;
+    const page = route.kind === 'home' ? homePage(CATALOG, route.lang) : entry ? guidePage(entry, route.lang) : notFoundPage(route.lang);
+    app.innerHTML = page.body;
+    app.dataset.page = key;
+    document.title = page.title;
+    window.scrollTo(0, 0);
   }
+  bind();
+  await syncPlayer();
 }
-addEventListener('hashchange', route);
-route();
+
+/* ---------- comportamiento de las páginas ---------- */
+function bind() {
+  if (app.dataset.bound === app.dataset.page) return;
+  app.dataset.bound = app.dataset.page;
+  const input = app.querySelector<HTMLInputElement>('.search input');
+  if (input) {
+    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[.\s-]+/g, ' ').trim();
+    input.addEventListener('input', () => {
+      const q = norm(input.value).split(' ').filter(Boolean);
+      let n = 0;
+      app.querySelectorAll<HTMLElement>('.cards li').forEach(li => {
+        const hay = norm(li.dataset.q ?? '') + ' ' + (li.dataset.q ?? '').replace(/\D/g, '');
+        const ok = q.every(w => hay.includes(w.replace(/\./g, '')));
+        li.hidden = !ok;
+        if (ok) n++;
+      });
+      app.querySelector<HTMLElement>('.empty')!.hidden = n > 0;
+    });
+  }
+  app.querySelectorAll<HTMLElement>('[data-play-all]').forEach(a => a.addEventListener('click', () => { playAllNext = true; }));
+}
+
+/* ---------- reproductor: se abre cuando la dirección lleva un paso ---------- */
+async function syncPlayer() {
+  const rootEl = app.querySelector<HTMLElement>('.player-root');
+  const step = route.kind === 'guide' ? route.stepId : undefined;
+  if (!rootEl || !step) { closePlayerNow(); return; }
+  if (closePlayer) { playerStep = step; return; } // ya abierto: el reproductor sigue el hash
+  const [{ renderPlayer }, { CATALOG }, { findByRef }] = await Promise.all([import('./player'), import('./products'), import('./routes')]);
+  const entry = findByRef(CATALOG, route.ref);
+  if (!entry || (step !== INTRO_STEP && !entry.product.steps.some(s => s.id === step))) return;
+  rootEl.hidden = false;
+  document.body.classList.add('player-open');
+  playerStep = step;
+  closePlayer = renderPlayer(rootEl, entry, route.lang, step, {
+    playAll: playAllNext,
+    onClose: () => {
+      if (HASH_MODE) location.hash = guidePath(entry, route.lang);
+      else { history.pushState(null, '', location.pathname + location.search); route = parseLocation(location); closePlayerNow(); }
+    },
+  });
+  playAllNext = false;
+}
+function closePlayerNow() {
+  if (!closePlayer) return;
+  closePlayer();
+  closePlayer = undefined;
+  playerStep = undefined;
+  const rootEl = app.querySelector<HTMLElement>('.player-root');
+  if (rootEl) { rootEl.hidden = true; rootEl.innerHTML = ''; }
+  document.body.classList.remove('player-open');
+}
+
+addEventListener('hashchange', render);
+addEventListener('popstate', render);
+void playerStep;
+render();

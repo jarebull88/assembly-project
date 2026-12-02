@@ -185,6 +185,8 @@ export const product = z.object({
 /** textos de un producto en un idioma */
 export const productText = z.object({
   subtitle: z.string(),
+  /** slug de la URL en este idioma, sin la referencia (opcional; por defecto marca + nombre + tipo y material) */
+  slug: z.string().optional(),
   parts: z.record(z.string()).default({}),
   labels: z.record(z.string()).default({}),
   notes: z.record(z.string()).default({}),

@@ -7,6 +7,8 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LIBRARY } from '../library';
 import { LANGS } from '../src/config';
+import { buildCatalog } from '../src/app/catalog';
+import { slug } from '../src/app/routes';
 import { product as productSchema, productText, type ModelNode, type Product } from '../src/engine/schema';
 
 const root = join(import.meta.dirname, '..');
@@ -101,6 +103,26 @@ for (const dir of dirs) {
     for (const { part: id, lib } of partNames)
       if (get(tp.data, `parts.${id}`) === undefined && !(lib && get(ui[l], lib) !== undefined))
         err(`${where}/i18n/${l}.json`, `falta el nombre de la pieza "${id}" (parts.${id}${lib ? ` o ${lib} en src/i18n` : ''})`);
+  }
+}
+
+// direcciones únicas por idioma
+{
+  const prods: Record<string, unknown> = {}, txs: Record<string, Record<string, unknown>> = {};
+  for (const dir of dirs) {
+    const f = join(root, 'products', dir, 'product.json');
+    if (!existsSync(f)) continue;
+    prods[dir] = readJson(f);
+    txs[dir] = Object.fromEntries(LANGS.filter(l => existsSync(join(root, 'products', dir, 'i18n', `${l}.json`))).map(l => [l, readJson(join(root, 'products', dir, 'i18n', `${l}.json`))]));
+  }
+  const cat = buildCatalog(prods, txs);
+  for (const l of LANGS) {
+    const seen = new Map<string, string>();
+    for (const e of cat.values()) {
+      const s = slug(e, l);
+      if (seen.has(s)) err(`products/${e.product.id}`, `la dirección /${l}/…/${s}/ ya la usa ${seen.get(s)}`);
+      seen.set(s, e.product.id);
+    }
   }
 }
 

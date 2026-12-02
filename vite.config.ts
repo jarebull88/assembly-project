@@ -1,9 +1,9 @@
 import { defineConfig } from 'vite';
 
-// base relativa: el sitio funciona en cualquier subruta (GitHub Pages, previsualizaciones por rama)
 // modo "single": todo en un único HTML (vista previa compartible; ver scripts/build-single.mjs)
+// web publicada: rutas absolutas desde la raíz del dominio (páginas en /es/montaje/…/)
 export default defineConfig(({ mode }) => ({
-  base: './',
+  base: mode === 'single' ? './' : '/',
   build: mode === 'single'
     ? {
         target: 'es2022', outDir: 'dist-single', assetsInlineLimit: () => true, cssCodeSplit: false,

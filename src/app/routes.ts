@@ -1,0 +1,69 @@
+/**
+ * Direcciones del sitio (una por idioma, legibles y con palabras clave):
+ *   /es/                                   portada
+ *   /es/montaje/<slug>-<referencia>/       guía (ficha con todos los pasos)
+ *   /es/montaje/<slug>-<referencia>/#paso-3  abre el reproductor en ese paso (QR)
+ * La vista previa de un solo archivo usa las mismas rutas detrás de "#".
+ */
+import { BASE_LANG, GUIDE_PATH, LANGS, SITE_URL, type Lang } from '../config';
+import { lookup } from '../i18n';
+import type { Entry } from './catalog';
+
+export const HASH_MODE = typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'single';
+const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
+
+export const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+  .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+
+/** nombre completo con la marca delante (IKEA RAGGBERG, IKEA PS 2026) */
+export const fullName = (e: Entry) =>
+  e.product.name.toLowerCase().startsWith(e.product.brand.toLowerCase()) ? e.product.name : `${e.product.brand} ${e.product.name}`;
+
+/** slug por idioma: el de los textos o uno automático (marca + nombre + tipo y material, sin medidas) + referencia */
+export function slug(e: Entry, lang: Lang): string {
+  const tx = e.texts[lang] ?? e.texts[BASE_LANG];
+  const custom = tx && lookup(tx, 'slug');
+  if (custom) return `${slugify(custom)}-${e.product.reference}`;
+  const sub = (tx?.subtitle ?? '').split(',').map(x => x.trim()).filter(x => x && !/\d/.test(x)).join(' ');
+  return `${slugify(`${fullName(e)} ${sub}`)}-${e.product.reference}`;
+}
+
+/** paso cero que añade el reproductor: el producto montado, antes de las piezas */
+export const INTRO_STEP = 'producto';
+
+export const homePath = (lang: Lang) => `/${lang}/`;
+export const guidePath = (e: Entry, lang: Lang) => `/${lang}/${GUIDE_PATH[lang]}/${slug(e, lang)}/`;
+
+/** enlace interno para un href */
+export const href = (path: string) => (HASH_MODE ? `#${path}` : `${BASE}${path.slice(1)}`);
+/** enlace que abre el reproductor en un paso */
+export const playerHref = (e: Entry, lang: Lang, stepId: string) =>
+  HASH_MODE ? `#${guidePath(e, lang)}${stepId}` : `#${stepId}`;
+/** URL absoluta (canonical, hreflang, sitemap) */
+export const absolute = (path: string) => `${SITE_URL}${path}`;
+
+export interface Route { lang: Lang; kind: 'home' | 'guide' | 'notfound'; ref?: string; stepId?: string }
+
+/** interpreta la dirección actual */
+export function parseLocation(loc: { pathname: string; hash: string }): Route {
+  let path = loc.pathname.startsWith(BASE) ? '/' + loc.pathname.slice(BASE.length) : loc.pathname;
+  let stepId = loc.hash.replace(/^#/, '') || undefined;
+  if (HASH_MODE) {
+    const h = loc.hash.replace(/^#/, '') || '/';
+    const m = h.match(/^(\/[^#]*?\/)([^/]*)$/);
+    path = m ? m[1] : h;
+    stepId = m && m[2] ? m[2] : undefined;
+  }
+  // enlaces antiguos #/g/<id>/<paso>
+  const legacy = loc.hash.match(/^#\/g\/[a-z]+-(\d{8})\/?([^/]*)$/);
+  if (legacy) return { lang: BASE_LANG as Lang, kind: 'guide', ref: legacy[1], stepId: legacy[2] || undefined };
+  const seg = path.split('/').filter(Boolean);
+  const lang = (LANGS as readonly string[]).includes(seg[0]) ? (seg[0] as Lang) : (BASE_LANG as Lang);
+  if (seg.length <= 1) return { lang, kind: 'home' };
+  const ref = seg[2]?.match(/(\d{8})$/)?.[1];
+  if (seg.length === 3 && seg[1] === GUIDE_PATH[lang] && ref) return { lang, kind: 'guide', ref, stepId };
+  return { lang, kind: 'notfound' };
+}
+
+export const findByRef = (catalog: Map<string, Entry>, ref?: string) =>
+  [...catalog.values()].find(e => e.product.reference === ref);

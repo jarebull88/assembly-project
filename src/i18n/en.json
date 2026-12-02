@@ -45,7 +45,8 @@
     "dragPart": "Drag to rotate the part",
     "playAll": "Play the whole assembly",
     "stopAll": "Stop full playback",
-    "playingAll": "Full assembly"
+    "playingAll": "Full assembly",
+    "backGuide": "Back to the guide"
   },
   "lib": {
     "ikea-101345": "Dowel",
@@ -61,5 +62,60 @@
     "hex-nut": "Nut",
     "open-wrench": "Wrench",
     "gu10-bulb": "GU10 bulb"
+  },
+  "seo": {
+    "homeTitle": "IKEA furniture assembly, step by step in 3D",
+    "homeDescription": "IKEA assembly instructions animated in 3D. Find your product by name or article number and follow every step, clearer than the paper manual.",
+    "homeIntro": "Each guide turns the manual into 3D animations you can rotate, pause and replay, with the parts list and every fitting identified by its code.",
+    "guideTitle": "{name} assembly: step-by-step 3D instructions",
+    "guideDescription": "How to assemble {name} ({subtitle}, art. {ref}): {steps} animated 3D steps plus every part and fitting with its code. Clearer than the manual.",
+    "guideH1": "{name} assembly",
+    "guideIntro": "A visual guide to assembling {name} ({subtitle}). Every step of the manual is a 3D animation you can rotate, pause and replay, with the parts list and fittings by their code.",
+    "start": "Watch the 3D assembly",
+    "playAll": "Play everything",
+    "factSteps": "{n} steps",
+    "factParts": "{n} parts and fittings",
+    "factToolsIncluded": "Tool included",
+    "stepsTitle": "Step-by-step assembly instructions",
+    "watch3d": "Watch this step in 3D",
+    "partsTitle": "Parts and fittings in the box",
+    "partCol": "Part",
+    "codeCol": "Code",
+    "qtyCol": "Quantity",
+    "dimensionsTitle": "Dimensions",
+    "dimensionsAlt": "Drawing with the dimensions of {name}",
+    "photoAlt": "{name}, {subtitle}",
+    "faqTitle": "Frequently asked questions",
+    "faqToolsQ": "What tools do I need to assemble {name}?",
+    "faqToolsIncluded": "The box includes: {list}.",
+    "faqToolsExtra": "You will also need: {list}.",
+    "faqPartsQ": "How many parts and fittings come with {name}?",
+    "faqPartsA": "The box contains {total} items: {list}.",
+    "faqMissingQ": "What if a part of {name} is missing?",
+    "faqMissingA": "IKEA offers spare parts. Find the part's 6-digit code in the list above (for example, {code} for the {part}) and order it at your store or from IKEA customer service.",
+    "faqManualQ": "Where is the official {name} instruction manual?",
+    "faqManualA": "The official manual (code {manual}) is on the product page of the IKEA website. This guide follows its steps with 3D animations.",
+    "officialLink": "Product page on the IKEA website",
+    "breadcrumbHome": "Home",
+    "breadcrumbLabel": "Breadcrumb",
+    "langLabel": "Language",
+    "disclaimer": "Independent guide, not affiliated with or sponsored by IKEA. IKEA and its product names are trademarks of Inter IKEA Systems B.V.",
+    "notFoundTitle": "Page not found",
+    "notFoundText": "This page doesn't exist. Go back to the home page to find your product.",
+    "dims": {
+      "width_cm": "Width",
+      "depth_cm": "Depth",
+      "height_cm": "Height",
+      "shelf_height_cm": "Shelf height",
+      "base_diameter_cm": "Base diameter",
+      "shade_diameter_cm": "Shade diameter",
+      "cord_m": "Cord length"
+    }
+  },
+  "steps": {
+    "producto": {
+      "title": "This is how it looks assembled",
+      "detail": "Rotate it to see it from every side. Press next to start the assembly."
+    }
   }
 }

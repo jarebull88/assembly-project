@@ -299,7 +299,10 @@ export class Stage {
     const auto = c.autoRotate && !reducedMotion() ? c.autoRotate * DEG * this.t : 0;
     sph.theta += this.orb.az + auto;
     sph.phi = clamp(sph.phi - this.orb.el, 0.12, 2.6);
-    sph.radius *= this.orb.zoom;
+    // pantallas estrechas (móvil en vertical): la cámara se aleja para que quepa el ancho
+    const aspect = this.cam.aspect;
+    const pull = aspect < 0.8 ? Math.min(1.45, 1 + (0.8 - aspect) * 1.2) : 1;
+    sph.radius *= this.orb.zoom * pull;
     this.cam.position.copy(this.camTgt).add(off.setFromSpherical(sph));
     if (this.cam.position.y < 0.03) this.cam.position.y = 0.03;
     this.cam.lookAt(this.camTgt);

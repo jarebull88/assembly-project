@@ -1,34 +1,26 @@
-/** Traducciones: ningún texto visible vive en el código. */
-import { BASE_LANG, LANGS, type Lang } from '../config';
+/**
+ * Traducciones: ningún texto visible vive en el código.
+ * Núcleo sin dependencias de Vite: el navegador carga los diccionarios con
+ * src/i18n/load.ts y el generador de páginas (scripts/prerender.ts) desde disco.
+ * El idioma lo fija la URL (/es/…, /en/…).
+ */
+import { BASE_LANG, type Lang } from '../config';
 import type { ProductText } from '../engine/schema';
 
-type Dict = { [k: string]: string | Dict };
-const ui = import.meta.glob<Dict>('./*.json', { eager: true, import: 'default' });
-const dict = (l: string) => ui[`./${l}.json`] ?? {};
+export type Dict = { [k: string]: string | Dict };
+let dicts: Record<string, Dict> = {};
+let lang: Lang = BASE_LANG as Lang;
 
-const KEY = 'lang';
-const detect = (): Lang => {
-  let saved: string | null = null;
-  try { saved = localStorage.getItem(KEY); } catch { /* sin almacenamiento */ }
-  const cand = [saved, ...navigator.languages.map(l => l.slice(0, 2))];
-  return (cand.find(c => c && (LANGS as readonly string[]).includes(c)) as Lang) ?? (BASE_LANG as Lang);
-};
-
-let lang: Lang = detect();
-const listeners = new Set<() => void>();
-
+export const initI18n = (d: Record<string, Dict>) => { dicts = d; };
 export const getLang = () => lang;
 export function setLang(l: Lang) {
   lang = l;
-  try { localStorage.setItem(KEY, l); } catch { /* ignorar */ }
-  document.documentElement.lang = l;
-  listeners.forEach(f => f());
+  if (typeof document !== 'undefined') document.documentElement.lang = l;
 }
-export const onLang = (f: () => void) => { listeners.add(f); return () => listeners.delete(f); };
 
-function lookup(d: Dict, key: string): string | undefined {
-  let cur: string | Dict | undefined = d;
-  for (const part of key.split('.')) cur = typeof cur === 'object' ? cur[part] : undefined;
+export function lookup(d: unknown, key: string): string | undefined {
+  let cur: unknown = d;
+  for (const part of key.split('.')) cur = cur && typeof cur === 'object' ? (cur as Dict)[part] : undefined;
   return typeof cur === 'string' ? cur : undefined;
 }
 const fill = (s: string, vars?: Record<string, string | number>) =>
@@ -36,14 +28,20 @@ const fill = (s: string, vars?: Record<string, string | number>) =>
 
 /** texto de interfaz */
 export function t(key: string, vars?: Record<string, string | number>): string {
-  return fill(lookup(dict(lang), key) ?? lookup(dict(BASE_LANG), key) ?? key, vars);
+  return fill(lookup(dicts[lang], key) ?? lookup(dicts[BASE_LANG], key) ?? key, vars);
 }
 
+/** ¿existe la clave en la interfaz? */
+export const has = (key: string) => lookup(dicts[lang], key) !== undefined || lookup(dicts[BASE_LANG], key) !== undefined;
+
 /** texto de producto (con caída al idioma base y luego a la interfaz) */
-export function pt(texts: Record<string, ProductText>, key: string): string {
-  const get = (l: string) => texts[l] && lookup(texts[l] as unknown as Dict, key);
-  return get(lang) ?? get(BASE_LANG) ?? lookup(dict(lang), key) ?? lookup(dict(BASE_LANG), key) ?? key;
+export function pt(texts: Record<string, ProductText>, key: string, vars?: Record<string, string | number>): string {
+  const get = (l: string) => texts[l] && lookup(texts[l], key);
+  return fill(get(lang) ?? get(BASE_LANG) ?? lookup(dicts[lang], key) ?? lookup(dicts[BASE_LANG], key) ?? key, vars);
 }
 
 /** referencia de 8 dígitos con el formato habitual: 40608505 → 406.085.05 */
 export const formatRef = (r: string) => r.replace(/^(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3');
+
+/** escapa texto para insertarlo en HTML */
+export const esc = (s: string) => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!);

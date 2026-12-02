@@ -98,7 +98,7 @@ export class PartViewer {
   private frame(w: number, h: number) {
     this.cam.aspect = w / h;
     const fit = this.radius / Math.sin((this.cam.fov * DEG) / 2) / Math.min(1, this.cam.aspect);
-    const d = fit * 1.05;
+    const d = fit * 1.35; // margen alrededor de la pieza
     const { yaw, pitch } = this.drag;
     this.cam.position.set(Math.sin(yaw) * Math.cos(pitch) * d, Math.sin(pitch) * d, Math.cos(yaw) * Math.cos(pitch) * d);
     this.cam.near = d / 100; this.cam.far = d * 10;

@@ -25,7 +25,8 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
    - Piezas especiales de un producto (p. ej. una pantalla) también se guardan y quedan disponibles.
 2. **Producto = solo datos** (`/products/<tienda>-<referencia>/product.json` + textos en `i18n/<lang>.json` + imágenes en `media/`): nombre, referencia, medidas, enlace a la tienda, árbol de piezas (referencias a la biblioteca), cámaras, estados y pasos.
 3. **Motor de animación** (`/src/engine`): lee el producto y lo anima. Cada acción se programa una vez y sirve para todos: `move`/`insert`/`slide`, `rotate`, `screw`, `lay` (tumbar), `flip`, `scale`, `show`/`hide`, `highlight`, `click`, `glow`, `arrow`, `label`, `cable`, más cámara por paso.
-4. **Web** (`/src/app`): portada con buscador (nombre, referencia, categoría), ficha de producto y reproductor de guía. Enlace propio por paso (QR en caja o tienda). Funciona sin conexión una vez cargada (PWA).
+4. **Web** (`/src/app`): páginas estáticas generadas al publicar (`scripts/prerender.ts`), con todo el contenido en el HTML para SEO: portada con buscador y una **página de guía por producto e idioma** (`/es/montaje/<slug>-<referencia>/`) con pasos, piezas, medidas y preguntas frecuentes. El reproductor 3D se abre encima (`…/#paso-3`, enlace propio por paso para QR) y solo entonces se descarga Three.js. Pendiente: PWA.
+   - **SEO:** ver `docs/seo.md` (lo implementado y las recomendaciones). Cada página lleva título, meta description, canonical, hreflang, Open Graph y JSON-LD (HowTo, FAQPage, BreadcrumbList). Dominio en `SITE_URL` (`src/config.ts`), provisional.
 
 ### Formato de producto
 
@@ -33,6 +34,8 @@ Referencia completa: **`docs/formato-producto.md`**. Fuente de verdad: `src/engi
 
 ## Principios de UX
 
+- **Paso cero:** el reproductor empieza con el producto montado («Así queda una vez montado»), generado a partir del último paso; luego vienen las piezas. Los cambios de paso tienen un fundido corto.
+- **Línea de instrucción en negro con texto blanco** para que destaque.
 - **La animación manda.** Ocupa toda la pantalla. Encima solo: número de paso (02/06), barra de progreso fina y una línea de instrucción con anterior/siguiente.
 - **Piezas con miniatura y visor 3D.** En el paso de comprobar la caja (`"inventory": true`) hay una tira de miniaturas sobre la barra; en los demás pasos, las piezas del detalle llevan miniatura. Al tocar una se abre la pieza sola en grande en 3D (se puede girar) con su nombre, código IKEA y cantidad («×10 en la caja» / «×2 en este paso»). Todo se genera desde el modelo: no hay que dibujar miniaturas.
 - **Reproducir todo.** Desde el menú, los pasos se encadenan en una sola secuencia (cada paso una vez, pausa breve, la cámara viaja al siguiente encuadre), como un vídeo del montaje. Arriba aparece «■ Montaje completo» para detenerlo. Base para exportar a vídeo.
@@ -56,13 +59,14 @@ Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; 
 ## Hoja de ruta
 
 1. ✅ **Base del sistema:** estructura del repo, formato de producto (con validación de esquema), motor con las acciones básicas, reproductor con la nueva UX. Lámpara migrada al formato de datos (`products/ikea-40608505`).
-2. **Web:** portada, buscador, ficha de producto, i18n, PWA, enlaces por paso.
+2. **Web:** ✅ portada, buscador, página de guía (ficha) indexable, i18n con URL por idioma, enlaces por paso, sitemap. Falta: PWA, dominio y despliegue.
 3. **Biblioteca IKEA:** herrajes más frecuentes por código y generadores de tablero/tubo. Empezada: 7 herrajes con código verificado (`library/parts/ikea-hardware.ts`).
 4. ✅ **Segundo producto:** RAGGBERG banco zapatero (`products/ikea-20611127`): 14 pasos + comprobación de piezas, solo con datos y herrajes nuevos en la biblioteca.
 5. Nombre, dominio e identidad visual definitivos.
 
 Pendiente, sin fecha:
-- **Exportar el montaje a MP4** (para YouTube) a partir de «Reproducir todo»: renderizado fotograma a fotograma, 1080p, con textos y etiquetas incrustados.
+- **Exportar el montaje a MP4** (para YouTube) a partir de «Reproducir todo». **Herramienta interna** (solo para Jorge, no un botón para usuarios): renderizado fotograma a fotograma, 1080p, con textos incrustados y capítulos por paso para YouTube y `VideoObject`.
+- SEO, siguientes pasos por impacto: vídeo, páginas de herrajes por código, imágenes por paso, categorías (ver `docs/seo.md`).
 - **Piezas más realistas** (espigas estriadas, roscas, cantos redondeados…) a partir de fotos que aportará Jorge, sin salir del estilo blanco y técnico: más detalle geométrico, no texturas.
 
 ## Referencias
@@ -84,14 +88,15 @@ Pendiente, sin fecha:
 library/            biblioteca de piezas (generators.ts, parts/*.ts, index.ts)
 products/<id>/      un producto por carpeta
 src/engine/         schema.ts (formato), timeline.ts (evaluación pura), stage.ts (Three.js), style.ts, build.ts
-src/app/            web: main.ts (rutas #/ y #/g/<id>/<paso>), home.ts, player.ts, styles.css
+src/app/            web: main.ts (arranque), routes.ts (URL), pages.ts (HTML de cada página + SEO), player.ts, catalog.ts, parts.ts, styles.css
+scripts/prerender.ts genera dist/<idioma>/…/index.html, sitemap.xml, robots.txt, 404.html
 src/i18n/           textos de interfaz por idioma
 src/config.ts       nombre provisional del sitio, idiomas, velocidades
 scripts/validate.ts validación de productos (se ejecuta en el build)
 tests/              pruebas de la línea de tiempo (vitest)
-docs/               formato de producto
+docs/               formato de producto (formato-producto.md) y SEO (seo.md)
 ```
 
-- `npm run dev` · `npm run validate` · `npm test` · `npm run typecheck` · `npm run build`
+- `npm run dev` · `npm run validate` · `npm test` · `npm run typecheck` · `npm run build` (valida, compila y genera las páginas) · `npm run preview` (sirve `dist/` como la web publicada)
 - `npm run build:single` → `preview/guias-montaje.html` (todo en un archivo) para la vista previa en claude.ai (Artifact privado; se republica en el mismo enlace).
 - Nombres de herrajes compartidos entre productos: `src/i18n/<lang>.json → lib.<pieza>` (p. ej. `lib.ikea-118331`).

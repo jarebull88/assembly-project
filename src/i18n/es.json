@@ -45,7 +45,8 @@
     "dragPart": "Arrastra para girar la pieza",
     "playAll": "Reproducir todo el montaje",
     "stopAll": "Detener la reproducción completa",
-    "playingAll": "Montaje completo"
+    "playingAll": "Montaje completo",
+    "backGuide": "Volver a la guía"
   },
   "lib": {
     "ikea-101345": "Espiga",
@@ -61,5 +62,60 @@
     "hex-nut": "Tuerca",
     "open-wrench": "Llave fija",
     "gu10-bulb": "Bombilla GU10"
+  },
+  "seo": {
+    "homeTitle": "Montaje de muebles IKEA paso a paso en 3D",
+    "homeDescription": "Instrucciones de montaje de IKEA animadas en 3D. Busca tu producto por nombre o referencia y sigue cada paso, más claro que el manual en papel.",
+    "homeIntro": "Cada guía convierte el manual en animaciones 3D que puedes girar, pausar y repetir, con la lista de piezas y los herrajes identificados por su código.",
+    "guideTitle": "Montaje {name}: instrucciones paso a paso en 3D",
+    "guideDescription": "Cómo montar {name} ({subtitle}, ref. {ref}): {steps} pasos animados en 3D y las piezas y herrajes con su código. Más claro que el manual.",
+    "guideH1": "Montaje {name}",
+    "guideIntro": "Guía visual para montar {name} ({subtitle}). Cada paso del manual es una animación 3D que puedes girar, pausar y repetir, con la lista de piezas y los herrajes por su código.",
+    "start": "Ver el montaje en 3D",
+    "playAll": "Reproducir todo",
+    "factSteps": "{n} pasos",
+    "factParts": "{n} piezas y herrajes",
+    "factToolsIncluded": "Herramienta incluida",
+    "stepsTitle": "Instrucciones de montaje paso a paso",
+    "watch3d": "Ver este paso en 3D",
+    "partsTitle": "Piezas y herrajes que vienen en la caja",
+    "partCol": "Pieza",
+    "codeCol": "Código",
+    "qtyCol": "Cantidad",
+    "dimensionsTitle": "Medidas",
+    "dimensionsAlt": "Plano con las medidas de {name}",
+    "photoAlt": "{name}, {subtitle}",
+    "faqTitle": "Preguntas frecuentes",
+    "faqToolsQ": "¿Qué herramientas necesito para montar {name}?",
+    "faqToolsIncluded": "En la caja vienen: {list}.",
+    "faqToolsExtra": "Necesitarás además: {list}.",
+    "faqPartsQ": "¿Cuántas piezas y herrajes trae {name}?",
+    "faqPartsA": "La caja trae {total} elementos: {list}.",
+    "faqMissingQ": "¿Qué hago si me falta una pieza de {name}?",
+    "faqMissingA": "IKEA ofrece piezas de repuesto. Busca en la lista de arriba el código de 6 cifras de la pieza (por ejemplo, {code} para {part}) y pídela en tu tienda o en el servicio de atención al cliente de IKEA.",
+    "faqManualQ": "¿Dónde está el manual de instrucciones oficial de {name}?",
+    "faqManualA": "El manual oficial (código {manual}) está en la ficha del producto en la web de IKEA. Esta guía sigue sus pasos con animaciones en 3D.",
+    "officialLink": "Ficha del producto en la web de IKEA",
+    "breadcrumbHome": "Inicio",
+    "breadcrumbLabel": "Ruta de navegación",
+    "langLabel": "Idioma",
+    "disclaimer": "Guía independiente, no afiliada ni patrocinada por IKEA. IKEA y los nombres de sus productos son marcas de Inter IKEA Systems B.V.",
+    "notFoundTitle": "Página no encontrada",
+    "notFoundText": "Esta página no existe. Vuelve a la portada para buscar tu producto.",
+    "dims": {
+      "width_cm": "Ancho",
+      "depth_cm": "Fondo",
+      "height_cm": "Alto",
+      "shelf_height_cm": "Altura de la balda",
+      "base_diameter_cm": "Diámetro del pie",
+      "shade_diameter_cm": "Diámetro de la pantalla",
+      "cord_m": "Longitud del cable"
+    }
+  },
+  "steps": {
+    "producto": {
+      "title": "Así queda una vez montado",
+      "detail": "Gíralo para verlo por todos lados. Pulsa siguiente para empezar el montaje."
+    }
   }
 }

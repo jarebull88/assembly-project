@@ -1,0 +1,279 @@
+/**
+ * Páginas con su contenido completo en HTML: las genera scripts/prerender.ts al
+ * publicar (lo que leen Google y las redes sociales) y el navegador en desarrollo
+ * y en la vista previa. El reproductor 3D se carga aparte, solo al abrirlo.
+ */
+import { BASE_LANG, LANGS, SITE_NAME, type Lang } from '../config';
+import { esc, formatRef, pt, t } from '../i18n';
+import type { Entry } from './catalog';
+import { mediaUrl } from './catalog';
+import { ICON } from './icons';
+import { extraTools, inventory, isTool, partCode, partName } from './parts';
+import { INTRO_STEP, absolute, fullName, guidePath, homePath, href, playerHref, slugify } from './routes';
+
+export interface Page {
+  title: string;
+  description: string;
+  /** ruta canónica (sin dominio) */
+  path: string;
+  /** misma página en cada idioma */
+  alternates: Partial<Record<Lang, string>>;
+  image?: string;
+  jsonld: object[];
+  noindex?: boolean;
+  /** marcador para que el navegador sepa que el contenido ya viene generado */
+  key: string;
+  body: string;
+}
+
+/* ---------- piezas comunes ---------- */
+
+function langNav(alternates: Partial<Record<Lang, string>>, current: Lang) {
+  return `<nav class="lang-nav" aria-label="${esc(t('seo.langLabel'))}">${LANGS.map(l => alternates[l]
+    ? `<a href="${href(alternates[l]!)}" hreflang="${l}" lang="${l}"${l === current ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`
+    : '').join('')}</nav>`;
+}
+const siteHead = (lang: Lang, alternates: Partial<Record<Lang, string>>) => `
+  <header class="site-head">
+    <a class="site-name" href="${href(homePath(lang))}">${esc(SITE_NAME)}</a>
+    ${langNav(alternates, lang)}
+  </header>`;
+const siteFoot = () => `
+  <footer class="site-foot">
+    <p><b>${esc(SITE_NAME)}</b> · ${esc(t('home.tagline'))}</p>
+    <p class="disclaimer">${esc(t('seo.disclaimer'))}</p>
+  </footer>`;
+
+const allLangs = (fn: (l: Lang) => string) => Object.fromEntries(LANGS.map(l => [l, fn(l)])) as Record<Lang, string>;
+
+/* ---------- portada ---------- */
+
+export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
+  const alternates = allLangs(homePath);
+  const entries = [...catalog.values()];
+  const cards = entries.map(e => {
+    const sub = pt(e.texts, 'subtitle');
+    const photo = mediaUrl(e.product.id, e.product.media.photo);
+    const q = [fullName(e), sub, e.product.reference, formatRef(e.product.reference), t(`categories.${e.product.category}`)].join(' ');
+    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${e.product.reference}">
+      <a class="card" href="${href(guidePath(e, lang))}">
+        <div class="card-img">${photo ? `<img src="${photo}" alt="${esc(t('seo.photoAlt', { name: fullName(e), subtitle: sub }))}" width="72" height="72" loading="lazy">` : ICON.cube}</div>
+        <div class="card-txt">
+          <b>${esc(t('seo.guideH1', { name: fullName(e) }))}</b>
+          <span>${esc(sub)}</span>
+          <small class="mono">${formatRef(e.product.reference)} · ${esc(t(`categories.${e.product.category}`))}</small>
+        </div>
+      </a></li>`;
+  }).join('');
+  const path = homePath(lang);
+  return {
+    key: `home:${lang}`,
+    title: `${t('seo.homeTitle')} | ${SITE_NAME}`,
+    description: t('seo.homeDescription'),
+    path, alternates,
+    image: entries.map(e => mediaUrl(e.product.id, e.product.media.photo)).find(Boolean),
+    jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: absolute(path), inLanguage: lang }],
+    body: `${siteHead(lang, alternates)}
+      <main class="home">
+        <h1>${esc(t('seo.homeTitle'))}</h1>
+        <p class="lead">${esc(t('seo.homeIntro'))}</p>
+        <label class="search">
+          <span class="sr">${esc(t('home.searchLabel'))}</span>
+          ${ICON.search}
+          <input type="search" placeholder="${esc(t('home.search'))}" autocomplete="off" enterkeyhint="search">
+        </label>
+        <p class="home-count mono">${esc(t('home.count', { n: entries.length }))}</p>
+        <ul class="cards">${cards}</ul>
+        <p class="empty" hidden>${esc(t('home.empty'))}</p>
+      </main>
+      ${siteFoot()}`,
+  };
+}
+
+/* ---------- guía de un producto ---------- */
+
+export function guidePage(e: Entry, lang: Lang): Page {
+  const P = e.product;
+  const name = fullName(e);
+  const sub = pt(e.texts, 'subtitle');
+  const subLc = sub.charAt(0).toLowerCase() + sub.slice(1); // a mitad de frase
+  const ref = formatRef(P.reference);
+  // pasos del manual: sin la comprobación de piezas ni la pantalla final
+  const numbered = P.steps.filter((s, i) => !s.inventory && i < P.steps.length - 1).length;
+  const path = guidePath(e, lang);
+  const canonical = absolute(path);
+  const alternates = allLangs(l => guidePath(e, l));
+  const photo = mediaUrl(P.id, P.media.photo);
+  const dimsImg = mediaUrl(P.id, P.media.dimensions);
+  const box = inventory(e);
+  const total = box.reduce((n, p) => n + p.qty, 0);
+  const tools = box.filter(p => isTool(e, p.part)).map(p => partName(e, p.part));
+  const extra = extraTools(e);
+  const firstStep = INTRO_STEP;
+  const stepText = (id: string) => pt(e.texts, `steps.${id}.title`);
+  const stepDetail = (id: string) => pt(e.texts, `steps.${id}.detail`);
+  const pad = (n: number) => String(n).padStart(2, '0');
+
+  // preguntas frecuentes generadas a partir de los datos
+  const faq: { q: string; a: string }[] = [];
+  if (tools.length || extra.length) faq.push({
+    q: t('seo.faqToolsQ', { name }),
+    a: [tools.length ? t('seo.faqToolsIncluded', { list: tools.join(', ') }) : '', extra.length ? t('seo.faqToolsExtra', { list: extra.join(', ') }) : ''].filter(Boolean).join(' '),
+  });
+  if (box.length) faq.push({
+    q: t('seo.faqPartsQ', { name }),
+    a: t('seo.faqPartsA', { total, list: box.map(p => `${p.qty} × ${partName(e, p.part)}`).join(', ') }),
+  });
+  const coded = box.find(p => partCode(e, p.part));
+  if (coded) faq.push({ q: t('seo.faqMissingQ', { name }), a: t('seo.faqMissingA', { code: partCode(e, coded.part)!, part: partName(e, coded.part).toLowerCase() }) });
+  if (P.manual) faq.push({ q: t('seo.faqManualQ', { name }), a: t('seo.faqManualA', { manual: P.manual }) });
+
+  const dims = Object.entries(P.dimensions).filter(([k]) => t(`seo.dims.${k}`) !== `seo.dims.${k}`);
+  const dimValue = (k: string, v: number) => `${String(v).replace('.', lang === 'es' ? ',' : '.')} ${k.endsWith('_m') ? 'm' : 'cm'}`;
+
+  const jsonld: object[] = [
+    {
+      '@context': 'https://schema.org', '@type': 'HowTo',
+      name: t('seo.guideH1', { name }),
+      description: t('seo.guideDescription', { name, subtitle: subLc, ref, steps: numbered }),
+      inLanguage: lang,
+      url: canonical,
+      ...(photo ? { image: [absoluteMedia(photo)] } : {}),
+      about: { '@type': 'Thing', name: `${name}, ${sub}`, identifier: P.reference },
+      supply: box.filter(p => !isTool(e, p.part)).map(p => ({ '@type': 'HowToSupply', name: partName(e, p.part), requiredQuantity: p.qty })),
+      tool: [...tools, ...extra].map(n => ({ '@type': 'HowToTool', name: n })),
+      step: P.steps.map((s, i) => ({
+        '@type': 'HowToStep', position: i + 1, name: stepText(s.id),
+        text: [stepText(s.id), stepDetail(s.id), ...s.notes.map(n => pt(e.texts, n.text))].filter(Boolean).join('. '),
+        url: `${canonical}#${s.id}`,
+      })),
+    },
+    {
+      '@context': 'https://schema.org', '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: t('seo.breadcrumbHome'), item: absolute(homePath(lang)) },
+        { '@type': 'ListItem', position: 2, name, item: canonical },
+      ],
+    },
+    ...(faq.length ? [{
+      '@context': 'https://schema.org', '@type': 'FAQPage',
+      mainEntity: faq.map(f => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })),
+    }] : []),
+  ];
+
+  const body = `${siteHead(lang, alternates)}
+    <main class="guide">
+      <nav class="crumbs" aria-label="${esc(t('seo.breadcrumbLabel'))}">
+        <a href="${href(homePath(lang))}">${esc(t('seo.breadcrumbHome'))}</a><span aria-hidden="true">/</span>
+        <span>${esc(t(`categories.${P.category}`))}</span><span aria-hidden="true">/</span>
+        <span aria-current="page">${esc(P.name)}</span>
+      </nav>
+      <section class="hero">
+        <figure class="hero-img">${photo
+          ? `<img src="${photo}" alt="${esc(t('seo.photoAlt', { name, subtitle: subLc }))}" width="900" height="900" fetchpriority="high">`
+          : ICON.cube}</figure>
+        <div class="hero-txt">
+          <h1>${esc(t('seo.guideH1', { name }))}</h1>
+          <p class="sub">${esc(sub)}</p>
+          <p class="ref mono">${esc(t('player.reference'))} ${ref}</p>
+          <p class="lead">${esc(t('seo.guideIntro', { name, subtitle: subLc }))}</p>
+          <ul class="facts">
+            <li>${esc(t('seo.factSteps', { n: numbered }))}</li>
+            ${total ? `<li>${esc(t('seo.factParts', { n: total }))}</li>` : ''}
+            ${tools.length ? `<li>${esc(t('seo.factToolsIncluded'))}: ${esc(tools.join(', '))}</li>` : ''}
+          </ul>
+          <div class="cta">
+            <a class="btn primary" href="${playerHref(e, lang, firstStep)}" data-play="${firstStep}">${ICON.play}<span>${esc(t('seo.start'))}</span></a>
+            <a class="btn" href="${playerHref(e, lang, firstStep)}" data-play-all>${ICON.playAll}<span>${esc(t('seo.playAll'))}</span></a>
+          </div>
+        </div>
+      </section>
+
+      <section class="block">
+        <h2>${esc(t('seo.stepsTitle'))}</h2>
+        <ol class="steps">${P.steps.map((s, i) => `
+          <li id="s-${s.id}">
+            <span class="step-n mono">${pad(i + 1)}</span>
+            <div class="step-body">
+              <h3>${esc(stepText(s.id))}</h3>
+              ${stepDetail(s.id) ? `<p>${esc(stepDetail(s.id))}</p>` : ''}
+              ${s.notes.map(n => `<p class="note ${n.type}">${n.type === 'warning' ? ICON.warning : ICON.info}<span>${esc(pt(e.texts, n.text))}</span></p>`).join('')}
+              ${s.parts.length && !s.inventory ? `<p class="step-parts">${s.parts.map(p => `${esc(partName(e, p.part))} ×${p.qty}`).join(' · ')}</p>` : ''}
+              <a class="step-link" href="${playerHref(e, lang, s.id)}" data-play="${s.id}">${ICON.play}<span>${esc(t('seo.watch3d'))}</span></a>
+            </div>
+          </li>`).join('')}
+        </ol>
+      </section>
+
+      ${box.length ? `<section class="block">
+        <h2>${esc(t('seo.partsTitle'))}</h2>
+        <div class="scroll"><table class="parts-table">
+          <thead><tr><th>${esc(t('seo.partCol'))}</th><th>${esc(t('seo.codeCol'))}</th><th>${esc(t('seo.qtyCol'))}</th></tr></thead>
+          <tbody>${box.map(p => `<tr><td>${esc(partName(e, p.part))}</td><td class="mono">${partCode(e, p.part) ?? '—'}</td><td class="mono">${p.qty}</td></tr>`).join('')}</tbody>
+        </table></div>
+      </section>` : ''}
+
+      ${dims.length || dimsImg ? `<section class="block dims">
+        <h2>${esc(t('seo.dimensionsTitle'))}</h2>
+        <div class="dims-grid">
+          ${dims.length ? `<dl>${dims.map(([k, v]) => `<div><dt>${esc(t(`seo.dims.${k}`))}</dt><dd class="mono">${dimValue(k, v)}</dd></div>`).join('')}</dl>` : ''}
+          ${dimsImg ? `<img src="${dimsImg}" alt="${esc(t('seo.dimensionsAlt', { name }))}" width="900" height="900" loading="lazy">` : ''}
+        </div>
+      </section>` : ''}
+
+      ${faq.length ? `<section class="block">
+        <h2>${esc(t('seo.faqTitle'))}</h2>
+        ${faq.map(f => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+        ${P.officialUrl ? `<p><a class="official" href="${esc(P.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))} ${ICON.external}</a></p>` : ''}
+      </section>` : ''}
+    </main>
+    ${siteFoot()}
+    <div class="player-root" hidden></div>`;
+
+  return {
+    key: `guide:${P.reference}:${lang}`,
+    title: t('seo.guideTitle', { name }),
+    description: t('seo.guideDescription', { name, subtitle: subLc, ref, steps: numbered }),
+    path, alternates, image: photo, jsonld, body,
+  };
+}
+
+export function notFoundPage(lang: Lang): Page {
+  const alternates = allLangs(homePath);
+  return {
+    key: `404:${lang}`, title: `${t('seo.notFoundTitle')} | ${SITE_NAME}`, description: t('seo.notFoundText'),
+    path: '/404.html', alternates: {}, jsonld: [], noindex: true,
+    body: `${siteHead(lang, alternates)}
+      <main class="home"><h1>${esc(t('seo.notFoundTitle'))}</h1><p class="lead">${esc(t('seo.notFoundText'))}</p>
+      <p><a class="btn primary" href="${href(homePath(lang))}">${esc(t('player.back'))}</a></p></main>
+      ${siteFoot()}`,
+  };
+}
+
+/** etiquetas del <head> de una página (título, descripción, canonical, hreflang, Open Graph, JSON-LD) */
+export function headTags(p: Page, lang: Lang): string {
+  const img = p.image ? absoluteMedia(p.image) : undefined;
+  const alt = Object.entries(p.alternates);
+  const tags = [
+    `<title>${esc(p.title)}</title>`,
+    `<meta name="description" content="${esc(p.description)}">`,
+    p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${absolute(p.path)}">`,
+    ...alt.map(([l, path]) => `<link rel="alternate" hreflang="${l}" href="${absolute(path!)}">`),
+    alt.length ? `<link rel="alternate" hreflang="x-default" href="${absolute(p.alternates[BASE_LANG as Lang]!)}">` : '',
+    `<meta property="og:type" content="${p.key.startsWith('guide') ? 'article' : 'website'}">`,
+    `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,
+    `<meta property="og:title" content="${esc(p.title)}">`,
+    `<meta property="og:description" content="${esc(p.description)}">`,
+    p.noindex ? '' : `<meta property="og:url" content="${absolute(p.path)}">`,
+    `<meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}">`,
+    img ? `<meta property="og:image" content="${img}">` : '',
+    `<meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">`,
+    ...p.jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),
+  ];
+  return tags.filter(Boolean).join('\n  ');
+}
+
+/** las imágenes llevan ruta relativa al sitio; para Open Graph/JSON-LD hace falta absoluta */
+function absoluteMedia(url: string) {
+  return url.startsWith('http') || url.startsWith('data:') ? url : absolute(url.startsWith('/') ? url : `/${url}`);
+}
