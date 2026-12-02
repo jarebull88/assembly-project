@@ -58,9 +58,9 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
       <a class="card" href="${href(guidePath(e, lang))}">
         <div class="card-img">${photo ? `<img src="${photo}" alt="${esc(t('seo.photoAlt', { name: fullName(e), subtitle: sub }))}" width="72" height="72" loading="lazy">` : ICON.cube}</div>
         <div class="card-txt">
-          <b>${esc(t('seo.guideH1', { name: fullName(e) }))}</b>
+          <b>${esc(e.product.name)}</b>
           <span>${esc(sub)}</span>
-          <small class="mono">${formatRef(e.product.reference)} · ${esc(t(`categories.${e.product.category}`))}</small>
+          <small><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${formatRef(e.product.reference)}">${formatRef(e.product.reference)}</span> <span>${esc(t(`categories.${e.product.category}`))}</span></small>
         </div>
       </a></li>`;
   }).join('');
@@ -174,9 +174,9 @@ export function guidePage(e: Entry, lang: Lang): Page {
           <span class="hero-wait" aria-hidden="true">${ICON.cube}</span>
         </figure>
         <div class="hero-txt">
-          <h1>${esc(t('seo.guideH1', { name }))}</h1>
+          <h1>${esc(P.name)}</h1>
           <p class="sub">${esc(sub)}</p>
-          <p class="ref mono">${esc(t('player.reference'))} ${ref}</p>
+          <p class="ref"><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${ref}">${ref}</span></p>
           <div class="cta">
             <a class="btn primary" href="${playerHref(e, lang, firstStep)}" data-play="${firstStep}">${ICON.play}<span>${esc(t('seo.start'))}</span></a>
             <a class="btn" href="${playerHref(e, lang, firstStep)}" data-play-all>${ICON.playAll}<span>${esc(t('seo.playAll'))}</span></a>

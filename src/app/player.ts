@@ -30,7 +30,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
         <div class="progress">${P.steps.map(() => '<i><b></b></i>').join('')}</div>
         <div class="top-row">
           <button class="ibtn back-btn" data-i18n-label="player.backGuide">${ICON.back}</button>
-          <div class="ident"><b></b><span class="mono"></span></div>
+          <div class="ident"><b></b><span class="ref-badge"></span></div>
           <button class="all-pill" hidden>${ICON.stop}<span></span></button>
           <div class="counter mono" aria-live="polite"></div>
           <button class="ibtn menu-btn" aria-haspopup="dialog" aria-expanded="false" data-i18n-label="player.menu">${ICON.menu}</button>

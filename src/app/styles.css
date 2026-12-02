@@ -35,6 +35,12 @@ svg { width: 22px; height: 22px; flex: none; }
 .ibtn:hover { border-color: var(--ink); }
 .ibtn:disabled { color: var(--line); cursor: default; border-color: var(--line); }
 
+/* referencia del artículo: recuadro negro con texto blanco, como en las tiendas */
+.ref-badge {
+  display: inline-block; background: #111; color: #fff; font: 600 13px/1 var(--sans);
+  font-variant-numeric: tabular-nums; letter-spacing: 0.02em; padding: 4px 6px; white-space: nowrap;
+}
+
 /* ---------- cabecera y pie del sitio ---------- */
 .site-head {
   display: flex; align-items: center; justify-content: space-between; gap: 16px; max-width: 1080px; margin: 0 auto;
@@ -76,7 +82,7 @@ svg { width: 22px; height: 22px; flex: none; }
 .card-txt { display: flex; flex-direction: column; min-width: 0; }
 .card-txt b { font-weight: 600; }
 .card-txt span { color: var(--ink); font-size: 14px; }
-.card-txt small { color: var(--mute); font-size: 12px; margin-top: 4px; }
+.card-txt small { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; color: var(--mute); font-size: 12px; margin-top: 6px; }
 .empty { color: var(--mute); padding: 24px 0; }
 
 /* ---------- ficha de guía ---------- */
@@ -94,7 +100,8 @@ svg { width: 22px; height: 22px; flex: none; }
 .hero-3d.ready .hero-wait { opacity: 0; }
 .hero-txt h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; margin: 0; }
 .hero-txt .sub { font-size: 18px; margin: 10px 0 2px; }
-.hero-txt .ref { color: var(--mute); font-size: 14px; margin: 0; }
+.hero-txt .ref { margin: 10px 0 0; }
+.hero-txt .ref .ref-badge { font-size: 16px; padding: 5px 8px; }
 .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }
 .block { padding: 28px 0 8px; border-top: 1px solid var(--line); margin-top: 16px; }
 .block h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.15; letter-spacing: -0.01em; font-weight: 600; margin: 0 0 16px; }
@@ -165,7 +172,8 @@ body.player-open { overflow: hidden; }
 .top-row { display: flex; align-items: center; gap: 10px; padding: 10px var(--gutter) 0; }
 .ident { display: flex; flex-direction: column; min-width: 0; line-height: 1.2; }
 .ident b { font-weight: 600; font-size: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.ident span { font-size: 12px; color: var(--mute); }
+.ident { flex-direction: row; align-items: center; gap: 8px; }
+.ident .ref-badge { font-size: 12px; }
 .counter { margin-left: auto; font-size: 22px; font-weight: 500; letter-spacing: -0.02em; }
 .counter span { color: var(--mute); font-size: 15px; }
 
