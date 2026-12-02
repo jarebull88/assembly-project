@@ -1,0 +1,34 @@
+{
+  "langName": "English",
+  "common": { "click": "Click!" },
+  "home": {
+    "tagline": "Step-by-step 3D assembly",
+    "search": "Search by name or reference",
+    "searchLabel": "Search product",
+    "empty": "No product matches.",
+    "count": "{n} guides"
+  },
+  "categories": { "lighting": "Lighting", "storage": "Storage", "furniture": "Furniture" },
+  "player": {
+    "back": "Back to home",
+    "menu": "Options",
+    "close": "Close",
+    "prev": "Previous step",
+    "next": "Next step",
+    "step": "Step {n} of {total}",
+    "details": "Show step details",
+    "parts": "Parts in this step",
+    "notes": "Warnings",
+    "play": "Play",
+    "pause": "Pause",
+    "replay": "Replay step",
+    "speed": "Speed",
+    "recenter": "Reset view",
+    "language": "Language",
+    "official": "Product page on the store's website",
+    "reference": "Ref.",
+    "hint": "Drag to rotate · pinch to zoom",
+    "notFound": "This guide doesn't exist.",
+    "error": "The 3D viewer couldn't load."
+  }
+}

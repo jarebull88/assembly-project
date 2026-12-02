@@ -1,0 +1,20 @@
+/**
+ * Biblioteca de piezas. Para añadir una pieza: crear el constructor en
+ * parts/<familia>.ts y añadir el array aquí. El id es lo que usan los productos
+ * en "use" ("gen:cylinder", "lib:washer"…).
+ */
+import { generators } from './generators';
+import { hardware } from './parts/hardware';
+import { electrical } from './parts/electrical';
+import { ps2026 } from './parts/ikea-ps-2026';
+import type { LibEntry } from './types';
+
+export type { LibEntry, BuildCtx } from './types';
+
+const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ps2026];
+
+export const LIBRARY = new Map<string, LibEntry>();
+for (const e of all) {
+  if (LIBRARY.has(e.id)) throw new Error(`Pieza duplicada en la biblioteca: ${e.id}`);
+  LIBRARY.set(e.id, e);
+}

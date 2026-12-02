@@ -1,0 +1,34 @@
+{
+  "langName": "Español",
+  "common": { "click": "¡Clic!" },
+  "home": {
+    "tagline": "Montaje paso a paso en 3D",
+    "search": "Buscar por nombre o referencia",
+    "searchLabel": "Buscar producto",
+    "empty": "No hay ningún producto que coincida.",
+    "count": "{n} guías"
+  },
+  "categories": { "lighting": "Iluminación", "storage": "Almacenaje", "furniture": "Muebles" },
+  "player": {
+    "back": "Volver al inicio",
+    "menu": "Opciones",
+    "close": "Cerrar",
+    "prev": "Paso anterior",
+    "next": "Paso siguiente",
+    "step": "Paso {n} de {total}",
+    "details": "Ver detalles del paso",
+    "parts": "Piezas de este paso",
+    "notes": "Avisos",
+    "play": "Reproducir",
+    "pause": "Pausa",
+    "replay": "Repetir paso",
+    "speed": "Velocidad",
+    "recenter": "Centrar vista",
+    "language": "Idioma",
+    "official": "Ficha en la web de la tienda",
+    "reference": "Ref.",
+    "hint": "Arrastra para girar · pellizca para acercar",
+    "notFound": "Esta guía no existe.",
+    "error": "No se pudo cargar el visor 3D."
+  }
+}

@@ -1,0 +1,195 @@
+/**
+ * Formato de producto: fuente de verdad única.
+ * Los tipos TypeScript se derivan de aquí (z.infer) y el mismo esquema
+ * valida los JSON en `npm run validate` y al cargar en desarrollo.
+ *
+ * Convenciones: metros, grados, segundos. Y es arriba.
+ * Referencia completa: docs/formato-producto.md
+ */
+import { z } from 'zod';
+
+const vec3 = z.tuple([z.number(), z.number(), z.number()]);
+const span = z.tuple([z.number(), z.number()]).refine(([a, b]) => b >= a, 't: [inicio, fin] con fin >= inicio');
+const id = z.string().regex(/^[a-z0-9][a-zA-Z0-9-]*$/, 'id en minúsculas, números y guiones');
+const textKey = z.string().min(1);
+const ease = z.enum(['inOut', 'linear', 'in', 'out', 'back']);
+
+/* ---------- modelo: árbol de nodos ---------- */
+
+export type ModelNode = {
+  id: string;
+  use: string;
+  params?: Record<string, unknown>;
+  material?: string;
+  pos?: [number, number, number];
+  rot?: [number, number, number];
+  scale?: number;
+  visible?: boolean;
+  children?: ModelNode[];
+};
+
+export const modelNode: z.ZodType<ModelNode> = z.lazy(() =>
+  z.object({
+    id,
+    /** "group", "gen:<generador>" o "lib:<pieza>" */
+    use: z.string().regex(/^(group|gen:[a-z0-9-]+|lib:[a-z0-9-]+)$/),
+    params: z.record(z.unknown()).optional(),
+    /** tono técnico: body | metal | dark | cable | soft (ver style.ts) */
+    material: z.string().optional(),
+    pos: vec3.optional(),
+    rot: vec3.optional(),
+    scale: z.number().positive().optional(),
+    visible: z.boolean().optional(),
+    children: z.array(modelNode).optional(),
+  }).strict(),
+);
+
+/* ---------- estados: poses reutilizables ---------- */
+
+export const nodeOverride = z.object({
+  visible: z.boolean().optional(),
+  pos: vec3.optional(),
+  rot: vec3.optional(),
+  scale: z.number().positive().optional(),
+}).strict();
+
+/* ---------- acciones ---------- */
+
+const base = { t: span };
+const target = { part: id };
+
+const transformAction = <N extends string>(name: N) => z.object({
+  do: z.literal(name), ...base, ...target,
+  from: vec3.optional(), to: vec3.optional(), by: vec3.optional(), ease: ease.optional(),
+}).strict();
+
+export const action = z.discriminatedUnion('do', [
+  /** desplazamiento genérico; insert y slide son lo mismo con intención distinta */
+  transformAction('move'),
+  transformAction('insert'),
+  transformAction('slide'),
+  z.object({
+    do: z.literal('rotate'), ...base, ...target, axis: z.enum(['x', 'y', 'z']),
+    from: z.number().optional(), to: z.number().optional(), by: z.number().optional(), ease: ease.optional(),
+  }).strict(),
+  /** gira y avanza a lo largo del eje (tornillos, tuercas, bombillas) */
+  z.object({
+    do: z.literal('screw'), ...base, ...target, axis: z.enum(['x', 'y', 'z']),
+    turns: z.number(), advance: z.number().default(0), ease: ease.optional(),
+  }).strict(),
+  /** pose completa (posición + rotación): tumbar, levantar, recolocar */
+  z.object({
+    do: z.literal('lay'), ...base, ...target,
+    from: nodeOverride.pick({ pos: true, rot: true }).optional(),
+    to: nodeOverride.pick({ pos: true, rot: true }), ease: ease.optional(),
+  }).strict(),
+  z.object({
+    do: z.literal('flip'), ...base, ...target, axis: z.enum(['x', 'y', 'z']).default('x'), ease: ease.optional(),
+  }).strict(),
+  z.object({ do: z.literal('scale'), ...base, ...target, from: z.number().optional(), to: z.number(), ease: ease.optional() }).strict(),
+  z.object({ do: z.literal('show'), ...base, ...target, scale: z.number().positive().default(1) }).strict(),
+  z.object({ do: z.literal('hide'), ...base, ...target }).strict(),
+  /** color con intención: marca la pieza o zona que importa en ese momento */
+  z.object({
+    do: z.literal('highlight'), ...base,
+    part: z.union([id, z.array(id).min(1)]), pulse: z.boolean().default(false),
+  }).strict(),
+  /** "clic": etiqueta destacada + pulso de resaltado en la zona */
+  z.object({
+    do: z.literal('click'), ...base, in: id.optional(), at: vec3, part: id.optional(),
+  }).strict(),
+  z.object({ do: z.literal('glow'), ...base, ...target, from: z.number().default(0), to: z.number() }).strict(),
+  z.object({
+    do: z.literal('arrow'), ...base, in: id.optional(), at: vec3, rot: vec3.optional(),
+    type: z.enum(['straight', 'arc']),
+    length: z.number().positive().optional(),
+    radius: z.number().positive().optional(), from: z.number().optional(), to: z.number().optional(),
+    thickness: z.number().positive().optional(),
+  }).strict(),
+  z.object({
+    do: z.literal('label'), ...base, in: id.optional(), at: vec3,
+    text: textKey, style: z.enum(['normal', 'accent']).default('normal'), dy: z.number().default(0),
+  }).strict(),
+  /** cable flexible: puntos (o fotogramas clave de puntos) en el marco de un nodo */
+  z.object({
+    do: z.literal('cable'), ...base, in: id.optional(), r: z.number().positive().default(0.0035),
+    keys: z.array(z.object({ t: z.number(), pts: z.array(vec3).min(2) }).strict()).min(1),
+    ease: ease.optional(),
+  }).strict(),
+]);
+
+/* ---------- cámara y pasos ---------- */
+
+export const camera = z.object({
+  pos: vec3,
+  target: vec3,
+  /** giro automático en grados por segundo */
+  autoRotate: z.number().optional(),
+}).strict();
+
+export const note = z.object({ type: z.enum(['info', 'warning']), text: textKey }).strict();
+
+export const step = z.object({
+  id,
+  /** segundos que dura el bucle */
+  duration: z.number().positive(),
+  camera: z.union([z.string(), camera]),
+  /** estados nombrados que se aplican en orden antes del estado propio */
+  use: z.array(z.string()).default([]),
+  state: z.record(id, nodeOverride).default({}),
+  actions: z.array(action).default([]),
+  parts: z.array(z.object({ part: id, qty: z.number().int().positive() }).strict()).default([]),
+  notes: z.array(note).default([]),
+  /** instante que se muestra en pausa o con movimiento reducido (por defecto 0,75 × duración) */
+  poster: z.number().optional(),
+}).strict();
+
+export const product = z.object({
+  id,
+  brand: z.string(),
+  /** nombre comercial tal y como figura en la ficha (no se traduce) */
+  name: z.string().min(1),
+  /** referencia del artículo, solo dígitos (40608505); la UI la formatea */
+  reference: z.string().regex(/^\d{8}$/, 'referencia de 8 dígitos sin puntos'),
+  category: z.string(),
+  /**
+   * Imágenes publicables, rutas relativas a products/<id>/media/.
+   * photo: foto del producto sobre fondo blanco (portada, buscador, ficha).
+   * dimensions: plano técnico con medidas (opcional, ficha).
+   */
+  media: z.object({
+    photo: z.string().optional(),
+    dimensions: z.string().optional(),
+  }).strict().default({}),
+  officialUrl: z.string().url().optional(),
+  manual: z.string().optional(),
+  dimensions: z.record(z.number()).default({}),
+  model: z.array(modelNode).min(1),
+  cameras: z.record(camera).default({}),
+  states: z.record(z.object({
+    nodes: z.record(id, nodeOverride).default({}),
+    actions: z.array(action).default([]),
+  }).strict()).default({}),
+  steps: z.array(step).min(1),
+}).strict().refine(p => p.id === `${p.brand.toLowerCase()}-${p.reference}`, {
+  message: 'el id debe ser <marca>-<referencia> (p. ej. ikea-40608505) y coincidir con la carpeta',
+  path: ['id'],
+});
+
+/** textos de un producto en un idioma */
+export const productText = z.object({
+  subtitle: z.string(),
+  parts: z.record(z.string()).default({}),
+  labels: z.record(z.string()).default({}),
+  notes: z.record(z.string()).default({}),
+  steps: z.record(z.object({ title: z.string(), detail: z.string().default('') }).strict()),
+}).strict();
+
+export type Product = z.infer<typeof product>;
+export type Step = z.infer<typeof step>;
+export type Action = z.infer<typeof action>;
+export type Camera = z.infer<typeof camera>;
+export type NodeOverride = z.infer<typeof nodeOverride>;
+export type ProductText = z.infer<typeof productText>;
+export type Ease = z.infer<typeof ease>;
+export type Vec3 = [number, number, number];

@@ -1,0 +1,8 @@
+node_modules
+dist
+.DS_Store
+*.log
+
+# Material de trabajo de cada producto (manuales PDF, fotos originales, planos).
+# No se publica: el repositorio es público y el manual no debe poder descargarse.
+products/*/source/

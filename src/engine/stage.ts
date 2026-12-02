@@ -1,0 +1,349 @@
+/**
+ * Escenario 3D: renderiza un producto, reproduce sus pasos en bucle y gestiona
+ * cámara y gestos (arrastrar para girar, pellizcar/rueda para zoom, doble toque
+ * para centrar). No conoce la interfaz: la app escucha `onFrame`.
+ */
+import * as THREE from 'three';
+import { buildModel, type BuiltNode } from './build';
+import type { Action, Camera, Product, Vec3 } from './schema';
+import { ACCENT, THEME, inkMaterial, outlineMaterial, toneMaterial } from './style';
+import { DEG, clamp, evaluate, posterTime, restPose, stepActions, type Frame, type NodeState } from './timeline';
+
+export interface FrameInfo { step: number; t: number; duration: number; playing: boolean }
+type ArrowAction = Extract<Action, { do: 'arrow' }>;
+
+const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+export class Stage {
+  onFrame?: (i: FrameInfo) => void;
+  /** traducción de claves de etiquetas */
+  translate: (key: string) => string = k => k;
+
+  private renderer: THREE.WebGLRenderer;
+  private scene = new THREE.Scene();
+  private cam = new THREE.PerspectiveCamera(32, 1, 0.01, 40);
+  private world = new THREE.Group();
+  private product?: Product;
+  private nodes = new Map<string, BuiltNode>();
+  private rest = new Map<string, NodeState>();
+  private arrows = new Map<string, THREE.Group>();
+  private cables = new Map<string, { mesh: THREE.Mesh; sig: string }>();
+  private labelEls = new Map<string, HTMLDivElement>();
+  private allMeshes: THREE.Mesh[] = [];
+
+  private cur = 0;
+  private t = 0;
+  private playing = true;
+  private speed = 1;
+  private camPos = new THREE.Vector3();
+  private camTgt = new THREE.Vector3();
+  private orb = { az: 0, el: 0, zoom: 1 };
+  private insets = { top: 0, bottom: 0 };
+  private raf = 0;
+  private clock = new THREE.Clock();
+  private ro: ResizeObserver;
+  private snapCamera = true;
+  private lastFrame?: Frame;
+
+  constructor(private canvas: HTMLCanvasElement, private host: HTMLElement, private labelsEl: HTMLElement) {
+    this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
+    this.renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
+    this.renderer.shadowMap.enabled = true;
+    this.renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+    this.setupScene();
+    this.setupGestures();
+    this.ro = new ResizeObserver(() => this.resize());
+    this.ro.observe(host);
+    this.resize();
+    this.playing = !reducedMotion();
+  }
+
+  /* ---------- escena base: papel, rejilla técnica, luces ---------- */
+  private setupScene() {
+    const paper = new THREE.Color(THEME.paper);
+    this.scene.background = paper;
+    this.scene.fog = new THREE.Fog(paper, 4.5, 11);
+    this.scene.add(new THREE.HemisphereLight(0xffffff, 0xd8d4cc, 2.2));
+    const sun = new THREE.DirectionalLight(0xffffff, 1.5);
+    sun.position.set(1.4, 3.2, 2.2);
+    sun.castShadow = true;
+    sun.shadow.mapSize.set(2048, 2048);
+    Object.assign(sun.shadow.camera, { left: -1.6, right: 1.6, top: 1.6, bottom: -1.6, near: 0.5, far: 8 });
+    sun.shadow.bias = -0.0004;
+    sun.shadow.radius = 4;
+    this.scene.add(sun);
+    const fill = new THREE.DirectionalLight(0xffffff, 0.9);
+    fill.position.set(-2.5, 1.2, 1.5);
+    this.scene.add(fill);
+    const floor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), new THREE.MeshLambertMaterial({ color: THEME.floor }));
+    floor.rotation.x = -Math.PI / 2;
+    floor.receiveShadow = true;
+    this.scene.add(floor);
+    // rejilla técnica de 10 cm, limitada para evitar moiré en el horizonte
+    const grid = new THREE.GridHelper(6, 60, THEME.grid, THEME.grid);
+    grid.position.y = 0.0004;
+    (grid.material as THREE.Material).transparent = true;
+    (grid.material as THREE.Material).opacity = 0.4;
+    this.scene.add(grid);
+    this.scene.add(this.world);
+  }
+
+  /* ---------- carga de producto ---------- */
+  load(product: Product, startStep = 0) {
+    this.world.clear();
+    this.arrows.clear(); this.cables.clear();
+    this.labelsEl.innerHTML = ''; this.labelEls.clear();
+    this.product = product;
+    this.nodes = buildModel(product.model, this.world);
+    this.rest = restPose(product.model);
+    this.allMeshes = [...new Set([...this.nodes.values()].flatMap(n => n.meshes))];
+    // flechas: se crean una vez por acción y se cuelgan del nodo indicado
+    product.steps.forEach(step => {
+      for (const { a, key } of stepActions(product, step)) {
+        if (a.do !== 'arrow') continue;
+        const g = makeArrow(a);
+        g.visible = false;
+        this.parentOf(a.in).add(g);
+        this.arrows.set(key, g);
+      }
+    });
+    this.setStep(startStep);
+    if (!this.raf) this.loop();
+  }
+
+  private parentOf(id?: string): THREE.Object3D {
+    if (!id) return this.world;
+    const n = this.nodes.get(id);
+    if (!n) throw new Error(`Pieza desconocida: ${id}`);
+    return n.obj;
+  }
+
+  /* ---------- control ---------- */
+  get step() { return this.cur; }
+  get isPlaying() { return this.playing; }
+  setStep(i: number) {
+    if (!this.product) return;
+    this.cur = clamp(i, 0, this.product.steps.length - 1);
+    this.t = this.playing ? 0 : posterTime(this.product.steps[this.cur]);
+    this.orb = { az: 0, el: 0, zoom: 1 };
+    if (reducedMotion()) this.snapCamera = true;
+  }
+  play() { if (!this.playing) { this.playing = true; if (this.product && this.t >= posterTime(this.product.steps[this.cur]) - 0.01) this.t = 0; } }
+  pause() { this.playing = false; }
+  toggle() { this.playing ? this.pause() : this.play(); return this.playing; }
+  replay() { this.t = 0; this.playing = true; }
+  /** salta a un instante y pausa (revisión visual de pasos) */
+  seek(t: number) { this.t = t; this.playing = false; this.snapCamera = true; }
+  setSpeed(s: number) { this.speed = s; }
+  recenter() { this.orb = { az: 0, el: 0, zoom: 1 }; }
+  /** márgenes de la interfaz (px) para encuadrar el modelo en el hueco libre */
+  setInsets(top: number, bottom: number) { this.insets = { top, bottom }; this.resize(); }
+
+  dispose() {
+    cancelAnimationFrame(this.raf); this.raf = 0;
+    this.ro.disconnect();
+    this.renderer.dispose();
+  }
+
+  /* ---------- gestos ---------- */
+  private setupGestures() {
+    const el = this.canvas;
+    const ptrs = new Map<number, [number, number]>();
+    let pinch0 = 0, lastTap = 0;
+    el.addEventListener('pointerdown', e => {
+      el.setPointerCapture(e.pointerId);
+      ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      const now = performance.now();
+      if (e.pointerType === 'touch' && now - lastTap < 300) this.recenter();
+      lastTap = now;
+    });
+    el.addEventListener('pointermove', e => {
+      const p = ptrs.get(e.pointerId);
+      if (!p) return;
+      if (ptrs.size === 1) {
+        this.orb.az -= (e.clientX - p[0]) * 0.008;
+        this.orb.el = clamp(this.orb.el + (e.clientY - p[1]) * 0.006, -0.9, 0.9);
+      }
+      ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+      if (ptrs.size === 2) {
+        const [a, b] = [...ptrs.values()];
+        const d = Math.hypot(a[0] - b[0], a[1] - b[1]);
+        if (pinch0) this.orb.zoom = clamp(this.orb.zoom * pinch0 / d, 0.35, 2.5);
+        pinch0 = d;
+      }
+    });
+    const up = (e: PointerEvent) => { ptrs.delete(e.pointerId); pinch0 = 0; };
+    el.addEventListener('pointerup', up);
+    el.addEventListener('pointercancel', up);
+    el.addEventListener('wheel', e => { e.preventDefault(); this.orb.zoom = clamp(this.orb.zoom * Math.exp(e.deltaY * 0.001), 0.35, 2.5); }, { passive: false });
+    el.addEventListener('dblclick', () => this.recenter());
+  }
+
+  private resize() {
+    const w = this.host.clientWidth, h = this.host.clientHeight;
+    if (!w || !h) return;
+    this.renderer.setSize(w, h, false);
+    const free = Math.max(1, h - this.insets.top - this.insets.bottom);
+    this.cam.aspect = w / h;
+    // en vertical se abre el campo de visión para que quepa la pieza
+    this.cam.fov = w / free < 1 ? 44 : 32;
+    // desplaza el centro óptico al hueco libre entre barras
+    this.cam.setViewOffset(w, h, 0, (this.insets.bottom - this.insets.top) / 2, w, h);
+    this.cam.updateProjectionMatrix();
+    outlineMaterial.uniforms.res.value.set(w, h);
+  }
+
+  private cameraFor(i: number): Camera {
+    const c = this.product!.steps[i].camera;
+    if (typeof c !== 'string') return c;
+    const named = this.product!.cameras[c];
+    if (!named) throw new Error(`Cámara desconocida: ${c}`);
+    return named;
+  }
+
+  /* ---------- bucle ---------- */
+  private loop = () => {
+    this.raf = requestAnimationFrame(this.loop);
+    const dt = Math.min(this.clock.getDelta(), 0.05);
+    if (!this.product) return;
+    const step = this.product.steps[this.cur];
+    if (this.playing) this.t = (this.t + dt * this.speed) % step.duration;
+    const frame = evaluate(this.product, step, this.t, this.rest);
+    this.apply(frame);
+    this.updateCamera(dt);
+    this.scene.updateMatrixWorld();
+    this.updateLabels(frame);
+    this.renderer.render(this.scene, this.cam);
+    this.onFrame?.({ step: this.cur, t: this.t, duration: step.duration, playing: this.playing });
+  };
+
+  private apply(f: Frame) {
+    this.lastFrame = f;
+    f.nodes.forEach((s, id) => {
+      const o = this.nodes.get(id)!.obj;
+      o.visible = s.visible;
+      o.position.set(...s.pos);
+      o.rotation.set(...s.rot);
+      o.scale.setScalar(s.scale);
+    });
+    // color con intención: todo blanco salvo lo resaltado
+    for (const m of this.allMeshes) {
+      const mat = m.material as THREE.MeshLambertMaterial;
+      if (mat.userData.tone === 'beam') mat.opacity = 0;
+      else if (mat.userData.tone === 'lens') mat.emissive.setRGB(0, 0, 0);
+      else mat.color.copy(mat.userData.base);
+    }
+    f.highlight.forEach((k, id) => {
+      for (const m of this.nodes.get(id)?.meshes ?? []) {
+        const mat = m.material as THREE.MeshLambertMaterial;
+        if (mat.userData.tone === 'beam' || mat.userData.tone === 'lens') continue;
+        mat.color.copy(mat.userData.base).lerp(ACCENT, k);
+      }
+    });
+    f.glow.forEach((g, id) => {
+      for (const m of this.nodes.get(id)?.meshes ?? []) {
+        const mat = m.material as THREE.MeshLambertMaterial;
+        if (mat.userData.tone === 'lens') mat.emissive.setRGB(0.9, 0.85, 0.6).multiplyScalar(Math.min(1, g));
+        if (mat.userData.tone === 'beam') mat.opacity = 0.16 * g;
+      }
+    });
+    // flechas
+    this.arrows.forEach(a => (a.visible = false));
+    for (const a of f.arrows) {
+      const g = this.arrows.get(a.key);
+      if (g) { g.visible = true; g.scale.setScalar(a.scale); }
+    }
+    // cables: se regeneran solo si cambian los puntos
+    const live = new Set<string>();
+    for (const c of f.cables) {
+      live.add(c.key);
+      let e = this.cables.get(c.key);
+      if (!e) {
+        const mesh = new THREE.Mesh(new THREE.BufferGeometry(), toneMaterial('cable'));
+        mesh.castShadow = true;
+        this.parentOf(c.in).add(mesh);
+        e = { mesh, sig: '' };
+        this.cables.set(c.key, e);
+      }
+      const sig = c.pts.map(p => p.map(v => v.toFixed(4)).join(',')).join(';');
+      if (sig !== e.sig) {
+        e.mesh.geometry.dispose();
+        e.mesh.geometry = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(c.pts.map(p => new THREE.Vector3(...p))), 48, c.r, 6, false);
+        e.sig = sig;
+      }
+      e.mesh.visible = true;
+    }
+    this.cables.forEach((e, k) => { if (!live.has(k)) e.mesh.visible = false; });
+  }
+
+  private updateCamera(dt: number) {
+    const c = this.cameraFor(this.cur);
+    const gp = new THREE.Vector3(...c.pos), gt = new THREE.Vector3(...c.target);
+    if (this.snapCamera) { this.camPos.copy(gp); this.camTgt.copy(gt); this.snapCamera = false; }
+    const k = 1 - Math.exp(-dt * 3.2);
+    this.camPos.lerp(gp, k); this.camTgt.lerp(gt, k);
+    const off = this.camPos.clone().sub(this.camTgt);
+    const sph = new THREE.Spherical().setFromVector3(off);
+    const auto = c.autoRotate && !reducedMotion() ? c.autoRotate * DEG * this.t : 0;
+    sph.theta += this.orb.az + auto;
+    sph.phi = clamp(sph.phi - this.orb.el, 0.12, 2.6);
+    sph.radius *= this.orb.zoom;
+    this.cam.position.copy(this.camTgt).add(off.setFromSpherical(sph));
+    if (this.cam.position.y < 0.03) this.cam.position.y = 0.03;
+    this.cam.lookAt(this.camTgt);
+  }
+
+  private updateLabels(f: Frame) {
+    const w = this.host.clientWidth, h = this.host.clientHeight;
+    const live = new Set<string>();
+    const v = new THREE.Vector3();
+    for (const l of f.labels) {
+      live.add(l.key);
+      let el = this.labelEls.get(l.key);
+      if (!el) {
+        el = document.createElement('div');
+        el.className = `lab${l.style === 'accent' ? ' accent' : ''}`;
+        el.textContent = this.translate(l.text);
+        this.labelsEl.appendChild(el);
+        this.labelEls.set(l.key, el);
+      }
+      v.set(...(l.at as Vec3));
+      if (l.in) this.nodes.get(l.in)!.obj.localToWorld(v);
+      v.project(this.cam);
+      el.style.transform = `translate(${((v.x + 1) / 2) * w}px, ${((1 - v.y) / 2) * h - 10 - l.dy}px) translate(-50%, -100%)`;
+      el.style.opacity = v.z < 1 ? '1' : '0';
+    }
+    this.labelEls.forEach((el, k) => { if (!live.has(k)) { el.remove(); this.labelEls.delete(k); } });
+  }
+
+  /** vuelve a traducir las etiquetas visibles (cambio de idioma) */
+  relabel() { this.labelsEl.innerHTML = ''; this.labelEls.clear(); if (this.lastFrame) this.updateLabels(this.lastFrame); }
+}
+
+/* ---------- flechas negras como las del manual ---------- */
+function makeArrow(a: ArrowAction): THREE.Group {
+  const outer = new THREE.Group();
+  const g = new THREE.Group();
+  if (a.type === 'straight') {
+    const len = a.length ?? 0.13, th = a.thickness ?? 0.0065;
+    const shaft = new THREE.CylinderGeometry(th, th, len - 0.035, 12).translate(0, (len - 0.035) / 2, 0);
+    const head = new THREE.ConeGeometry(th * 2.6, 0.038, 16).translate(0, len - 0.035 + 0.019, 0);
+    g.add(new THREE.Mesh(shaft, inkMaterial), new THREE.Mesh(head, inkMaterial));
+  } else {
+    const r = a.radius ?? 0.05, th = a.thickness ?? 0.005;
+    const a0 = (a.from ?? 0) * DEG, a1 = (a.to ?? 90) * DEG;
+    const pts: THREE.Vector3[] = [];
+    for (let i = 0; i <= 40; i++) { const t = a0 + (a1 - a0) * (i / 40) * 0.9; pts.push(new THREE.Vector3(Math.cos(t) * r, Math.sin(t) * r, 0)); }
+    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, th, 8), inkMaterial));
+    const ab = a0 + (a1 - a0) * 0.9;
+    const tip = new THREE.Vector3(Math.cos(a1) * r, Math.sin(a1) * r, 0), b = new THREE.Vector3(Math.cos(ab) * r, Math.sin(ab) * r, 0);
+    const cone = new THREE.Mesh(new THREE.ConeGeometry(th * 2.6, tip.distanceTo(b) * 1.4, 16), inkMaterial);
+    cone.position.copy(b).lerp(tip, 0.5);
+    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tip.clone().sub(b).normalize());
+    g.add(cone);
+  }
+  outer.add(g);
+  outer.position.set(...a.at);
+  if (a.rot) outer.rotation.set(a.rot[0] * DEG, a.rot[1] * DEG, a.rot[2] * DEG);
+  return outer;
+}

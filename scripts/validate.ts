@@ -1,0 +1,102 @@
+/**
+ * Valida todos los productos: esquema, carpeta = id, referencias a piezas,
+ * biblioteca, cámaras, estados, imágenes y textos completos en cada idioma.
+ * Se ejecuta en `npm run build`; un error para el build.
+ */
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+import { LIBRARY } from '../library';
+import { LANGS } from '../src/config';
+import { product as productSchema, productText, type ModelNode, type Product } from '../src/engine/schema';
+
+const root = join(import.meta.dirname, '..');
+const errors: string[] = [];
+const err = (where: string, msg: string) => errors.push(`✗ ${where}: ${msg}`);
+const readJson = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
+
+function get(obj: unknown, key: string): unknown {
+  return key.split('.').reduce<unknown>((o, k) => (o && typeof o === 'object' ? (o as Record<string, unknown>)[k] : undefined), obj);
+}
+
+/* textos de interfaz: mismas claves en todos los idiomas */
+const uiKeys = (o: unknown, pre = ''): string[] => Object.entries(o as object).flatMap(([k, v]) =>
+  typeof v === 'object' ? uiKeys(v, `${pre}${k}.`) : [`${pre}${k}`]);
+const ui = Object.fromEntries(LANGS.map(l => [l, readJson(join(root, 'src/i18n', `${l}.json`))]));
+for (const l of LANGS) for (const k of uiKeys(ui.es)) if (get(ui[l], k) === undefined) err(`src/i18n/${l}.json`, `falta "${k}"`);
+
+const dirs = readdirSync(join(root, 'products'), { withFileTypes: true }).filter(d => d.isDirectory()).map(d => d.name);
+let checked = 0;
+
+for (const dir of dirs) {
+  const base = join(root, 'products', dir);
+  const where = `products/${dir}`;
+  if (!existsSync(join(base, 'product.json'))) {
+    console.log(`· ${where}: sin product.json (solo material de trabajo), se omite`);
+    continue;
+  }
+  const parsed = productSchema.safeParse(readJson(join(base, 'product.json')));
+  if (!parsed.success) {
+    parsed.error.issues.forEach(i => err(where, `${i.path.join('.')}: ${i.message}`));
+    continue;
+  }
+  const p: Product = parsed.data;
+  checked++;
+  if (p.id !== dir) err(where, `la carpeta debe llamarse como el id (${p.id})`);
+
+  // piezas del modelo
+  const ids = new Set<string>();
+  const walk = (n: ModelNode) => {
+    if (ids.has(n.id)) err(where, `id de pieza repetido: ${n.id}`);
+    ids.add(n.id);
+    if (n.use !== 'group' && !LIBRARY.has(n.use)) err(where, `"${n.use}" no existe en la biblioteca (pieza ${n.id})`);
+    n.children?.forEach(walk);
+  };
+  p.model.forEach(walk);
+  const part = (ctx: string, id?: string) => { if (id && !ids.has(id)) err(where, `${ctx}: pieza desconocida "${id}"`); };
+
+  // claves de texto que el producto necesita
+  const keys = new Set<string>(['subtitle']);
+  const checkActions = (ctx: string, actions: Product['steps'][number]['actions']) => actions.forEach((a, i) => {
+    const c = `${ctx} acción ${i} (${a.do})`;
+    if ('part' in a && a.part) (Array.isArray(a.part) ? a.part : [a.part]).forEach(x => part(c, x));
+    if ('in' in a) part(c, a.in);
+    if (a.do === 'label') keys.add(a.text);
+    if (a.do === 'cable' && a.keys.some(k => k.pts.length !== a.keys[0].pts.length)) err(where, `${c}: todos los fotogramas del cable deben tener los mismos puntos`);
+  });
+  for (const [name, st] of Object.entries(p.states)) {
+    Object.keys(st.nodes).forEach(k => part(`estado ${name}`, k));
+    checkActions(`estado ${name}`, st.actions);
+  }
+  const stepIds = new Set<string>();
+  for (const s of p.steps) {
+    if (stepIds.has(s.id)) err(where, `paso repetido: ${s.id}`);
+    stepIds.add(s.id);
+    if (typeof s.camera === 'string' && !p.cameras[s.camera]) err(where, `paso ${s.id}: cámara desconocida "${s.camera}"`);
+    s.use.forEach(u => { if (!p.states[u]) err(where, `paso ${s.id}: estado desconocido "${u}"`); });
+    Object.keys(s.state).forEach(k => part(`paso ${s.id}`, k));
+    checkActions(`paso ${s.id}`, s.actions);
+    s.actions.forEach(a => { if (a.t[1] > s.duration + 0.001 && a.do !== 'cable') err(where, `paso ${s.id}: acción ${a.do} termina después de la duración`); });
+    keys.add(`steps.${s.id}.title`);
+    s.parts.forEach(x => { part(`paso ${s.id} piezas`, x.part); keys.add(`parts.${x.part}`); });
+    s.notes.forEach(n => keys.add(n.text));
+  }
+
+  // imágenes
+  for (const [k, f] of Object.entries(p.media)) if (f && !existsSync(join(base, 'media', f))) err(where, `media.${k}: no existe media/${f}`);
+
+  // textos por idioma
+  for (const l of LANGS) {
+    const file = join(base, 'i18n', `${l}.json`);
+    if (!existsSync(file)) { err(where, `falta i18n/${l}.json`); continue; }
+    const tp = productText.safeParse(readJson(file));
+    if (!tp.success) { tp.error.issues.forEach(i => err(`${where}/i18n/${l}.json`, `${i.path.join('.')}: ${i.message}`)); continue; }
+    for (const k of keys) if (get(tp.data, k) === undefined && get(ui[l], k) === undefined) err(`${where}/i18n/${l}.json`, `falta "${k}"`);
+  }
+}
+
+if (errors.length) {
+  console.error(errors.join('\n'));
+  console.error(`\n${errors.length} error(es).`);
+  process.exit(1);
+}
+console.log(`✓ ${checked} producto(s) válidos · ${LIBRARY.size} piezas en la biblioteca · idiomas: ${LANGS.join(', ')}`);

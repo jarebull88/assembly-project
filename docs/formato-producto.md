@@ -1,0 +1,115 @@
+# Formato de producto
+
+Un producto es **solo datos**. La fuente de verdad del formato es `src/engine/schema.ts` (Zod); este documento lo resume. `npm run validate` comprueba todos los productos.
+
+Convenciones: **metros, grados, segundos**. Y es arriba. Los ids van en minúsculas con guiones.
+
+## Carpeta del producto
+
+```
+products/<marca>-<referencia>/        p. ej. products/ikea-40608505/
+  product.json                         datos (se publica)
+  i18n/es.json, i18n/en.json           textos por idioma (se publican)
+  media/                               imágenes que se muestran en la web (se publican)
+    photo.jpg                          foto sobre fondo blanco: portada, buscador, ficha
+    dimensions.png                     plano técnico con medidas (opcional)
+  source/                              material de trabajo: manual PDF, fotos originales…
+                                       NO se sube al repositorio (ver .gitignore)
+```
+
+El nombre de la carpeta y el `id` coinciden y siguen la regla `<marca en minúsculas>-<referencia>`. El validador lo exige.
+
+## Identidad (`product.json`)
+
+| campo | ejemplo | notas |
+|---|---|---|
+| `id` | `ikea-40608505` | = carpeta |
+| `brand` | `IKEA` | |
+| `name` | `IKEA PS 2026` | nombre comercial, no se traduce |
+| `reference` | `40608505` | 8 dígitos sin puntos; la web muestra `406.085.05` |
+| `category` | `lighting` | clave traducida en `src/i18n/<lang>.json → categories` |
+| `media` | `{ "photo": "photo.jpg" }` | rutas dentro de `media/` |
+| `officialUrl` | `https://www.ikea.com/…` | único enlace a la tienda permitido |
+| `manual` | `AA-2587913-4` | código del manual (referencia interna, no se enlaza) |
+
+El **subtítulo** (`Lámpara luz indirecta, rojo oscuro, 182 cm`) va en `i18n/<lang>.json → subtitle` porque se traduce.
+
+## Modelo
+
+Árbol de nodos. Cada nodo:
+
+```json
+{ "id": "lower", "use": "group", "pos": [0, 0.09, 0], "rot": [0, 0, 0], "children": [ … ] }
+{ "id": "stem",  "use": "gen:threaded-rod", "params": { "r": 0.0048, "h": 0.12 }, "pos": [0, -0.115, 0] }
+{ "id": "nut",   "use": "lib:hex-nut", "visible": false }
+```
+
+- `use`: `group` (solo agrupa / pivote), `gen:<generador>` (pieza por medidas) o `lib:<pieza>` (pieza modelada de la biblioteca).
+- `material`: **tono técnico**, nunca un color de producto: `body` (blanco, por defecto), `metal`, `dark` (agujeros, ranuras), `cable`, `soft` (manta).
+- La jerarquía define los pivotes: rotar `arm` mueve todo lo que cuelga de él.
+- La posición del modelo es la del **producto montado**. Cada paso parte de ahí.
+
+Biblioteca disponible: `library/index.ts` (cada entrada tiene `description` y `defaults`).
+
+## Cámaras y estados
+
+```json
+"cameras": { "under": { "pos": [-0.95, 0.42, 0.62], "target": [-0.06, 0.2, 0.02] } },
+"states": {
+  "laid": { "nodes": { "lay": { "pos": [-0.28, 0.205, 0], "rot": [0, 0, -84.84] } } },
+  "floor-cable": { "nodes": { … }, "actions": [ { "do": "cable", … } ] }
+}
+```
+
+Un estado es una pose con nombre (y, si hace falta, acciones fijas como un cable) que varios pasos reutilizan con `"use": ["laid", "floor-cable"]`.
+
+## Pasos
+
+```json
+{
+  "id": "paso-4", "duration": 6.5, "camera": "under",
+  "use": ["laid"],
+  "state": { "washer": { "visible": true, "pos": [0.18, -0.058, -0.128] } },
+  "actions": [ … ],
+  "parts": [{ "part": "washer", "qty": 1 }],
+  "notes": [{ "type": "warning", "text": "notes.gu10-only" }]
+}
+```
+
+Un paso por viñeta del manual. Para el instante `t` se aplica: reposo del modelo → estados `use` → `state` → acciones.
+
+Textos del paso en `i18n/<lang>.json → steps.<id>.title` (la línea de instrucción, corta) y `detail` (se ve al tocar la línea).
+
+## Acciones
+
+Todas llevan `t: [inicio, fin]` en segundos.
+
+| `do` | campos | uso |
+|---|---|---|
+| `move` / `insert` / `slide` | `part`, `to` \| `by`, `from?`, `ease?` | desplazar (mismo efecto; el nombre indica la intención) |
+| `rotate` | `part`, `axis`, `to` \| `by`, `from?` | girar en grados |
+| `screw` | `part`, `axis`, `turns`, `advance?` | girar y avanzar por el eje |
+| `lay` | `part`, `to: {pos?, rot?}`, `from?` | pose completa (tumbar, levantar) |
+| `flip` | `part`, `axis?` | dar la vuelta (180°) |
+| `scale` | `part`, `to`, `from?` | p. ej. pulsador que se hunde |
+| `show` / `hide` | `part` | aparecer o desaparecer con escala |
+| `highlight` | `part` \| `[parts]`, `pulse?` | **color de intención**: zona de unión, pieza que se mueve |
+| `click` | `at`, `in?`, `part?` | etiqueta «¡Clic!» y pulso de resaltado |
+| `glow` | `part`, `from`, `to` | encender bombilla y haz |
+| `arrow` | `type: straight\|arc`, `at`, `rot?`, `in?`, `length` \| `radius,from,to` | flechas negras del manual |
+| `label` | `text`, `at`, `in?`, `style?`, `dy?` | etiqueta (clave de texto) |
+| `cable` | `keys: [{t, pts}]`, `in?`, `r?` | cable flexible por fotogramas clave |
+
+`in` indica el nodo cuyo sistema de coordenadas se usa (la flecha o la etiqueta se mueven con él).
+
+**Encadenado:** para cada pieza y canal (posición, rotación, escala) la primera acción en el tiempo fija el valor de partida y las siguientes actúan al llegar su inicio. Si falta `from`, se parte del valor actual. Así se escriben secuencias sin repetir posiciones.
+
+**Color:** las piezas son blancas. El acento (naranja) solo aparece con `highlight` y `click`, cuando aporta algo: qué pieza se mueve, dónde encaja, qué hay que apretar.
+
+## Revisión visual
+
+En desarrollo (`npm run dev`), desde la consola del navegador:
+
+```js
+__stage.seek(3.2)   // salta al segundo 3,2 del paso actual y pausa
+```

@@ -1,0 +1,39 @@
+{
+  "subtitle": "Lámpara luz indirecta, rojo oscuro, 182 cm",
+  "parts": {
+    "upper": "Parte superior con brazo",
+    "lower": "Tubo inferior",
+    "base": "Base",
+    "washer": "Arandela",
+    "lock-washer": "Arandela dentada",
+    "nut": "Tuerca",
+    "wrench": "Llave"
+  },
+  "labels": {
+    "pull-cable": "Tira del cable",
+    "gu10": "GU10 LED",
+    "down": "Hacia abajo",
+    "forward": "Hacia delante",
+    "side": "Hacia un lado",
+    "up": "Hacia arriba"
+  },
+  "notes": {
+    "indoor": "Solo para uso en interiores. Si falta alguna pieza, consulta en la tienda donde lo compraste.",
+    "no-click": "Si no oyes el clic, gira un poco más en el mismo sentido hasta que el pulsador encaje.",
+    "gu10-only": "Usa solo bombillas GU10 LED. No uses bombillas halógenas GU10.",
+    "cord": "El cable no se puede sustituir. Si se daña, la lámpara debe desecharse."
+  },
+  "steps": {
+    "piezas": { "title": "Comprueba que tienes todas las piezas", "detail": "Déjalas sobre una superficie blanda. Solo necesitas la llave incluida." },
+    "paso-1": { "title": "Gira el brazo hasta dejarlo horizontal", "detail": "Con la pantalla hacia abajo." },
+    "paso-2": { "title": "Mete el tubo inferior en el superior y gíralo hasta oír clic", "detail": "El pulsador debe asomar por el orificio." },
+    "paso-3": { "title": "Baja el tubo por la base tirando del cable", "detail": "Tira desde fuera para que el cable no quede suelto por dentro." },
+    "tumbar": { "title": "Tumba la lámpara sobre una manta", "detail": "Así trabajas en la parte de abajo de la base sin rayarla." },
+    "paso-4": { "title": "Pasa por el cable la arandela, la arandela dentada y la tuerca", "detail": "En este orden, hasta la varilla roscada." },
+    "paso-5": { "title": "Aprieta la tuerca con la llave", "detail": "Enrosca a mano y aprieta hasta que el tubo no baile." },
+    "paso-6": { "title": "Encaja el cable en la ranura de la base", "detail": "Tira desde fuera para recoger el sobrante. Después, pon la lámpara de pie." },
+    "bombilla": { "title": "Mete la bombilla y gírala hasta que quede sujeta", "detail": "Empuja hacia arriba en el portalámparas y gira." },
+    "posiciones": { "title": "Orienta la luz girando brazo y pantalla", "detail": "Hacia abajo, hacia delante, hacia un lado o hacia el techo." },
+    "fin": { "title": "Lámpara montada", "detail": "Enchúfala. Arrastra para verla desde cualquier ángulo." }
+  }
+}
