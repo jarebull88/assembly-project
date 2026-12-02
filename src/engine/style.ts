@@ -7,8 +7,9 @@ import * as THREE from 'three';
 
 export const THEME = {
   paper: '#f4f3ef',
-  floor: '#efeee9',
-  grid: '#dcdad3',
+  /** suelo un tono más oscuro que las piezas blancas, para que se recorten */
+  floor: '#d9d6ce',
+  grid: '#c3bfb5',
   ink: '#1a1a1a',
   /** color de intención: resaltados, clics */
   accent: '#ff5a1f',
@@ -24,7 +25,8 @@ export const TONES = {
   cable: '#3a3a3d',
   /** plástico negro o gris oscuro (mangos, tapas) */
   black: '#454549',
-  soft: '#e9ebee',
+  /** manta o alfombra: gris azulado, distinto del suelo y de las piezas */
+  soft: '#c8d1db',
   lens: '#f7f5ee',
   beam: '#fff3c4',
 } as const;

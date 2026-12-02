@@ -12,10 +12,10 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
 - **Repositorio en GitHub.** Se trabaja desde varios ordenadores.
 - **Nombre provisional.** Se decidirá al comprar el dominio; no fijarlo en el código (una sola constante o config).
 - **Prioridad actual: UX y sistema**, no la fidelidad del modelado.
-- **Sin colores de producto.** Las piezas son blancas, todo muy técnico. No hay selector de color. El color se usa **solo con intención**: un único acento (naranja) para resaltar la pieza que se mueve, la zona donde encaja una con otra o un clic (`highlight`, `click`).
+- **Sin colores de producto.** Las piezas son blancas, todo muy técnico. No hay selector de color. El color se usa **solo con intención**: un único acento (naranja) para resaltar la pieza que se mueve, la zona donde encaja una con otra o un clic (`highlight`, `click`). Excepción en la interfaz: el medidor de dificultad va de verde a rojo.
 - **Identidad de cada producto:** nombre, subtítulo y referencia, tal y como figuran en la ficha de la tienda (Jorge los aporta). Ej.: `RAGGBERG` · `Banco zapatero, pino, 60x35x45 cm` · `20611127` (se muestra `206.111.27`). El subtítulo va en los textos por idioma.
 - **Una carpeta por producto: `products/<tienda>-<referencia>/`** (p. ej. `ikea-20611127`). Dentro: datos, textos, `media/` (foto sobre fondo blanco para portada y buscador; plano de medidas opcional) y `source/` (manual PDF y originales).
-- **`source/` no se sube** (`.gitignore`): el repositorio es público y el manual no debe poder descargarse. Pendiente decidir dónde se sincroniza ese material entre ordenadores (repo privado o carpeta compartida).
+- **El manual PDF es material de trabajo temporal:** se usa para hacer la guía y después se borra. Nunca se sube (`source/` está en `.gitignore`: el repositorio es público y el manual no debe poder descargarse). Si hace falta revisar una guía más adelante, Jorge lo vuelve a aportar.
 
 ## Arquitectura (4 capas)
 
@@ -48,7 +48,7 @@ Referencia completa: **`docs/formato-producto.md`**. Fuente de verdad: `src/engi
 
 ## Estilo 3D
 
-Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; tonos técnicos `body`, `metal`, `dark`, `cable`, `black`, `soft`), **contorno negro** (inverted hull en espacio de pantalla, ~1,7 px) y **aristas marcadas** (EdgesGeometry, umbral ~28°). Flechas negras como las del manual. Fondo tipo papel con rejilla técnica de 10 cm y sombra suave. Un único color de acento para resaltar con intención. Todo en `src/engine/style.ts`.
+Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; tonos técnicos `body`, `metal`, `dark`, `cable`, `black`, `soft`), **contorno negro** (inverted hull en espacio de pantalla, ~1,7 px) y **aristas marcadas** (EdgesGeometry, umbral ~28°). Flechas negras como las del manual. Suelo un tono más oscuro que las piezas y manta gris azulada, para que lo blanco se recorte; rejilla técnica de 10 cm y sombra suave. Un único color de acento para resaltar con intención. Todo en `src/engine/style.ts`.
 
 ## Stack propuesto
 
@@ -73,7 +73,7 @@ Pendiente, sin fecha:
 ## Cómo añadir un producto (flujo objetivo)
 
 1. Jorge aporta: nombre, subtítulo y referencia (copiados de la ficha), PDF del manual, foto sobre fondo blanco, plano de medidas si lo hay y enlace a la tienda.
-2. Claude crea `products/<tienda>-<referencia>/`, guarda el manual y originales en `source/` y las imágenes publicables en `media/`.
+2. Claude crea `products/<tienda>-<referencia>/`, usa el manual de forma temporal (en `source/`, sin subir; se borra al terminar) y guarda las imágenes publicables en `media/`.
 3. Claude identifica las piezas, reutiliza las de la biblioteca y modela solo las nuevas (que quedan en la biblioteca).
 4. Claude escribe `product.json` y los textos en cada idioma, con un paso por viñeta del manual.
 5. `npm run validate` y revisión visual de cada paso en el navegador (`__stage.seek(t)`) antes de publicar.

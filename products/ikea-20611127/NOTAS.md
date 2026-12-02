@@ -5,7 +5,7 @@ Producto montado en `product.json` (16 pantallas: piezas, 14 pasos, fin). Estas 
 - **Nombre:** RAGGBERG
 - **Subtítulo (es):** Banco zapatero, pino, 60x35x45 cm
 - **Referencia:** 20611127 (206.111.27)
-- **Manual:** AA-2550268-2 (12 páginas) → `source/AA-2550268-2.pdf` (no se sube)
+- **Manual:** AA-2550268-2 (12 páginas). El PDF se usó para hacer la guía y se ha borrado.
 - **Categoría:** furniture
 
 ## Medidas (plano técnico de la ficha)

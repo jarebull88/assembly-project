@@ -4,6 +4,9 @@ export const ICON = {
   back: s('<path d="M15 5l-7 7 7 7"/>'),
   prev: s('<path d="M15 5l-7 7 7 7"/>'),
   next: s('<path d="M9 5l7 7-7 7"/>'),
+  /** paso anterior / siguiente: flecha con trazo (distinta del «volver» de arriba) */
+  stepPrev: s('<path d="M19 12H5M11 6l-6 6 6 6"/>'),
+  stepNext: s('<path d="M5 12h14M13 6l6 6-6 6"/>'),
   menu: s('<circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v2.6M12 18.9v2.6M21.5 12h-2.6M5.1 12H2.5M18.7 5.3l-1.8 1.8M7.1 16.9l-1.8 1.8M18.7 18.7l-1.8-1.8M7.1 7.1L5.3 5.3"/><circle cx="12" cy="12" r="6.6"/>'),
   close: s('<path d="M6 6l12 12M18 6L6 18"/>'),
   play: s('<path d="M8 5l11 7-11 7z" fill="currentColor"/>'),

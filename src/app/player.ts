@@ -40,11 +40,11 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
         <section class="sheet" hidden></section>
         <div class="strip" hidden></div>
         <div class="bar">
-          <button class="ibtn prev" data-i18n-label="player.prev">${ICON.prev}</button>
+          <button class="ibtn step-btn prev" data-i18n-label="player.prev">${ICON.stepPrev}</button>
           <button class="instr" aria-expanded="false">
             <span class="instr-ic"></span><span class="instr-txt" aria-live="polite"></span>
           </button>
-          <button class="ibtn next" data-i18n-label="player.next">${ICON.next}</button>
+          <button class="ibtn step-btn next" data-i18n-label="player.next">${ICON.stepNext}</button>
         </div>
       </footer>
       <div class="menu" role="dialog" aria-modal="false" hidden></div>

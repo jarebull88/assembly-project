@@ -41,13 +41,18 @@ svg { width: 22px; height: 22px; flex: none; }
   font-variant-numeric: tabular-nums; letter-spacing: 0.02em; padding: 4px 6px; white-space: nowrap;
 }
 
-/* medidor de dificultad: barras crecientes, en tinta (el acento se reserva para resaltar piezas) */
+/* medidor de dificultad: barras crecientes con escala de color */
 .difficulty { display: inline-flex; align-items: flex-end; gap: 10px; }
 .diff-bars { display: inline-flex; align-items: flex-end; gap: 3px; height: 22px; }
 .diff-bars i { width: 7px; background: var(--line); }
 .diff-bars i:nth-child(1) { height: 30%; } .diff-bars i:nth-child(2) { height: 47%; } .diff-bars i:nth-child(3) { height: 64%; }
 .diff-bars i:nth-child(4) { height: 82%; } .diff-bars i:nth-child(5) { height: 100%; }
-.diff-bars i.on { background: var(--ink); }
+/* escala de color: verde (muy fácil) → rojo (especialista) */
+.diff-bars i.on:nth-child(1) { background: #2f9e44; }
+.diff-bars i.on:nth-child(2) { background: #8cc63f; }
+.diff-bars i.on:nth-child(3) { background: #f2b705; }
+.diff-bars i.on:nth-child(4) { background: #f07c1d; }
+.diff-bars i.on:nth-child(5) { background: #d6332a; }
 .diff-label { display: flex; flex-direction: column; font-weight: 600; font-size: 15px; line-height: 1.1; }
 .diff-label small { font: 500 11px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
 .difficulty.compact { gap: 5px; align-items: center; }
@@ -201,6 +206,10 @@ body.player-open { overflow: hidden; }
 .hud-bottom > * { pointer-events: auto; }
 .bar { display: flex; align-items: stretch; gap: 8px; max-width: 760px; margin: 0 auto; touch-action: pan-y; }
 .bar .ibtn { height: auto; min-height: var(--tap); }
+/* anterior / siguiente: botones negros a juego con la línea de instrucción */
+.step-btn { width: 52px; background: var(--ink); color: #fff; border-color: var(--ink); }
+.step-btn:hover { background: #000; border-color: #000; }
+.step-btn:disabled { background: #cfccc4; border-color: #cfccc4; color: #fff; }
 .instr {
   flex: 1; min-width: 0; min-height: 56px; display: flex; align-items: center; gap: 10px; text-align: left;
   padding: 10px 14px; background: var(--ink); color: #fff; border: 1px solid var(--ink); border-radius: 2px; cursor: pointer;

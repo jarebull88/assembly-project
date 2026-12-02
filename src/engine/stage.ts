@@ -89,7 +89,7 @@ export class Stage {
     const grid = new THREE.GridHelper(6, 60, THEME.grid, THEME.grid);
     grid.position.y = 0.0004;
     (grid.material as THREE.Material).transparent = true;
-    (grid.material as THREE.Material).opacity = 0.4;
+    (grid.material as THREE.Material).opacity = 0.5;
     this.scene.add(grid);
     this.scene.add(this.world);
   }
