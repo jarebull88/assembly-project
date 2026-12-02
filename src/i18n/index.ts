@@ -40,7 +40,7 @@ export function pt(texts: Record<string, ProductText>, key: string, vars?: Recor
   return fill(get(lang) ?? get(BASE_LANG) ?? lookup(dicts[lang], key) ?? lookup(dicts[BASE_LANG], key) ?? key, vars);
 }
 
-/** referencia de 8 dígitos con el formato habitual: 40608505 → 406.085.05 */
+/** referencia de 8 dígitos con el formato habitual: 20611127 → 206.111.27 */
 export const formatRef = (r: string) => r.replace(/^(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3');
 
 /** escapa texto para insertarlo en HTML */

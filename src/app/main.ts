@@ -6,7 +6,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import './styles.css';
 import '../i18n/load';
 import { setLang } from '../i18n';
-import { HASH_MODE, INTRO_STEP, guidePath, parseLocation, type Route } from './routes';
+import { HASH_MODE, guidePath, parseLocation, type Route } from './routes';
 
 /**
  * Arranque. En la web publicada cada página llega ya generada (scripts/prerender.ts)
@@ -19,6 +19,7 @@ let route: Route = parseLocation(location);
 let closePlayer: (() => void) | undefined;
 let playerStep: string | undefined;
 let playAllNext = false;
+let hero: import('./hero3d').Hero | undefined;
 
 const pageKey = (r: Route) => (r.kind === 'guide' ? `guide:${r.ref}:${r.lang}` : `${r.kind === 'home' ? 'home' : '404'}:${r.lang}`);
 
@@ -60,6 +61,20 @@ function bind() {
     });
   }
   app.querySelectorAll<HTMLElement>('[data-play-all]').forEach(a => a.addEventListener('click', () => { playAllNext = true; }));
+  void mountHeroModel();
+}
+
+/* ---------- modelo 3D de la cabecera de la ficha ---------- */
+async function mountHeroModel() {
+  hero?.dispose();
+  hero = undefined;
+  const fig = app.querySelector<HTMLElement>('[data-hero3d]');
+  if (!fig || route.kind !== 'guide') return;
+  const [{ mountHero }, { CATALOG }, { findByRef }] = await Promise.all([import('./hero3d'), import('./products'), import('./routes')]);
+  const entry = findByRef(CATALOG, route.ref);
+  if (!entry || !fig.isConnected) return;
+  hero = mountHero(fig, entry);
+  if (closePlayer) hero?.suspend();
 }
 
 /* ---------- reproductor: se abre cuando la dirección lleva un paso ---------- */
@@ -70,9 +85,10 @@ async function syncPlayer() {
   if (closePlayer) { playerStep = step; return; } // ya abierto: el reproductor sigue el hash
   const [{ renderPlayer }, { CATALOG }, { findByRef }] = await Promise.all([import('./player'), import('./products'), import('./routes')]);
   const entry = findByRef(CATALOG, route.ref);
-  if (!entry || (step !== INTRO_STEP && !entry.product.steps.some(s => s.id === step))) return;
+  if (!entry || !entry.product.steps.some(s => s.id === step)) return;
   rootEl.hidden = false;
   document.body.classList.add('player-open');
+  hero?.suspend();
   playerStep = step;
   closePlayer = renderPlayer(rootEl, entry, route.lang, step, {
     playAll: playAllNext,
@@ -91,6 +107,7 @@ function closePlayerNow() {
   const rootEl = app.querySelector<HTMLElement>('.player-root');
   if (rootEl) { rootEl.hidden = true; rootEl.innerHTML = ''; }
   document.body.classList.remove('player-open');
+  hero?.resume();
 }
 
 addEventListener('hashchange', render);

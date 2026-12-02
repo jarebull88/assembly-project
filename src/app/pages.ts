@@ -9,7 +9,7 @@ import type { Entry } from './catalog';
 import { mediaUrl } from './catalog';
 import { ICON } from './icons';
 import { extraTools, inventory, isTool, partCode, partName } from './parts';
-import { INTRO_STEP, absolute, fullName, guidePath, homePath, href, playerHref, slugify } from './routes';
+import { absolute, fullName, guidePath, homePath, href, playerHref, slugify } from './routes';
 
 export interface Page {
   title: string;
@@ -41,7 +41,6 @@ const siteHead = (lang: Lang, alternates: Partial<Record<Lang, string>>) => `
 const siteFoot = () => `
   <footer class="site-foot">
     <p><b>${esc(SITE_NAME)}</b> · ${esc(t('home.tagline'))}</p>
-    <p class="disclaimer">${esc(t('seo.disclaimer'))}</p>
   </footer>`;
 
 const allLangs = (fn: (l: Lang) => string) => Object.fromEntries(LANGS.map(l => [l, fn(l)])) as Record<Lang, string>;
@@ -109,7 +108,7 @@ export function guidePage(e: Entry, lang: Lang): Page {
   const total = box.reduce((n, p) => n + p.qty, 0);
   const tools = box.filter(p => isTool(e, p.part)).map(p => partName(e, p.part));
   const extra = extraTools(e);
-  const firstStep = INTRO_STEP;
+  const firstStep = P.steps[0].id;
   const stepText = (id: string) => pt(e.texts, `steps.${id}.title`);
   const stepDetail = (id: string) => pt(e.texts, `steps.${id}.detail`);
   const pad = (n: number) => String(n).padStart(2, '0');
@@ -166,22 +165,18 @@ export function guidePage(e: Entry, lang: Lang): Page {
       <nav class="crumbs" aria-label="${esc(t('seo.breadcrumbLabel'))}">
         <a href="${href(homePath(lang))}">${esc(t('seo.breadcrumbHome'))}</a><span aria-hidden="true">/</span>
         <span>${esc(t(`categories.${P.category}`))}</span><span aria-hidden="true">/</span>
+        <span>${esc(P.brand)}</span><span aria-hidden="true">/</span>
         <span aria-current="page">${esc(P.name)}</span>
       </nav>
       <section class="hero">
-        <figure class="hero-img">${photo
-          ? `<img src="${photo}" alt="${esc(t('seo.photoAlt', { name, subtitle: subLc }))}" width="900" height="900" fetchpriority="high">`
-          : ICON.cube}</figure>
+        <figure class="hero-3d" data-hero3d aria-label="${esc(t('seo.model3d', { name }))}">
+          <div class="hero-stage"><canvas></canvas><div class="labels" aria-hidden="true"></div></div>
+          <span class="hero-wait" aria-hidden="true">${ICON.cube}</span>
+        </figure>
         <div class="hero-txt">
           <h1>${esc(t('seo.guideH1', { name }))}</h1>
           <p class="sub">${esc(sub)}</p>
           <p class="ref mono">${esc(t('player.reference'))} ${ref}</p>
-          <p class="lead">${esc(t('seo.guideIntro', { name, subtitle: subLc }))}</p>
-          <ul class="facts">
-            <li>${esc(t('seo.factSteps', { n: numbered }))}</li>
-            ${total ? `<li>${esc(t('seo.factParts', { n: total }))}</li>` : ''}
-            ${tools.length ? `<li>${esc(t('seo.factToolsIncluded'))}: ${esc(tools.join(', '))}</li>` : ''}
-          </ul>
           <div class="cta">
             <a class="btn primary" href="${playerHref(e, lang, firstStep)}" data-play="${firstStep}">${ICON.play}<span>${esc(t('seo.start'))}</span></a>
             <a class="btn" href="${playerHref(e, lang, firstStep)}" data-play-all>${ICON.playAll}<span>${esc(t('seo.playAll'))}</span></a>
@@ -213,19 +208,26 @@ export function guidePage(e: Entry, lang: Lang): Page {
         </table></div>
       </section>` : ''}
 
-      ${dims.length || dimsImg ? `<section class="block dims">
-        <h2>${esc(t('seo.dimensionsTitle'))}</h2>
-        <div class="dims-grid">
-          ${dims.length ? `<dl>${dims.map(([k, v]) => `<div><dt>${esc(t(`seo.dims.${k}`))}</dt><dd class="mono">${dimValue(k, v)}</dd></div>`).join('')}</dl>` : ''}
-          ${dimsImg ? `<img src="${dimsImg}" alt="${esc(t('seo.dimensionsAlt', { name }))}" width="900" height="900" loading="lazy">` : ''}
+      ${photo || dims.length || dimsImg ? `<section class="block dims">
+        <h2>${esc(t('seo.mediaTitle'))}</h2>
+        <div class="media-grid">
+          ${photo ? `<figure><img src="${photo}" alt="${esc(t('seo.photoAlt', { name, subtitle: subLc }))}" width="900" height="900" loading="lazy"></figure>` : ''}
+          ${dimsImg ? `<figure><img src="${dimsImg}" alt="${esc(t('seo.dimensionsAlt', { name }))}" width="900" height="900" loading="lazy"></figure>` : ''}
         </div>
+        ${dims.length ? `<dl>${dims.map(([k, v]) => `<div><dt>${esc(t(`seo.dims.${k}`))}</dt><dd class="mono">${dimValue(k, v)}</dd></div>`).join('')}</dl>` : ''}
       </section>` : ''}
 
       ${faq.length ? `<section class="block">
         <h2>${esc(t('seo.faqTitle'))}</h2>
         ${faq.map(f => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
-        ${P.officialUrl ? `<p><a class="official" href="${esc(P.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))} ${ICON.external}</a></p>` : ''}
       </section>` : ''}
+
+      <section class="block about">
+        <h2>${esc(t('seo.aboutTitle'))}</h2>
+        <p>${esc(t('seo.guideIntro', { name, subtitle: subLc }))}</p>
+        ${P.officialUrl ? `<p><a class="official" href="${esc(P.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))} ${ICON.external}</a></p>` : ''}
+        <p class="disclaimer">${esc(t('seo.disclaimer'))}</p>
+      </section>
     </main>
     ${siteFoot()}
     <div class="player-root" hidden></div>`;

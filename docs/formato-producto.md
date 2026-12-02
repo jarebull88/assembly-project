@@ -7,7 +7,7 @@ Convenciones: **metros, grados, segundos**. Y es arriba. Los ids van en minúscu
 ## Carpeta del producto
 
 ```
-products/<marca>-<referencia>/        p. ej. products/ikea-40608505/
+products/<marca>-<referencia>/        p. ej. products/ikea-20611127/
   product.json                         datos (se publica)
   i18n/es.json, i18n/en.json           textos por idioma (se publican)
   media/                               imágenes que se muestran en la web (se publican)
@@ -23,16 +23,16 @@ El nombre de la carpeta y el `id` coinciden y siguen la regla `<marca en minúsc
 
 | campo | ejemplo | notas |
 |---|---|---|
-| `id` | `ikea-40608505` | = carpeta |
+| `id` | `ikea-20611127` | = carpeta |
 | `brand` | `IKEA` | |
-| `name` | `IKEA PS 2026` | nombre comercial, no se traduce |
-| `reference` | `40608505` | 8 dígitos sin puntos; la web muestra `406.085.05` |
+| `name` | `RAGGBERG` | nombre comercial, no se traduce |
+| `reference` | `20611127` | 8 dígitos sin puntos; la web muestra `206.111.27` |
 | `category` | `lighting` | clave traducida en `src/i18n/<lang>.json → categories` |
 | `media` | `{ "photo": "photo.jpg" }` | rutas dentro de `media/` |
 | `officialUrl` | `https://www.ikea.com/…` | único enlace a la tienda permitido |
-| `manual` | `AA-2587913-4` | código del manual (referencia interna, no se enlaza) |
+| `manual` | `AA-2550268-2` | código del manual (referencia interna, no se enlaza) |
 
-El **subtítulo** (`Lámpara luz indirecta, rojo oscuro, 182 cm`) va en `i18n/<lang>.json → subtitle` porque se traduce.
+El **subtítulo** (`Banco zapatero, pino, 60x35x45 cm`) va en `i18n/<lang>.json → subtitle` porque se traduce.
 
 ## Modelo
 

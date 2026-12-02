@@ -11,10 +11,10 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
 - **Multidioma desde el inicio.** Ningún texto de interfaz ni de pasos va escrito directamente en el código; todo sale de archivos de traducción. Idioma base: español.
 - **Repositorio en GitHub.** Se trabaja desde varios ordenadores.
 - **Nombre provisional.** Se decidirá al comprar el dominio; no fijarlo en el código (una sola constante o config).
-- **Prioridad actual: UX y sistema**, no la fidelidad del modelado. La lámpara del prototipo se queda como está por ahora (sirve como primer producto de prueba).
+- **Prioridad actual: UX y sistema**, no la fidelidad del modelado.
 - **Sin colores de producto.** Las piezas son blancas, todo muy técnico. No hay selector de color. El color se usa **solo con intención**: un único acento (naranja) para resaltar la pieza que se mueve, la zona donde encaja una con otra o un clic (`highlight`, `click`).
-- **Identidad de cada producto:** nombre, subtítulo y referencia, tal y como figuran en la ficha de la tienda (Jorge los aporta). Ej.: `IKEA PS 2026` · `Lámpara luz indirecta, rojo oscuro, 182 cm` · `40608505` (se muestra `406.085.05`). El subtítulo va en los textos por idioma.
-- **Una carpeta por producto: `products/<tienda>-<referencia>/`** (p. ej. `ikea-40608505`). Dentro: datos, textos, `media/` (foto sobre fondo blanco para portada y buscador; plano de medidas opcional) y `source/` (manual PDF y originales).
+- **Identidad de cada producto:** nombre, subtítulo y referencia, tal y como figuran en la ficha de la tienda (Jorge los aporta). Ej.: `RAGGBERG` · `Banco zapatero, pino, 60x35x45 cm` · `20611127` (se muestra `206.111.27`). El subtítulo va en los textos por idioma.
+- **Una carpeta por producto: `products/<tienda>-<referencia>/`** (p. ej. `ikea-20611127`). Dentro: datos, textos, `media/` (foto sobre fondo blanco para portada y buscador; plano de medidas opcional) y `source/` (manual PDF y originales).
 - **`source/` no se sube** (`.gitignore`): el repositorio es público y el manual no debe poder descargarse. Pendiente decidir dónde se sincroniza ese material entre ordenadores (repo privado o carpeta compartida).
 
 ## Arquitectura (4 capas)
@@ -25,21 +25,21 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
    - Piezas especiales de un producto (p. ej. una pantalla) también se guardan y quedan disponibles.
 2. **Producto = solo datos** (`/products/<tienda>-<referencia>/product.json` + textos en `i18n/<lang>.json` + imágenes en `media/`): nombre, referencia, medidas, enlace a la tienda, árbol de piezas (referencias a la biblioteca), cámaras, estados y pasos.
 3. **Motor de animación** (`/src/engine`): lee el producto y lo anima. Cada acción se programa una vez y sirve para todos: `move`/`insert`/`slide`, `rotate`, `screw`, `lay` (tumbar), `flip`, `scale`, `show`/`hide`, `highlight`, `click`, `glow`, `arrow`, `label`, `cable`, más cámara por paso.
-4. **Web** (`/src/app`): páginas estáticas generadas al publicar (`scripts/prerender.ts`), con todo el contenido en el HTML para SEO: portada con buscador y una **página de guía por producto e idioma** (`/es/montaje/<slug>-<referencia>/`) con pasos, piezas, medidas y preguntas frecuentes. El reproductor 3D se abre encima (`…/#paso-3`, enlace propio por paso para QR) y solo entonces se descarga Three.js. Pendiente: PWA.
+4. **Web** (`/src/app`): páginas estáticas generadas al publicar (`scripts/prerender.ts`), con todo el contenido en el HTML para SEO: portada con buscador y una **página de guía por producto e idioma** (`/es/montaje/<slug>-<referencia>/`): arriba el producto montado en 3D girando y el botón para empezar; debajo pasos, piezas, fotos y medidas, preguntas frecuentes y «Sobre esta guía» (texto SEO y aviso de no afiliación, solo en las fichas). El reproductor 3D se abre encima (`…/#paso-3`, enlace propio por paso para QR) y solo entonces se descarga Three.js. Pendiente: PWA.
    - **SEO:** ver `docs/seo.md` (lo implementado y las recomendaciones). Cada página lleva título, meta description, canonical, hreflang, Open Graph y JSON-LD (HowTo, FAQPage, BreadcrumbList). Dominio en `SITE_URL` (`src/config.ts`), provisional.
 
 ### Formato de producto
 
-Referencia completa: **`docs/formato-producto.md`**. Fuente de verdad: `src/engine/schema.ts` (Zod; los tipos se derivan de ahí). Ejemplo real: `products/ikea-40608505/product.json`.
+Referencia completa: **`docs/formato-producto.md`**. Fuente de verdad: `src/engine/schema.ts` (Zod; los tipos se derivan de ahí). Ejemplo real: `products/ikea-20611127/product.json`.
 
 ## Principios de UX
 
-- **Paso cero:** el reproductor empieza con el producto montado («Así queda una vez montado»), generado a partir del último paso; luego vienen las piezas. Los cambios de paso tienen un fundido corto.
+- **La ficha va al grano:** nombre, subtítulo, referencia y «Ver el montaje en 3D» junto al modelo 3D montado (se carga tras el contenido y se pausa fuera de pantalla). Nada de etiquetas ni textos largos arriba; el texto para SEO va al final. El reproductor empieza en el paso 1. Los cambios de paso tienen un fundido corto.
 - **Línea de instrucción en negro con texto blanco** para que destaque.
 - **La animación manda.** Ocupa toda la pantalla. Encima solo: número de paso (02/06), barra de progreso fina y una línea de instrucción con anterior/siguiente.
 - **Piezas con miniatura y visor 3D.** En el paso de comprobar la caja (`"inventory": true`) hay una tira de miniaturas sobre la barra; en los demás pasos, las piezas del detalle llevan miniatura. Al tocar una se abre la pieza sola en grande en 3D (se puede girar) con su nombre, código IKEA y cantidad («×10 en la caja» / «×2 en este paso»). Todo se genera desde el modelo: no hay que dibujar miniaturas.
 - **Reproducir todo.** Desde el menú, los pasos se encadenan en una sola secuencia (cada paso una vez, pausa breve, la cámara viaja al siguiente encuadre), como un vídeo del montaje. Arriba aparece «■ Montaje completo» para detenerlo. Base para exportar a vídeo.
-- **Controles que se descubren** si el usuario los pide: al tocar la línea de instrucción, detalle, avisos y piezas del paso; en el menú (⋯), pausa/repetir, velocidad, centrar vista, idioma y enlace a la tienda. Si el paso tiene avisos, la línea muestra un icono para que no pasen desapercibidos.
+- **Controles que se descubren** si el usuario los pide: al tocar la línea de instrucción, detalle, avisos y piezas del paso; en el menú (icono de engranaje), pausa/repetir, velocidad, centrar vista, idioma y enlace a la tienda. Si el paso tiene avisos, la línea muestra un icono para que no pasen desapercibidos.
 - **Estética minimalista y técnica**, tipo plano o ficha de ingeniería.
 - **Mobile-first y responsive de verdad**: gestos (arrastrar para girar, pellizcar para hacer zoom, deslizar para cambiar de paso), áreas táctiles de 44 px como mínimo y orientación vertical y horizontal.
 - Cámara con encuadre pensado para cada paso (fiel a la viñeta del manual); el usuario puede girar y vuelve al encuadre al cambiar de paso.
@@ -58,7 +58,7 @@ Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; 
 
 ## Hoja de ruta
 
-1. ✅ **Base del sistema:** estructura del repo, formato de producto (con validación de esquema), motor con las acciones básicas, reproductor con la nueva UX. Lámpara migrada al formato de datos (`products/ikea-40608505`).
+1. ✅ **Base del sistema:** estructura del repo, formato de producto (con validación de esquema), motor con las acciones básicas, reproductor con la nueva UX. Primer producto de prueba (lámpara) retirado.
 2. **Web:** ✅ portada, buscador, página de guía (ficha) indexable, i18n con URL por idioma, enlaces por paso, sitemap. Falta: PWA, dominio y despliegue.
 3. **Biblioteca IKEA:** herrajes más frecuentes por código y generadores de tablero/tubo. Empezada: 7 herrajes con código verificado (`library/parts/ikea-hardware.ts`).
 4. ✅ **Segundo producto:** RAGGBERG banco zapatero (`products/ikea-20611127`): 14 pasos + comprobación de piezas, solo con datos y herrajes nuevos en la biblioteca.
@@ -68,11 +68,6 @@ Pendiente, sin fecha:
 - **Exportar el montaje a MP4** (para YouTube) a partir de «Reproducir todo». **Herramienta interna** (solo para Jorge, no un botón para usuarios): renderizado fotograma a fotograma, 1080p, con textos incrustados y capítulos por paso para YouTube y `VideoObject`.
 - SEO, siguientes pasos por impacto: vídeo, páginas de herrajes por código, imágenes por paso, categorías (ver `docs/seo.md`).
 - **Piezas más realistas** (espigas estriadas, roscas, cantos redondeados…) a partir de fotos que aportará Jorge, sin salir del estilo blanco y técnico: más detalle geométrico, no texturas.
-
-## Referencias
-
-- `prototipo/ps2026-prototipo.html`: prototipo funcional (un solo archivo, Three.js 0.147) con la lámpara IKEA PS 2026: 11 pasos, animaciones en bucle, estilo SketchUp, selector de color. Sirve de referencia del motor y del estilo; **la UX se rehace**.
-- Lámpara IKEA PS 2026 (lámpara de pie / luz indirecta): 182 cm de alto, pie Ø28 cm, pantalla Ø16 cm, cable 3,8 m, acero con pintura en polvo, bombilla GU10 LED que se vende aparte. Colores: rojo oscuro, azul, amarillo. Manual AA-2587913-4. El modelado del prototipo es aproximado (p. ej. la base real es un cono recto, no curvo); se corregirá más adelante.
 
 ## Cómo añadir un producto (flujo objetivo)
 

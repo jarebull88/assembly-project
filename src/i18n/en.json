@@ -73,16 +73,12 @@
     "guideIntro": "A visual guide to assembling {name} ({subtitle}). Every step of the manual is a 3D animation you can rotate, pause and replay, with the parts list and fittings by their code.",
     "start": "Watch the 3D assembly",
     "playAll": "Play everything",
-    "factSteps": "{n} steps",
-    "factParts": "{n} parts and fittings",
-    "factToolsIncluded": "Tool included",
     "stepsTitle": "Step-by-step assembly instructions",
     "watch3d": "Watch this step in 3D",
     "partsTitle": "Parts and fittings in the box",
     "partCol": "Part",
     "codeCol": "Code",
     "qtyCol": "Quantity",
-    "dimensionsTitle": "Dimensions",
     "dimensionsAlt": "Drawing with the dimensions of {name}",
     "photoAlt": "{name}, {subtitle}",
     "faqTitle": "Frequently asked questions",
@@ -110,12 +106,9 @@
       "base_diameter_cm": "Base diameter",
       "shade_diameter_cm": "Shade diameter",
       "cord_m": "Cord length"
-    }
-  },
-  "steps": {
-    "producto": {
-      "title": "This is how it looks assembled",
-      "detail": "Rotate it to see it from every side. Press next to start the assembly."
-    }
+    },
+    "mediaTitle": "Photos and dimensions",
+    "aboutTitle": "About this guide",
+    "model3d": "3D model of {name} assembled: drag to rotate it"
   }
 }

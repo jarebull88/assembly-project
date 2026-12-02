@@ -10,7 +10,7 @@ import { Stage } from '../engine/stage';
 import { formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
 import { partCode as codeOf, partName as nameOf } from './parts';
-import { HASH_MODE, INTRO_STEP, guidePath, href, parseLocation, playerHref } from './routes';
+import { HASH_MODE, guidePath, href, parseLocation, playerHref } from './routes';
 import { ICON } from './icons';
 import { LANGS, type Lang } from '../config';
 
@@ -19,10 +19,7 @@ const pad = (n: number) => String(n).padStart(2, '0');
 export interface PlayerOptions { onClose: () => void; playAll?: boolean }
 
 export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId: string | undefined, opts: PlayerOptions): () => void {
-  const { texts } = entry;
-  // paso cero: el producto montado (igual que el último paso, sin avisos), antes de empezar
-  const last = entry.product.steps[entry.product.steps.length - 1];
-  const P = { ...entry.product, steps: [{ ...last, id: INTRO_STEP, notes: [], parts: [], inventory: false }, ...entry.product.steps] };
+  const { product: P, texts } = entry;
   const total = P.steps.length;
   const stepIndex = (sid?: string) => Math.max(0, P.steps.findIndex(s => s.id === sid));
 

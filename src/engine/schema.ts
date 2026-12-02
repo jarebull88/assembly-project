@@ -155,7 +155,7 @@ export const product = z.object({
   brand: z.string(),
   /** nombre comercial tal y como figura en la ficha (no se traduce) */
   name: z.string().min(1),
-  /** referencia del artículo, solo dígitos (40608505); la UI la formatea */
+  /** referencia del artículo, solo dígitos (20611127); la UI la formatea */
   reference: z.string().regex(/^\d{8}$/, 'referencia de 8 dígitos sin puntos'),
   category: z.string(),
   /**
@@ -178,7 +178,7 @@ export const product = z.object({
   }).strict()).default({}),
   steps: z.array(step).min(1),
 }).strict().refine(p => p.id === `${p.brand.toLowerCase()}-${p.reference}`, {
-  message: 'el id debe ser <marca>-<referencia> (p. ej. ikea-40608505) y coincidir con la carpeta',
+  message: 'el id debe ser <marca>-<referencia> (p. ej. ikea-20611127) y coincidir con la carpeta',
   path: ['id'],
 });
 

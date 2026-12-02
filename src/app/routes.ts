@@ -15,7 +15,7 @@ const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) |
 export const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
-/** nombre completo con la marca delante (IKEA RAGGBERG, IKEA PS 2026) */
+/** nombre completo con la marca delante (IKEA RAGGBERG) */
 export const fullName = (e: Entry) =>
   e.product.name.toLowerCase().startsWith(e.product.brand.toLowerCase()) ? e.product.name : `${e.product.brand} ${e.product.name}`;
 
@@ -27,9 +27,6 @@ export function slug(e: Entry, lang: Lang): string {
   const sub = (tx?.subtitle ?? '').split(',').map(x => x.trim()).filter(x => x && !/\d/.test(x)).join(' ');
   return `${slugify(`${fullName(e)} ${sub}`)}-${e.product.reference}`;
 }
-
-/** paso cero que añade el reproductor: el producto montado, antes de las piezas */
-export const INTRO_STEP = 'producto';
 
 export const homePath = (lang: Lang) => `/${lang}/`;
 export const guidePath = (e: Entry, lang: Lang) => `/${lang}/${GUIDE_PATH[lang]}/${slug(e, lang)}/`;

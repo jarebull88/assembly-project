@@ -73,16 +73,12 @@
     "guideIntro": "Guía visual para montar {name} ({subtitle}). Cada paso del manual es una animación 3D que puedes girar, pausar y repetir, con la lista de piezas y los herrajes por su código.",
     "start": "Ver el montaje en 3D",
     "playAll": "Reproducir todo",
-    "factSteps": "{n} pasos",
-    "factParts": "{n} piezas y herrajes",
-    "factToolsIncluded": "Herramienta incluida",
     "stepsTitle": "Instrucciones de montaje paso a paso",
     "watch3d": "Ver este paso en 3D",
     "partsTitle": "Piezas y herrajes que vienen en la caja",
     "partCol": "Pieza",
     "codeCol": "Código",
     "qtyCol": "Cantidad",
-    "dimensionsTitle": "Medidas",
     "dimensionsAlt": "Plano con las medidas de {name}",
     "photoAlt": "{name}, {subtitle}",
     "faqTitle": "Preguntas frecuentes",
@@ -110,12 +106,9 @@
       "base_diameter_cm": "Diámetro del pie",
       "shade_diameter_cm": "Diámetro de la pantalla",
       "cord_m": "Longitud del cable"
-    }
-  },
-  "steps": {
-    "producto": {
-      "title": "Así queda una vez montado",
-      "detail": "Gíralo para verlo por todos lados. Pulsa siguiente para empezar el montaje."
-    }
+    },
+    "mediaTitle": "Fotos y medidas",
+    "aboutTitle": "Sobre esta guía",
+    "model3d": "Modelo 3D de {name} montado: arrastra para girarlo"
   }
 }

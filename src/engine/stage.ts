@@ -50,7 +50,8 @@ export class Stage {
   private snapCamera = true;
   private lastFrame?: Frame;
 
-  constructor(private canvas: HTMLCanvasElement, private host: HTMLElement, private labelsEl: HTMLElement) {
+  /** opts.wheel: false para no capturar la rueda (modelo dentro de una página); opts.zoom: alejar o acercar el encuadre base */
+  constructor(private canvas: HTMLCanvasElement, private host: HTMLElement, private labelsEl: HTMLElement, private opts: { wheel?: boolean; zoom?: number } = {}) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
     this.renderer.shadowMap.enabled = true;
@@ -144,6 +145,10 @@ export class Stage {
   /** márgenes de la interfaz (px) para encuadrar el modelo en el hueco libre */
   setInsets(top: number, bottom: number) { this.insets = { top, bottom }; this.resize(); }
 
+  /** detiene el bucle de render (fuera de pantalla o con otro visor abierto) */
+  suspend() { cancelAnimationFrame(this.raf); this.raf = 0; }
+  resume() { if (!this.raf && this.product) { this.clock.getDelta(); this.loop(); } }
+
   dispose() {
     cancelAnimationFrame(this.raf); this.raf = 0;
     this.ro.disconnect();
@@ -180,7 +185,7 @@ export class Stage {
     const up = (e: PointerEvent) => { ptrs.delete(e.pointerId); pinch0 = 0; };
     el.addEventListener('pointerup', up);
     el.addEventListener('pointercancel', up);
-    el.addEventListener('wheel', e => { e.preventDefault(); this.orb.zoom = clamp(this.orb.zoom * Math.exp(e.deltaY * 0.001), 0.35, 2.5); }, { passive: false });
+    if (this.opts.wheel !== false) el.addEventListener('wheel', e => { e.preventDefault(); this.orb.zoom = clamp(this.orb.zoom * Math.exp(e.deltaY * 0.001), 0.35, 2.5); }, { passive: false });
     el.addEventListener('dblclick', () => this.recenter());
   }
 
@@ -225,6 +230,8 @@ export class Stage {
     this.updateCamera(dt);
     this.scene.updateMatrixWorld();
     this.updateLabels(frame);
+    // el grosor del contorno es por lienzo: puede haber varios escenarios en la página
+    outlineMaterial.uniforms.res.value.set(this.host.clientWidth, this.host.clientHeight);
     this.renderer.render(this.scene, this.cam);
     this.onFrame?.({ step: this.cur, t: tt, duration: step.duration, playing: this.playing });
   };
@@ -302,7 +309,7 @@ export class Stage {
     // pantallas estrechas (móvil en vertical): la cámara se aleja para que quepa el ancho
     const aspect = this.cam.aspect;
     const pull = aspect < 0.8 ? Math.min(1.45, 1 + (0.8 - aspect) * 1.2) : 1;
-    sph.radius *= this.orb.zoom * pull;
+    sph.radius *= this.orb.zoom * pull * (this.opts.zoom ?? 1);
     this.cam.position.copy(this.camTgt).add(off.setFromSpherical(sph));
     if (this.cam.position.y < 0.03) this.cam.position.y = 0.03;
     this.cam.lookAt(this.camTgt);
