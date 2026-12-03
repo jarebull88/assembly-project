@@ -81,9 +81,31 @@ Pendiente, sin fecha:
 1. Jorge aporta: nombre, subtítulo y referencia (copiados de la ficha), PDF del manual, foto sobre fondo blanco, plano de medidas si lo hay y enlace a la tienda.
 2. Claude crea `products/<tienda>-<referencia>/`, usa el manual de forma temporal (en `source/`, sin subir; se borra al terminar) y guarda las imágenes publicables en `media/`.
 3. Claude identifica las piezas, reutiliza las de la biblioteca y modela solo las nuevas (que quedan en la biblioteca).
-4. Claude escribe `product.json` y los textos en cada idioma, con un paso por viñeta del manual. **Excepción:** cuando dos viñetas hacen lo mismo con piezas opuestas o simétricas (abrir los dos laterales, herrajes L y R), van en un solo paso con las dos animaciones escalonadas.
+4. Claude escribe el generador `scripts/products/<id>.py` (que produce `product.json`) y los textos en cada idioma, con un paso por viñeta del manual. **Excepción:** cuando dos viñetas hacen lo mismo con piezas opuestas o simétricas (abrir los dos laterales, herrajes L y R), van en un solo paso con las dos animaciones escalonadas.
 5. Vistas de detalle (`zoom`) en los gestos pequeños y en los avisos con lupa del manual.
 6. `npm run validate` y revisión visual de cada paso en el navegador (`__stage.seek(t)`) antes de publicar.
+
+## Trabajo en varias conversaciones
+
+El proyecto se trabaja en conversaciones separadas por área: **biblioteca de piezas**, **un producto por conversación**, **interfaz y web**, **lanzamiento** (nombre, dominio, despliegue, PWA, SEO) y **vídeo MP4**. Esta guía es la memoria común: cada conversación la lee al empezar y la actualiza al terminar (decisiones nuevas y la sección «Estado actual»).
+
+- **`main` es la rama de referencia.** Cada conversación trabaja en su propia rama creada desde `main` y la fusiona a `main` en cuanto su trabajo está probado (`npm test`, `npm run build`), sin acumular cambios mucho tiempo.
+- **Archivos compartidos con cuidado:** `src/engine/schema.ts`, `stage.ts`, `build.ts`, `timeline.ts` y `library/shapes.ts` los usan todas las áreas. Cambios pequeños y compatibles con lo que ya existe; si se cambia el formato de producto, actualizar `docs/formato-producto.md` y regenerar los productos.
+- **`product.json` se genera, no se edita a mano:** `python3 scripts/products/<id>.py products/<id>/product.json`. Editar el script y regenerar.
+- **Lo que no está en el repositorio no existe** para la siguiente conversación: scripts, notas y decisiones se suben siempre (salvo el manual PDF, que nunca se sube).
+
+## Estado actual
+
+- **Productos publicables en vista previa:** RAGGBERG (`ikea-20611127`, 14 pasos + comprobación) y PAX estructura (`ikea-60458208`, 19 pasos). Notas de cada uno en su `NOTAS.md`.
+- **Biblioteca:** herrajes de RAGGBERG rehechos a partir de fotos de Jorge (excéntrica, perno 118331 con cabeza plana, mango 121030 hueco con la llave dentro). Herrajes de PAX modelados solo desde el manual.
+- **Vista previa:** `npm run build:single` → Artifact privado de Jorge (se republica en el mismo enlace).
+
+Pendientes concretos:
+- **Vista «manual»** (adaptación propia en dibujo de línea de cada viñeta; los dibujos de IKEA no se incrustan): falta que Jorge decida si la quiere.
+- **PAX:** confirmar colores de los plásticos (ahora blancos) y fotos de sus herrajes para afinarlos.
+- **Mango 121030:** el interior es del mismo negro; valorar aclararlo un poco para que se lea hueco.
+- **Lanzamiento:** nombre y dominio (sin «ikea»), despliegue (recomendado Cloudflare Pages o Netlify), PWA, Search Console.
+- Lo de «Pendiente, sin fecha» en la hoja de ruta (MP4, SEO, piezas más realistas).
 
 ## Estructura y comandos
 
@@ -96,6 +118,7 @@ scripts/prerender.ts genera dist/<idioma>/…/index.html, sitemap.xml, robots.tx
 src/i18n/           textos de interfaz por idioma
 src/config.ts       nombre provisional del sitio, idiomas, velocidades
 scripts/validate.ts validación de productos (se ejecuta en el build)
+scripts/products/   un generador por producto (<id>.py → products/<id>/product.json)
 tests/              pruebas de la línea de tiempo (vitest)
 docs/               formato de producto (formato-producto.md) y SEO (seo.md)
 ```

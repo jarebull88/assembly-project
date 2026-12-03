@@ -17,6 +17,8 @@ products/<marca>-<referencia>/        p. ej. products/ikea-20611127/
                                        NO se sube al repositorio (ver .gitignore)
 ```
 
+`product.json` se genera con `scripts/products/<id>.py` (Python, sin dependencias): `python3 scripts/products/<id>.py products/<id>/product.json`. Se edita el script y se regenera; el JSON no se toca a mano.
+
 El nombre de la carpeta y el `id` coinciden y siguen la regla `<marca en minúsculas>-<referencia>`. El validador lo exige.
 
 ## Identidad (`product.json`)
