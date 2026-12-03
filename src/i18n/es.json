@@ -137,7 +137,7 @@
       "2": "Fácil",
       "3": "Medio",
       "4": "Difícil",
-      "5": "Especialista"
+      "5": "Experto"
     },
     "faqQ": "¿Es difícil montar {name}?",
     "faqA": "Dificultad: {level}. {facts}.",

@@ -46,11 +46,11 @@ const siteFoot = () => `
     <p><b>${esc(SITE_NAME)}</b> · ${esc(t('home.tagline'))}</p>
   </footer>`;
 
-/** medidor de dificultad: cinco barras crecientes y el nivel */
+/** indicador de dificultad: un círculo del color del nivel (verde → rojo; con la cifra en la ficha) y el nombre del nivel */
 function meter(d: Difficulty, compact = false) {
   const level = t(`difficulty.levels.${d.level}`);
   return `<span class="difficulty${compact ? ' compact' : ''}" role="img" aria-label="${esc(`${t('difficulty.label')}: ${level} (${d.level}/5)`)}">
-    <span class="diff-bars" aria-hidden="true">${[1, 2, 3, 4, 5].map(i => `<i${i <= d.level ? ' class="on"' : ''}></i>`).join('')}</span>
+    <i class="diff-dot l${d.level}" aria-hidden="true">${compact ? '' : d.level}</i>
     <span class="diff-label" aria-hidden="true">${compact ? '' : `<small>${esc(t('difficulty.label'))}</small>`}${esc(level)}</span>
   </span>`;
 }
@@ -87,7 +87,7 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
         <div class="card-txt">
           <b>${esc(e.product.name)}</b>
           <span>${esc(sub)}</span>
-          <small><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${formatRef(e.product.reference)}">${formatRef(e.product.reference)}</span> <span>${esc(t(`categories.${e.product.category}`))}</span>${meter(difficulty(e), true)}</small>
+          <small><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${formatRef(e.product.reference)}">${formatRef(e.product.reference)}</span>${meter(difficulty(e), true)}</small>
         </div>
       </a></li>`;
   }).join('');
@@ -230,9 +230,8 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
         <div class="hero-txt">
           <h1>${esc(P.name)}</h1>
           <p class="sub">${esc(sub)}</p>
-          <p class="ref"><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${refFmt}">${refFmt}</span></p>
+          <div class="meta"><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${refFmt}">${refFmt}</span>${meter(diff)}</div>
           ${variantsBlock}
-          ${meter(diff)}
           <div class="cta">
             <a class="btn primary" href="${playerHref(e, lang, firstStep, ref)}" data-play="${firstStep}">${ICON.play}<span>${esc(t('seo.start'))}</span></a>
             <a class="btn" href="${playerHref(e, lang, firstStep, ref)}" data-play-all>${ICON.playAll}<span>${esc(t('seo.playAll'))}</span></a>

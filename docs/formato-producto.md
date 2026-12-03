@@ -52,7 +52,7 @@ Cuando varias referencias se montan exactamente igual y solo cambia el color o e
 
 Solo lo que no se deduce del modelo: personas necesarias (dibujo de dos personas en el manual), si hay que fijarlo a la pared y cuántos módulos se montan aparte (cajones, puertas…). Todo es opcional (por defecto 1 persona, sin pared, sin módulos).
 
-La dificultad (1 Muy fácil · 2 Fácil · 3 Medio · 4 Difícil · 5 Especialista) se calcula en `src/app/difficulty.ts` sumando puntos:
+La dificultad (1 Muy fácil · 2 Fácil · 3 Medio · 4 Difícil · 5 Experto) se calcula en `src/app/difficulty.ts` sumando puntos:
 
 | factor | puntos |
 |---|---|
@@ -64,7 +64,7 @@ La dificultad (1 Muy fácil · 2 Fácil · 3 Medio · 4 Difícil · 5 Especialis
 | módulos aparte | 1–3: +1 · 4 o más: +2 |
 | medida mayor | ≥150 cm: +1 · ≥200 cm: +2 |
 
-Nivel: <2 Muy fácil · <4 Fácil · <6 Medio · <8 Difícil · resto Especialista. Si el cálculo no encaja con la realidad, `"difficulty": 1–5` lo fuerza. Se muestra en la ficha, en las tarjetas de la portada y como pregunta frecuente («¿Es difícil montar…?»).
+Nivel: <2 Muy fácil · <4 Fácil · <6 Medio · <8 Difícil · resto Experto. Si el cálculo no encaja con la realidad, `"difficulty": 1–5` lo fuerza. Se muestra en la ficha, en las tarjetas de la portada y como pregunta frecuente («¿Es difícil montar…?»).
 
 El **subtítulo** (`Banco zapatero, pino, 60x35x45 cm`) va en `i18n/<lang>.json → subtitle` porque se traduce.
 

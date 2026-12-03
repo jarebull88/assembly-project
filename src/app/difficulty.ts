@@ -1,8 +1,8 @@
 /**
- * Dificultad de montaje (1 Muy fácil … 5 Especialista), calculada a partir de los
+ * Dificultad de montaje (1 Muy fácil … 5 Experto), calculada a partir de los
  * datos del producto. Puntos por factor; los umbrales están pensados para que un
  * mueble pequeño de pocas piezas sea «Muy fácil» y un armario grande con módulos,
- * dos personas y fijación a la pared quede en «Difícil» o «Especialista».
+ * dos personas y fijación a la pared quede en «Difícil» o «Experto».
  */
 import type { Entry } from './catalog';
 import { extraTools, inventory } from './parts';
