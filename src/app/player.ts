@@ -12,16 +12,27 @@ import { refsOf, type Entry } from './catalog';
 import { partCode as codeOf, partName as nameOf } from './parts';
 import { parseLocation, playerHref } from './routes';
 import { ICON } from './icons';
+import { stepHash, type Tutorial } from './tutorials';
 import type { Lang } from '../config';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-export interface PlayerOptions { onClose: () => void; playAll?: boolean; /** referencia de la dirección (principal o variante) */ ref?: string }
+export interface PlayerOptions {
+  onClose: () => void; playAll?: boolean;
+  /** referencia de la dirección (principal o variante de color) */
+  ref?: string;
+  /** tutorial que se reproduce (si el producto tiene varios): da el id de cada paso en la dirección */
+  tutorial?: Tutorial;
+}
 
 export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId: string | undefined, opts: PlayerOptions): () => void {
   const { product: P, texts } = entry;
   const total = P.steps.length;
   const stepIndex = (sid?: string) => Math.max(0, P.steps.findIndex(s => s.id === sid));
+  // id del paso en la dirección y al revés (los tutoriales que no son el principal llevan prefijo)
+  const tu = opts.tutorial;
+  const toHash = (sid: string) => (tu ? stepHash(tu, sid) : sid);
+  const fromHash = (h: string) => (!tu || tu.main ? h : h.startsWith(`${tu.id}-`) ? h.slice(tu.id.length + 1) : undefined);
 
   root.innerHTML = `
     <div class="player">
@@ -217,7 +228,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     stage.setStep(i);
     closeSheet();
     paintStep();
-    const hash = playerHref(entry, lang, P.steps[i].id, opts.ref);
+    const hash = playerHref(entry, lang, toHash(P.steps[i].id), opts.ref);
     if (!fromHash && location.hash !== hash) { try { history.replaceState(null, '', hash); } catch { /* entorno aislado */ } }
   };
   const openSheet = () => { if (!sheet.innerHTML.trim()) return; sheet.hidden = false; instr.setAttribute('aria-expanded', 'true'); player.classList.add('sheet-open'); measure(); };
@@ -262,7 +273,8 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   addEventListener('keydown', onKey);
   const onHash = () => {
     const r = parseLocation(location);
-    if (r.kind === 'guide' && refsOf(entry).includes(r.ref ?? '') && r.stepId) { const i = stepIndex(r.stepId); if (i !== stage.step) go(i, true); }
+    const sid = r.kind === 'guide' && refsOf(entry).includes(r.ref ?? '') && r.stepId ? fromHash(r.stepId) : undefined;
+    if (sid && P.steps.some(s => s.id === sid)) { const i = stepIndex(sid); if (i !== stage.step) go(i, true); }
   };
   addEventListener('hashchange', onHash);
 

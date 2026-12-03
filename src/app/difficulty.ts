@@ -5,6 +5,7 @@
  * dos personas y fijación a la pared quede en «Difícil» o «Experto».
  */
 import type { Entry } from './catalog';
+import { tutorials } from './tutorials';
 import { extraTools, inventory } from './parts';
 
 export interface Difficulty {
@@ -23,7 +24,11 @@ export interface Difficulty {
 const tier = (v: number, limits: number[]) => limits.filter(l => v > l).length;
 
 /** pasos del manual: sin la comprobación de piezas ni la pantalla final */
-export const manualSteps = (e: Entry) => e.product.steps.filter((s, i) => !s.inventory && i < e.product.steps.length - 1).length;
+/** pasos del manual (sin comprobar la caja ni el final), contados en el tutorial principal */
+export const manualSteps = (e: Entry) => {
+  const steps = tutorials(e)[0].product.steps;
+  return steps.filter((s, i) => !s.inventory && i < steps.length - 1).length;
+};
 
 export function difficulty(e: Entry): Difficulty {
   const a = e.product.assembly;

@@ -137,6 +137,23 @@ Un paso por viñeta del manual. Para el instante `t` se aplica: reposo del model
 
 Textos del paso en `i18n/<lang>.json → steps.<id>.title` (la línea de instrucción, corta) y `detail` (se ve al tocar la línea).
 
+## Varios tutoriales (`tutorials`)
+
+Cuando el manual trae dos formas de montar el mismo producto (KALLAX de pie o en horizontal), la ficha muestra **un tutorial por forma**, cada uno con su modelo 3D y sus botones; la información del producto (nombre, fotos, piezas, preguntas) sale una sola vez.
+
+```json
+"tutorials": [
+  { "id": "de-pie",     "steps": ["piezas", "paso-1", "…", "paso-14", "paso-15", "…", "fin"] },
+  { "id": "horizontal", "steps": ["piezas", "paso-1", "…", "paso-14", "h-paso-15", "…", "h-fin"] }
+]
+```
+
+- Cada tutorial es una **lista ordenada de ids de `steps`**: los pasos comunes se escriben una vez y se repiten en las dos listas. Todo paso debe estar en algún tutorial.
+- El **primero es el principal**: su modelo de la cabecera se carga primero, la dificultad cuenta sus pasos y sus enlaces son `#paso-3`. Los de los demás llevan el id delante: `#horizontal-paso-3` (por eso ningún paso puede empezar por `<id del tutorial>-`).
+- El nombre de cada uno va en los textos: `i18n/<lang>.json → tutorials.<id>` («De pie», «En horizontal»).
+- El modelo 3D de la cabecera de cada tutorial es su último paso (el mueble montado en esa posición).
+- Sin `tutorials`, hay un solo tutorial con todos los pasos (como hasta ahora).
+
 ## Acciones
 
 Todas llevan `t: [inicio, fin]` en segundos.

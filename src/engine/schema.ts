@@ -210,6 +210,15 @@ export const product = z.object({
     actions: z.array(action).default([]),
   }).strict()).default({}),
   steps: z.array(step).min(1),
+  /**
+   * Tutoriales del mismo producto (p. ej. KALLAX de pie o en horizontal). Cada uno es
+   * una lista ordenada de ids de `steps` (los comunes se repiten en los dos). Sin
+   * `tutorials`, hay un solo tutorial con todos los pasos. El primero es el principal:
+   * sus pasos se enlazan como #paso-3 y los de los demás como #<id>-paso-3. El nombre
+   * de cada uno sale de los textos (tutorials.<id>). No confundir con `variants`
+   * (otras referencias de color con la misma guía).
+   */
+  tutorials: z.array(z.object({ id, steps: z.array(id).min(1) }).strict()).default([]),
 }).strict().refine(p => p.id === `${p.brand.toLowerCase()}-${p.reference}`, {
   message: 'el id debe ser <marca>-<referencia> (p. ej. ikea-20611127) y coincidir con la carpeta',
   path: ['id'],
@@ -234,6 +243,8 @@ export const productText = z.object({
    * (la principal usa el `subtitle` de arriba).
    */
   variants: z.record(z.object({ label: z.string(), subtitle: z.string().optional() }).strict()).default({}),
+  /** nombre de cada tutorial cuando hay varios (tutorials.<id>), p. ej. «De pie» */
+  tutorials: z.record(z.string()).default({}),
 }).strict();
 
 export type Product = z.infer<typeof product>;

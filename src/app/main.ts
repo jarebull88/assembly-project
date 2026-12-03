@@ -18,8 +18,9 @@ const app = document.getElementById('app')!;
 let route: Route = parseLocation(location);
 let closePlayer: (() => void) | undefined;
 let playerStep: string | undefined;
+let playerTutorial: string | undefined;
 let playAllNext = false;
-let hero: import('./hero3d').Hero | undefined;
+let heroes: import('./hero3d').Hero[] = [];
 
 const pageKey = (r: Route) => (r.kind === 'guide' ? `guide:${r.ref}:${r.lang}` : `${r.kind === 'home' ? 'home' : '404'}:${r.lang}`);
 
@@ -96,15 +97,21 @@ function partThumbs() {
 
 /* ---------- modelo 3D de la cabecera de la ficha ---------- */
 async function mountHeroModel() {
-  hero?.dispose();
-  hero = undefined;
-  const fig = app.querySelector<HTMLElement>('[data-hero3d]');
-  if (!fig || route.kind !== 'guide') return;
-  const [{ mountHero }, { CATALOG }, { findByRef }] = await Promise.all([import('./hero3d'), import('./products'), import('./routes')]);
+  heroes.forEach(h => h.dispose());
+  heroes = [];
+  const figs = [...app.querySelectorAll<HTMLElement>('[data-hero3d]')];
+  if (!figs.length || route.kind !== 'guide') return;
+  const [{ mountHero }, { CATALOG }, { findByRef }, { tutorials }] = await Promise.all([import('./hero3d'), import('./products'), import('./routes'), import('./tutorials')]);
   const entry = findByRef(CATALOG, route.ref);
-  if (!entry || !fig.isConnected) return;
-  hero = mountHero(fig, entry);
-  if (closePlayer) hero?.suspend();
+  if (!entry) return;
+  // un modelo por tutorial (data-hero3d="<id>"; vacío si hay uno solo), el principal primero
+  const all = tutorials(entry);
+  for (const fig of figs) {
+    const tu = all.find(x => x.id === (fig.dataset.hero3d ?? '')) ?? all[0];
+    if (!fig.isConnected) continue;
+    const h = mountHero(fig, tu.entry);
+    if (h) { heroes.push(h); if (closePlayer) h.suspend(); }
+  }
 }
 
 /* ---------- reproductor: se abre cuando la dirección lleva un paso ---------- */
@@ -112,18 +119,26 @@ async function syncPlayer() {
   const rootEl = app.querySelector<HTMLElement>('.player-root');
   const step = route.kind === 'guide' ? route.stepId : undefined;
   if (!rootEl || !step) { closePlayerNow(); return; }
-  if (closePlayer) { playerStep = step; return; } // ya abierto: el reproductor sigue el hash
   const [{ renderPlayer }, { CATALOG }, { findByRef }] = await Promise.all([import('./player'), import('./products'), import('./routes')]);
+  const { resolveStep } = await import('./tutorials');
   const entry = findByRef(CATALOG, route.ref);
-  if (!entry || !entry.product.steps.some(s => s.id === step)) return;
+  const found = entry && resolveStep(entry, step);
+  if (!entry || !found) return;
+  if (closePlayer) {
+    // ya abierto: el reproductor sigue el hash; si el paso es de otro tutorial, se abre ese
+    if (found.tutorial.id === playerTutorial) { playerStep = step; return; }
+    closePlayerNow();
+  }
   rootEl.hidden = false;
   document.body.classList.add('player-open');
-  hero?.suspend();
+  heroes.forEach(h => h.suspend());
   playerStep = step;
   const ref = route.ref;
-  closePlayer = renderPlayer(rootEl, entry, route.lang, step, {
+  playerTutorial = found.tutorial.id;
+  closePlayer = renderPlayer(rootEl, found.tutorial.entry, route.lang, found.stepId, {
     ref,
     playAll: playAllNext,
+    tutorial: found.tutorial,
     onClose: () => {
       if (HASH_MODE) location.hash = guidePath(entry, route.lang, ref);
       else { history.pushState(null, '', location.pathname + location.search); route = parseLocation(location); closePlayerNow(); }
@@ -136,10 +151,11 @@ function closePlayerNow() {
   closePlayer();
   closePlayer = undefined;
   playerStep = undefined;
+  playerTutorial = undefined;
   const rootEl = app.querySelector<HTMLElement>('.player-root');
   if (rootEl) { rootEl.hidden = true; rootEl.innerHTML = ''; }
   document.body.classList.remove('player-open');
-  hero?.resume();
+  heroes.forEach(h => h.resume());
 }
 
 addEventListener('hashchange', render);

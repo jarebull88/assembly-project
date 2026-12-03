@@ -97,6 +97,19 @@ for (const dir of dirs) {
     s.notes.forEach(n => keys.add(n.text));
   }
 
+  // tutoriales (tutorials): pasos existentes, ids únicos, enlaces sin ambigüedad y un nombre por idioma
+  const vids = new Set<string>();
+  p.tutorials.forEach((v, i) => {
+    if (vids.has(v.id)) err(where, `tutorial repetido: ${v.id}`);
+    vids.add(v.id);
+    keys.add(`tutorials.${v.id}`);
+    v.steps.forEach(sid => { if (!stepIds.has(sid)) err(where, `tutorial ${v.id}: paso desconocido "${sid}"`); });
+    if (new Set(v.steps).size !== v.steps.length) err(where, `tutorial ${v.id}: paso repetido`);
+    // los pasos de los demás tutoriales se enlazan como #<id>-<paso>: ningún paso puede empezar así
+    if (i > 0) p.steps.forEach(s => { if (s.id.startsWith(`${v.id}-`)) err(where, `paso ${s.id}: no puede empezar por "${v.id}-" (es el prefijo del tutorial ${v.id})`); });
+  });
+  if (p.tutorials.length) p.steps.forEach(s => { if (!p.tutorials.some(v => v.steps.includes(s.id))) err(where, `paso ${s.id}: no está en ningún tutorial`); });
+
   // imágenes
   for (const [k, f] of Object.entries(p.media)) if (f && !existsSync(join(base, 'media', f))) err(where, `media.${k}: no existe media/${f}`);
 

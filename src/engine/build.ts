@@ -206,7 +206,9 @@ function drillBoard(obj: THREE.Object3D, min: THREE.Vector3, max: THREE.Vector3,
       c.copy(HOLE_RIM).lerp(HOLE_DEEP, Math.min(1, -pos.getZ(k) / fade)).toArray(col, k * 3);
     }
     inside.setAttribute('color', new THREE.BufferAttribute(col, 3));
-    const shade = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide });
+    // mismo desplazamiento de profundidad que el relleno de las tablas (style.ts): si no, al ver una
+    // cara en diagonal asomaría a través de ella el interior de los agujeros de la cara opuesta
+    const shade = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide, polygonOffset: true, polygonOffsetFactor: 1, polygonOffsetUnits: 1 });
     const bottom = h.through ? new THREE.MeshBasicMaterial({ visible: false }) : shade;  // pasante: sin fondo
     const m = new THREE.Mesh(inside, [bottom, shade]);                    // grupo 0: tapas (solo se ve el fondo); 1: paredes
     m.matrixAutoUpdate = false; m.matrix.copy(frame.basis);

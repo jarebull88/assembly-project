@@ -75,7 +75,17 @@
     "ikea-101349": "Espiga",
     "ikea-100402": "Tornillo de unión",
     "ikea-100644": "Casquillo de unión",
-    "ikea-10094315": "Llave Allen"
+    "ikea-10094315": "Llave Allen",
+    "ikea-104321": "Tornillo de unión",
+    "ikea-101339": "Espiga",
+    "ikea-100001": "Llave Allen en Z",
+    "ikea-100372": "Tornillo de la escuadra",
+    "ikea-103693": "Placa de fijación",
+    "ikea-115753": "Escuadra de pared",
+    "ikea-115754": "Tapa de la escuadra",
+    "ikea-10002300": "Fieltros adhesivos",
+    "screwdriver-cross": "Destornillador de estrella",
+    "wall-screw": "Tornillo de pared"
   },
   "seo": {
     "homeTitle": "Montaje de muebles IKEA paso a paso en 3D",
@@ -128,7 +138,8 @@
     },
     "mediaTitle": "Fotos y medidas",
     "aboutTitle": "Sobre esta guía",
-    "model3d": "Modelo 3D de {name} montado: arrastra para girarlo"
+    "model3d": "Modelo 3D de {name} montado: arrastra para girarlo",
+    "tutorials": "Tutoriales de montaje"
   },
   "difficulty": {
     "label": "Dificultad",

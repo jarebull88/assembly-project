@@ -11,6 +11,7 @@ import { ICON } from './icons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
 import { extraTools, inventory, isTool, partCode, partName } from './parts';
 import { absolute, fullName, guidePath, homePath, href, playerHref, slugify } from './routes';
+import { stepHash, tutorials, type Tutorial } from './tutorials';
 
 export interface Page {
   title: string;
@@ -147,7 +148,9 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const total = box.reduce((n, p) => n + p.qty, 0);
   const tools = box.filter(p => isTool(e, p.part)).map(p => partName(e, p.part));
   const extra = extraTools(e);
-  const firstStep = P.steps[0].id;
+  const tuts = tutorials(e);
+  const multi = tuts.length > 1;
+  const tutName = (tu: Tutorial) => pt(e.texts, `tutorials.${tu.id}`);
   const stepText = (id: string) => pt(e.texts, `steps.${id}.title`);
   const stepDetail = (id: string) => pt(e.texts, `steps.${id}.detail`);
 
@@ -185,9 +188,9 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const dimValue = (k: string, v: number) => `${String(v).replace('.', lang === 'es' ? ',' : '.')} ${k.endsWith('_m') ? 'm' : 'cm'}`;
 
   const jsonld: object[] = [
-    {
+    ...tuts.map(tu => ({
       '@context': 'https://schema.org', '@type': 'HowTo',
-      name: t('seo.guideH1', { name }),
+      name: multi ? `${t('seo.guideH1', { name })} (${tutName(tu)})` : t('seo.guideH1', { name }),
       description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, steps: numbered }),
       inLanguage: lang,
       url: canonical,
@@ -195,12 +198,12 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
       about: { '@type': 'Thing', name: `${name}, ${sub}`, identifier: allRefs.length > 1 ? allRefs : P.reference },
       supply: box.filter(p => !isTool(e, p.part)).map(p => ({ '@type': 'HowToSupply', name: partName(e, p.part), requiredQuantity: p.qty })),
       tool: [...tools, ...extra].map(n => ({ '@type': 'HowToTool', name: n })),
-      step: P.steps.map((s, i) => ({
+      step: tu.product.steps.map((s, i) => ({
         '@type': 'HowToStep', position: i + 1, name: stepText(s.id),
         text: [stepText(s.id), stepDetail(s.id), ...s.notes.map(n => pt(e.texts, n.text))].filter(Boolean).join('. '),
-        url: `${canonical}#${s.id}`,
+        url: `${canonical}#${stepHash(tu, s.id)}`,
       })),
-    },
+    })),
     {
       '@context': 'https://schema.org', '@type': 'BreadcrumbList',
       itemListElement: [
@@ -222,22 +225,23 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
         <span>${esc(P.brand)}</span><span aria-hidden="true">/</span>
         <span aria-current="page">${esc(P.name)}</span>
       </nav>
-      <section class="hero">
-        <figure class="hero-3d" data-hero3d aria-label="${esc(t('seo.model3d', { name }))}">
-          <div class="hero-stage"><canvas></canvas><div class="labels" aria-hidden="true"></div></div>
-          <span class="hero-wait" aria-hidden="true">${ICON.cube}</span>
-        </figure>
+      <section class="hero${multi ? ' multi' : ''}">
+        ${multi ? '' : heroFigure(tuts[0], name)}
         <div class="hero-txt">
           <h1>${esc(P.name)}</h1>
           <p class="sub">${esc(sub)}</p>
           <div class="meta"><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${refFmt}">${refFmt}</span>${meter(diff)}</div>
           ${variantsBlock}
-          <div class="cta">
-            <a class="btn primary" href="${playerHref(e, lang, firstStep, ref)}" data-play="${firstStep}">${ICON.play}<span>${esc(t('seo.start'))}</span></a>
-            <a class="btn" href="${playerHref(e, lang, firstStep, ref)}" data-play-all>${ICON.playAll}<span>${esc(t('seo.playAll'))}</span></a>
-          </div>
+          ${multi ? '' : ctaButtons(e, lang, tuts[0], ref)}
         </div>
       </section>
+      ${multi ? `<section class="tutorials" aria-label="${esc(t('seo.tutorials'))}">${tuts.map(tu => `
+        <article class="tut">
+          ${heroFigure(tu, `${name} · ${tutName(tu)}`)}
+          <h2>${esc(tutName(tu))}</h2>
+          ${ctaButtons(e, lang, tu, ref)}
+        </article>`).join('')}
+      </section>` : ''}
 
       ${photo || dims.length || dimsImg ? `<section class="block media">
         <h2>${esc(t('seo.mediaTitle'))}</h2>
@@ -277,6 +281,23 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
     description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, steps: numbered }),
     path, canonicalPath: isVariant ? mainPath : undefined, alternates, image: photo, jsonld, body,
   };
+}
+
+/** modelo 3D montado de un tutorial (se activa en main.ts) */
+function heroFigure(tu: Tutorial, label: string) {
+  return `<figure class="hero-3d" data-hero3d="${tu.id}" aria-label="${esc(t('seo.model3d', { name: label }))}">
+          <div class="hero-stage"><canvas></canvas><div class="labels" aria-hidden="true"></div></div>
+          <span class="hero-wait" aria-hidden="true">${ICON.cube}</span>
+        </figure>`;
+}
+
+/** «Ver el montaje en 3D» y «Reproducir todo» de un tutorial */
+function ctaButtons(e: Entry, lang: Lang, tu: Tutorial, ref?: string) {
+  const first = stepHash(tu, tu.product.steps[0].id);
+  return `<div class="cta">
+            <a class="btn primary" href="${playerHref(e, lang, first, ref)}" data-play="${first}">${ICON.play}<span>${esc(t('seo.start'))}</span></a>
+            <a class="btn" href="${playerHref(e, lang, first, ref)}" data-play-all>${ICON.playAll}<span>${esc(t('seo.playAll'))}</span></a>
+          </div>`;
 }
 
 export function notFoundPage(lang: Lang): Page {

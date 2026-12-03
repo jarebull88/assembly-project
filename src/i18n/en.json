@@ -75,7 +75,17 @@
     "ikea-101349": "Dowel",
     "ikea-100402": "Connecting screw",
     "ikea-100644": "Connecting sleeve",
-    "ikea-10094315": "Allen key"
+    "ikea-10094315": "Allen key",
+    "ikea-104321": "Connector screw",
+    "ikea-101339": "Dowel",
+    "ikea-100001": "Z-shaped Allen key",
+    "ikea-100372": "Bracket screw",
+    "ikea-103693": "Fixing plate",
+    "ikea-115753": "Wall bracket",
+    "ikea-115754": "Bracket cover",
+    "ikea-10002300": "Adhesive felt pads",
+    "screwdriver-cross": "Phillips screwdriver",
+    "wall-screw": "Wall screw"
   },
   "seo": {
     "homeTitle": "IKEA furniture assembly, step by step in 3D",
@@ -128,7 +138,8 @@
     },
     "mediaTitle": "Photos and dimensions",
     "aboutTitle": "About this guide",
-    "model3d": "3D model of {name} assembled: drag to rotate it"
+    "model3d": "3D model of {name} assembled: drag to rotate it",
+    "tutorials": "Assembly tutorials"
   },
   "difficulty": {
     "label": "Difficulty",

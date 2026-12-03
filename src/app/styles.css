@@ -132,6 +132,11 @@ svg { width: 22px; height: 22px; flex: none; }
 .hero-txt .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 0; }
 .hero-txt .meta .ref-badge { font-size: 16px; padding: 5px 8px; }
 .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 18px; }
+/* varios tutoriales (KALLAX de pie / en horizontal): la información arriba una vez y una tarjeta por tutorial */
+.hero.multi { grid-template-columns: 1fr; padding-bottom: 8px; }
+.tutorials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(16px, 3vw, 32px); padding-bottom: 24px; }
+.tut h2 { font-size: 18px; font-weight: 600; margin: 14px 0 0; }
+.tut .cta { margin-top: 10px; }
 .block { padding: 28px 0 8px; border-top: 1px solid var(--line); margin-top: 16px; }
 .block h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.15; letter-spacing: -0.01em; font-weight: 600; margin: 0 0 16px; }
 .scroll { overflow-x: auto; }

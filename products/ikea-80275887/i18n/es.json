@@ -1,0 +1,148 @@
+{
+  "subtitle": "Estantería, blanco, 77x147 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "top": "Tablero superior e inferior",
+    "bottom": "Tablero inferior",
+    "s1": "Balda",
+    "s2": "Balda",
+    "s3": "Balda",
+    "d1": "Divisoria",
+    "d2": "Divisoria",
+    "d3": "Divisoria",
+    "d4": "Divisoria"
+  },
+  "labels": {},
+  "notes": {
+    "two-people": "Mejor entre dos personas: la estantería mide casi 1,5 m y pesa.",
+    "soft-surface": "Monta la estantería tumbada sobre una alfombra o una manta para no rayarla. Necesitas martillo y destornillador de estrella (no incluidos).",
+    "holes-out": "Fíjate en los agujeros: los de los tornillos deben quedar hacia fuera y los de las espigas, hacia dentro.",
+    "felts-v": "Los fieltros van en las cuatro esquinas de la cara de abajo: protegen el suelo.",
+    "felts-h": "En horizontal, los 8 fieltros van en el lateral que queda abajo.",
+    "wall-fix": "Fija la estantería a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
+    "mark": "Comprueba con el nivel que la estantería está recta antes de marcar.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
+    "other-way": "La KALLAX se puede usar de pie o en horizontal: en la ficha tienes los dos tutoriales."
+  },
+  "tools": {
+    "hammer": "martillo",
+    "screwdriver": "destornillador de estrella",
+    "pencil": "lápiz",
+    "level": "nivel"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas",
+      "detail": "Toca una pieza para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Une el tablero superior a un lateral con 2 tornillos",
+      "detail": "Con la llave en Z. La estantería se monta tumbada, con la parte de delante hacia arriba."
+    },
+    "paso-2": {
+      "title": "Pon 2 espigas en el tablero y encaja la primera divisoria",
+      "detail": "En el centro del tablero superior. Si cuestan, golpea suave con el martillo."
+    },
+    "paso-3": {
+      "title": "Pon 2 espigas en el lateral y encaja la primera balda",
+      "detail": "La balda apoya en la divisoria."
+    },
+    "paso-4": {
+      "title": "Mete 2 espigas por los agujeros de la balda",
+      "detail": "Atraviesan la balda y entran en la divisoria de arriba."
+    },
+    "paso-5": {
+      "title": "Encaja la segunda divisoria",
+      "detail": ""
+    },
+    "paso-6": {
+      "title": "Pon 2 espigas en el lateral y encaja la segunda balda",
+      "detail": ""
+    },
+    "paso-7": {
+      "title": "Mete 2 espigas por los agujeros de la balda",
+      "detail": ""
+    },
+    "paso-8": {
+      "title": "Encaja la tercera divisoria",
+      "detail": ""
+    },
+    "paso-9": {
+      "title": "Pon 2 espigas en el lateral y encaja la última balda",
+      "detail": ""
+    },
+    "paso-10": {
+      "title": "Mete 2 espigas por los agujeros de la balda",
+      "detail": ""
+    },
+    "paso-11": {
+      "title": "Encaja la última divisoria",
+      "detail": ""
+    },
+    "paso-12": {
+      "title": "Pon 8 espigas: en los extremos de las baldas y en la última divisoria",
+      "detail": "Seis en las baldas, para el otro lateral, y dos en la divisoria, para el tablero inferior."
+    },
+    "paso-13": {
+      "title": "Coloca el otro lateral",
+      "detail": "Encájalo en las espigas de las tres baldas."
+    },
+    "paso-14": {
+      "title": "Coloca el tablero inferior y pon los 6 tornillos que faltan",
+      "detail": "Cuatro en el tablero inferior y dos en el superior."
+    },
+    "paso-15": {
+      "title": "Pega 4 fieltros debajo y pon la estantería de pie",
+      "detail": ""
+    },
+    "paso-16": {
+      "title": "Atornilla las 2 escuadras de pared arriba",
+      "detail": "Una en cada hueco de arriba, en el lateral y junto a la pared, con 2 tornillos cada una."
+    },
+    "paso-17": {
+      "title": "Marca en la pared el centro del agujero de cada escuadra",
+      "detail": "Con un lápiz, a través del agujero grande."
+    },
+    "paso-18": {
+      "title": "Atornilla los tornillos de pared dejando la cabeza fuera",
+      "detail": "Aparta la estantería para taladrar y vuelve a acercarla."
+    },
+    "paso-19": {
+      "title": "Encaja las placas en los tornillos, apriétalos y pon las tapas",
+      "detail": "La placa entra por la boca ancha, baja por las guías de la escuadra y se aprieta el tornillo. La tapa encaja con un clic."
+    },
+    "fin": {
+      "title": "La estantería está montada",
+      "detail": ""
+    },
+    "paso-15h": {
+      "title": "Pega 8 fieltros en un lateral y pon la estantería en horizontal",
+      "detail": "El lateral con los fieltros queda abajo."
+    },
+    "paso-16h": {
+      "title": "Atornilla las 2 escuadras de pared bajo el tablero de arriba",
+      "detail": "Una en cada hueco de los extremos, junto a la pared, con 2 tornillos cada una."
+    },
+    "paso-17h": {
+      "title": "Marca en la pared el centro del agujero de cada escuadra",
+      "detail": "Con un lápiz, a través del agujero grande."
+    },
+    "paso-18h": {
+      "title": "Atornilla los tornillos de pared dejando la cabeza fuera",
+      "detail": "Aparta la estantería para taladrar y vuelve a acercarla."
+    },
+    "paso-19h": {
+      "title": "Encaja las placas en los tornillos, apriétalos y pon las tapas",
+      "detail": "La placa entra por la boca ancha, se ajusta en las guías de la escuadra y se aprieta el tornillo. La tapa encaja con un clic."
+    },
+    "fin-h": {
+      "title": "La estantería está montada",
+      "detail": ""
+    }
+  },
+  "tutorials": {
+    "de-pie": "De pie",
+    "horizontal": "En horizontal"
+  }
+}
