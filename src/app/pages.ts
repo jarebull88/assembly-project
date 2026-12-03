@@ -222,7 +222,7 @@ export function guidePage(e: Entry, lang: Lang): Page {
         <h2>${esc(t('seo.partsTitle'))}</h2>
         <ul class="parts-grid">${box.map(p => {
           const code = partCode(e, p.part);
-          return `<li><span class="pq mono">×${p.qty}</span><span class="pn">${esc(partName(e, p.part))}</span>${code ? `<span class="pc mono">${code}</span>` : ''}</li>`;
+          return `<li><img class="pt" data-part="${p.part}" alt="" width="44" height="44"><span class="pn">${esc(partName(e, p.part))}</span><span class="pm mono"><b>×${p.qty}</b>${code ? ` · ${code}` : ''}</span></li>`;
         }).join('')}</ul>
       </section>` : ''}
 

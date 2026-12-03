@@ -62,6 +62,29 @@ function bind() {
   }
   app.querySelectorAll<HTMLElement>('[data-play-all]').forEach(a => a.addEventListener('click', () => { playAllNext = true; }));
   void mountHeroModel();
+  partThumbs();
+}
+
+/* ---------- miniaturas de la lista de piezas (se generan del modelo al acercarse) ---------- */
+function partThumbs() {
+  const grid = app.querySelector<HTMLElement>('.parts-grid');
+  if (!grid || route.kind !== 'guide') return;
+  const io = new IntersectionObserver(async ([e]) => {
+    if (!e.isIntersecting) return;
+    io.disconnect();
+    const [{ PartViewer, buildPartPreview }, { CATALOG }, { findByRef }] = await Promise.all([import('../engine/partview'), import('./products'), import('./routes')]);
+    const entry = findByRef(CATALOG, route.ref);
+    if (!entry || !grid.isConnected) return;
+    const viewer = new PartViewer();
+    for (const img of grid.querySelectorAll<HTMLImageElement>('img[data-part]')) {
+      await new Promise(r => setTimeout(r, 0)); // una a una, sin bloquear la página
+      const obj = buildPartPreview(entry.product.model, img.dataset.part!);
+      if (obj) img.src = viewer.thumbnail(obj, 112);
+      img.removeAttribute('data-part');
+    }
+    viewer.dispose();
+  }, { rootMargin: '300px' });
+  io.observe(grid);
 }
 
 /* ---------- modelo 3D de la cabecera de la ficha ---------- */
