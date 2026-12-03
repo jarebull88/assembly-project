@@ -11,7 +11,15 @@ export interface BuildCtx {
  * (desde `at`, en la dirección `dir`, a lo largo de `len`) con radio `r`. Donde ese
  * tramo atraviesa una tabla del producto montado, el motor dibuja el agujero.
  */
-export interface HoleSpec { at: [number, number, number]; dir: [number, number, number]; len: number; r: number }
+export interface HoleSpec {
+  at: [number, number, number]; dir: [number, number, number]; len: number; r: number;
+  /**
+   * Ranura en bocallave (en vez de agujero redondo): la pieza entra por una boca
+   * ancha (radio `entryR`) y se desliza `len` metros en la dirección `dir` hasta su
+   * posición final. El agujero se dibuja desde la boca hasta la posición final.
+   */
+  slot?: { dir: [number, number, number]; len: number; entryR: number };
+}
 
 export interface LibEntry {
   /** "gen:<nombre>" para generadores con medidas, "lib:<nombre>" para piezas modeladas */

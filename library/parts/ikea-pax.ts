@@ -48,7 +48,12 @@ export const pax = [
       g.add(styledMesh(new THREE.ExtrudeGeometry(fin, { depth: 0.004, bevelEnabled: false }).translate(0.015, 0, -0.002), { edges: 30 }));
       return g;
     },
-    holes: () => [-0.015, 0.02].map(y => ({ at: [-0.012, y, 0] as [number, number, number], dir: [-1, 0, 0] as [number, number, number], len: 0.018, r: 0.0045 })),
+    // ranuras en bocallave del lateral: los pivotes entran por la boca y la pata se desliza en Z
+    // (`slotZ`: +1 o −1 según hacia dónde quede el borde del panel en el marco de la pata)
+    holes: p => [-0.015, 0.02].map(y => ({
+      at: [-0.012, y, 0] as [number, number, number], dir: [-1, 0, 0] as [number, number, number], len: 0.018, r: 0.0045,
+      slot: { dir: [0, 0, p.slotZ ?? 1] as [number, number, number], len: 0.02, entryR: 0.0068 },
+    })),
   }),
   define({
     id: 'lib:ikea-10042526', category: 'hardware', ikeaCode: '10042526',

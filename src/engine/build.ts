@@ -61,8 +61,8 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
   const root = nodes.values().next().value?.obj.parent;
   root?.updateMatrixWorld(true);
 
-  const boards: { obj: THREE.Object3D; min: THREE.Vector3; max: THREE.Vector3; inv: THREE.Matrix4; holes: Map<string, { p: THREE.Vector3; n: number; r: number }> }[] = [];
-  const segments: { a: THREE.Vector3; b: THREE.Vector3; r: number; owner: string }[] = [];
+  const boards: { obj: THREE.Object3D; min: THREE.Vector3; max: THREE.Vector3; inv: THREE.Matrix4; holes: Map<string, { p: THREE.Vector3; n: number; r: number; slot?: { dir: THREE.Vector3; len: number; entryR: number } }> }[] = [];
+  const segments: { a: THREE.Vector3; b: THREE.Vector3; r: number; owner: string; slot?: { dir: THREE.Vector3; len: number; entryR: number } }[] = [];
   const walk = (n: ModelNode) => {
     const entry = n.use === 'group' ? undefined : LIBRARY.get(n.use);
     const p: Record<string, any> = entry ? { ...entry.defaults, ...n.params } : {};
@@ -77,7 +77,8 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
     if (entry?.holes && n.visible !== false) {
       for (const hs of entry.holes(p)) {
         const a = new THREE.Vector3(...hs.at), dir = new THREE.Vector3(...hs.dir).normalize();
-        segments.push({ a: a.clone().applyMatrix4(obj.matrixWorld), b: a.addScaledVector(dir, hs.len).applyMatrix4(obj.matrixWorld), r: hs.r * obj.getWorldScale(new THREE.Vector3()).x, owner: n.id });
+        const slot = hs.slot && { dir: new THREE.Vector3(...hs.slot.dir).transformDirection(obj.matrixWorld), len: hs.slot.len, entryR: hs.slot.entryR };
+        segments.push({ a: a.clone().applyMatrix4(obj.matrixWorld), b: a.addScaledVector(dir, hs.len).applyMatrix4(obj.matrixWorld), r: hs.r * obj.getWorldScale(new THREE.Vector3()).x, owner: n.id, slot });
       }
     }
     if (n.visible !== false) n.children?.forEach(walk);
@@ -98,11 +99,13 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
           if (!inside) continue;
           const key = `${ax}${side}:${q.toArray().map(v => Math.round(v * 1000)).join(',')}`;
           const prev = bd.holes.get(key);
-          if (!prev || prev.r < sg.r) bd.holes.set(key, { p: q, n: ax * 2 + (side > 0 ? 1 : 0), r: sg.r });
+          // dirección de la ranura en el marco de la tabla (si es en bocallave)
+          const slot = sg.slot && { dir: sg.slot.dir.clone().transformDirection(bd.inv), len: sg.slot.len, entryR: sg.slot.entryR };
+          if (!prev || prev.r < sg.r) bd.holes.set(key, { p: q, n: ax * 2 + (side > 0 ? 1 : 0), r: sg.r, slot });
         }
       }
     }
-    for (const h of bd.holes.values()) bd.obj.add(holeMark(h.p, h.n, h.r));
+    for (const h of bd.holes.values()) bd.obj.add(h.slot ? slotMark(h.p, h.n, h.r, h.slot) : holeMark(h.p, h.n, h.r));
   }
 }
 
@@ -120,5 +123,37 @@ function holeMark(p: THREE.Vector3, n: number, r: number) {
   const normal = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]][n] as [number, number, number];
   g.lookAt(new THREE.Vector3(...normal));
   g.position.copy(p).addScaledVector(new THREE.Vector3(...normal), 0.0004);
+  return g;
+}
+
+/**
+ * Ranura en bocallave sobre una cara: boca redonda ancha donde entra el pivote y
+ * canal hasta la posición final (en `p`), en la dirección de deslizamiento.
+ */
+function slotMark(p: THREE.Vector3, n: number, r: number, slot: { dir: THREE.Vector3; len: number; entryR: number }) {
+  const normal = new THREE.Vector3(...([[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]][n] as [number, number, number]));
+  const x = slot.dir.clone().addScaledVector(normal, -slot.dir.dot(normal));
+  if (x.lengthSq() < 1e-9) return holeMark(p, n, r);
+  x.normalize();
+  const y = new THREE.Vector3().crossVectors(normal, x);
+  // contorno en 2D: boca en el origen (radio R), posición final en (L, 0) con radio r
+  const R = Math.max(slot.entryR, r * 1.05), L = slot.len, a = Math.asin(Math.min(0.999, r / R));
+  const s = new THREE.Shape();
+  s.moveTo(Math.cos(a) * R, Math.sin(a) * R);
+  s.absarc(0, 0, R, a, Math.PI * 2 - a, false);
+  s.lineTo(L, -r);
+  s.absarc(L, 0, r, -Math.PI / 2, Math.PI / 2, false);
+  s.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+  const g = new THREE.Group();
+  g.userData.hole = true;
+  const fill = new THREE.Mesh(new THREE.ShapeGeometry(s, 16), toneMaterial('dark'));
+  const mat = fill.material as THREE.MeshLambertMaterial;
+  mat.polygonOffset = true; mat.polygonOffsetFactor = -3; mat.polygonOffsetUnits = -3;
+  fill.userData.styled = true;
+  const pts = s.getPoints(16).map(v => new THREE.Vector3(v.x, v.y, 0));
+  g.add(fill, new THREE.Line(new THREE.BufferGeometry().setFromPoints([...pts, pts[0]]), ringMat));
+  g.matrixAutoUpdate = false;
+  const entry = p.clone().addScaledVector(x, -L).addScaledVector(normal, 0.0004);
+  g.matrix.makeBasis(x, y, normal).setPosition(entry);
   return g;
 }
