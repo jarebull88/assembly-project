@@ -17,7 +17,7 @@
 
 - La estructura viene plegada: los laterales cuelgan de dos «bisagras» (nodos `hinge-l`, `hinge-r`) en las esquinas traseras; el estado `folded` los deja plegados detrás de la trasera.
 - Coordenadas: trasera en z = 0, frente en z = 0,58; tableros de 18 mm, trasera de 3 mm.
-- **Colores de los plásticos sin confirmar:** patas, clips, herrajes de esquina y tapas van en blanco. Si alguno es gris o negro, se cambia en `library/parts/ikea-pax.ts`.
+- **Colores de los plásticos:** la pata 10108698 es **negra** (confirmado con fotos; rehecha con nervios en estrella, pivotes de pala dentada, lengüeta de tres ondas y rueda moleteada; fondo 26 mm, por eso el clip trasero va en z = 0,088). Clips, herrajes de esquina y tapas siguen en blanco sin confirmar; se cambian en `library/parts/ikea-pax.ts`.
 - Pata: sus pivotes entran por la boca de dos ranuras en bocallave del lateral y la pata se desliza en horizontal hacia el borde (delanteras hacia delante, traseras hacia atrás) y tiene una lengüeta de canto ondulado hacia el centro. Clip 10042526: placa que se engancha en la cara delantera de la pata trasera. El zócalo trasero (0,898 m) tiene una ranura vertical en cada extremo que baja sobre la lengüeta de la pata.
 - Vistas de detalle en patas, clips y zócalo trasero.
 - Pivotes del tablero superior (`top-pin-*`, `gen:pin`) para que se vean sus agujeros en los laterales.

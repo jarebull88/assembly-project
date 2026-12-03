@@ -57,7 +57,7 @@ model = [
         # slotZ: sentido de deslizamiento en el marco de la pata (hacia el borde delantero o trasero del lateral)
         node("foot-fl", "lib:ikea-10108698", [-0.466, 0.04, 0.53], params={"slotZ": 1}), node("foot-fr", "lib:ikea-10108698", [0.466, 0.04, 0.53], rot=[0, 180, 0], params={"slotZ": -1}),
         node("foot-bl", "lib:ikea-10108698", [-0.466, 0.04, 0.075], params={"slotZ": -1}), node("foot-br", "lib:ikea-10108698", [0.466, 0.04, 0.075], rot=[0, 180, 0], params={"slotZ": 1}),
-        *pair("clip", "lib:ikea-10042526", 0.466, [0.045, 0.093], mirror=False),
+        *pair("clip", "lib:ikea-10042526", 0.466, [0.045, 0.088], mirror=False),
         *pair("fclip", "lib:ikea-10120505", 0.44, [0.05, 0.53]),
         *pair("brk", "lib:ikea-10046278", 0.25, [0.06, 0.013], mirror=False),
         node("cf-l", "lib:ikea-10042612", [-0.454, 2.31, 0.025]), node("cf-r", "lib:ikea-10042625", [0.454, 2.31, 0.025]),
@@ -158,9 +158,9 @@ steps.append({"id": "paso-5", "duration": 5.9, "camera": "feet", "use": upto("fe
                        {"at": [-0.481, 0.045, 0.09], "radius": 0.04, "t": [1.8, 2.75]},
                        {"in": "foot-bl", "at": [-0.015, 0.003, 0], "radius": 0.05, "t": [2.75, 4.3]}],
               "parts": [{"part": "foot-fl", "qty": 4}], "notes": [{"type": "info", "text": "notes.feet-lowest"}]})
-st, acts = seq_insert(["clip-l", "clip-r"], [[-0.466, 0.045, 0.16], [0.466, 0.045, 0.16]], [[-0.466, 0.045, 0.093], [0.466, 0.045, 0.093]], 0.6)
+st, acts = seq_insert(["clip-l", "clip-r"], [[-0.466, 0.045, 0.16], [0.466, 0.045, 0.16]], [[-0.466, 0.045, 0.088], [0.466, 0.045, 0.088]], 0.6)
 steps.append({"id": "paso-6", "duration": 3.4, "camera": "feet-back", "use": upto("clips-back"), "state": st, "actions": acts,
-              "zoom": [{"in": "foot-bl", "at": [0.0, 0.0, 0.016], "radius": 0.055}], "parts": [{"part": "clip-l", "qty": 2}]})
+              "zoom": [{"in": "foot-bl", "at": [0.0, 0.0, 0.013], "radius": 0.055}], "parts": [{"part": "clip-l", "qty": 2}]})
 steps.append({"id": "paso-7", "duration": 4.2, "camera": "feet-back", "use": upto("plinth-back"),
     "state": {"plinth-back": {"visible": True, "pos": [0, 0.42, 0.075]}},
     "actions": [{"do": "insert", "part": "plinth-back", "to": [0, 0.036, 0.075], "t": [0.8, 2.8]},
