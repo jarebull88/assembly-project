@@ -23,7 +23,7 @@ const from = (list: LibEntry[], id: string) => list.find(e => e.id === id)!;
 export const pax = [
   define({
     id: 'lib:ikea-10108698', category: 'hardware', ikeaCode: '10108698',
-    description: 'Pata regulable de PAX: armazón con ventanas, regulador estriado abajo y dos pivotes que se enganchan en el lateral (−X). Origen en el centro',
+    description: 'Pata regulable de PAX: armazón con ventanas, regulador estriado abajo, dos pivotes que se enganchan en el lateral (−X) y lengüeta ondulada (+X) que entra en la ranura del zócalo. Origen en el centro',
     build: () => {
       // armazón: rectángulo con dos ventanas, extruido en profundidad
       const s = new THREE.Shape([new THREE.Vector2(-0.015, -0.03), new THREE.Vector2(0.015, -0.03), new THREE.Vector2(0.015, 0.038), new THREE.Vector2(-0.015, 0.038)]);
@@ -36,20 +36,28 @@ export const pax = [
       const knurl = new THREE.ExtrudeGeometry(flutedShape(0.011, 18, 0.0009), { depth: 0.009, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, -0.03, 0);
       g.add(styledMesh(knurl, { tone: 'dark', edges: 20 }));
       for (const y of [-0.015, 0.02]) g.add(styledMesh(cyl(0.0042, 0, 0.012, 14).rotateZ(Math.PI / 2).translate(-0.015, y, 0), { outline: false }));
+      // lengüeta de canto ondulado que entra en la ranura del extremo del zócalo
+      const fin = new THREE.Shape();
+      fin.moveTo(0, -0.028);
+      const waves = 4, top = 0.032, h = (top + 0.028) / waves;
+      for (let i = 0; i < waves; i++) {
+        const y0 = -0.028 + i * h;
+        fin.lineTo(0.007, y0 + h * 0.15); fin.lineTo(0.007, y0 + h * 0.45); fin.lineTo(0.0045, y0 + h * 0.6); fin.lineTo(0.0045, y0 + h * 0.9);
+      }
+      fin.lineTo(0, top); fin.lineTo(0, -0.028);
+      g.add(styledMesh(new THREE.ExtrudeGeometry(fin, { depth: 0.004, bevelEnabled: false }).translate(0.015, 0, -0.002), { edges: 30 }));
       return g;
     },
     holes: () => [-0.015, 0.02].map(y => ({ at: [-0.012, y, 0] as [number, number, number], dir: [-1, 0, 0] as [number, number, number], len: 0.018, r: 0.0045 })),
   }),
   define({
     id: 'lib:ikea-10042526', category: 'hardware', ikeaCode: '10042526',
-    description: 'Clip del zócalo trasero: perfil en U vertical que se engancha al costado de la pata (pivotes hacia −X) y forma la guía por la que baja el zócalo (abierta hacia +X). Origen en la cara que apoya en la pata',
+    description: 'Clip de la pata trasera: placa que se engancha al costado de la pata (pivotes hacia −Z) con una pestaña que monta sobre su tapa. Origen en la cara que apoya en la pata',
     build: () => {
-      // perfil en U visto desde arriba (X hacia el centro del armario, Z en profundidad), extruido en altura
-      const W = 0.0092, T = 0.0026, L = 0.013, s = new THREE.Shape();
-      s.moveTo(0, -W - T); s.lineTo(L, -W - T); s.lineTo(L, -W); s.lineTo(T, -W); s.lineTo(T, W); s.lineTo(L, W); s.lineTo(L, W + T); s.lineTo(0, W + T); s.lineTo(0, -W - T);
-      const g = styledMesh(new THREE.ExtrudeGeometry(s, { depth: 0.058, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -0.029, 0), { edges: 30 });
-      g.add(styledMesh(box(0.012, 0.003, 0.024, 0.006, 0.03, 0), { outline: false }));        // pestaña superior
-      for (const y of [-0.015, 0.018]) g.add(styledMesh(cyl(0.0035, 0, 0.007, 12).rotateZ(Math.PI / 2).translate(0, y, 0), { outline: false }));
+      const g = styledMesh(box(0.026, 0.06, 0.003, 0, 0, 0.0015), { edges: 30 });
+      g.add(styledMesh(box(0.026, 0.003, 0.012, 0, 0.0285, -0.0045), { outline: false }));   // pestaña sobre la tapa de la pata
+      g.add(styledMesh(box(0.003, 0.05, 0.006, 0.0115, 0, 0.004), { outline: false }));      // nervio del borde
+      for (const y of [-0.015, 0.018]) g.add(styledMesh(cyl(0.0035, 0, 0.007, 12).rotateX(-Math.PI / 2).translate(0, y, 0), { outline: false }));
       return g;
     },
   }),
