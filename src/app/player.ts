@@ -157,9 +157,9 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
       ${pt(texts, `steps.${s.id}.detail`) ? `<p class="detail">${pt(texts, `steps.${s.id}.detail`)}</p>` : ''}
       ${s.notes.map(n => `<p class="note ${n.type}">${n.type === 'warning' ? ICON.warning : ICON.info}<span>${pt(texts, n.text)}</span></p>`).join('')}
       ${s.parts.length ? `<h2>${t('player.parts')}</h2><div class="parts">${s.parts.map((p, i) => partButton(p, i, false)).join('')}</div>` : ''}`;
-    // paso de comprobar la caja: tira de miniaturas siempre visible
-    strip.hidden = !s.inventory || !s.parts.length;
-    strip.innerHTML = s.inventory ? s.parts.map((p, i) => partButton(p, i, true)).join('') : '';
+    // tira de miniaturas siempre visible: las piezas que se usan en este paso (o el contenido de la caja)
+    strip.hidden = !s.parts.length;
+    strip.innerHTML = s.parts.map((p, i) => partButton(p, i, true)).join('');
     strip.setAttribute('aria-label', t('player.parts'));
     fillThumbs();
     measure();

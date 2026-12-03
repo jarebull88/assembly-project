@@ -58,6 +58,8 @@ export function toneMaterial(tone: Tone): THREE.MeshLambertMaterial {
   if (tone === 'beam') {
     m.transparent = true; m.opacity = 0; m.depthWrite = false; m.side = THREE.DoubleSide;
   }
+  // el relleno se aleja un poco para que las aristas negras no parpadeen (z-fighting) sobre las caras
+  m.polygonOffset = true; m.polygonOffsetFactor = 1; m.polygonOffsetUnits = 1;
   if (tone === 'lens') m.emissive = new THREE.Color(0, 0, 0);
   // superficies de apoyo (manta): detrás de las piezas que descansan encima, como el suelo
   if (tone === 'soft') { m.polygonOffset = true; m.polygonOffsetFactor = 2; m.polygonOffsetUnits = 6; }
