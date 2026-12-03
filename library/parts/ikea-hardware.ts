@@ -142,9 +142,10 @@ export const ikeaHardware = [
     description: 'Destornillador plano (no incluido). Origen en la punta, mango hacia +Y',
     build: () => {
       const g = new THREE.Group();
-      g.add(styledMesh(new THREE.BoxGeometry(0.0055, 0.006, 0.0012).translate(0, 0.003, 0), { tone: 'metal', outline: false }));
-      g.add(styledMesh(cyl(0.0025, 0.005, 0.085, 12), { tone: 'metal' }));
-      g.add(styledMesh(lathe([[0, 0.085], [0.009, 0.085], [0.012, 0.1], [0.012, 0.17], [0.009, 0.178], [0, 0.178]], 24), { edges: 40 }));
+      // herramienta externa (no viene en la caja): gris, para que contraste con las piezas blancas
+      g.add(styledMesh(new THREE.BoxGeometry(0.0055, 0.006, 0.0012).translate(0, 0.003, 0), { tone: 'dark', outline: false }));
+      g.add(styledMesh(cyl(0.0025, 0.005, 0.085, 12), { tone: 'dark' }));
+      g.add(styledMesh(lathe([[0, 0.085], [0.009, 0.085], [0.012, 0.1], [0.012, 0.17], [0.009, 0.178], [0, 0.178]], 24), { tone: 'tool', edges: 40 }));
       return g;
     },
   }),

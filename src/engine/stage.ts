@@ -6,7 +6,7 @@
 import * as THREE from 'three';
 import { addHoles, buildModel, type BuiltNode } from './build';
 import type { Action, Camera, Product, Vec3 } from './schema';
-import { ACCENT, THEME, inkMaterial, outlineMaterial, toneMaterial } from './style';
+import { ACCENT, THEME, outlineMaterial, toneMaterial } from './style';
 import { DEG, clamp, evaluate, posterTime, restPose, stepActions, type Frame, type NodeState } from './timeline';
 
 export interface FrameInfo { step: number; t: number; duration: number; playing: boolean }
@@ -332,7 +332,7 @@ export class Stage {
     this.arrows.forEach(a => (a.visible = false));
     for (const a of f.arrows) {
       const g = this.arrows.get(a.key);
-      if (g) { g.visible = true; g.scale.setScalar(a.scale); }
+      if (g) { g.visible = true; g.scale.setScalar(a.scale); this.faceCamera(g); }
     }
     // cables: se regeneran solo si cambian los puntos
     const live = new Set<string>();
@@ -400,31 +400,45 @@ export class Stage {
     this.labelEls.forEach((el, k) => { if (!live.has(k)) { el.remove(); this.labelEls.delete(k); } });
   }
 
+  /** las flechas rectas giran sobre su propio eje para que la ilustración plana mire a la cámara */
+  private faceCamera(outer: THREE.Group) {
+    const inner = outer.children[0] as THREE.Group | undefined;
+    if (!inner?.userData.billboard) return;
+    outer.updateWorldMatrix(true, false);
+    const local = outer.worldToLocal(this.cam.position.clone());
+    if (Math.hypot(local.x, local.z) > 1e-6) inner.rotation.y = Math.atan2(local.x, local.z);
+  }
+
   /** vuelve a traducir las etiquetas visibles (cambio de idioma) */
   relabel() { this.labelsEl.innerHTML = ''; this.labelEls.clear(); if (this.lastFrame) this.updateLabels(this.lastFrame); }
 }
 
-/* ---------- flechas negras como las del manual ---------- */
+/* ---------- flechas planas, como las del manual: ilustración negra dentro de la escena 3D ---------- */
+const arrowMaterial = new THREE.MeshBasicMaterial({ color: THEME.ink, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
+function flatShape(pts: [number, number][]): THREE.Mesh {
+  const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
+  return new THREE.Mesh(new THREE.ShapeGeometry(s), arrowMaterial);
+}
 function makeArrow(a: ArrowAction): THREE.Group {
   const outer = new THREE.Group();
   const g = new THREE.Group();
   if (a.type === 'straight') {
-    const len = a.length ?? 0.13, th = a.thickness ?? 0.0065;
-    const shaft = new THREE.CylinderGeometry(th, th, len - 0.035, 12).translate(0, (len - 0.035) / 2, 0);
-    const head = new THREE.ConeGeometry(th * 2.6, 0.038, 16).translate(0, len - 0.035 + 0.019, 0);
-    g.add(new THREE.Mesh(shaft, inkMaterial), new THREE.Mesh(head, inkMaterial));
+    // cinta plana con punta triangular; gira sobre su eje para mirar siempre a la cámara
+    const len = a.length ?? 0.13, th = (a.thickness ?? 0.0065) * 1.5, hl = 0.042, hw = th * 2.8, sl = len - hl;
+    g.add(flatShape([[-th, 0], [th, 0], [th, sl], [hw, sl], [0, len], [-hw, sl], [-th, sl]]));
+    g.userData.billboard = true;
   } else {
-    const r = a.radius ?? 0.05, th = a.thickness ?? 0.005;
-    const a0 = (a.from ?? 0) * DEG, a1 = (a.to ?? 90) * DEG;
-    const pts: THREE.Vector3[] = [];
-    for (let i = 0; i <= 40; i++) { const t = a0 + (a1 - a0) * (i / 40) * 0.9; pts.push(new THREE.Vector3(Math.cos(t) * r, Math.sin(t) * r, 0)); }
-    g.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 40, th, 8), inkMaterial));
-    const ab = a0 + (a1 - a0) * 0.9;
-    const tip = new THREE.Vector3(Math.cos(a1) * r, Math.sin(a1) * r, 0), b = new THREE.Vector3(Math.cos(ab) * r, Math.sin(ab) * r, 0);
-    const cone = new THREE.Mesh(new THREE.ConeGeometry(th * 2.6, tip.distanceTo(b) * 1.4, 16), inkMaterial);
-    cone.position.copy(b).lerp(tip, 0.5);
-    cone.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tip.clone().sub(b).normalize());
-    g.add(cone);
+    // cinta curva plana (en el plano XY del nodo) con punta triangular
+    const r = a.radius ?? 0.05, th = (a.thickness ?? 0.005) * 1.5;
+    const a0 = (a.from ?? 0) * DEG, a1 = (a.to ?? 90) * DEG, ab = a0 + (a1 - a0) * 0.88;
+    const N = 40, inner: [number, number][] = [], outerPts: [number, number][] = [];
+    for (let i = 0; i <= N; i++) {
+      const t = a0 + (ab - a0) * (i / N);
+      inner.push([Math.cos(t) * (r - th), Math.sin(t) * (r - th)]);
+      outerPts.push([Math.cos(t) * (r + th), Math.sin(t) * (r + th)]);
+    }
+    const hw = th * 2.8, c = Math.cos(ab), sn = Math.sin(ab);
+    g.add(flatShape([...outerPts, [c * (r + hw), sn * (r + hw)], [Math.cos(a1) * r, Math.sin(a1) * r], [c * (r - hw), sn * (r - hw)], ...inner.reverse()]));
   }
   outer.add(g);
   outer.position.set(...a.at);

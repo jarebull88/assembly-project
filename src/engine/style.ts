@@ -23,6 +23,8 @@ export const TONES = {
   metal: '#dfe1e4',
   dark: '#9a9da2',
   cable: '#3a3a3d',
+  /** herramientas que no vienen en la caja (destornillador…): gris medio, para que se vean ajenas al paquete */
+  tool: '#8b8e94',
   /** plástico negro o gris oscuro (mangos, tapas) */
   black: '#454549',
   /** manta, alfombra o cartón de la caja: plana (2 mm), gris azulado, distinta del suelo y de las piezas */
