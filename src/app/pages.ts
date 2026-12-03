@@ -155,24 +155,24 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const stepDetail = (id: string) => pt(e.texts, `steps.${id}.detail`);
 
   // preguntas frecuentes generadas a partir de los datos
-  const faq: { q: string; a: string }[] = [
-    { q: t('difficulty.faqQ', { name }), a: t('difficulty.faqA', { level: t(`difficulty.levels.${diff.level}`).toLowerCase(), facts: difficultyFacts(diff) }) },
+  const faq: { q: string; qs: string; a: string }[] = [
+    { q: t('difficulty.faqQ', { name }), qs: t('seo.faqShort.difficulty'), a: t('difficulty.faqA', { level: t(`difficulty.levels.${diff.level}`).toLowerCase(), facts: difficultyFacts(diff) }) },
   ];
   if (tools.length || extra.length) faq.push({
-    q: t('seo.faqToolsQ', { name }),
+    q: t('seo.faqToolsQ', { name }), qs: t('seo.faqShort.tools'),
     a: [tools.length ? t('seo.faqToolsIncluded', { list: tools.join(', ') }) : '', extra.length ? t('seo.faqToolsExtra', { list: extra.join(', ') }) : ''].filter(Boolean).join(' '),
   });
   if (box.length) faq.push({
-    q: t('seo.faqPartsQ', { name }),
+    q: t('seo.faqPartsQ', { name }), qs: t('seo.faqShort.parts'),
     a: t('seo.faqPartsA', { total, list: box.map(p => `${p.qty} × ${partName(e, p.part)}`).join(', ') }),
   });
   const coded = box.find(p => partCode(e, p.part));
-  if (coded) faq.push({ q: t('seo.faqMissingQ', { name }), a: t('seo.faqMissingA', { code: partCode(e, coded.part)!, part: partName(e, coded.part).toLowerCase() }) });
-  if (P.manual) faq.push({ q: t('seo.faqManualQ', { name }), a: t('seo.faqManualA', { manual: P.manual }) });
+  if (coded) faq.push({ q: t('seo.faqMissingQ', { name }), qs: t('seo.faqShort.missing'), a: t('seo.faqMissingA', { code: partCode(e, coded.part)!, part: partName(e, coded.part).toLowerCase() }) });
+  if (P.manual) faq.push({ q: t('seo.faqManualQ', { name }), qs: t('seo.faqShort.manual'), a: t('seo.faqManualA', { manual: P.manual }) });
 
   // otras referencias de la misma guía (colores y acabados): enlaces con su foto, en la ficha
   if (allRefs.length > 1) faq.push({
-    q: t('seo.faqVariantsQ', { name }),
+    q: t('seo.faqVariantsQ', { name }), qs: t('seo.faqShort.variants'),
     a: t('seo.faqVariantsA', { name, list: allRefs.map(r => `${variantText(e, r, 'label') ?? r} (${formatRef(r)})`).join(', ') }),
   });
   const variantsBlock = allRefs.length > 1 ? `<div class="variants" role="group" aria-label="${esc(t('seo.variantsTitle'))}">
@@ -217,17 +217,13 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
 
   const body = `${siteHead(lang, alternates)}
     <main class="guide">
-      <nav class="crumbs" aria-label="${esc(t('seo.breadcrumbLabel'))}">
-        <a href="${href(homePath(lang))}">${esc(t('seo.breadcrumbHome'))}</a><span aria-hidden="true">/</span>
-        <span>${esc(t(`categories.${P.category}`))}</span><span aria-hidden="true">/</span>
-        <span>${esc(P.brand)}</span><span aria-hidden="true">/</span>
-        <span aria-current="page">${esc(P.name)}</span>
-      </nav>
       <section class="hero${multi ? ' multi' : ''}">
         ${multi ? '' : heroFigure(tuts[0], name)}
         <div class="hero-txt">
-          <h1>${esc(P.name)}</h1>
-          <p class="sub">${esc(sub)}</p>
+          <div class="hero-id">
+            ${photo ? `<a class="hero-photo" href="${photo}" data-zoom aria-label="${esc(t('seo.photoZoom'))}"><img src="${photo}" alt="${esc(t('seo.photoAlt', { name, subtitle: subLc }))}" width="96" height="96"></a>` : ''}
+            <div><h1>${esc(P.name)}</h1><p class="sub">${esc(sub)}</p></div>
+          </div>
           <div class="meta"><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${refFmt}">${refFmt}</span>${meter(diff)}</div>
           ${variantsBlock}
           ${multi ? '' : ctaButtons(e, lang, tuts[0], ref)}
@@ -240,13 +236,12 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
         </article>`).join('')}
       </section>` : ''}
 
-      ${photo || dims.length || dimsImg ? `<section class="block media">
-        <h2>${esc(t('seo.mediaTitle'))}</h2>
-        ${dims.length ? `<dl class="dims-row">${dims.map(([k, v]) => `<div><dt>${esc(t(`seo.dims.${k}`))}</dt><dd class="mono">${dimValue(k, v)}</dd></div>`).join('')}</dl>` : ''}
-        <div class="media-grid">
-          ${photo ? `<figure><img src="${photo}" alt="${esc(t('seo.photoAlt', { name, subtitle: subLc }))}" width="900" height="900" loading="lazy"></figure>` : ''}
-          ${dimsImg ? `<figure><img src="${dimsImg}" alt="${esc(t('seo.dimensionsAlt', { name }))}" width="900" height="900" loading="lazy"></figure>` : ''}
+      ${dims.length || dimsImg ? `<section class="block media">
+        <div class="block-head">
+          <h2>${esc(t('seo.dimsTitle'))}</h2>
+          ${dimsImg ? `<a class="plan-thumb" href="${dimsImg}" data-zoom><img src="${dimsImg}" alt="${esc(t('seo.dimensionsAlt', { name }))}" width="48" height="36" loading="lazy"><span>${esc(t('seo.dimensionsOpen'))}</span></a>` : ''}
         </div>
+        ${dims.length ? `<dl class="dims-row">${dims.map(([k, v]) => `<div><dt>${esc(t(`seo.dims.${k}`))}</dt><dd class="mono">${dimValue(k, v)}</dd></div>`).join('')}</dl>` : ''}
       </section>` : ''}
 
       ${box.length ? `<section class="block">
@@ -259,17 +254,14 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
 
       ${faq.length ? `<section class="block">
         <h2>${esc(t('seo.faqTitle'))}</h2>
-        ${faq.map(f => `<details class="faq"><summary>${esc(f.q)}</summary><p>${esc(f.a)}</p></details>`).join('')}
+        ${faq.map(f => `<details class="faq"><summary>${esc(f.qs)}</summary><p>${esc(f.a)}</p></details>`).join('')}
       </section>` : ''}
 
-      <section class="block about">
-        <h2>${esc(t('seo.aboutTitle'))}</h2>
-        <p>${esc(t('seo.guideIntro', { name, subtitle: subLc }))}</p>
-        ${vdata.officialUrl ? `<p><a class="official" href="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))} ${ICON.external}</a></p>` : ''}
-        <p class="disclaimer">${esc(t('seo.disclaimer'))}</p>
-      </section>
     </main>
-    ${siteFoot()}
+    <footer class="site-foot guide-foot">
+      <p class="about">${esc(t('seo.guideIntro', { name, subtitle: subLc }))}</p>
+      <p class="legal">${vdata.officialUrl ? `<a class="official" href="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))} ${ICON.external}</a> · ` : ''}${esc(t('seo.disclaimer'))}</p>
+    </footer>
     <div class="player-root" hidden></div>`;
 
   return {

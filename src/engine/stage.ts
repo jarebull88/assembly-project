@@ -9,7 +9,7 @@ import type { Action, Camera, Product, Vec3 } from './schema';
 import { ACCENT, THEME, outlineMaterial, toneMaterial } from './style';
 import { DEG, clamp, evaluate, posterTime, restPose, stepActions, type Frame, type NodeState } from './timeline';
 
-export interface FrameInfo { step: number; t: number; duration: number; playing: boolean }
+export interface FrameInfo { step: number; t: number; duration: number; playing: boolean; /** piezas resaltadas en naranja ahora (id → intensidad 0–1) */ highlight: ReadonlyMap<string, number> }
 type ArrowAction = Extract<Action, { do: 'arrow' }>;
 
 /** pausa al final de cada paso en modo secuencia (s) */
@@ -43,7 +43,7 @@ export class Stage {
   private camPos = new THREE.Vector3();
   private camTgt = new THREE.Vector3();
   private orb = { az: 0, el: 0, zoom: 1 };
-  private insets = { top: 0, bottom: 0 };
+  private insets = { top: 0, bottom: 0, extra: 0 };
   private raf = 0;
   private clock = new THREE.Clock();
   private ro: ResizeObserver;
@@ -147,7 +147,11 @@ export class Stage {
   setSpeed(s: number) { this.speed = s; }
   recenter() { this.orb = { az: 0, el: 0, zoom: 1 }; }
   /** márgenes de la interfaz (px) para encuadrar el modelo en el hueco libre */
-  setInsets(top: number, bottom: number) { this.insets = { top, bottom }; this.resize(); }
+  /**
+   * Márgenes de la interfaz sobre el lienzo (px). `extra`: banda adicional abajo (p. ej. la tira de piezas)
+   * que, además de desplazar el centro, abre el campo de visión para que el encuadre del paso quepa entero encima.
+   */
+  setInsets(top: number, bottom: number, extra = 0) { this.insets = { top, bottom, extra }; this.resize(); }
 
   /** detiene el bucle de render (fuera de pantalla o con otro visor abierto) */
   suspend() { cancelAnimationFrame(this.raf); this.raf = 0; }
@@ -198,12 +202,15 @@ export class Stage {
     const w = this.host.clientWidth, h = this.host.clientHeight;
     if (!w || !h) return;
     this.renderer.setSize(w, h, false);
-    const free = Math.max(1, h - this.insets.top - this.insets.bottom);
+    const { top, extra } = this.insets, bottom = this.insets.bottom + extra;
+    const free = Math.max(1, h - top - bottom);
     this.cam.aspect = w / h;
     // en vertical se abre el campo de visión para que quepa la pieza
-    this.cam.fov = w / free < 1 ? 44 : 32;
+    const fov0 = w / free < 1 ? 44 : 32;
+    const k = extra > 0 ? h / Math.max(1, h - extra) : 1;
+    this.cam.fov = (2 * Math.atan(Math.tan((fov0 * Math.PI) / 360) * k) * 180) / Math.PI;
     // desplaza el centro óptico al hueco libre entre barras
-    this.cam.setViewOffset(w, h, 0, (this.insets.bottom - this.insets.top) / 2, w, h);
+    this.cam.setViewOffset(w, h, 0, (bottom - top) / 2, w, h);
     this.cam.updateProjectionMatrix();
     outlineMaterial.uniforms.res.value.set(w, h);
   }
@@ -239,7 +246,7 @@ export class Stage {
     outlineMaterial.uniforms.res.value.set(this.host.clientWidth, this.host.clientHeight);
     this.renderer.render(this.scene, this.cam);
     this.renderZoom(step, tt);
-    this.onFrame?.({ step: this.cur, t: tt, duration: step.duration, playing: this.playing });
+    this.onFrame?.({ step: this.cur, t: tt, duration: step.duration, playing: this.playing, highlight: frame.highlight });
   };
 
   /* ---------- vistas de detalle (círculo ampliado, como en el manual) ---------- */

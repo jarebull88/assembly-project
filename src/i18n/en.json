@@ -88,6 +88,17 @@
     "wall-screw": "Wall screw"
   },
   "seo": {
+    "photoZoom": "Enlarge the product photo",
+    "dimsTitle": "Dimensions",
+    "dimensionsOpen": "View drawing",
+    "faqShort": {
+      "difficulty": "Is it hard to assemble?",
+      "tools": "Which tools do I need?",
+      "parts": "How many parts are there?",
+      "missing": "What if a part is missing?",
+      "manual": "Where is the official manual?",
+      "variants": "Does it work for other colours?"
+    },
     "homeTitle": "IKEA furniture assembly, step by step in 3D",
     "homeDescription": "IKEA assembly instructions animated in 3D. Find your product by name or article number and follow every step, clearer than the paper manual.",
     "homeIntro": "Each guide turns the manual into 3D animations you can rotate, pause and replay, with the parts list and every fitting identified by its code.",
@@ -121,7 +132,6 @@
     "faqManualA": "The official manual (code {manual}) is on the product page of the IKEA website. This guide follows its steps with 3D animations.",
     "officialLink": "Product page on the IKEA website",
     "breadcrumbHome": "Home",
-    "breadcrumbLabel": "Breadcrumb",
     "langLabel": "Language",
     "disclaimer": "Independent guide, not affiliated with or sponsored by IKEA. IKEA and its product names are trademarks of Inter IKEA Systems B.V.",
     "notFoundTitle": "Page not found",
@@ -135,8 +145,6 @@
       "shade_diameter_cm": "Shade diameter",
       "cord_m": "Cord length"
     },
-    "mediaTitle": "Photos and dimensions",
-    "aboutTitle": "About this guide",
     "model3d": "3D model of {name} assembled: drag to rotate it",
     "tutorials": "Assembly tutorials"
   },

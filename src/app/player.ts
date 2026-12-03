@@ -166,8 +166,8 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     instr.setAttribute('aria-label', `${pt(texts, `steps.${s.id}.title`)}. ${t('player.details')}`);
     sheet.innerHTML = `
       ${pt(texts, `steps.${s.id}.detail`) ? `<p class="detail">${pt(texts, `steps.${s.id}.detail`)}</p>` : ''}
-      ${s.notes.map(n => `<p class="note ${n.type}">${n.type === 'warning' ? ICON.warning : ICON.info}<span>${pt(texts, n.text)}</span></p>`).join('')}
-      ${s.parts.length ? `<h2>${t('player.parts')}</h2><div class="parts">${s.parts.map((p, i) => partButton(p, i, false)).join('')}</div>` : ''}`;
+      ${s.notes.map(n => `<p class="note ${n.type}">${n.type === 'warning' ? ICON.warning : ICON.info}<span>${pt(texts, n.text)}</span></p>`).join('')}`;
+    // las piezas del paso están en la tira de miniaturas (siempre visible), no se repiten en el detalle
     // tira de miniaturas siempre visible: las piezas que se usan en este paso (o el contenido de la caja)
     strip.hidden = !s.parts.length;
     strip.innerHTML = s.parts.map((p, i) => partButton(p, i, true)).join('');
@@ -176,7 +176,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     measure();
     ($('.prev') as HTMLButtonElement).disabled = i === 0;
     ($('.next') as HTMLButtonElement).disabled = i === total - 1;
-    segs.forEach((b, k) => { b.style.transform = `scaleX(${k < i ? 1 : 0})`; });
+    segs.forEach((b, k) => { b.style.transform = `scaleX(${k < i ? 1 : 0})`; b.parentElement!.classList.toggle('cur', k === i); });
   };
   /* ---------- controles de la vista: centrar, pausa y reproducir todo (arriba a la derecha) ---------- */
   const paintControls = () => {
@@ -279,14 +279,29 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   addEventListener('hashchange', onHash);
 
   /* ---------- encuadre: el modelo se centra en el hueco entre barras ---------- */
-  function measure() { stage.setInsets($('.hud-top').offsetHeight, $('.bar').offsetHeight + (strip.hidden ? 0 : strip.offsetHeight + 8) + 16); }
+  function measure() { stage.setInsets($('.hud-top').offsetHeight, $('.bar').offsetHeight + 16, strip.hidden ? 0 : strip.offsetHeight + 8); }
   const ro = new ResizeObserver(measure);
   ro.observe($('.hud-top')); ro.observe($('.bar')); ro.observe(strip);
 
   // progreso del bucle en el segmento actual
-  stage.onFrame = ({ step, t: time, duration }) => {
+  /* la miniatura de la pieza que está en naranja en la animación también se marca en naranja */
+  const useOf = new Map<string, string>();
+  const walk = (ns: typeof P.model) => ns.forEach(n => { useOf.set(n.id, n.use); if (n.children) walk(n.children); });
+  walk(P.model);
+  let litKey = '';
+  stage.onFrame = ({ step, t: time, duration, highlight }) => {
     const b = segs[step];
     if (b) b.style.transform = `scaleX(${Math.min(1, time / duration)})`;
+    const lit = new Set<string>();
+    highlight.forEach((k, id) => { if (k > 0.35) { lit.add(id); const u = useOf.get(id); if (u && u !== 'group') lit.add(u); } });
+    const key = [...lit].sort().join('|');
+    if (key === litKey) return;
+    litKey = key;
+    const parts = P.steps[step]?.parts ?? [];
+    strip.querySelectorAll<HTMLElement>('[data-pi]').forEach(el => {
+      const p = parts[+el.dataset.pi!];
+      el.classList.toggle('lit', !!p && (lit.has(p.part) || lit.has(useOf.get(p.part) ?? '')));
+    });
   };
 
   $('.back-btn').onclick = () => opts.onClose();

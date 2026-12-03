@@ -88,6 +88,17 @@
     "wall-screw": "Tornillo de pared"
   },
   "seo": {
+    "photoZoom": "Ampliar la foto del producto",
+    "dimsTitle": "Medidas",
+    "dimensionsOpen": "Ver el plano",
+    "faqShort": {
+      "difficulty": "¿Es difícil de montar?",
+      "tools": "¿Qué herramientas necesito?",
+      "parts": "¿Cuántas piezas trae?",
+      "missing": "¿Y si me falta una pieza?",
+      "manual": "¿Dónde está el manual oficial?",
+      "variants": "¿Sirve para otros colores?"
+    },
     "homeTitle": "Montaje de muebles IKEA paso a paso en 3D",
     "homeDescription": "Instrucciones de montaje de IKEA animadas en 3D. Busca tu producto por nombre o referencia y sigue cada paso, más claro que el manual en papel.",
     "homeIntro": "Cada guía convierte el manual en animaciones 3D que puedes girar, pausar y repetir, con la lista de piezas y los herrajes identificados por su código.",
@@ -121,7 +132,6 @@
     "faqManualA": "El manual oficial (código {manual}) está en la ficha del producto en la web de IKEA. Esta guía sigue sus pasos con animaciones en 3D.",
     "officialLink": "Ficha del producto en la web de IKEA",
     "breadcrumbHome": "Inicio",
-    "breadcrumbLabel": "Ruta de navegación",
     "langLabel": "Idioma",
     "disclaimer": "Guía independiente, no afiliada ni patrocinada por IKEA. IKEA y los nombres de sus productos son marcas de Inter IKEA Systems B.V.",
     "notFoundTitle": "Página no encontrada",
@@ -135,8 +145,6 @@
       "shade_diameter_cm": "Diámetro de la pantalla",
       "cord_m": "Longitud del cable"
     },
-    "mediaTitle": "Fotos y medidas",
-    "aboutTitle": "Sobre esta guía",
     "model3d": "Modelo 3D de {name} montado: arrastra para girarlo",
     "tutorials": "Tutoriales de montaje"
   },

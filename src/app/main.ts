@@ -64,6 +64,7 @@ function bind() {
   app.querySelectorAll<HTMLElement>('[data-play-all]').forEach(a => a.addEventListener('click', () => { playAllNext = true; }));
   void mountHeroModel();
   partThumbs();
+  app.querySelectorAll<HTMLAnchorElement>('a[data-zoom]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openLightbox(a); }));
   app.querySelector('.parts-grid')?.addEventListener('click', async e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pi]');
     if (!b || route.kind !== 'guide') return;
@@ -71,6 +72,26 @@ function bind() {
     const entry = findByRef(CATALOG, route.ref);
     if (entry) void openPartDialog(entry, +b.dataset.pi!, b);
   });
+}
+
+/* ---------- foto y plano ampliados (sin JavaScript, el enlace abre la imagen) ---------- */
+async function openLightbox(opener: HTMLAnchorElement) {
+  const [{ t }, { ICON }] = await Promise.all([import('../i18n'), import('./icons')]);
+  const box = document.createElement('div');
+  box.className = 'lightbox';
+  box.setAttribute('role', 'dialog');
+  box.setAttribute('aria-modal', 'true');
+  const alt = opener.querySelector('img')?.alt ?? '';
+  box.innerHTML = `<img src="${opener.href}" alt=""><button class="ibtn lb-close" aria-label="${t('player.close')}">${ICON.close}</button>`;
+  box.querySelector('img')!.alt = alt;
+  box.setAttribute('aria-label', alt);
+  const close = () => { document.removeEventListener('keydown', onKey, true); box.remove(); document.body.classList.remove('player-open'); opener.focus(); };
+  const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape' || e.key === 'Tab') { e.preventDefault(); if (e.key === 'Escape') close(); } };
+  box.addEventListener('click', e => { if (e.target !== box.querySelector('img')) close(); });
+  document.addEventListener('keydown', onKey, true);
+  document.body.append(box);
+  document.body.classList.add('player-open');
+  box.querySelector<HTMLButtonElement>('.lb-close')!.focus();
 }
 
 /* ---------- miniaturas de la lista de piezas (se generan del modelo al acercarse) ---------- */
