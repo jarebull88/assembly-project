@@ -1,0 +1,53 @@
+# Vista previa común: cada vez que algo llega a main se publica la web entera
+# (versión de un solo archivo, la misma del Artifact) en GitHub Pages.
+# Es una vista previa, no la web definitiva: lleva noindex para que no la indexen.
+name: Vista previa (main)
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run validate
+      - run: npm test
+      - run: npm run build:single
+      - name: Página de vista previa
+        run: |
+          mkdir -p _site
+          {
+            echo '<!doctype html><html lang="es"><head><meta charset="utf-8">'
+            echo '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
+            echo '<meta name="robots" content="noindex,nofollow">'
+            echo '</head><body>'
+            cat preview/guias-montaje.html
+            echo "<!-- $(git log -1 --format='%h %cI %s') -->"
+            echo '</body></html>'
+          } > _site/index.html
+          printf 'User-agent: *\nDisallow: /\n' > _site/robots.txt
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+      - id: deployment
+        uses: actions/deploy-pages@v4
