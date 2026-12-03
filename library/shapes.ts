@@ -56,3 +56,53 @@ export function crossSlot(len: number, w: number) {
   g.add(topMark(new THREE.PlaneGeometry(w, len), 0.0002));
   return g;
 }
+
+/**
+ * Rosca de verdad: filete en hélice con perfil en V entre el núcleo (rCore) y la
+ * cresta (rOuter), más el núcleo cilíndrico. `taper`: metros finales (hacia y0)
+ * donde la rosca se afina hasta la punta, como en tornillos de madera.
+ */
+export function screwThread(rCore: number, rOuter: number, y0: number, y1: number, pitch: number, tone: Tone = 'metal', taper = 0) {
+  const turns = (y1 - y0) / pitch, perTurn = 28, n = Math.max(8, Math.ceil(turns * perTurn));
+  const half = pitch * 0.42;
+  const pos: number[] = [], idx: number[] = [];
+  for (let i = 0; i <= n; i++) {
+    const a = (i / perTurn) * Math.PI * 2, y = y0 + (i / n) * (y1 - y0);
+    const k = taper > 0 ? Math.min(1, (y - y0) / taper) : 1;      // afinado hacia la punta
+    const ro = rCore + (rOuter - rCore) * k, rc = rCore * (0.55 + 0.45 * k);
+    const c = Math.cos(a), s = Math.sin(a);
+    pos.push(c * rc, y - half, s * rc, c * ro, y, s * ro, c * rc, y + half, s * rc);
+    if (i < n) {
+      const b = i * 3, d = b + 3;
+      idx.push(b, d, b + 1, b + 1, d, d + 1, b + 1, d + 1, b + 2, b + 2, d + 1, d + 2);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.setIndex(idx);
+  g.computeVertexNormals();
+  const group = new THREE.Group();
+  group.add(styledMesh(g, { tone, outline: false, edges: 70 }));
+  const core = taper > 0
+    ? lathe([[0, y0], [rCore * 0.55, y0], [rCore, y0 + taper], [rCore, y1], [0, y1]], 20)
+    : cyl(rCore, y0, y1, 20);
+  group.add(styledMesh(core, { tone, outline: false, edges: false }));
+  return group;
+}
+
+/** cilindro con nervios longitudinales (cuerpo de pernos, regletas…): `ribs` caras en relieve */
+export function ribbedCylinder(r: number, y0: number, y1: number, ribs: number, tone: Tone = 'metal') {
+  const geo = new THREE.ExtrudeGeometry(flutedShape(r, ribs, r * 0.14), { depth: y1 - y0, bevelEnabled: false, curveSegments: 4 })
+    .rotateX(-Math.PI / 2).translate(0, y0, 0);
+  return styledMesh(geo, { tone, edges: 25 });
+}
+
+/** estrella de 6 puntas (huella Pozidriv/Torx simplificada) sobre la cara +Y */
+export function starMark(r: number, y: number) {
+  const s = new THREE.Shape();
+  for (let i = 0; i <= 12; i++) {
+    const a = (i / 12) * Math.PI * 2, rr = i % 2 ? r * 0.45 : r;
+    if (i) s.lineTo(Math.cos(a) * rr, Math.sin(a) * rr); else s.moveTo(rr, 0);
+  }
+  return topMark(new THREE.ShapeGeometry(s), y);
+}

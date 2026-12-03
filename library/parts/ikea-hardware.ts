@@ -7,13 +7,13 @@
  */
 import * as THREE from 'three';
 import { styledMesh } from '../../src/engine/style';
-import { crossSlot, cyl, flutedShape, helix, hexHole, hexRod, lathe, topMark } from '../shapes';
+import { cyl, flutedShape, hexHole, hexRod, lathe, ribbedCylinder, screwThread, starMark, topMark } from '../shapes';
 import { define } from '../types';
 
 /** espiga estriada: cuerpo con estrías longitudinales y puntas achaflanadas, centrada en el origen */
 export function dowel(r = 0.004, len = 0.03) {
   const body = len - 0.004;
-  const g = styledMesh(new THREE.ExtrudeGeometry(flutedShape(r, 12, r * 0.16), { depth: body, bevelEnabled: false, curveSegments: 4 })
+  const g = styledMesh(new THREE.ExtrudeGeometry(flutedShape(r, 18, r * 0.11), { depth: body, bevelEnabled: false, curveSegments: 4 })
     .rotateX(-Math.PI / 2).translate(0, -body / 2, 0), { edges: 20 });
   const tip = (y0: number, y1: number) => styledMesh(lathe([[0, y1], [r * 0.78, y1], [r, y0], [0, y0]], 24), { edges: 50 });
   g.add(tip(body / 2, len / 2), tip(-body / 2, -len / 2));
@@ -39,48 +39,56 @@ export const ikeaHardware = [
   }),
   define({
     id: 'lib:ikea-118331', category: 'hardware', ikeaCode: '118331',
-    description: 'Perno para excéntrica: rosca de madera en hélice (−Y, se enrosca a mano), valona y cabeza a 34 mm (+Y)',
+    description: 'Perno para excéntrica: rosca de madera cónica (−Y, se enrosca a mano), valona, cuerpo nervado, cuello y cabeza con huella de estrella a 34 mm (+Y)',
     build: () => {
-      const g = styledMesh(lathe([[0, -0.0125], [0.0022, -0.0102], [0.0022, 0], [0.0046, 0], [0.0046, 0.0016], [0.0029, 0.0022],
-        [0.0029, 0.0272], [0.002, 0.0286], [0.002, 0.0302], [0.0036, 0.0312], [0.0036, 0.0336], [0.0026, 0.0346], [0, 0.0346]], 24), { tone: 'metal', edges: 40 });
-      g.add(helix(0.0025, -0.0102, -0.0006, 0.0019, 0.00055));
-      const slot = crossSlot(0.004, 0.0009); slot.position.y = 0.0346; g.add(slot);
+      const g = new THREE.Group();
+      g.add(screwThread(0.0019, 0.0031, -0.0125, -0.0004, 0.0023, 'metal', 0.004));          // rosca de madera
+      g.add(styledMesh(lathe([[0, -0.0004], [0.0052, -0.0004], [0.0052, 0.0011], [0.0044, 0.0016], [0, 0.0016]], 32), { tone: 'metal', edges: 40 })); // valona
+      g.add(ribbedCylinder(0.0042, 0.0016, 0.0192, 8));                                         // cuerpo nervado
+      g.add(styledMesh(lathe([[0, 0.0192], [0.0042, 0.0192], [0.0024, 0.0212], [0.0022, 0.0212], [0.0022, 0.0276], [0.0037, 0.0279],
+        [0.0038, 0.0336], [0.0032, 0.0346], [0, 0.0346]], 28), { tone: 'metal', edges: 40 }));   // chaflán, cuello y cabeza
+      g.add(starMark(0.0026, 0.0347));
       return g;
     },
     holes: () => [{ at: [0, -0.0125, 0], dir: [0, 1, 0], len: 0.0128, r: 0.003 }, { at: [0, 0.0006, 0], dir: [0, 1, 0], len: 0.034, r: 0.0042 }],
   }),
   define({
     id: 'lib:ikea-106720', category: 'hardware', ikeaCode: '106720',
-    description: 'Excéntrica Ø15 × 12 mm con abertura lateral para la cabeza del perno. Origen en la cara de la ranura (enrasada), cuerpo hacia −Y',
+    description: 'Excéntrica Ø15 × 12 mm: tapa con ranura en cruz desplazada y flecha, ventanita lateral y abertura en la mitad inferior por donde entra la cabeza del perno. Origen en la cara de la ranura (enrasada), cuerpo hacia −Y',
     build: () => {
-      // sección en C: el círculo con la entrada lateral por donde pasa la cabeza del perno
-      const R = 0.0075, a0 = 0.42, s = new THREE.Shape();
-      s.moveTo(Math.cos(a0) * R, Math.sin(a0) * R);
-      s.absarc(0, 0, R, a0, Math.PI * 2 - a0, false);
-      s.lineTo(Math.cos(a0) * 0.0032, -Math.sin(a0) * 0.0032);
-      s.absarc(0, 0, 0.0032, -a0, a0, false);
-      s.lineTo(Math.cos(a0) * R, Math.sin(a0) * R);
-      const body = new THREE.ExtrudeGeometry(s, { depth: 0.0098, bevelEnabled: false, curveSegments: 20 }).rotateX(Math.PI / 2).translate(0, -0.0022, 0);
-      const g = styledMesh(body, { tone: 'metal', edges: 35 });
-      g.add(styledMesh(cyl(R, -0.0022, 0, 32), { tone: 'metal' })); // tapa con la ranura
-      const slot = crossSlot(0.0105, 0.0017); slot.position.y = 0; g.add(slot);
-      const arrow = new THREE.Shape([new THREE.Vector2(0.0058, 0), new THREE.Vector2(0.0045, 0.0012), new THREE.Vector2(0.0045, -0.0012)]);
+      const R = 0.0075, a0 = 0.5;
+      // mitad inferior en C: la abertura por donde entra la cabeza del perno
+      const c = new THREE.Shape();
+      c.moveTo(Math.cos(a0) * R, Math.sin(a0) * R);
+      c.absarc(0, 0, R, a0, Math.PI * 2 - a0, false);
+      c.lineTo(Math.cos(a0) * 0.0034, -Math.sin(a0) * 0.0034);
+      c.absarc(0, 0, 0.0034, -a0, a0, false);
+      c.lineTo(Math.cos(a0) * R, Math.sin(a0) * R);
+      const lower = new THREE.ExtrudeGeometry(c, { depth: 0.0068, bevelEnabled: false, curveSegments: 24 }).rotateX(Math.PI / 2).translate(0, -0.0052, 0);
+      const g = styledMesh(lower, { tone: 'metal', edges: 35 });
+      g.add(styledMesh(lathe([[0, -0.0052], [R, -0.0052], [R, -0.0004], [R - 0.0004, 0], [0, 0]], 40), { tone: 'metal', edges: 40 })); // tapa
+      // ranura en cruz desplazada (dos tramos en L) y flecha de giro
+      const bar = (w: number, h: number, x: number, z: number) => { const m = topMark(new THREE.PlaneGeometry(w, h), 0.0002); m.position.x = x; m.position.z = z; g.add(m); };
+      bar(0.0056, 0.0017, -0.0021, -0.0008); bar(0.0056, 0.0017, 0.0021, 0.0008); bar(0.0017, 0.0062, 0, 0);
+      const arrow = new THREE.Shape([new THREE.Vector2(0.0062, 0), new THREE.Vector2(0.0049, 0.0013), new THREE.Vector2(0.0049, -0.0013)]);
       g.add(topMark(new THREE.ShapeGeometry(arrow), 0.0002));
+      // ventanita lateral en la tapa, del lado opuesto a la abertura
+      const win = styledMesh(new THREE.PlaneGeometry(0.0022, 0.0026), { tone: 'dark', outline: false, edges: false, shadow: false, decal: true });
+      win.position.set(-R - 0.0001, -0.0027, 0); win.rotation.y = -Math.PI / 2; g.add(win);
       return g;
     },
     holes: () => [{ at: [0, -0.0125, 0], dir: [0, 1, 0], len: 0.0128, r: 0.0075 }],
   }),
   define({
     id: 'lib:ikea-100214', category: 'hardware', ikeaCode: '100214',
-    description: 'Tornillo de cabeza Allen para madera, 50 mm, rosca en hélice. Origen en la cara de la cabeza, vástago hacia −Y',
+    description: 'Tornillo de cabeza avellanada con hueco hexagonal, cuello liso y rosca gruesa de madera que se afina en la punta, 50 mm. Origen en la cara de la cabeza, vástago hacia −Y',
     build: () => {
-      const g = styledMesh(lathe([[0, 0], [0.005, 0], [0.005, -0.0016], [0.003, -0.0038], [0.003, -0.016], [0.0022, -0.0168],
-        [0.0022, -0.0472], [0.0007, -0.0502], [0, -0.0502]], 24), { tone: 'metal', edges: 40 });
-      g.add(helix(0.0026, -0.0472, -0.0172, 0.0026, 0.0006));
+      const g = styledMesh(lathe([[0, 0], [0.0054, 0], [0.0054, -0.0008], [0.003, -0.0036], [0.003, -0.0158], [0.0021, -0.0164], [0, -0.0164]], 32), { tone: 'metal', edges: 40 });
+      g.add(screwThread(0.0019, 0.0034, -0.0502, -0.016, 0.0027, 'metal', 0.005));
       g.add(topMark(hexHole(0.0024), 0.0002));
       return g;
     },
-    holes: () => [{ at: [0, -0.0505, 0], dir: [0, 1, 0], len: 0.051, r: 0.0025 }, { at: [0, -0.004, 0], dir: [0, 1, 0], len: 0.0045, r: 0.005 }],
+    holes: () => [{ at: [0, -0.0505, 0], dir: [0, 1, 0], len: 0.051, r: 0.0025 }, { at: [0, -0.004, 0], dir: [0, 1, 0], len: 0.0045, r: 0.0054 }],
   }),
   define({
     id: 'lib:ikea-100092', category: 'tool', ikeaCode: '100092',
@@ -89,17 +97,22 @@ export const ikeaHardware = [
   }),
   define({
     id: 'lib:ikea-121030', category: 'tool', ikeaCode: '121030',
-    description: 'Mango para la llave Allen (plástico gris oscuro): barra de 110 mm a lo largo de X, centrada',
+    description: 'Mango para la llave Allen (plástico gris oscuro): barra de 110 mm a lo largo de X con canal en U por arriba, cazoletas para el brazo corto de la llave y extremo abierto. Centrado',
     build: () => {
-      const s = new THREE.Shape();
-      const L = 0.055, r = 0.008;
-      s.moveTo(-L, -r); s.lineTo(L, -r); s.absarc(L, 0, r, -Math.PI / 2, Math.PI / 2, false); s.lineTo(-L, r); s.absarc(-L, 0, r, Math.PI / 2, Math.PI * 1.5, false);
-      const geo = new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: false }).translate(0, 0, -0.006);
-      const g = styledMesh(geo, { tone: 'black', edges: 40 });
-      for (let i = 0; i < 5; i++) {
-        const m = styledMesh(new THREE.PlaneGeometry(0.012, 0.009), { tone: 'metal', outline: false, edges: false, shadow: false, decal: true });
-        m.position.set(-0.036 + i * 0.018, 0, 0.0062);
-        g.add(m);
+      // sección: rectángulo redondeado con el canal en U arriba (u = profundidad Z, v = altura Y)
+      const W = 0.008, H = 0.0065, gw = 0.0028, gd = 0.0058, s = new THREE.Shape();
+      s.moveTo(-W, -H + 0.002); s.quadraticCurveTo(-W, -H, -W + 0.002, -H); s.lineTo(W - 0.002, -H); s.quadraticCurveTo(W, -H, W, -H + 0.002);
+      s.lineTo(W, H - 0.0015); s.quadraticCurveTo(W, H, W - 0.0015, H); s.lineTo(gw, H); s.lineTo(gw, H - gd + gw);
+      s.absarc(0, H - gd + gw, gw, 0, Math.PI, true); s.lineTo(-gw, H); s.lineTo(-W + 0.0015, H); s.quadraticCurveTo(-W, H, -W, H - 0.0015);
+      s.lineTo(-W, -H + 0.002);
+      const L = 0.11;
+      const geo = new THREE.ExtrudeGeometry(s, { depth: L, bevelEnabled: true, bevelSize: 0.0008, bevelThickness: 0.0012, bevelSegments: 2, curveSegments: 10 })
+        .rotateY(Math.PI / 2).translate(-L / 2, 0, 0);
+      const g = styledMesh(geo, { tone: 'black', edges: 35 });
+      // cazoletas en el fondo del canal (donde apoya el brazo corto de la llave)
+      for (let i = 0; i < 6; i++) {
+        const m = styledMesh(new THREE.PlaneGeometry(0.009, 0.0052), { tone: 'metal', outline: false, edges: false, shadow: false, decal: true });
+        m.rotation.x = -Math.PI / 2; m.position.set(-0.04 + i * 0.016, H - gd + 0.0004, 0); g.add(m);
       }
       return g;
     },
@@ -110,7 +123,8 @@ export const ikeaHardware = [
     build: () => {
       const s = new THREE.Shape(), L = 0.027, r = 0.008;
       s.moveTo(-L, -r); s.lineTo(L, -r); s.absarc(L, 0, r, -Math.PI / 2, Math.PI / 2, false); s.lineTo(-L, r); s.absarc(-L, 0, r, Math.PI / 2, Math.PI * 1.5, false);
-      const geo = new THREE.ExtrudeGeometry(s, { depth: 0.006, bevelEnabled: false }).rotateX(Math.PI / 2);
+      // losa con los cantos redondeados, como en el dibujo
+      const geo = new THREE.ExtrudeGeometry(s, { depth: 0.0048, bevelEnabled: true, bevelSize: 0.0007, bevelThickness: 0.0006, bevelSegments: 2 }).rotateX(Math.PI / 2).translate(0, -0.0006, 0);
       const g = styledMesh(geo, { tone: 'body', edges: 40 });
       for (const x of [-0.018, 0.018]) { const p = styledMesh(cyl(0.003, 0, 0.009, 12), { tone: 'body', outline: false }); p.position.x = x; g.add(p); }
       return g;
