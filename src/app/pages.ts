@@ -134,7 +134,6 @@ export function guidePage(e: Entry, lang: Lang): Page {
   const firstStep = P.steps[0].id;
   const stepText = (id: string) => pt(e.texts, `steps.${id}.title`);
   const stepDetail = (id: string) => pt(e.texts, `steps.${id}.detail`);
-  const pad = (n: number) => String(n).padStart(2, '0');
 
   // preguntas frecuentes generadas a partir de los datos
   const faq: { q: string; a: string }[] = [
@@ -210,37 +209,21 @@ export function guidePage(e: Entry, lang: Lang): Page {
         </div>
       </section>
 
-      <section class="block">
-        <h2>${esc(t('seo.stepsTitle'))}</h2>
-        <ol class="steps">${P.steps.map((s, i) => `
-          <li id="s-${s.id}">
-            <span class="step-n mono">${pad(i + 1)}</span>
-            <div class="step-body">
-              <h3>${esc(stepText(s.id))}</h3>
-              ${stepDetail(s.id) ? `<p>${esc(stepDetail(s.id))}</p>` : ''}
-              ${s.notes.map(n => `<p class="note ${n.type}">${n.type === 'warning' ? ICON.warning : ICON.info}<span>${esc(pt(e.texts, n.text))}</span></p>`).join('')}
-              ${s.parts.length && !s.inventory ? `<p class="step-parts">${s.parts.map(p => `${esc(partName(e, p.part))} ×${p.qty}`).join(' · ')}</p>` : ''}
-              <a class="step-link" href="${playerHref(e, lang, s.id)}" data-play="${s.id}">${ICON.play}<span>${esc(t('seo.watch3d'))}</span></a>
-            </div>
-          </li>`).join('')}
-        </ol>
-      </section>
-
-      ${box.length ? `<section class="block">
-        <h2>${esc(t('seo.partsTitle'))}</h2>
-        <div class="scroll"><table class="parts-table">
-          <thead><tr><th>${esc(t('seo.partCol'))}</th><th>${esc(t('seo.codeCol'))}</th><th>${esc(t('seo.qtyCol'))}</th></tr></thead>
-          <tbody>${box.map(p => `<tr><td>${esc(partName(e, p.part))}</td><td class="mono">${partCode(e, p.part) ?? '—'}</td><td class="mono">${p.qty}</td></tr>`).join('')}</tbody>
-        </table></div>
-      </section>` : ''}
-
-      ${photo || dims.length || dimsImg ? `<section class="block dims">
+      ${photo || dims.length || dimsImg ? `<section class="block media">
         <h2>${esc(t('seo.mediaTitle'))}</h2>
+        ${dims.length ? `<dl class="dims-row">${dims.map(([k, v]) => `<div><dt>${esc(t(`seo.dims.${k}`))}</dt><dd class="mono">${dimValue(k, v)}</dd></div>`).join('')}</dl>` : ''}
         <div class="media-grid">
           ${photo ? `<figure><img src="${photo}" alt="${esc(t('seo.photoAlt', { name, subtitle: subLc }))}" width="900" height="900" loading="lazy"></figure>` : ''}
           ${dimsImg ? `<figure><img src="${dimsImg}" alt="${esc(t('seo.dimensionsAlt', { name }))}" width="900" height="900" loading="lazy"></figure>` : ''}
         </div>
-        ${dims.length ? `<dl>${dims.map(([k, v]) => `<div><dt>${esc(t(`seo.dims.${k}`))}</dt><dd class="mono">${dimValue(k, v)}</dd></div>`).join('')}</dl>` : ''}
+      </section>` : ''}
+
+      ${box.length ? `<section class="block">
+        <h2>${esc(t('seo.partsTitle'))}</h2>
+        <ul class="parts-grid">${box.map(p => {
+          const code = partCode(e, p.part);
+          return `<li><span class="pq mono">×${p.qty}</span><span class="pn">${esc(partName(e, p.part))}</span>${code ? `<span class="pc mono">${code}</span>` : ''}</li>`;
+        }).join('')}</ul>
       </section>` : ''}
 
       ${faq.length ? `<section class="block">
