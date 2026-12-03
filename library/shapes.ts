@@ -106,3 +106,32 @@ export function starMark(r: number, y: number) {
   }
   return topMark(new THREE.ShapeGeometry(s), y);
 }
+
+/**
+ * Manguito con caras planas a lo largo y un reborde en cada extremo (cuerpo de
+ * plástico de los pernos de excéntrica): `facets` caras planas repartidas.
+ */
+export function facetedSleeve(r: number, y0: number, y1: number, facets = 4, tone: Tone = 'dark') {
+  const s = new THREE.Shape(), seg = 96, half = Math.PI / facets * 0.42;
+  for (let i = 0; i <= seg; i++) {
+    const a = (i / seg) * Math.PI * 2;
+    const d = ((a % (Math.PI * 2 / facets)) + Math.PI * 2) % (Math.PI * 2 / facets) - Math.PI / facets; // distancia angular al centro de cada cara
+    const rr = Math.abs(d) < half ? (r * Math.cos(half)) / Math.cos(d) : r;
+    const x = Math.cos(a + Math.PI / facets) * rr, y = Math.sin(a + Math.PI / facets) * rr;
+    if (i) s.lineTo(x, y); else s.moveTo(x, y);
+  }
+  const rim = 0.0012;
+  const body = new THREE.ExtrudeGeometry(s, { depth: y1 - y0 - rim * 2, bevelEnabled: false, curveSegments: 4 }).rotateX(-Math.PI / 2).translate(0, y0 + rim, 0);
+  const g = styledMesh(body, { tone, edges: 25 });
+  const ring = (ya: number, yb: number) => styledMesh(lathe([[0, ya], [r * 1.02, ya], [r * 1.04, (ya + yb) / 2], [r * 1.02, yb], [0, yb]], 32), { tone, edges: 50 });
+  g.add(ring(y0, y0 + rim), ring(y1 - rim, y1));
+  return g;
+}
+
+/** cabeza abombada (alomada) de radio r entre y0 y y1 */
+export const domeHead = (r: number, y0: number, y1: number, tone: Tone = 'metal') => {
+  const h = y1 - y0, pts: number[][] = [[0, y0], [r, y0], [r, y0 + h * 0.45]];
+  for (let i = 1; i <= 6; i++) { const a = (i / 6) * (Math.PI / 2); pts.push([r * Math.cos(a) * 0.98 + r * 0.02, y0 + h * 0.45 + Math.sin(a) * h * 0.55]); }
+  pts.push([0, y1]);
+  return styledMesh(lathe(pts, 32), { tone, edges: 45 });
+};
