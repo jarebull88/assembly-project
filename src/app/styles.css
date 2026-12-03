@@ -132,8 +132,23 @@ svg { width: 22px; height: 22px; flex: none; }
 /* varios tutoriales (KALLAX de pie / en horizontal): la información arriba una vez y una tarjeta por tutorial */
 .hero.multi { grid-template-columns: 1fr; padding-bottom: 8px; }
 .tutorials { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: clamp(16px, 3vw, 32px); padding-bottom: 24px; }
-.tut h2 { font-size: 18px; font-weight: 600; margin: 14px 0 0; }
-.tut .cta { margin-top: 10px; }
+/* en la tarjeta del tutorial: el nombre va como nota dentro del cuadro 3D y los dos botones miden lo mismo que el cuadro */
+.tut { container-type: inline-size; }
+.hero-note { position: absolute; left: 8px; bottom: 8px; z-index: 2; padding: 4px 9px; background: var(--hud); border: 1px solid var(--ink); border-radius: 2px; font-size: 13px; font-weight: 500; line-height: 1.2; pointer-events: none; }
+.tut .cta { margin-top: 8px; flex-wrap: nowrap; }
+.tut .cta .btn.primary, .tut .cta .btn:not(.primary) { flex: 1 1 0; width: auto; min-width: 0; justify-content: center; padding: 0 8px; gap: 8px; white-space: nowrap; font-size: min(15px, calc(5.1cqw - 5px)); }
+.tut .cta .btn:not(.primary) span { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+/* si el cuadro es muy estrecho, los botones pasan a dos filas del mismo ancho */
+@container (max-width: 329px) {
+  .tut .cta { flex-wrap: wrap; }
+  .tut .cta .btn.primary, .tut .cta .btn:not(.primary) { flex: 1 1 100%; font-size: 15px; }
+}
+/* con varios tutoriales, la referencia y la dificultad van a la derecha del nombre, aprovechando el ancho */
+@media (min-width: 721px) {
+  .hero.multi .hero-txt { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 24px; align-items: end; }
+  .hero.multi .hero-txt .meta { grid-column: 2; grid-row: 1 / span 2; margin: 0; justify-self: end; align-self: center; flex-wrap: nowrap; }
+  .hero.multi .hero-txt .variants { grid-column: 1 / -1; }
+}
 .block { padding: 28px 0 8px; border-top: 1px solid var(--line); margin-top: 16px; }
 .block h2 { font-size: clamp(22px, 3vw, 28px); line-height: 1.15; letter-spacing: -0.01em; font-weight: 600; margin: 0 0 16px; }
 .scroll { overflow-x: auto; }

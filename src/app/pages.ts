@@ -235,8 +235,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
       </section>
       ${multi ? `<section class="tutorials" aria-label="${esc(t('seo.tutorials'))}">${tuts.map(tu => `
         <article class="tut">
-          ${heroFigure(tu, `${name} · ${tutName(tu)}`)}
-          <h2>${esc(tutName(tu))}</h2>
+          ${heroFigure(tu, `${name} · ${tutName(tu)}`, tutName(tu))}
           ${ctaButtons(e, lang, tu, ref)}
         </article>`).join('')}
       </section>` : ''}
@@ -282,10 +281,11 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
 }
 
 /** modelo 3D montado de un tutorial (se activa en main.ts) */
-function heroFigure(tu: Tutorial, label: string) {
+function heroFigure(tu: Tutorial, label: string, note?: string) {
   return `<figure class="hero-3d" data-hero3d="${tu.id}" aria-label="${esc(t('seo.model3d', { name: label }))}">
           <div class="hero-stage"><canvas></canvas><div class="labels" aria-hidden="true"></div></div>
           <span class="hero-wait" aria-hidden="true">${ICON.cube}</span>
+          ${note ? `<figcaption class="hero-note">${esc(note)}</figcaption>` : ''}
         </figure>`;
 }
 
