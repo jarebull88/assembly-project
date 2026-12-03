@@ -71,6 +71,7 @@ Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; 
 4. ✅ **Segundo producto:** RAGGBERG banco zapatero (`products/ikea-20611127`): 14 pasos + comprobación de piezas, solo con datos y herrajes nuevos en la biblioteca.
    ✅ **Tercer producto:** PAX estructura 100x58x236 (`products/ikea-60458208`): 19 pasos (21 viñetas, con las simétricas unidas), dos personas, fijación a la pared, estructura plegada (bisagras en el modelo), 14 herrajes nuevos y generador de filas de agujeros.
    ✅ **Cuarto producto:** KALLAX estantería 77x147 (`products/ikea-80275887`): **dos tutoriales** en la misma ficha (de pie y en horizontal; pasos 1–14 comunes y 15–19 de cada uno), 8 herrajes nuevos.
+   ✅ **Quinto producto:** KALLAX estructura inferior 146x39x18 (`products/ikea-40501892`): estructura (3 pasos comunes) y dos tutoriales para subir encima una KALLAX en horizontal o la 4x4; 5 herrajes nuevos (`library/parts/ikea-kallax-frame.ts`).
 5. Nombre, dominio e identidad visual definitivos.
 
 Pendiente, sin fecha:
@@ -99,7 +100,7 @@ El proyecto se trabaja en conversaciones separadas por área: **biblioteca de pi
 
 ## Estado actual
 
-- **Productos publicables en vista previa:** RAGGBERG (`ikea-20611127`, 14 pasos + comprobación), PAX estructura (`ikea-60458208`, 19 pasos) y KALLAX estantería (`ikea-80275887`, 19 pasos en dos tutoriales: de pie y en horizontal). Notas de cada uno en su `NOTAS.md`.
+- **Productos publicables en vista previa:** RAGGBERG (`ikea-20611127`, 14 pasos + comprobación), PAX estructura (`ikea-60458208`, 19 pasos) y KALLAX estantería (`ikea-80275887`, 19 pasos en dos tutoriales: de pie y en horizontal) y KALLAX estructura inferior (`ikea-40501892`, 11 pasos en dos tutoriales: KALLAX en horizontal o 4x4). Notas de cada uno en su `NOTAS.md`.
 - **Varios tutoriales por producto (`tutorials`):** cuando el manual trae dos formas de montar o de colocar el mismo producto, la ficha enseña la información una vez y un modelo 3D con sus botones por tutorial; cada tutorial es una lista de pasos (los comunes se comparten). Ver `docs/formato-producto.md` y `src/app/tutorials.ts`. (Distinto de `variants`: otras referencias de color con la misma guía.)
 - **Biblioteca:** herrajes de RAGGBERG rehechos a partir de fotos de Jorge (excéntrica, perno 118331 con cabeza plana, mango 121030 hueco con la llave dentro). Herrajes de PAX modelados desde el manual; rehechos con fotos la pata 10108698 (negra) y los herrajes de esquina L/R 10042612/10042625 (blancos; tapa y separador de pared ajustados a ellos). Siguen pendientes de fotos clips, tapa, fijación delantera y soporte del fondo.
 - **Vista previa:** el enlace común de arriba, republicado desde `main` actualizado.

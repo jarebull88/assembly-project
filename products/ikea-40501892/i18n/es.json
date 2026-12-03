@@ -1,0 +1,123 @@
+{
+  "subtitle": "Estructura inferior, blanco, 146x39x18 cm",
+  "parts": {
+    "side-f": "Lateral largo con patas",
+    "side-b": "Lateral largo con patas",
+    "rail-l": "Travesaño corto",
+    "rail-r": "Travesaño corto",
+    "h-zb-r1": "Escuadra en Z con taco",
+    "q-disc-l1": "Taco"
+  },
+  "labels": {},
+  "notes": {
+    "which-kallax": "Sirve para las KALLAX de 147 cm de ancho: en horizontal (4x1, 4x2 o 4x3) o la 4x4. En la ficha tienes un tutorial para cada caso. Necesitas destornillador de estrella, lápiz y nivel (no incluidos).",
+    "hooks": "Los ganchos de los extremos del travesaño encajan en las escuadras de las esquinas: mételo por dentro y bájalo.",
+    "level": "Si el suelo no es plano, gira los pernos para nivelar la estructura.",
+    "lying": "Tumba la KALLAX sobre una alfombra o una manta, con la parte de delante hacia arriba. Usa la llave en Z que viene con la estructura.",
+    "two-people": "Mejor entre dos personas: la KALLAX mide 1,47 m y pesa.",
+    "carry": "Levántala recta y bájala con cuidado sobre la estructura, con los tacos encima de los pernos de las patas.",
+    "wall-fix": "Fija la KALLAX a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
+    "mark": "Comprueba con el nivel que la KALLAX está recta antes de marcar.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
+    "other-kallax": "La estructura sirve para una KALLAX en horizontal o para la 4x4: en la ficha tienes los dos tutoriales."
+  },
+  "tools": {
+    "screwdriver": "destornillador de estrella",
+    "pencil": "lápiz",
+    "level": "nivel"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas",
+      "detail": "Toca una pieza para verla en 3D y saber cuántas vienen. Los dos laterales largos ya traen las patas puestas."
+    },
+    "paso-1": {
+      "title": "Encaja los dos travesaños cortos entre los laterales",
+      "detail": "Mete cada travesaño por dentro y bájalo hasta que los ganchos encajen en las escuadras."
+    },
+    "paso-2": {
+      "title": "Pon un tornillo en cada esquina",
+      "detail": "Atraviesa la escuadra en diagonal y entra en la pata. Con destornillador de estrella."
+    },
+    "paso-3": {
+      "title": "Enrosca un perno en la parte de arriba de cada pata",
+      "detail": "A mano. La KALLAX apoya en las cabezas de los pernos."
+    },
+    "paso-4h": {
+      "title": "Atornilla un taco debajo de cada escuadra en Z",
+      "detail": "Prepara las 4: el taco con el hueco hacia abajo y el tornillo corto por dentro."
+    },
+    "paso-5h": {
+      "title": "Quita los 4 tornillos de los extremos que quedarán abajo",
+      "detail": "Con la llave en Z. Son los dos de cada extremo más cercanos al lateral que irá en el suelo."
+    },
+    "paso-6h": {
+      "title": "Pon las escuadras en Z con los mismos tornillos",
+      "detail": "La chapa con el taco queda debajo del mueble."
+    },
+    "paso-7h": {
+      "title": "Pon la KALLAX encima de la estructura",
+      "detail": "Entre dos personas. Los tacos asientan en los pernos de las patas."
+    },
+    "paso-8h": {
+      "title": "Atornilla las 2 escuadras de pared",
+      "detail": "Debajo del tablero de arriba, en los huecos de los extremos, pegadas a la trasera."
+    },
+    "paso-9h": {
+      "title": "Marca en la pared el centro de los agujeros",
+      "detail": "Comprueba antes con el nivel que la KALLAX está recta."
+    },
+    "paso-10h": {
+      "title": "Atornilla los 2 tornillos de pared",
+      "detail": "Aparta el mueble, atornilla en las marcas y deja la cabeza unos milímetros fuera."
+    },
+    "paso-11h": {
+      "title": "Cuelga las placas, apriétalas y pon las tapas",
+      "detail": "Cada placa entra en la escuadra por la boca grande y baja hasta que la ranura sujeta el tornillo. Aprieta y cierra con la tapa."
+    },
+    "fin-h": {
+      "title": "¡Lista!",
+      "detail": "La KALLAX en horizontal queda apoyada en la estructura y fijada a la pared."
+    },
+    "paso-4q": {
+      "title": "Quita los 4 tornillos del tablero de abajo",
+      "detail": "Con la llave en Z, con la KALLAX tumbada sobre una manta."
+    },
+    "paso-5q": {
+      "title": "Pon un taco en cada esquina con los mismos tornillos",
+      "detail": "El hueco del taco queda hacia fuera: es donde entra la cabeza del perno."
+    },
+    "paso-6q": {
+      "title": "Pon la KALLAX encima de la estructura",
+      "detail": "Entre dos personas. Los tacos asientan en los pernos de las patas."
+    },
+    "paso-7q": {
+      "title": "Atornilla las 2 escuadras de pared",
+      "detail": "En los dos huecos de arriba, a los lados, pegadas a la trasera."
+    },
+    "paso-8q": {
+      "title": "Marca en la pared el centro de los agujeros",
+      "detail": "Comprueba antes con el nivel que la KALLAX está recta."
+    },
+    "paso-9q": {
+      "title": "Atornilla los 2 tornillos de pared",
+      "detail": "Aparta el mueble, atornilla en las marcas y deja la cabeza unos milímetros fuera."
+    },
+    "paso-10q": {
+      "title": "Cuelga las placas y apriétalas",
+      "detail": "Cada placa entra en la escuadra por la boca grande y baja hasta que la ranura sujeta el tornillo."
+    },
+    "paso-11q": {
+      "title": "Pon las tapas de las escuadras",
+      "detail": "Encajan con un clic."
+    },
+    "fin-q": {
+      "title": "¡Lista!",
+      "detail": "La KALLAX 4x4 queda apoyada en la estructura y fijada a la pared."
+    }
+  },
+  "tutorials": {
+    "horizontal": "KALLAX en horizontal",
+    "4x4": "KALLAX 4x4"
+  }
+}
