@@ -121,6 +121,19 @@ svg { width: 22px; height: 22px; flex: none; }
 .hero-3d.ready .hero-wait { opacity: 0; }
 .hero-txt h1 { font-size: clamp(30px, 4.6vw, 48px); line-height: 1.05; letter-spacing: -0.02em; font-weight: 600; margin: 0; }
 .hero-txt .sub { font-size: 18px; margin: 10px 0 2px; }
+/* acabados de la misma guía: chips con la foto de cada referencia */
+.variants { margin: 16px 0 0; }
+.variants-title { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--mute); margin: 0 0 8px; }
+.variants ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.vchip { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px 4px 4px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: inherit; }
+.vchip:hover { border-color: var(--ink); }
+.vchip[aria-current] { border: 1.5px solid var(--ink); outline: 1px solid var(--ink); outline-offset: -3px; }
+.vchip:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
+.vchip img { width: 44px; height: 44px; object-fit: contain; background: #fff; flex: none; }
+.vchip span { display: flex; flex-direction: column; min-width: 0; font-size: 14px; line-height: 1.2; }
+.vchip b { font-weight: 500; }
+.vchip small { color: var(--mute); font-size: 11px; margin-top: 2px; }
+.variants-note { font-size: 13px; color: var(--mute); margin: 8px 0 0; max-width: 46ch; }
 .hero-txt .ref { margin: 10px 0 0; }
 .hero-txt .ref .ref-badge { font-size: 16px; padding: 5px 8px; }
 .cta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 20px; }

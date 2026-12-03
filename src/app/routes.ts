@@ -20,22 +20,24 @@ export const fullName = (e: Entry) =>
   e.product.name.toLowerCase().startsWith(e.product.brand.toLowerCase()) ? e.product.name : `${e.product.brand} ${e.product.name}`;
 
 /** slug por idioma: el de los textos o uno automático (marca + nombre + tipo y material, sin medidas) + referencia */
-export function slug(e: Entry, lang: Lang): string {
+export function slug(e: Entry, lang: Lang, ref: string = e.product.reference): string {
   const tx = e.texts[lang] ?? e.texts[BASE_LANG];
   const custom = tx && lookup(tx, 'slug');
-  if (custom) return `${slugify(custom)}-${e.product.reference}`;
-  const sub = (tx?.subtitle ?? '').split(',').map(x => x.trim()).filter(x => x && !/\d/.test(x)).join(' ');
-  return `${slugify(`${fullName(e)} ${sub}`)}-${e.product.reference}`;
+  const isVariant = ref !== e.product.reference;
+  const vsub = isVariant && tx ? lookup(tx, `variants.${ref}.subtitle`) : undefined;
+  if (custom) return `${slugify(isVariant ? `${custom} ${(tx && lookup(tx, `variants.${ref}.label`)) ?? ''}` : custom)}-${ref}`;
+  const sub = ((vsub ?? tx?.subtitle) ?? '').split(',').map(x => x.trim()).filter(x => x && !/\d/.test(x)).join(' ');
+  return `${slugify(`${fullName(e)} ${sub}`)}-${ref}`;
 }
 
 export const homePath = (lang: Lang) => `/${lang}/`;
-export const guidePath = (e: Entry, lang: Lang) => `/${lang}/${GUIDE_PATH[lang]}/${slug(e, lang)}/`;
+export const guidePath = (e: Entry, lang: Lang, ref?: string) => `/${lang}/${GUIDE_PATH[lang]}/${slug(e, lang, ref)}/`;
 
 /** enlace interno para un href */
 export const href = (path: string) => (HASH_MODE ? `#${path}` : `${BASE}${path.slice(1)}`);
 /** enlace que abre el reproductor en un paso */
-export const playerHref = (e: Entry, lang: Lang, stepId: string) =>
-  HASH_MODE ? `#${guidePath(e, lang)}${stepId}` : `#${stepId}`;
+export const playerHref = (e: Entry, lang: Lang, stepId: string, ref?: string) =>
+  HASH_MODE ? `#${guidePath(e, lang, ref)}${stepId}` : `#${stepId}`;
 /** URL absoluta (canonical, hreflang, sitemap) */
 export const absolute = (path: string) => `${SITE_URL}${path}`;
 
@@ -63,4 +65,4 @@ export function parseLocation(loc: { pathname: string; hash: string }): Route {
 }
 
 export const findByRef = (catalog: Map<string, Entry>, ref?: string) =>
-  [...catalog.values()].find(e => e.product.reference === ref);
+  [...catalog.values()].find(e => e.product.reference === ref || e.product.variants.some(v => v.reference === ref));

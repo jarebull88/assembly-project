@@ -8,7 +8,7 @@ import { DEFAULT_SPEED } from '../config';
 import { PartViewer, buildPartPreview } from '../engine/partview';
 import { Stage } from '../engine/stage';
 import { formatRef, pt, t } from '../i18n';
-import type { Entry } from './catalog';
+import { refsOf, type Entry } from './catalog';
 import { partCode as codeOf, partName as nameOf } from './parts';
 import { parseLocation, playerHref } from './routes';
 import { ICON } from './icons';
@@ -16,7 +16,7 @@ import type { Lang } from '../config';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
-export interface PlayerOptions { onClose: () => void; playAll?: boolean }
+export interface PlayerOptions { onClose: () => void; playAll?: boolean; /** referencia de la dirección (principal o variante) */ ref?: string }
 
 export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId: string | undefined, opts: PlayerOptions): () => void {
   const { product: P, texts } = entry;
@@ -142,7 +142,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   const paintStatic = () => {
     root.querySelectorAll<HTMLElement>('[data-i18n-label]').forEach(el => el.setAttribute('aria-label', t(el.dataset.i18nLabel!)));
     $('.ident b').textContent = P.name;
-    $('.ident span').textContent = formatRef(P.reference);
+    $('.ident span').textContent = formatRef(opts.ref ?? P.reference);
   };
   const paintStep = () => {
     const i = stage.step, s = P.steps[i];
@@ -217,7 +217,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     stage.setStep(i);
     closeSheet();
     paintStep();
-    const hash = playerHref(entry, lang, P.steps[i].id);
+    const hash = playerHref(entry, lang, P.steps[i].id, opts.ref);
     if (!fromHash && location.hash !== hash) { try { history.replaceState(null, '', hash); } catch { /* entorno aislado */ } }
   };
   const openSheet = () => { if (!sheet.innerHTML.trim()) return; sheet.hidden = false; instr.setAttribute('aria-expanded', 'true'); player.classList.add('sheet-open'); measure(); };
@@ -262,7 +262,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   addEventListener('keydown', onKey);
   const onHash = () => {
     const r = parseLocation(location);
-    if (r.kind === 'guide' && r.ref === P.reference && r.stepId) { const i = stepIndex(r.stepId); if (i !== stage.step) go(i, true); }
+    if (r.kind === 'guide' && refsOf(entry).includes(r.ref ?? '') && r.stepId) { const i = stepIndex(r.stepId); if (i !== stage.step) go(i, true); }
   };
   addEventListener('hashchange', onHash);
 

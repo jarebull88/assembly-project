@@ -34,6 +34,16 @@ El nombre de la carpeta y el `id` coinciden y siguen la regla `<marca en minúsc
 | `officialUrl` | `https://www.ikea.com/…` | único enlace a la tienda permitido |
 | `manual` | `AA-2550268-2` | código del manual (referencia interna, no se enlaza) |
 
+### Variantes: mismo manual, otra referencia (`variants`)
+
+Cuando varias referencias se montan exactamente igual y solo cambia el color o el acabado (KALLAX blanco, efecto roble, nogal…), **una sola guía** las cubre. No se crea otra carpeta ni se vuelve a subir el manual.
+
+- `reference`, `media.photo` y `officialUrl` describen la referencia **principal** (la del `id` y la carpeta).
+- `variants` lista las demás: `[{ "reference": "00324518", "photo": "photo-roble.jpg", "officialUrl": "https://…" }]`. La foto (en color, sobre fondo blanco) va en `media/` con un nombre propio; si falta, se usa la principal. El 3D no cambia: sigue blanco.
+- Textos por idioma (`i18n/<lang>.json`), obligatorios en todos los idiomas cuando hay variantes: `"variants": { "<referencia>": { "label": "efecto roble tinte blanco", "subtitle": "Estantería, efecto roble tinte blanco, 77x147 cm" } }`. `label` es obligatorio para **todas** las referencias, la principal incluida; `subtitle` (el de la ficha de la tienda) solo para las variantes, la principal usa el `subtitle` de siempre.
+- La web genera **una dirección por referencia y por idioma** (`…/<slug>-<referencia>/`, con el acabado en el slug), todas con el mismo contenido. Las variantes llevan `canonical` a la guía principal y no entran en el sitemap ni llevan hreflang; la ficha muestra chips con la foto, el acabado y la referencia de cada una, y el buscador de la portada las encuentra todas.
+- `npm run validate` comprueba que ninguna referencia se repita (ni dentro de la guía ni entre guías), que existan las fotos y los textos y que no haya direcciones duplicadas.
+
 ### Montaje y dificultad (`assembly`)
 
 ```json

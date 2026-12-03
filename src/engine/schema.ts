@@ -174,6 +174,18 @@ export const product = z.object({
     dimensions: z.string().optional(),
   }).strict().default({}),
   officialUrl: z.string().url().optional(),
+  /**
+   * Otras referencias de la misma guía (mismo manual, solo cambia el acabado o el color).
+   * La principal es `reference`; aquí van las demás. Cada una tiene su propia dirección
+   * (con canonical a la principal), foto y enlace a la tienda. El 3D no cambia: sigue blanco.
+   * Los nombres de cada acabado van en los textos por idioma (`variants.<referencia>`).
+   */
+  variants: z.array(z.object({
+    reference: z.string().regex(/^\d{8}$/, 'referencia de 8 dígitos sin puntos'),
+    /** foto de esta referencia (media/), sobre fondo blanco */
+    photo: z.string().optional(),
+    officialUrl: z.string().url().optional(),
+  }).strict()).default([]),
   manual: z.string().optional(),
   dimensions: z.record(z.number()).default({}),
   /**
@@ -201,6 +213,9 @@ export const product = z.object({
 }).strict().refine(p => p.id === `${p.brand.toLowerCase()}-${p.reference}`, {
   message: 'el id debe ser <marca>-<referencia> (p. ej. ikea-20611127) y coincidir con la carpeta',
   path: ['id'],
+}).refine(p => new Set([p.reference, ...p.variants.map(v => v.reference)]).size === p.variants.length + 1, {
+  message: 'las referencias de las variantes deben ser distintas entre sí y de la principal',
+  path: ['variants'],
 });
 
 /** textos de un producto en un idioma */
@@ -213,6 +228,12 @@ export const productText = z.object({
   notes: z.record(z.string()).default({}),
   tools: z.record(z.string()).default({}),
   steps: z.record(z.object({ title: z.string(), detail: z.string().default('') }).strict()),
+  /**
+   * Acabados por referencia (solo si el producto tiene `variants`): `label` es el nombre corto
+   * («efecto roble tinte blanco»); `subtitle` el de la ficha de la tienda de esa referencia
+   * (la principal usa el `subtitle` de arriba).
+   */
+  variants: z.record(z.object({ label: z.string(), subtitle: z.string().optional() }).strict()).default({}),
 }).strict();
 
 export type Product = z.infer<typeof product>;

@@ -6,6 +6,15 @@ import { product as productSchema, productText, type Product, type ProductText }
 
 export interface Entry { product: Product; texts: Record<string, ProductText> }
 
+/** todas las referencias de una guía: la principal primero y después las variantes */
+export const refsOf = (e: Entry): string[] => [e.product.reference, ...e.product.variants.map(v => v.reference)];
+/** datos de una referencia (la principal o una variante) */
+export function variantData(e: Entry, ref: string): { reference: string; photo?: string; officialUrl?: string } {
+  const v = e.product.variants.find(x => x.reference === ref);
+  return v ? { reference: v.reference, photo: v.photo ?? e.product.media.photo, officialUrl: v.officialUrl ?? e.product.officialUrl }
+    : { reference: e.product.reference, photo: e.product.media.photo, officialUrl: e.product.officialUrl };
+}
+
 export function buildCatalog(products: Record<string, unknown>, texts: Record<string, Record<string, unknown>>): Map<string, Entry> {
   const out = new Map<string, Entry>();
   for (const [folder, raw] of Object.entries(products)) {

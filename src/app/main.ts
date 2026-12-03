@@ -31,7 +31,7 @@ async function render() {
     closePlayerNow();
     const [{ homePage, guidePage, notFoundPage }, { CATALOG }, { findByRef }] = await Promise.all([import('./pages'), import('./products'), import('./routes')]);
     const entry = route.kind === 'guide' ? findByRef(CATALOG, route.ref) : undefined;
-    const page = route.kind === 'home' ? homePage(CATALOG, route.lang) : entry ? guidePage(entry, route.lang) : notFoundPage(route.lang);
+    const page = route.kind === 'home' ? homePage(CATALOG, route.lang) : entry ? guidePage(entry, route.lang, route.ref) : notFoundPage(route.lang);
     app.innerHTML = page.body;
     app.dataset.page = key;
     document.title = page.title;
@@ -120,10 +120,12 @@ async function syncPlayer() {
   document.body.classList.add('player-open');
   hero?.suspend();
   playerStep = step;
+  const ref = route.ref;
   closePlayer = renderPlayer(rootEl, entry, route.lang, step, {
+    ref,
     playAll: playAllNext,
     onClose: () => {
-      if (HASH_MODE) location.hash = guidePath(entry, route.lang);
+      if (HASH_MODE) location.hash = guidePath(entry, route.lang, ref);
       else { history.pushState(null, '', location.pathname + location.search); route = parseLocation(location); closePlayerNow(); }
     },
   });

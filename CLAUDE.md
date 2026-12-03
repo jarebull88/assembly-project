@@ -15,6 +15,7 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
 - **Sin colores de producto.** Las piezas son blancas, todo muy técnico. No hay selector de color. El color se usa **solo con intención**: un único acento (naranja) para resaltar la pieza que se mueve, la zona donde encaja una con otra o un clic (`highlight`, `click`). Excepción en la interfaz: el medidor de dificultad va de verde a rojo.
 - **Identidad de cada producto:** nombre, subtítulo y referencia, tal y como figuran en la ficha de la tienda (Jorge los aporta). Ej.: `RAGGBERG` · `Banco zapatero, pino, 60x35x45 cm` · `20611127` (se muestra `206.111.27`). El subtítulo va en los textos por idioma.
 - **Una carpeta por producto: `products/<tienda>-<referencia>/`** (p. ej. `ikea-20611127`). Dentro: datos, textos, `media/` (foto sobre fondo blanco para portada y buscador; plano de medidas opcional) y `source/` (manual PDF y originales).
+- **Variantes de color o acabado = una sola guía** (`variants` en el producto, ver `docs/formato-producto.md`): mismo manual y mismo modelo, varias referencias. Cada referencia tiene su dirección (canonical a la principal), su foto en color y su enlace a la tienda; el 3D sigue blanco. Una variante nunca duplica carpeta, datos ni manual. Si un acabado cambia el montaje, es otro producto.
 - **El manual PDF es material de trabajo temporal:** se usa para hacer la guía y después se borra. Nunca se sube (`source/` está en `.gitignore`: el repositorio es público y el manual no debe poder descargarse). Si hace falta revisar una guía más adelante, Jorge lo vuelve a aportar.
 
 ## Arquitectura (4 capas)
@@ -107,6 +108,13 @@ Pendientes concretos:
 - **Mango 121030:** el interior es del mismo negro; valorar aclararlo un poco para que se lea hueco.
 - **Lanzamiento:** nombre y dominio (sin «ikea»), despliegue (recomendado Cloudflare Pages o Netlify), PWA, Search Console.
 - Lo de «Pendiente, sin fecha» en la hoja de ruta (MP4, SEO, piezas más realistas).
+
+## Cómo añadir variantes a un producto ya hecho
+
+1. Jorge aporta, por cada referencia nueva: referencia, nombre del acabado y subtítulo de la ficha (copiados de la tienda), enlace a la tienda y foto sobre fondo blanco.
+2. Las fotos van a `products/<id>/media/` (nombre propio, p. ej. `photo-roble.jpg`); el manual no se vuelve a pedir.
+3. En el generador `scripts/products/<id>.py`: añadir `variants` al producto, y en cada `i18n/<lang>.json` el bloque `variants` (también con la `label` de la principal). Regenerar `product.json`.
+4. `npm run validate`, `npm test`, `npm run build` y revisar la ficha de cada variante.
 
 ## Estructura y comandos
 

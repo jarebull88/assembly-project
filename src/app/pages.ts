@@ -6,7 +6,7 @@
 import { BASE_LANG, LANGS, SITE_NAME, type Lang } from '../config';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
-import { mediaUrl } from './catalog';
+import { mediaUrl, refsOf, variantData } from './catalog';
 import { ICON } from './icons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
 import { extraTools, inventory, isTool, partCode, partName } from './parts';
@@ -15,8 +15,10 @@ import { absolute, fullName, guidePath, homePath, href, playerHref, slugify } fr
 export interface Page {
   title: string;
   description: string;
-  /** ruta canónica (sin dominio) */
+  /** ruta de esta página (sin dominio) */
   path: string;
+  /** si la página es una variante: la ruta canónica es la de la guía principal (sin hreflang propio) */
+  canonicalPath?: string;
   /** misma página en cada idioma */
   alternates: Partial<Record<Lang, string>>;
   image?: string;
@@ -76,8 +78,10 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
   const cards = entries.map(e => {
     const sub = pt(e.texts, 'subtitle');
     const photo = mediaUrl(e.product.id, e.product.media.photo);
-    const q = [fullName(e), sub, e.product.reference, formatRef(e.product.reference), t(`categories.${e.product.category}`)].join(' ');
-    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${e.product.reference}">
+    const refs = refsOf(e);
+    const vtexts = e.product.variants.map(v => `${pt(e.texts, `variants.${v.reference}.subtitle`)} ${pt(e.texts, `variants.${v.reference}.label`)}`);
+    const q = [fullName(e), sub, ...vtexts, ...refs, ...refs.map(formatRef), t(`categories.${e.product.category}`)].join(' ');
+    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${refs.join(' ')}">
       <a class="card" href="${href(guidePath(e, lang))}">
         <div class="card-img">${photo ? `<img src="${photo}" alt="${esc(t('seo.photoAlt', { name: fullName(e), subtitle: sub }))}" width="72" height="72" loading="lazy">` : ICON.cube}</div>
         <div class="card-txt">
@@ -114,18 +118,30 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
 
 /* ---------- guía de un producto ---------- */
 
-export function guidePage(e: Entry, lang: Lang): Page {
+/** texto de una variante en el idioma actual, o undefined si no existe */
+function variantText(e: Entry, ref: string, field: 'label' | 'subtitle'): string | undefined {
+  const k = `variants.${ref}.${field}`, v = pt(e.texts, k);
+  return v === k ? undefined : v;
+}
+
+/** `ref`: referencia de la dirección (la principal o una variante); el contenido es el mismo salvo foto, acabado y tienda */
+export function guidePage(e: Entry, lang: Lang, ref: string = e.product.reference): Page {
   const P = e.product;
+  const isVariant = ref !== P.reference;
+  const vdata = variantData(e, ref);
   const name = fullName(e);
-  const sub = pt(e.texts, 'subtitle');
+  const sub = (isVariant && variantText(e, ref, 'subtitle')) || pt(e.texts, 'subtitle');
+  const label = variantText(e, ref, 'label') ?? sub;
   const subLc = sub.charAt(0).toLowerCase() + sub.slice(1); // a mitad de frase
-  const ref = formatRef(P.reference);
+  const refFmt = formatRef(ref);
   const numbered = manualSteps(e);
   const diff = difficulty(e);
-  const path = guidePath(e, lang);
-  const canonical = absolute(path);
-  const alternates = allLangs(l => guidePath(e, l));
-  const photo = mediaUrl(P.id, P.media.photo);
+  const path = guidePath(e, lang, ref);
+  const mainPath = guidePath(e, lang);
+  const canonical = absolute(mainPath);
+  const alternates = allLangs(l => guidePath(e, l, ref));
+  const photo = mediaUrl(P.id, vdata.photo);
+  const allRefs = refsOf(e);
   const dimsImg = mediaUrl(P.id, P.media.dimensions);
   const box = inventory(e);
   const total = box.reduce((n, p) => n + p.qty, 0);
@@ -151,6 +167,20 @@ export function guidePage(e: Entry, lang: Lang): Page {
   if (coded) faq.push({ q: t('seo.faqMissingQ', { name }), a: t('seo.faqMissingA', { code: partCode(e, coded.part)!, part: partName(e, coded.part).toLowerCase() }) });
   if (P.manual) faq.push({ q: t('seo.faqManualQ', { name }), a: t('seo.faqManualA', { manual: P.manual }) });
 
+  // otras referencias de la misma guía (colores y acabados): enlaces con su foto, en la ficha
+  if (allRefs.length > 1) faq.push({
+    q: t('seo.faqVariantsQ', { name }),
+    a: t('seo.faqVariantsA', { name, list: allRefs.map(r => `${variantText(e, r, 'label') ?? r} (${formatRef(r)})`).join(', ') }),
+  });
+  const variantsBlock = allRefs.length > 1 ? `<div class="variants">
+            <p class="variants-title">${esc(t('seo.variantsTitle'))}</p>
+            <ul>${allRefs.map(r => {
+              const vp = mediaUrl(P.id, variantData(e, r).photo);
+              return `<li><a class="vchip" href="${href(guidePath(e, lang, r))}"${r === ref ? ' aria-current="true"' : ''}>${vp ? `<img src="${vp}" alt="" width="44" height="44" loading="lazy">` : ''}<span><b>${esc(variantText(e, r, 'label') ?? r)}</b><small class="mono">${formatRef(r)}</small></span></a></li>`;
+            }).join('')}</ul>
+            <p class="variants-note">${esc(t('seo.variantsNote'))}</p>
+          </div>` : '';
+
   const dims = Object.entries(P.dimensions).filter(([k]) => t(`seo.dims.${k}`) !== `seo.dims.${k}`);
   const dimValue = (k: string, v: number) => `${String(v).replace('.', lang === 'es' ? ',' : '.')} ${k.endsWith('_m') ? 'm' : 'cm'}`;
 
@@ -158,11 +188,11 @@ export function guidePage(e: Entry, lang: Lang): Page {
     {
       '@context': 'https://schema.org', '@type': 'HowTo',
       name: t('seo.guideH1', { name }),
-      description: t('seo.guideDescription', { name, subtitle: subLc, ref, steps: numbered }),
+      description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, steps: numbered }),
       inLanguage: lang,
       url: canonical,
       ...(photo ? { image: [absoluteMedia(photo)] } : {}),
-      about: { '@type': 'Thing', name: `${name}, ${sub}`, identifier: P.reference },
+      about: { '@type': 'Thing', name: `${name}, ${sub}`, identifier: allRefs.length > 1 ? allRefs : P.reference },
       supply: box.filter(p => !isTool(e, p.part)).map(p => ({ '@type': 'HowToSupply', name: partName(e, p.part), requiredQuantity: p.qty })),
       tool: [...tools, ...extra].map(n => ({ '@type': 'HowToTool', name: n })),
       step: P.steps.map((s, i) => ({
@@ -200,11 +230,12 @@ export function guidePage(e: Entry, lang: Lang): Page {
         <div class="hero-txt">
           <h1>${esc(P.name)}</h1>
           <p class="sub">${esc(sub)}</p>
-          <p class="ref"><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${ref}">${ref}</span></p>
+          <p class="ref"><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${refFmt}">${refFmt}</span></p>
+          ${variantsBlock}
           ${meter(diff)}
           <div class="cta">
-            <a class="btn primary" href="${playerHref(e, lang, firstStep)}" data-play="${firstStep}">${ICON.play}<span>${esc(t('seo.start'))}</span></a>
-            <a class="btn" href="${playerHref(e, lang, firstStep)}" data-play-all>${ICON.playAll}<span>${esc(t('seo.playAll'))}</span></a>
+            <a class="btn primary" href="${playerHref(e, lang, firstStep, ref)}" data-play="${firstStep}">${ICON.play}<span>${esc(t('seo.start'))}</span></a>
+            <a class="btn" href="${playerHref(e, lang, firstStep, ref)}" data-play-all>${ICON.playAll}<span>${esc(t('seo.playAll'))}</span></a>
           </div>
         </div>
       </section>
@@ -234,7 +265,7 @@ export function guidePage(e: Entry, lang: Lang): Page {
       <section class="block about">
         <h2>${esc(t('seo.aboutTitle'))}</h2>
         <p>${esc(t('seo.guideIntro', { name, subtitle: subLc }))}</p>
-        ${P.officialUrl ? `<p><a class="official" href="${esc(P.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))} ${ICON.external}</a></p>` : ''}
+        ${vdata.officialUrl ? `<p><a class="official" href="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))} ${ICON.external}</a></p>` : ''}
         <p class="disclaimer">${esc(t('seo.disclaimer'))}</p>
       </section>
     </main>
@@ -242,10 +273,10 @@ export function guidePage(e: Entry, lang: Lang): Page {
     <div class="player-root" hidden></div>`;
 
   return {
-    key: `guide:${P.reference}:${lang}`,
-    title: t('seo.guideTitle', { name }),
-    description: t('seo.guideDescription', { name, subtitle: subLc, ref, steps: numbered }),
-    path, alternates, image: photo, jsonld, body,
+    key: `guide:${ref}:${lang}`,
+    title: isVariant ? t('seo.guideTitleVariant', { name, label, ref: refFmt }) : t('seo.guideTitle', { name }),
+    description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, steps: numbered }),
+    path, canonicalPath: isVariant ? mainPath : undefined, alternates, image: photo, jsonld, body,
   };
 }
 
@@ -268,14 +299,15 @@ export function headTags(p: Page, lang: Lang): string {
   const tags = [
     `<title>${esc(p.title)}</title>`,
     `<meta name="description" content="${esc(p.description)}">`,
-    p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${absolute(p.path)}">`,
-    ...alt.map(([l, path]) => `<link rel="alternate" hreflang="${l}" href="${absolute(path!)}">`),
-    alt.length ? `<link rel="alternate" hreflang="x-default" href="${absolute(p.alternates[BASE_LANG as Lang]!)}">` : '',
+    p.noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${absolute(p.canonicalPath ?? p.path)}">`,
+    // las variantes apuntan a la guía principal: el hreflang solo va en las páginas canónicas
+    ...(p.canonicalPath ? [] : alt.map(([l, path]) => `<link rel="alternate" hreflang="${l}" href="${absolute(path!)}">`)),
+    alt.length && !p.canonicalPath ? `<link rel="alternate" hreflang="x-default" href="${absolute(p.alternates[BASE_LANG as Lang]!)}">` : '',
     `<meta property="og:type" content="${p.key.startsWith('guide') ? 'article' : 'website'}">`,
     `<meta property="og:site_name" content="${esc(SITE_NAME)}">`,
     `<meta property="og:title" content="${esc(p.title)}">`,
     `<meta property="og:description" content="${esc(p.description)}">`,
-    p.noindex ? '' : `<meta property="og:url" content="${absolute(p.path)}">`,
+    p.noindex ? '' : `<meta property="og:url" content="${absolute(p.canonicalPath ?? p.path)}">`,
     `<meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}">`,
     img ? `<meta property="og:image" content="${img}">` : '',
     `<meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">`,

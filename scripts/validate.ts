@@ -7,7 +7,7 @@ import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { LIBRARY } from '../library';
 import { LANGS } from '../src/config';
-import { buildCatalog } from '../src/app/catalog';
+import { buildCatalog, refsOf } from '../src/app/catalog';
 import { slug } from '../src/app/routes';
 import { product as productSchema, productText, type ModelNode, type Product } from '../src/engine/schema';
 
@@ -61,6 +61,12 @@ for (const dir of dirs) {
 
   // claves de texto que el producto necesita
   const keys = new Set<string>(['subtitle', ...p.assembly.tools]);
+  // variantes: nombre del acabado de cada referencia (también la principal) y subtítulo de la tienda de cada variante
+  if (p.variants.length) {
+    keys.add(`variants.${p.reference}.label`);
+    p.variants.forEach(v => { keys.add(`variants.${v.reference}.label`); keys.add(`variants.${v.reference}.subtitle`); });
+  }
+  p.variants.forEach(v => { if (v.photo && !existsSync(join(base, 'media', v.photo))) err(where, `variants ${v.reference}: no existe media/${v.photo}`); });
   const checkActions = (ctx: string, actions: Product['steps'][number]['actions']) => actions.forEach((a, i) => {
     const c = `${ctx} acción ${i} (${a.do})`;
     if ('part' in a && a.part) (Array.isArray(a.part) ? a.part : [a.part]).forEach(x => part(c, x));
@@ -120,10 +126,18 @@ for (const dir of dirs) {
   for (const l of LANGS) {
     const seen = new Map<string, string>();
     for (const e of cat.values()) {
-      const s = slug(e, l);
-      if (seen.has(s)) err(`products/${e.product.id}`, `la dirección /${l}/…/${s}/ ya la usa ${seen.get(s)}`);
-      seen.set(s, e.product.id);
+      for (const ref of refsOf(e)) {
+        const s = slug(e, l, ref);
+        if (seen.has(s)) err(`products/${e.product.id}`, `la dirección /${l}/…/${s}/ ya la usa ${seen.get(s)}`);
+        seen.set(s, e.product.id);
+      }
     }
+  }
+  // una referencia no puede estar en dos guías
+  const owner = new Map<string, string>();
+  for (const e of cat.values()) for (const ref of refsOf(e)) {
+    if (owner.has(ref)) err(`products/${e.product.id}`, `la referencia ${ref} ya está en ${owner.get(ref)}`);
+    owner.set(ref, e.product.id);
   }
 }
 

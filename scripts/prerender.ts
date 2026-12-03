@@ -9,7 +9,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync
 import { dirname, join } from 'node:path';
 import { BASE_LANG, LANGS, SITE_URL, type Lang } from '../src/config';
 import { initI18n, setLang, type Dict } from '../src/i18n';
-import { buildCatalog, mediaUrl } from '../src/app/catalog';
+import { buildCatalog, mediaUrl, refsOf, variantData } from '../src/app/catalog';
 import { guidePage, headTags, homePage, notFoundPage, type Page } from '../src/app/pages';
 import { absolute } from '../src/app/routes';
 
@@ -56,10 +56,14 @@ for (const lang of LANGS) {
   urls.push({ loc: home.path, alternates: home.alternates, lastmod: lastmod('products'), images: [] });
   if (lang === BASE_LANG) write('/', home, lang); // la raíz muestra la portada en el idioma base (canonical → /es/)
   for (const e of catalog.values()) {
-    const page = guidePage(e, lang);
-    write(page.path, page, lang);
-    const imgs = [mediaUrl(e.product.id, e.product.media.photo), mediaUrl(e.product.id, e.product.media.dimensions)].filter(Boolean) as string[];
-    urls.push({ loc: page.path, alternates: page.alternates, lastmod: lastmod(`products/${e.product.id}`), images: imgs });
+    // una página por referencia (principal y variantes); solo la principal va al sitemap, las demás llevan canonical a ella
+    for (const ref of refsOf(e)) {
+      const page = guidePage(e, lang, ref);
+      write(page.path, page, lang);
+      if (ref !== e.product.reference) continue;
+      const imgs = [...refsOf(e).map(r => mediaUrl(e.product.id, variantData(e, r).photo)), mediaUrl(e.product.id, e.product.media.dimensions)].filter(Boolean) as string[];
+      urls.push({ loc: page.path, alternates: page.alternates, lastmod: lastmod(`products/${e.product.id}`), images: [...new Set(imgs)] });
+    }
   }
 }
 setLang(BASE_LANG as Lang);
@@ -84,5 +88,6 @@ ${u.images.map(i => `    <image:image><image:loc>${xml(absolute(i))}</image:loc>
 `);
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
-console.log(`✓ ${urls.length} páginas + raíz + 404 · sitemap.xml · robots.txt (${SITE_URL})`);
+const variantPages = [...catalog.values()].reduce((n, e) => n + e.product.variants.length, 0) * LANGS.length;
+console.log(`✓ ${urls.length} páginas${variantPages ? ` + ${variantPages} de variantes` : ''} + raíz + 404 · sitemap.xml · robots.txt (${SITE_URL})`);
 if (SITE_URL.includes('.example')) console.warn('⚠ SITE_URL es provisional (src/config.ts): cámbialo antes de publicar.');
