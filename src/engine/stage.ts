@@ -4,7 +4,7 @@
  * para centrar). No conoce la interfaz: la app escucha `onFrame`.
  */
 import * as THREE from 'three';
-import { buildModel, type BuiltNode } from './build';
+import { addHoles, buildModel, type BuiltNode } from './build';
 import type { Action, Camera, Product, Vec3 } from './schema';
 import { ACCENT, THEME, inkMaterial, outlineMaterial, toneMaterial } from './style';
 import { DEG, clamp, evaluate, posterTime, restPose, stepActions, type Frame, type NodeState } from './timeline';
@@ -105,6 +105,7 @@ export class Stage {
     this.product = product;
     this.nodes = buildModel(product.model, this.world);
     this.rest = restPose(product.model);
+    addHoles(product.model, this.nodes, this.rest);
     this.allMeshes = [...new Set([...this.nodes.values()].flatMap(n => n.meshes))];
     // flechas: se crean una vez por acción y se cuelgan del nodo indicado
     product.steps.forEach(step => {

@@ -41,78 +41,70 @@
       "detail": "Sin tijeras ni cúter."
     },
     "paso-3": {
-      "title": "Abre el primer lateral",
-      "detail": "Gíralo hacia fuera hasta que quede en ángulo recto con la trasera."
+      "title": "Abre los dos laterales",
+      "detail": "Primero el de fuera y después el otro, hasta que queden en ángulo recto con la trasera."
     },
     "paso-4": {
-      "title": "Abre el otro lateral",
-      "detail": "La estructura queda de pie, abierta por delante."
-    },
-    "paso-5": {
       "title": "Engancha las 4 patas en los laterales",
       "detail": "Encájalas en las ranuras de abajo y empújalas hacia abajo."
     },
-    "paso-6": {
+    "paso-5": {
       "title": "Pon los clips en las patas de atrás",
       "detail": "Uno en cada pata trasera, presionando."
     },
-    "paso-7": {
+    "paso-6": {
       "title": "Baja el zócalo trasero sobre las patas",
       "detail": "Encaja entre las dos patas traseras."
     },
-    "paso-8": {
+    "paso-7": {
       "title": "Coloca el zócalo delantero",
       "detail": "Mételo por delante y bájalo hasta que encaje en las patas."
     },
-    "paso-9": {
+    "paso-8": {
       "title": "Pon los clips del zócalo delantero",
       "detail": "Uno en cada extremo."
     },
-    "paso-10": {
+    "paso-9": {
       "title": "Coloca los soportes del fondo",
       "detail": "En los agujeros de abajo de la trasera."
     },
+    "paso-10": {
+      "title": "Pon los herrajes de esquina: R arriba a la derecha y L a la izquierda",
+      "detail": "Encájalos en los pivotes de cada lateral."
+    },
     "paso-11": {
-      "title": "Pon el herraje de esquina R arriba a la derecha",
-      "detail": "Encájalo en los pivotes del lateral derecho."
-    },
-    "paso-12": {
-      "title": "Pon el herraje de esquina L arriba a la izquierda",
-      "detail": "Encájalo en los pivotes del lateral izquierdo."
-    },
-    "paso-13": {
       "title": "Encaja el tablero superior",
       "detail": "Mételo inclinado, súbelo hasta los pivotes y empújalo hacia atrás."
     },
-    "paso-14": {
+    "paso-12": {
       "title": "Sube los dos herrajes de esquina para bloquearlos",
       "detail": "El tablero debe quedar enrasado con los laterales."
     },
-    "paso-15": {
+    "paso-13": {
       "title": "Gira las fijaciones delanteras del tablero",
       "detail": "Hasta que encajen en los agujeros por debajo del tablero."
     },
-    "paso-16": {
+    "paso-14": {
       "title": "Nivela el armario con la llave Allen",
       "detail": "Gira las patas desde arriba hasta que quede recto."
     },
-    "paso-17": {
+    "paso-15": {
       "title": "Pon las espigas en las patas delanteras",
       "detail": "En el agujero de arriba de cada pata."
     },
-    "paso-18": {
+    "paso-16": {
       "title": "Enrosca los separadores de pared en los herrajes",
       "detail": "Hasta que toquen la pared, sin pasar de 22 mm."
     },
-    "paso-19": {
+    "paso-17": {
       "title": "Fija el armario a la pared",
       "detail": "Con una arandela y un tornillo adecuado en cada herraje de esquina."
     },
-    "paso-20": {
+    "paso-18": {
       "title": "Pon las tapas de los herrajes de esquina",
       "detail": "Encájalas hasta oír clic."
     },
-    "paso-21": {
+    "paso-19": {
       "title": "Coloca el fondo",
       "detail": "Bájalo hasta que apoye en los soportes y encaje."
     },

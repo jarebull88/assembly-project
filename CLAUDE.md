@@ -23,6 +23,8 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
    - Herrajes identificados por el **código IKEA impreso en los manuales** (tornillos, espigas, excéntricas, pernos, arandelas, tuercas, llaves Allen, bisagras, patas…). Ese código es la clave.
    - **Generadores con medidas:** tablero (ancho × alto × grosor + agujeros), tubo (Ø × largo), cono (r1, r2, h), etc. Cubren la mayoría del catálogo.
    - Piezas especiales de un producto (p. ej. una pantalla) también se guardan y quedan disponibles.
+   - **Fieles al manual:** espigas estriadas, roscas en hélice, excéntricas con su abertura, llaves hexagonales… (formas comunes en `library/shapes.ts`). Cuanto más fiel la pieza, más clara la instrucción.
+   - **Agujeros automáticos:** cada herraje declara cómo entra (`holes`: dirección y radio). Con el mueble montado, el motor dibuja el agujero donde atraviesa una tabla, así que las tablas muestran desde el principio los orificios donde encaja cada pieza (`addHoles` en `src/engine/build.ts`). Pivotes que salen de una tabla: `gen:pin`; varillas que la atraviesan: `gen:cylinder` con `hole: true`.
 2. **Producto = solo datos** (`/products/<tienda>-<referencia>/product.json` + textos en `i18n/<lang>.json` + imágenes en `media/`): nombre, referencia, medidas, enlace a la tienda, árbol de piezas (referencias a la biblioteca), cámaras, estados y pasos.
 3. **Motor de animación** (`/src/engine`): lee el producto y lo anima. Cada acción se programa una vez y sirve para todos: `move`/`insert`/`slide`, `rotate`, `screw`, `lay` (tumbar), `flip`, `scale`, `show`/`hide`, `highlight`, `click`, `glow`, `arrow`, `label`, `cable`, más cámara por paso.
 4. **Web** (`/src/app`): páginas estáticas generadas al publicar (`scripts/prerender.ts`), con todo el contenido en el HTML para SEO: portada con buscador y una **página de guía por producto e idioma** (`/es/montaje/<slug>-<referencia>/`): arriba el producto montado en 3D girando y el botón para empezar; debajo pasos, piezas, fotos y medidas, preguntas frecuentes y «Sobre esta guía» (texto SEO y aviso de no afiliación, solo en las fichas). El reproductor 3D se abre encima (`…/#paso-3`, enlace propio por paso para QR) y solo entonces se descarga Three.js. Pendiente: PWA.
@@ -63,7 +65,7 @@ Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; 
 2. **Web:** ✅ portada, buscador, página de guía (ficha) indexable, i18n con URL por idioma, enlaces por paso, sitemap. Falta: PWA, dominio y despliegue.
 3. **Biblioteca IKEA:** herrajes más frecuentes por código y generadores de tablero/tubo. Empezada: 7 herrajes con código verificado (`library/parts/ikea-hardware.ts`).
 4. ✅ **Segundo producto:** RAGGBERG banco zapatero (`products/ikea-20611127`): 14 pasos + comprobación de piezas, solo con datos y herrajes nuevos en la biblioteca.
-   ✅ **Tercer producto:** PAX estructura 100x58x236 (`products/ikea-60458208`): 21 pasos, dos personas, fijación a la pared, estructura plegada (bisagras en el modelo), 14 herrajes nuevos y generador de filas de agujeros.
+   ✅ **Tercer producto:** PAX estructura 100x58x236 (`products/ikea-60458208`): 19 pasos (21 viñetas, con las simétricas unidas), dos personas, fijación a la pared, estructura plegada (bisagras en el modelo), 14 herrajes nuevos y generador de filas de agujeros.
 5. Nombre, dominio e identidad visual definitivos.
 
 Pendiente, sin fecha:
@@ -76,7 +78,7 @@ Pendiente, sin fecha:
 1. Jorge aporta: nombre, subtítulo y referencia (copiados de la ficha), PDF del manual, foto sobre fondo blanco, plano de medidas si lo hay y enlace a la tienda.
 2. Claude crea `products/<tienda>-<referencia>/`, usa el manual de forma temporal (en `source/`, sin subir; se borra al terminar) y guarda las imágenes publicables en `media/`.
 3. Claude identifica las piezas, reutiliza las de la biblioteca y modela solo las nuevas (que quedan en la biblioteca).
-4. Claude escribe `product.json` y los textos en cada idioma, con un paso por viñeta del manual.
+4. Claude escribe `product.json` y los textos en cada idioma, con un paso por viñeta del manual. **Excepción:** cuando dos viñetas hacen lo mismo con piezas opuestas o simétricas (abrir los dos laterales, herrajes L y R), van en un solo paso con las dos animaciones escalonadas.
 5. `npm run validate` y revisión visual de cada paso en el navegador (`__stage.seek(t)`) antes de publicar.
 
 ## Estructura y comandos

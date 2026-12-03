@@ -187,6 +187,46 @@
                 "h": 0.018,
                 "d": 0.56
               }
+            },
+            {
+              "id": "top-pin-0",
+              "use": "gen:pin",
+              "params": {
+                "r": 0.0035,
+                "len": 0.012
+              },
+              "pos": [-0.481, 0, -0.19],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "top-pin-1",
+              "use": "gen:pin",
+              "params": {
+                "r": 0.0035,
+                "len": 0.012
+              },
+              "pos": [-0.481, 0, 0.19],
+              "rot": [0, 0, 90]
+            },
+            {
+              "id": "top-pin-2",
+              "use": "gen:pin",
+              "params": {
+                "r": 0.0035,
+                "len": 0.012
+              },
+              "pos": [0.481, 0, -0.19],
+              "rot": [0, 0, -90]
+            },
+            {
+              "id": "top-pin-3",
+              "use": "gen:pin",
+              "params": {
+                "r": 0.0035,
+                "len": 0.012
+              },
+              "pos": [0.481, 0, 0.19],
+              "rot": [0, 0, -90]
             }
           ]
         },
@@ -1137,14 +1177,21 @@
           "do": "move",
           "part": "hinge-r",
           "to": [0.499, 0, 0],
-          "t": [0.6, 1.0]
+          "t": [0.5, 0.9]
         },
         {
           "do": "rotate",
           "part": "hinge-r",
           "axis": "y",
           "to": 0,
-          "t": [0.8, 3.2]
+          "t": [0.7, 2.9]
+        },
+        {
+          "do": "rotate",
+          "part": "hinge-l",
+          "axis": "y",
+          "to": 0,
+          "t": [1.2, 3.4]
         },
         {
           "do": "arrow",
@@ -1155,31 +1202,7 @@
           "from": 172,
           "to": 102,
           "thickness": 0.01,
-          "t": [0.4, 3.2]
-        }
-      ]
-    },
-    {
-      "id": "paso-4",
-      "duration": 5,
-      "camera": "unfold",
-      "use": [
-        "bare",
-        "folded"
-      ],
-      "state": {
-        "hinge-r": {
-          "pos": [0.499, 0, 0],
-          "rot": [0, 0, 0]
-        }
-      },
-      "actions": [
-        {
-          "do": "rotate",
-          "part": "hinge-l",
-          "axis": "y",
-          "to": 0,
-          "t": [0.8, 3.2]
+          "t": [0.3, 2.9]
         },
         {
           "do": "arrow",
@@ -1190,12 +1213,12 @@
           "from": 8,
           "to": 78,
           "thickness": 0.01,
-          "t": [0.4, 3.2]
+          "t": [0.8, 3.4]
         }
       ]
     },
     {
-      "id": "paso-5",
+      "id": "paso-4",
       "duration": 5.2,
       "camera": "feet",
       "use": [
@@ -1279,7 +1302,7 @@
       ]
     },
     {
-      "id": "paso-6",
+      "id": "paso-5",
       "duration": 3.4,
       "camera": "feet-back",
       "use": [
@@ -1328,7 +1351,7 @@
       ]
     },
     {
-      "id": "paso-7",
+      "id": "paso-6",
       "duration": 4.2,
       "camera": "feet-back",
       "use": [
@@ -1382,7 +1405,7 @@
       ]
     },
     {
-      "id": "paso-8",
+      "id": "paso-7",
       "duration": 4.5,
       "camera": "feet",
       "use": [
@@ -1441,7 +1464,7 @@
       ]
     },
     {
-      "id": "paso-9",
+      "id": "paso-8",
       "duration": 3.4,
       "camera": "feet",
       "use": [
@@ -1493,7 +1516,7 @@
       ]
     },
     {
-      "id": "paso-10",
+      "id": "paso-9",
       "duration": 3.4,
       "camera": "feet-back",
       "use": [
@@ -1546,9 +1569,9 @@
       ]
     },
     {
-      "id": "paso-11",
-      "duration": 3.8,
-      "camera": "corner-r",
+      "id": "paso-10",
+      "duration": 4.4,
+      "camera": "corners",
       "use": [
         "bare",
         "hw-feet",
@@ -1562,49 +1585,7 @@
         "cf-r": {
           "visible": true,
           "pos": [0.39, 2.31, 0.025]
-        }
-      },
-      "actions": [
-        {
-          "do": "insert",
-          "part": "cf-r",
-          "to": [0.454, 2.31, 0.025],
-          "t": [0.8, 1.8]
         },
-        {
-          "do": "highlight",
-          "part": "cf-r",
-          "t": [0.6, 2.2]
-        },
-        {
-          "do": "label",
-          "text": "lib.ikea-10042625",
-          "at": [0.454, 2.36, 0.03],
-          "t": [0.6, 3.6]
-        }
-      ],
-      "parts": [
-        {
-          "part": "cf-r",
-          "qty": 1
-        }
-      ]
-    },
-    {
-      "id": "paso-12",
-      "duration": 3.8,
-      "camera": "corner-l",
-      "use": [
-        "bare",
-        "hw-feet",
-        "hw-clips-back",
-        "hw-plinth-back",
-        "hw-plinth-front",
-        "hw-clips-front",
-        "hw-brackets",
-        "hw-cf-r"
-      ],
-      "state": {
         "cf-l": {
           "visible": true,
           "pos": [-0.39, 2.31, 0.025]
@@ -1613,23 +1594,44 @@
       "actions": [
         {
           "do": "insert",
+          "part": "cf-r",
+          "to": [0.454, 2.31, 0.025],
+          "t": [0.6, 1.6]
+        },
+        {
+          "do": "highlight",
+          "part": "cf-r",
+          "t": [0.4, 2.0]
+        },
+        {
+          "do": "insert",
           "part": "cf-l",
           "to": [-0.454, 2.31, 0.025],
-          "t": [0.8, 1.8]
+          "t": [1.9, 2.9]
         },
         {
           "do": "highlight",
           "part": "cf-l",
-          "t": [0.6, 2.2]
+          "t": [1.7, 3.3]
+        },
+        {
+          "do": "label",
+          "text": "lib.ikea-10042625",
+          "at": [0.454, 2.36, 0.03],
+          "t": [0.4, 4.2]
         },
         {
           "do": "label",
           "text": "lib.ikea-10042612",
           "at": [-0.454, 2.36, 0.03],
-          "t": [0.6, 3.6]
+          "t": [1.7, 4.2]
         }
       ],
       "parts": [
+        {
+          "part": "cf-r",
+          "qty": 1
+        },
         {
           "part": "cf-l",
           "qty": 1
@@ -1637,7 +1639,7 @@
       ]
     },
     {
-      "id": "paso-13",
+      "id": "paso-11",
       "duration": 5.5,
       "camera": "top",
       "use": [
@@ -1707,7 +1709,7 @@
       ]
     },
     {
-      "id": "paso-14",
+      "id": "paso-12",
       "duration": 3.6,
       "camera": "corners",
       "use": [
@@ -1768,7 +1770,7 @@
       ]
     },
     {
-      "id": "paso-15",
+      "id": "paso-13",
       "duration": 3.6,
       "camera": "top-front",
       "use": [
@@ -1825,7 +1827,7 @@
       ]
     },
     {
-      "id": "paso-16",
+      "id": "paso-14",
       "duration": 4.6,
       "camera": "level",
       "use": [
@@ -1895,7 +1897,7 @@
       ]
     },
     {
-      "id": "paso-17",
+      "id": "paso-15",
       "duration": 3.4,
       "camera": "level-both",
       "use": [
@@ -1954,7 +1956,7 @@
       ]
     },
     {
-      "id": "paso-18",
+      "id": "paso-16",
       "duration": 4.6,
       "camera": "corners",
       "use": [
@@ -2040,7 +2042,7 @@
       ]
     },
     {
-      "id": "paso-19",
+      "id": "paso-17",
       "duration": 4.4,
       "camera": "corners",
       "use": [
@@ -2123,7 +2125,7 @@
       ]
     },
     {
-      "id": "paso-20",
+      "id": "paso-18",
       "duration": 3.8,
       "camera": "corners",
       "use": [
@@ -2195,7 +2197,7 @@
       ]
     },
     {
-      "id": "paso-21",
+      "id": "paso-19",
       "duration": 4.2,
       "camera": "bottom",
       "use": [

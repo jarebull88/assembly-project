@@ -18,6 +18,7 @@ function orient(g: THREE.BufferGeometry, axis: Axis = 'y') {
   r[axis]();
   return g;
 }
+const AXIS_DIR: Record<Axis, [number, number, number]> = { y: [0, 1, 0], '-y': [0, -1, 0], x: [1, 0, 0], '-x': [-1, 0, 0], z: [0, 0, 1], '-z': [0, 0, -1] };
 const opts = (p: Record<string, any>, tone: any) => ({
   tone: p.tone ?? tone, outline: p.outline, edges: p.edges, shadow: p.shadow, decal: p.decal,
 });
@@ -25,8 +26,9 @@ const opts = (p: Record<string, any>, tone: any) => ({
 export const generators = [
   define({
     id: 'gen:cylinder', category: 'generator',
-    description: 'Cilindro o tubo macizo: r, h, axis (y por defecto; x, -x, z…), seg',
+    description: 'Cilindro o tubo macizo: r, h, axis (y por defecto; x, -x, z…), seg; hole: true si atraviesa otras tablas (varillas)',
     defaults: { r: 0.01, h: 0.1, axis: 'y', seg: 32 },
+    holes: p => (p.hole ? [{ at: [0, 0, 0], dir: AXIS_DIR[p.axis as Axis ?? 'y'], len: p.h, r: p.r }] : []),
     build: (p, c) => {
       const g = new THREE.CylinderGeometry(p.r, p.r, p.h, p.seg ?? 32, 1);
       g.translate(0, p.h / 2, 0);
@@ -109,6 +111,13 @@ export const generators = [
       for (let k = 0; k <= n; k++) { const r = tm.clone(); r.position.y = p.pitch * (0.75 + k); g.add(r); }
       return g;
     },
+  }),
+  define({
+    id: 'gen:pin', category: 'generator',
+    description: 'Pivote o tetón que sobresale de una pieza y entra en otra: r, len; a lo largo de +Y desde el origen (deja agujero donde entra)',
+    defaults: { r: 0.004, len: 0.012 },
+    build: (p, c) => styledMesh(new THREE.CylinderGeometry(p.r, p.r, p.len, 14).translate(0, p.len / 2, 0), { tone: p.tone ?? c.tone ?? 'metal', outline: false }),
+    holes: p => [{ at: [0, 0, 0], dir: [0, 1, 0], len: p.len, r: p.r }],
   }),
   define({
     id: 'gen:hole-row', category: 'generator',

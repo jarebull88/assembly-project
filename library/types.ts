@@ -6,6 +6,13 @@ export interface BuildCtx {
   tone?: Tone;
 }
 
+/**
+ * Agujero que necesita una pieza al montarse: un tramo en coordenadas de la pieza
+ * (desde `at`, en la dirección `dir`, a lo largo de `len`) con radio `r`. Donde ese
+ * tramo atraviesa una tabla del producto montado, el motor dibuja el agujero.
+ */
+export interface HoleSpec { at: [number, number, number]; dir: [number, number, number]; len: number; r: number }
+
 export interface LibEntry {
   /** "gen:<nombre>" para generadores con medidas, "lib:<nombre>" para piezas modeladas */
   id: string;
@@ -20,6 +27,8 @@ export interface LibEntry {
   /** parámetros por defecto (en metros) */
   defaults?: Record<string, number | string | boolean>;
   build: (params: Record<string, any>, ctx: BuildCtx) => THREE.Object3D;
+  /** agujeros que deja en las tablas donde se monta (ver HoleSpec) */
+  holes?: (params: Record<string, any>) => HoleSpec[];
 }
 
 export const define = (e: LibEntry) => e;

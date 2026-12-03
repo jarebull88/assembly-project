@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { LIBRARY } from '../../library';
 import type { ModelNode } from './schema';
-import { isTone } from './style';
+import { isTone, toneMaterial } from './style';
 
 export interface BuiltNode {
   id: string;
@@ -39,4 +39,85 @@ export function buildModel(model: ModelNode[], root: THREE.Object3D): Map<string
   };
   out.forEach(b => collect(b, b.obj));
   return out;
+}
+
+/* ---------- agujeros automáticos ---------- */
+
+/**
+ * Dibuja en las tablas los agujeros donde entran los herrajes, calculados con el
+ * mueble montado (pose de reposo): cada pieza de la biblioteca con `holes` define
+ * tramos (dirección y radio); donde un tramo atraviesa la cara de una tabla
+ * (`gen:box` o `gen:panel`) aparece un círculo oscuro con su contorno, como en los
+ * manuales. Así se ve desde el principio dónde encaja cada pieza.
+ * Los nodos ocultos por defecto (herramientas, piezas de muestra) no cuentan.
+ */
+export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest: Map<string, { pos: number[]; rot: number[]; scale: number }>) {
+  nodes.forEach((b, id) => {
+    const s = rest.get(id)!;
+    b.obj.position.fromArray(s.pos);
+    b.obj.rotation.set(s.rot[0], s.rot[1], s.rot[2]);
+    b.obj.scale.setScalar(s.scale);
+  });
+  const root = nodes.values().next().value?.obj.parent;
+  root?.updateMatrixWorld(true);
+
+  const boards: { obj: THREE.Object3D; min: THREE.Vector3; max: THREE.Vector3; inv: THREE.Matrix4; holes: Map<string, { p: THREE.Vector3; n: number; r: number }> }[] = [];
+  const segments: { a: THREE.Vector3; b: THREE.Vector3; r: number; owner: string }[] = [];
+  const walk = (n: ModelNode) => {
+    const entry = n.use === 'group' ? undefined : LIBRARY.get(n.use);
+    const p: Record<string, any> = entry ? { ...entry.defaults, ...n.params } : {};
+    const obj = nodes.get(n.id)!.obj;
+    // tablas visibles en el mueble montado (la manta o la pared, ocultas por defecto, no se perforan)
+    if (n.visible === false) { /* sin agujeros */ } else if (n.use === 'gen:box') {
+      const h = new THREE.Vector3(p.w / 2, p.h / 2, p.d / 2);
+      boards.push({ obj, min: h.clone().negate(), max: h, inv: obj.matrixWorld.clone().invert(), holes: new Map() });
+    } else if (n.use === 'gen:panel') {
+      boards.push({ obj, min: new THREE.Vector3(), max: new THREE.Vector3(p.w, p.h, p.t), inv: obj.matrixWorld.clone().invert(), holes: new Map() });
+    }
+    if (entry?.holes && n.visible !== false) {
+      for (const hs of entry.holes(p)) {
+        const a = new THREE.Vector3(...hs.at), dir = new THREE.Vector3(...hs.dir).normalize();
+        segments.push({ a: a.clone().applyMatrix4(obj.matrixWorld), b: a.addScaledVector(dir, hs.len).applyMatrix4(obj.matrixWorld), r: hs.r * obj.getWorldScale(new THREE.Vector3()).x, owner: n.id });
+      }
+    }
+    if (n.visible !== false) n.children?.forEach(walk);
+  };
+  model.forEach(walk);
+
+  for (const bd of boards) {
+    for (const sg of segments) {
+      const a = sg.a.clone().applyMatrix4(bd.inv), b = sg.b.clone().applyMatrix4(bd.inv);
+      for (let ax = 0; ax < 3; ax++) {
+        for (const side of [-1, 1]) {
+          const c = side < 0 ? bd.min.getComponent(ax) : bd.max.getComponent(ax);
+          const da = a.getComponent(ax) - c, db = b.getComponent(ax) - c;
+          if (da * db > 0 || Math.abs(da - db) < 1e-9) continue;
+          const t = da / (da - db);
+          const q = a.clone().lerp(b, t);
+          const inside = [0, 1, 2].every(k => k === ax || (q.getComponent(k) > bd.min.getComponent(k) + sg.r * 0.4 && q.getComponent(k) < bd.max.getComponent(k) - sg.r * 0.4));
+          if (!inside) continue;
+          const key = `${ax}${side}:${q.toArray().map(v => Math.round(v * 1000)).join(',')}`;
+          const prev = bd.holes.get(key);
+          if (!prev || prev.r < sg.r) bd.holes.set(key, { p: q, n: ax * 2 + (side > 0 ? 1 : 0), r: sg.r });
+        }
+      }
+    }
+    for (const h of bd.holes.values()) bd.obj.add(holeMark(h.p, h.n, h.r));
+  }
+}
+
+const ringMat = new THREE.LineBasicMaterial({ color: '#1a1a1a' });
+/** círculo oscuro con contorno, apoyado en la cara (n: 0 −X, 1 +X, 2 −Y, 3 +Y, 4 −Z, 5 +Z) */
+function holeMark(p: THREE.Vector3, n: number, r: number) {
+  const g = new THREE.Group();
+  const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 20), toneMaterial('dark'));
+  const mat = disc.material as THREE.MeshLambertMaterial;
+  mat.polygonOffset = true; mat.polygonOffsetFactor = -3; mat.polygonOffsetUnits = -3;
+  disc.userData.styled = true;
+  const pts = Array.from({ length: 21 }, (_, i) => new THREE.Vector3(Math.cos((i / 20) * Math.PI * 2) * r, Math.sin((i / 20) * Math.PI * 2) * r, 0));
+  g.add(disc, new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), ringMat));
+  const normal = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]][n] as [number, number, number];
+  g.lookAt(new THREE.Vector3(...normal));
+  g.position.copy(p).addScaledVector(new THREE.Vector3(...normal), 0.0004);
+  return g;
 }

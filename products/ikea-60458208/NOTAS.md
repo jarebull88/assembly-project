@@ -5,9 +5,9 @@
 - **Montaje:** 2 personas, fijación a la pared obligatoria. No incluidos: destornillador plano, nivel, escalera, tornillos y tacos de pared.
 - **Medidas (plano):** exterior 99,8 × 58 × 236,4 cm; interior 96,2 cm de ancho, 57,7 cm de fondo, 226 cm de alto.
 
-## Pasos (21 + aviso de unión de dos estructuras)
+## Pasos (21 viñetas → 19 pasos al unir las simétricas; + aviso de unión de dos estructuras)
 
-1 levantar el paquete plegado · 2 despegar la cinta · 3–4 abrir los laterales · 5 patas ×4 · 6 clips traseros · 7 zócalo trasero · 8 zócalo delantero · 9 clips delanteros · 10 soportes del fondo · 11 herraje esquina R · 12 herraje esquina L · 13 tablero superior · 14 bloquear herrajes · 15 fijaciones delanteras del tablero · 16 nivelar · 17 espigas en patas · 18 separadores de pared (máx. 22 mm) · 19 fijar a la pared · 20 tapas (clic) · 21 fondo. Página 23 (opcional): unir dos estructuras con 100402 + 100644.
+1 levantar el paquete plegado · 2 despegar la cinta · 3–4 abrir los laterales (un solo paso) · 5 patas ×4 · 6 clips traseros · 7 zócalo trasero · 8 zócalo delantero · 9 clips delanteros · 10 soportes del fondo · 11–12 herrajes de esquina R y L (un solo paso) · 13 tablero superior · 14 bloquear herrajes · 15 fijaciones delanteras del tablero · 16 nivelar · 17 espigas en patas · 18 separadores de pared (máx. 22 mm) · 19 fijar a la pared · 20 tapas (clic) · 21 fondo. Página 23 (opcional): unir dos estructuras con 100402 + 100644.
 
 ## Herrajes (página 6)
 
@@ -18,5 +18,5 @@
 - La estructura viene plegada: los laterales cuelgan de dos «bisagras» (nodos `hinge-l`, `hinge-r`) en las esquinas traseras; el estado `folded` los deja plegados detrás de la trasera.
 - Coordenadas: trasera en z = 0, frente en z = 0,58; tableros de 18 mm, trasera de 3 mm.
 - **Colores de los plásticos sin confirmar:** patas, clips, herrajes de esquina y tapas van en blanco. Si alguno es gris o negro, se cambia en `library/parts/ikea-pax.ts`.
-- Los herrajes son formas simplificadas (pendiente de mejorar con fotos).
+- Pivotes del tablero superior (`top-pin-*`, `gen:pin`) para que se vean sus agujeros en los laterales.
 - No se animan personas ni la escalera; se indican en los avisos.

@@ -41,78 +41,70 @@
       "detail": "No scissors or knives."
     },
     "paso-3": {
-      "title": "Open the first side panel",
-      "detail": "Swing it out until it is at a right angle to the back."
+      "title": "Open both side panels",
+      "detail": "First the outer one, then the other, until both are at a right angle to the back."
     },
     "paso-4": {
-      "title": "Open the other side panel",
-      "detail": "The frame now stands up, open at the front."
-    },
-    "paso-5": {
       "title": "Hook the 4 legs onto the side panels",
       "detail": "Fit them into the slots at the bottom and push them down."
     },
-    "paso-6": {
+    "paso-5": {
       "title": "Fit the clips on the rear legs",
       "detail": "One on each rear leg, pressing in."
     },
-    "paso-7": {
+    "paso-6": {
       "title": "Lower the rear plinth onto the legs",
       "detail": "It fits between the two rear legs."
     },
-    "paso-8": {
+    "paso-7": {
       "title": "Fit the front plinth",
       "detail": "Slide it in from the front and lower it until it clicks into the legs."
     },
-    "paso-9": {
+    "paso-8": {
       "title": "Fit the front plinth clips",
       "detail": "One at each end."
     },
-    "paso-10": {
+    "paso-9": {
       "title": "Fit the bottom panel brackets",
       "detail": "In the lower holes of the back."
     },
+    "paso-10": {
+      "title": "Fit the corner fittings: R at the top right and L at the top left",
+      "detail": "Push them onto the pins of each side panel."
+    },
     "paso-11": {
-      "title": "Fit corner fitting R at the top right",
-      "detail": "Push it onto the pins of the right side panel."
-    },
-    "paso-12": {
-      "title": "Fit corner fitting L at the top left",
-      "detail": "Push it onto the pins of the left side panel."
-    },
-    "paso-13": {
       "title": "Fit the top panel",
       "detail": "Insert it tilted, raise it to the pins and push it back."
     },
-    "paso-14": {
+    "paso-12": {
       "title": "Push both corner fittings up to lock them",
       "detail": "The top must be flush with the side panels."
     },
-    "paso-15": {
+    "paso-13": {
       "title": "Turn the front top panel fittings",
       "detail": "Until they click into the holes under the top panel."
     },
-    "paso-16": {
+    "paso-14": {
       "title": "Level the wardrobe with the Allen key",
       "detail": "Turn the legs from above until it is straight."
     },
-    "paso-17": {
+    "paso-15": {
       "title": "Put the dowels in the front legs",
       "detail": "In the top hole of each leg."
     },
-    "paso-18": {
+    "paso-16": {
       "title": "Screw the wall spacers into the fittings",
       "detail": "Until they touch the wall, no more than 22 mm."
     },
-    "paso-19": {
+    "paso-17": {
       "title": "Fix the wardrobe to the wall",
       "detail": "With a washer and a suitable screw in each corner fitting."
     },
-    "paso-20": {
+    "paso-18": {
       "title": "Fit the corner fitting covers",
       "detail": "Push them on until they click."
     },
-    "paso-21": {
+    "paso-19": {
       "title": "Fit the bottom panel",
       "detail": "Lower it until it rests on the brackets and clicks."
     },
