@@ -111,8 +111,9 @@ export function starMark(r: number, y: number) {
  * Manguito con caras planas a lo largo y un reborde en cada extremo (cuerpo de
  * plástico de los pernos de excéntrica): `facets` caras planas repartidas.
  */
-export function facetedSleeve(r: number, y0: number, y1: number, facets = 4, tone: Tone = 'dark') {
-  const s = new THREE.Shape(), seg = 96, half = Math.PI / facets * 0.42;
+export function facetedSleeve(r: number, y0: number, y1: number, facets = 4, tone: Tone = 'dark', panel = 0.42) {
+  // `panel`: anchura de cada cara plana (0–1); cuanto mayor, más finos los nervios entre caras
+  const s = new THREE.Shape(), seg = 96, half = Math.PI / facets * panel;
   for (let i = 0; i <= seg; i++) {
     const a = (i / seg) * Math.PI * 2;
     const d = ((a % (Math.PI * 2 / facets)) + Math.PI * 2) % (Math.PI * 2 / facets) - Math.PI / facets; // distancia angular al centro de cada cara

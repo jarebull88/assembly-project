@@ -7,7 +7,7 @@
  */
 import * as THREE from 'three';
 import { styledMesh } from '../../src/engine/style';
-import { cyl, domeHead, facetedSleeve, flutedShape, hexHole, hexRod, lathe, screwThread, starMark, topMark } from '../shapes';
+import { cyl, facetedSleeve, flutedShape, hexHole, hexRod, lathe, screwThread, starMark, topMark } from '../shapes';
 import { define } from '../types';
 
 /** espiga estriada: cuerpo con estrías longitudinales y puntas achaflanadas, centrada en el origen */
@@ -39,19 +39,20 @@ export const ikeaHardware = [
   }),
   define({
     id: 'lib:ikea-118331', category: 'hardware', ikeaCode: '118331',
-    description: 'Perno para excéntrica: rosca de madera de punta plana (−Y, se enrosca a mano), valona metálica, manguito de plástico gris con caras planas y rebordes, cuello largo y cabeza abombada con huella Pozidriv a 34 mm (+Y)',
+    description: 'Perno para excéntrica (proporciones medidas en foto): rosca gruesa de madera con punta lisa (−Y), valona metálica fina, cuello, manguito de plástico gris de paneles planos con nervios finos, cuello largo y cabeza cilíndrica plana con huella de estrella. Centro de la cabeza a 34 mm (+Y)',
     build: () => {
       const g = new THREE.Group();
-      g.add(screwThread(0.002, 0.0034, -0.0125, -0.0006, 0.0026, 'metal', 0.0015));                 // rosca de madera
-      g.add(styledMesh(lathe([[0, -0.0125], [0.0017, -0.0125], [0.002, -0.0121], [0, -0.0121]], 20), { tone: 'metal', edges: false })); // punta plana
-      g.add(styledMesh(lathe([[0, -0.0006], [0.0047, -0.0006], [0.0047, 0.0006], [0.0024, 0.0009], [0.0024, 0.0022], [0, 0.0022]], 32), { tone: 'metal', edges: 40 })); // valona
-      g.add(facetedSleeve(0.0041, 0.0022, 0.0198, 4, 'dark'));                                         // manguito de plástico
-      g.add(styledMesh(cyl(0.0021, 0.0198, 0.0282, 20), { tone: 'metal' }));                          // cuello
-      g.add(domeHead(0.0035, 0.0282, 0.0346));                                                          // cabeza abombada
-      g.add(starMark(0.0022, 0.03465));
+      g.add(styledMesh(lathe([[0, -0.0119], [0.0017, -0.0119], [0.0019, -0.0115], [0.0019, -0.0094], [0, -0.0094]], 24), { tone: 'metal', edges: 40 })); // punta lisa
+      g.add(screwThread(0.0024, 0.0042, -0.0095, -0.0008, 0.0018, 'metal', 0.0012));                  // rosca gruesa
+      g.add(styledMesh(lathe([[0, -0.0008], [0.0024, -0.0008], [0.0026, 0], [0.0045, 0], [0.0045, 0.001], [0.0018, 0.0012],
+        [0.0018, 0.0034], [0, 0.0034]], 32), { tone: 'metal', edges: 40 }));                          // valona y cuello corto
+      g.add(facetedSleeve(0.0053, 0.0034, 0.0277, 4, 'dark', 0.78));                                  // manguito de plástico
+      g.add(styledMesh(cyl(0.00155, 0.0277, 0.0333, 20), { tone: 'metal' }));                         // cuello largo
+      g.add(styledMesh(lathe([[0, 0.0331], [0.0037, 0.0331], [0.0037, 0.0352], [0.0032, 0.0357], [0, 0.0357]], 32), { tone: 'metal', edges: 40 })); // cabeza plana
+      g.add(starMark(0.0024, 0.03575));
       return g;
     },
-    holes: () => [{ at: [0, -0.0125, 0], dir: [0, 1, 0], len: 0.0128, r: 0.003 }, { at: [0, 0.0006, 0], dir: [0, 1, 0], len: 0.034, r: 0.0042 }],
+    holes: () => [{ at: [0, -0.012, 0], dir: [0, 1, 0], len: 0.0123, r: 0.003 }, { at: [0, 0.0006, 0], dir: [0, 1, 0], len: 0.034, r: 0.0054 }],
   }),
   define({
     id: 'lib:ikea-106720', category: 'hardware', ikeaCode: '106720',
@@ -104,24 +105,21 @@ export const ikeaHardware = [
   }),
   define({
     id: 'lib:ikea-121030', category: 'tool', ikeaCode: '121030',
-    description: 'Mango para la llave Allen (plástico negro): barra cerrada de 110 mm a lo largo de X con canal interior para el brazo largo de la llave, ventanas rectangulares pasantes y extremos con muesca. Centrado; el canal va a lo largo del eje X',
+    description: 'Mango para la llave Allen (plástico negro): pieza hueca de 110 mm a lo largo de X, con ventanas pasantes arriba y abajo por las que se ve la llave; el brazo largo va dentro y el corto asoma por la ventana del extremo. Centrado',
     build: () => {
-      // sección: rectángulo redondeado con el canal interior (u = Z, v = Y)
-      const W = 0.0078, H = 0.0055, s = new THREE.Shape();
-      s.moveTo(-W, -H + 0.002); s.quadraticCurveTo(-W, -H, -W + 0.002, -H); s.lineTo(W - 0.002, -H); s.quadraticCurveTo(W, -H, W, -H + 0.002);
-      s.lineTo(W, H - 0.002); s.quadraticCurveTo(W, H, W - 0.002, H); s.lineTo(-W + 0.002, H); s.quadraticCurveTo(-W, H, -W, H - 0.002); s.lineTo(-W, -H + 0.002);
-      const ch = new THREE.Path(); ch.absarc(0, 0, 0.0027, 0, Math.PI * 2, true); s.holes.push(ch);
-      const L = 0.11;
-      const geo = new THREE.ExtrudeGeometry(s, { depth: L, bevelEnabled: true, bevelSize: 0.0007, bevelThickness: 0.001, bevelSegments: 2, curveSegments: 10 })
-        .rotateY(Math.PI / 2).translate(-L / 2, 0, 0);
-      const g = styledMesh(geo, { tone: 'black', edges: 35 });
-      // ventanas pasantes arriba y abajo (6) y muescas de los extremos
-      const win = (x: number, w: number, y: number, flip: boolean) => {
-        const m = styledMesh(new THREE.PlaneGeometry(w, 0.0068), { tone: 'dark', outline: false, edges: false, shadow: false, decal: true });
-        m.rotation.x = flip ? Math.PI / 2 : -Math.PI / 2; m.position.set(x, y, 0); g.add(m);
+      const L = 0.11, W = 0.0156, H = 0.011, t = 0.0022, wall = 0.0034;
+      const wins: [number, number][] = [[-0.049, 0.006], [0.049, 0.006], ...Array.from({ length: 6 }, (_, i) => [-0.0375 + i * 0.015, 0.0105] as [number, number])];
+      // tapa con ventanas recortadas de verdad (huecas)
+      const plate = () => {
+        const s = new THREE.Shape([new THREE.Vector2(-L / 2, -W / 2), new THREE.Vector2(L / 2, -W / 2), new THREE.Vector2(L / 2, W / 2), new THREE.Vector2(-L / 2, W / 2)]);
+        for (const [x, w] of wins) s.holes.push(new THREE.Path([new THREE.Vector2(x - w / 2, -0.0034), new THREE.Vector2(x - w / 2, 0.0034), new THREE.Vector2(x + w / 2, 0.0034), new THREE.Vector2(x + w / 2, -0.0034)]));
+        return new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false }).rotateX(-Math.PI / 2);
       };
-      for (let i = 0; i < 6; i++) { const x = -0.0375 + i * 0.015; win(x, 0.0105, H + 0.0011, false); win(x, 0.0105, -H - 0.0011, true); }
-      for (const x of [-0.051, 0.051]) win(x, 0.005, H + 0.0011, false);
+      const g = new THREE.Group();
+      g.add(styledMesh(plate().translate(0, H / 2 - t, 0), { tone: 'black', edges: 30 }));
+      g.add(styledMesh(plate().translate(0, -H / 2, 0), { tone: 'black', edges: 30 }));
+      for (const z of [-1, 1]) g.add(styledMesh(new THREE.BoxGeometry(L, H - 2 * t, wall).translate(0, 0, z * (W / 2 - wall / 2)), { tone: 'black', edges: 30 }));
+      for (const x of [-1, 1]) g.add(styledMesh(new THREE.BoxGeometry(0.003, H, W).translate(x * (L / 2 - 0.0015), 0, 0), { tone: 'black', edges: 30 }));
       return g;
     },
   }),
