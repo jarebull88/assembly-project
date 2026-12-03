@@ -79,7 +79,7 @@ Biblioteca disponible: `library/index.ts` (cada entrada tiene `description` y `d
 
 - **Piezas que vienen unidas y se despliegan** (p. ej. PAX): un grupo «bisagra» en el eje de giro con la pieza dentro; un estado (`folded`) gira la bisagra y una acción `rotate` la abre.
 - **Pared** para los pasos de fijación: un `gen:box` con `material: soft`, oculto por defecto y mostrado con un estado. No lo pongas en el paso final: con el giro automático la cámara pasa por detrás y la tapa.
-- **Filas de agujeros** de estanterías y armarios: `gen:hole-row` (count, pitch, r).
+- **Filas de agujeros** de estanterías y armarios: `gen:hole-row` (count, pitch, r, depth): se colocan en la cara de la tabla mirando a +Z y el motor los perfora (ciegos, `depth` de fondo).
 - **Agujeros donde encaja cada pieza:** no se dibujan a mano. Las piezas de la biblioteca declaran `holes` y el motor los marca en las tablas (`gen:box`, `gen:panel`) que atraviesan con el mueble montado. Para pivotes que salen de una tabla y entran en otra usa `gen:pin`; para varillas que atraviesan tablas, `gen:cylinder` con `"hole": true`. Las tablas ocultas por defecto (manta, pared) no se perforan.
 - **Ranuras en bocallave** (la pieza entra por una boca ancha y se desliza hasta quedar enganchada, como las patas de PAX): el `HoleSpec` lleva `slot: { dir, len, entryR }` y se dibuja la boca y el canal. Si el sentido depende de cada pieza montada, pásalo por `params` del nodo (p. ej. `slotZ`).
 - **Pasos simétricos** (lo mismo en las dos piezas opuestas): un solo paso con las dos animaciones escalonadas unas décimas.

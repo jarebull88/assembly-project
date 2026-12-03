@@ -2,6 +2,7 @@
 import * as THREE from 'three';
 import { LIBRARY } from '../../library';
 import type { ModelNode } from './schema';
+import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { isTone, toneMaterial } from './style';
 
 export interface BuiltNode {
@@ -61,7 +62,7 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
   const root = nodes.values().next().value?.obj.parent;
   root?.updateMatrixWorld(true);
 
-  const boards: { obj: THREE.Object3D; min: THREE.Vector3; max: THREE.Vector3; inv: THREE.Matrix4; holes: Map<string, { p: THREE.Vector3; n: number; r: number; slot?: { dir: THREE.Vector3; len: number; entryR: number } }> }[] = [];
+  const boards: { obj: THREE.Object3D; min: THREE.Vector3; max: THREE.Vector3; inv: THREE.Matrix4; holes: Map<string, Hole> }[] = [];
   const segments: { a: THREE.Vector3; b: THREE.Vector3; r: number; owner: string; slot?: { dir: THREE.Vector3; len: number; entryR: number } }[] = [];
   const walk = (n: ModelNode) => {
     const entry = n.use === 'group' ? undefined : LIBRARY.get(n.use);
@@ -101,12 +102,118 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
           const prev = bd.holes.get(key);
           // dirección de la ranura en el marco de la tabla (si es en bocallave)
           const slot = sg.slot && { dir: sg.slot.dir.clone().transformDirection(bd.inv), len: sg.slot.len, entryR: sg.slot.entryR };
-          if (!prev || prev.r < sg.r) bd.holes.set(key, { p: q, n: ax * 2 + (side > 0 ? 1 : 0), r: sg.r, slot });
+          // profundidad: hasta donde llega el tramo dentro de la tabla (como mucho, su grosor en ese eje)
+          const size = bd.max.getComponent(ax) - bd.min.getComponent(ax);
+          const inner = (a.getComponent(ax) - c) * side < 0 ? a : b;
+          const depth = Math.min(size, Math.abs(inner.getComponent(ax) - c));
+          if (!prev || prev.r < sg.r) bd.holes.set(key, { p: q, n: ax * 2 + (side > 0 ? 1 : 0), r: sg.r, slot, depth: Math.max(depth, prev?.depth ?? 0), through: depth > size - 1e-4 });
         }
       }
     }
-    for (const h of bd.holes.values()) bd.obj.add(h.slot ? slotMark(h.p, h.n, h.r, h.slot) : holeMark(h.p, h.n, h.r));
+    const decals = bd.holes.size ? drillBoard(bd.obj, bd.min, bd.max, [...bd.holes.values()]) : [];
+    for (const h of decals) bd.obj.add(h.slot ? slotMark(h.p, h.n, h.r, h.slot) : holeMark(h.p, h.n, h.r));
   }
+}
+
+type Slot = { dir: THREE.Vector3; len: number; entryR: number };
+type Hole = { p: THREE.Vector3; n: number; r: number; slot?: Slot; depth: number; through: boolean };
+
+/** interior de los agujeros: gris en el borde que se oscurece hacia dentro (sombra) */
+const HOLE_RIM = new THREE.Color('#9a9da2'), HOLE_DEEP = new THREE.Color('#3c3e42');
+const NORMALS = [[-1, 0, 0], [1, 0, 0], [0, -1, 0], [0, 1, 0], [0, 0, -1], [0, 0, 1]] as const;
+/** ejes de cada cara (u × v = normal), para que la cara mire hacia fuera */
+const FACE_UV: [number, number][] = [[2, 1], [1, 2], [0, 2], [2, 0], [1, 0], [0, 1]];
+const axis = (k: number) => new THREE.Vector3().setComponent(k, 1);
+
+/**
+ * Contorno del agujero en su propio marco (x, y en la cara, +z = normal hacia fuera):
+ * círculo de radio r centrado en `p`, o bocallave (boca ancha y canal hasta `p`).
+ */
+function holeFrame(h: Hole): { shape: THREE.Shape; basis: THREE.Matrix4 } {
+  const normal = new THREE.Vector3(...NORMALS[h.n]);
+  const x0 = h.slot ? h.slot.dir.clone().addScaledVector(normal, -h.slot.dir.dot(normal)) : new THREE.Vector3();
+  if (h.slot && x0.lengthSq() > 1e-9) {
+    const x = x0.normalize(), y = new THREE.Vector3().crossVectors(normal, x);
+    const R = Math.max(h.slot.entryR, h.r * 1.05), L = h.slot.len, a = Math.asin(Math.min(0.999, h.r / R));
+    const s = new THREE.Shape();
+    s.moveTo(Math.cos(a) * R, Math.sin(a) * R);
+    s.absarc(0, 0, R, a, Math.PI * 2 - a, false);
+    s.lineTo(L, -h.r);
+    s.absarc(L, 0, h.r, -Math.PI / 2, Math.PI / 2, false);
+    s.lineTo(Math.cos(a) * R, Math.sin(a) * R);
+    return { shape: s, basis: new THREE.Matrix4().makeBasis(x, y, normal).setPosition(h.p.clone().addScaledVector(x, -L)) };
+  }
+  // círculo: cualquier par de ejes en la cara
+  const x = axis(FACE_UV[h.n][0]), y = new THREE.Vector3().crossVectors(normal, x);
+  return { shape: new THREE.Shape().absarc(0, 0, h.r, 0, Math.PI * 2, false), basis: new THREE.Matrix4().makeBasis(x, y, normal).setPosition(h.p) };
+}
+
+/**
+ * Agujeros de verdad en una tabla `gen:box`: rehace sus caras con los agujeros
+ * recortados y añade dentro de cada uno paredes y fondo (o pasante, si la cruza).
+ * Devuelve los agujeros que no se pueden recortar limpio (se salen de la cara o se
+ * solapan con otro) para dibujarlos como antes, con un círculo.
+ */
+function drillBoard(obj: THREE.Object3D, min: THREE.Vector3, max: THREE.Vector3, holes: Hole[]): Hole[] {
+  const styled = obj.children.find(c => !c.name && c.children.some(m => (m as THREE.Mesh).isMesh && m.userData.styled));
+  const mesh = styled?.children.find(m => (m as THREE.Mesh).isMesh && m.userData.styled) as THREE.Mesh | undefined;
+  if (!styled || !mesh || (mesh.geometry as THREE.BufferGeometry).type !== 'BoxGeometry') return holes;
+  const outline = styled.children.find(m => (m as THREE.Mesh).isMesh && m !== mesh) as THREE.Mesh | undefined;
+  const lines = styled.children.find(m => (m as THREE.LineSegments).isLineSegments) as THREE.LineSegments | undefined;
+
+  const center = min.clone().add(max).multiplyScalar(0.5), half = max.clone().sub(min).multiplyScalar(0.5);
+  const fallback: Hole[] = [];
+  const cut: { h: Hole; frame: ReturnType<typeof holeFrame> }[] = [];
+  const faces: THREE.BufferGeometry[] = [];
+  for (let n = 0; n < 6; n++) {
+    const N = new THREE.Vector3(...NORMALS[n]), [ku, kv] = FACE_UV[n];
+    const u = axis(ku), v = axis(kv), hu = half.getComponent(ku), hv = half.getComponent(kv);
+    const fc = center.clone().addScaledVector(N, half.getComponent(n >> 1));
+    const rect = new THREE.Shape([new THREE.Vector2(-hu, -hv), new THREE.Vector2(hu, -hv), new THREE.Vector2(hu, hv), new THREE.Vector2(-hu, hv)]);
+    const placed: { c: THREE.Vector2; r: number }[] = [];
+    for (const h of holes.filter(h => h.n === n)) {
+      const frame = holeFrame(h);
+      const pts = frame.shape.getPoints(12).map(q => new THREE.Vector3(q.x, q.y, 0).applyMatrix4(frame.basis).sub(fc)).map(q => new THREE.Vector2(q.dot(u), q.dot(v)));
+      const c = pts.reduce((a, q) => a.add(q), new THREE.Vector2()).multiplyScalar(1 / pts.length);
+      const r = Math.max(...pts.map(q => q.distanceTo(c)));
+      const fits = pts.every(q => Math.abs(q.x) < hu - 0.0004 && Math.abs(q.y) < hv - 0.0004);
+      if (!fits || placed.some(o => o.c.distanceTo(c) < o.r + r + 0.0004)) { fallback.push(h); continue; }
+      placed.push({ c, r });
+      rect.holes.push(new THREE.Path(pts));
+      cut.push({ h, frame });
+    }
+    const geo = new THREE.ShapeGeometry(rect);
+    geo.applyMatrix4(new THREE.Matrix4().makeBasis(u, v, N).setPosition(fc));
+    geo.deleteAttribute('uv');
+    faces.push(geo);
+  }
+  if (!cut.length) return fallback;
+  const geo = mergeGeometries(faces);
+  mesh.geometry = geo;
+  if (outline) outline.geometry = geo;
+  if (lines) {
+    const angle = (lines.geometry as THREE.EdgesGeometry).parameters?.thresholdAngle ?? 28;
+    lines.geometry = new THREE.EdgesGeometry(geo, angle);
+  }
+  // interior: paredes y fondo vistos desde fuera (caras traseras de una extrusión hacia dentro).
+  // Sin iluminar y con un degradado de gris a oscuro hacia dentro: así se lee hundido, como un
+  // agujero real (en uno estrecho y hondo, visto en diagonal, solo se ve la pared del fondo).
+  for (const { h, frame } of cut) {
+    const inside = new THREE.ExtrudeGeometry(frame.shape, { depth: h.depth, bevelEnabled: false, curveSegments: 12 }).translate(0, 0, -h.depth);
+    const pos = inside.attributes.position, col = new Float32Array(pos.count * 3), c = new THREE.Color();
+    const fade = Math.max(0.003, h.r * 2.5);                               // a esa profundidad ya está en sombra
+    for (let k = 0; k < pos.count; k++) {
+      c.copy(HOLE_RIM).lerp(HOLE_DEEP, Math.min(1, -pos.getZ(k) / fade)).toArray(col, k * 3);
+    }
+    inside.setAttribute('color', new THREE.BufferAttribute(col, 3));
+    const shade = new THREE.MeshBasicMaterial({ vertexColors: true, side: THREE.BackSide });
+    const bottom = h.through ? new THREE.MeshBasicMaterial({ visible: false }) : shade;  // pasante: sin fondo
+    const m = new THREE.Mesh(inside, [bottom, shade]);                    // grupo 0: tapas (solo se ve el fondo); 1: paredes
+    m.matrixAutoUpdate = false; m.matrix.copy(frame.basis);
+    m.userData.hole = true;                     // el visor de piezas cuenta los agujeros por cara
+    styled.add(m);
+  }
+  return fallback;
 }
 
 const ringMat = new THREE.LineBasicMaterial({ color: '#1a1a1a' });

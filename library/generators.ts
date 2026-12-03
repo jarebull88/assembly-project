@@ -3,7 +3,6 @@
  * Todas las medidas en metros. Origen en la base de la pieza salvo que se indique.
  */
 import * as THREE from 'three';
-import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { styledMesh } from '../src/engine/style';
 import { define } from './types';
 
@@ -121,12 +120,10 @@ export const generators = [
   }),
   define({
     id: 'gen:hole-row', category: 'generator',
-    description: 'Fila de agujeros para baldas (estanterías, armarios): count, pitch (separación), r; vertical, mirando a +Z desde y=0',
-    defaults: { count: 20, pitch: 0.032, r: 0.0025 },
-    build: (p, c) => {
-      const holes = Array.from({ length: p.count }, (_, i) => new THREE.CircleGeometry(p.r, 10).translate(0, i * p.pitch, 0));
-      return styledMesh(mergeGeometries(holes), { tone: p.tone ?? c.tone ?? 'dark', outline: false, edges: false, shadow: false, decal: true });
-    },
+    description: 'Fila de agujeros para baldas (estanterías, armarios): count, pitch (separación), r, depth; vertical desde y=0, en la cara que mira a +Z (se perforan en la tabla, ciegos de `depth`)',
+    defaults: { count: 20, pitch: 0.032, r: 0.0025, depth: 0.01 },
+    build: () => new THREE.Group(),             // no dibuja nada: el motor perfora la tabla con `holes`
+    holes: p => Array.from({ length: p.count }, (_, i) => ({ at: [0, i * p.pitch, 0.001] as [number, number, number], dir: [0, 0, -1] as [number, number, number], len: p.depth + 0.001, r: p.r })),
   }),
   define({
     id: 'gen:beam', category: 'generator',
