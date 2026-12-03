@@ -52,7 +52,7 @@ function meter(d: Difficulty, compact = false) {
   const level = t(`difficulty.levels.${d.level}`);
   return `<span class="difficulty${compact ? ' compact' : ''}" role="img" aria-label="${esc(`${t('difficulty.label')}: ${level} (${d.level}/5)`)}">
     <i class="diff-dot l${d.level}" aria-hidden="true">${compact ? '' : d.level}</i>
-    <span class="diff-label" aria-hidden="true">${compact ? '' : `<small>${esc(t('difficulty.label'))}</small>`}${esc(level)}</span>
+    <span class="diff-label" aria-hidden="true">${esc(level)}</span>
   </span>`;
 }
 
@@ -175,13 +175,11 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
     q: t('seo.faqVariantsQ', { name }),
     a: t('seo.faqVariantsA', { name, list: allRefs.map(r => `${variantText(e, r, 'label') ?? r} (${formatRef(r)})`).join(', ') }),
   });
-  const variantsBlock = allRefs.length > 1 ? `<div class="variants">
-            <p class="variants-title">${esc(t('seo.variantsTitle'))}</p>
+  const variantsBlock = allRefs.length > 1 ? `<div class="variants" role="group" aria-label="${esc(t('seo.variantsTitle'))}">
             <ul>${allRefs.map(r => {
               const vp = mediaUrl(P.id, variantData(e, r).photo);
               return `<li><a class="vchip" href="${href(guidePath(e, lang, r))}"${r === ref ? ' aria-current="true"' : ''}>${vp ? `<img src="${vp}" alt="" width="44" height="44" loading="lazy">` : ''}<span><b>${esc(variantText(e, r, 'label') ?? r)}</b><small class="mono">${formatRef(r)}</small></span></a></li>`;
             }).join('')}</ul>
-            <p class="variants-note">${esc(t('seo.variantsNote'))}</p>
           </div>` : '';
 
   const dims = Object.entries(P.dimensions).filter(([k]) => t(`seo.dims.${k}`) !== `seo.dims.${k}`);

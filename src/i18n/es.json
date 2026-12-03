@@ -94,7 +94,6 @@
     "guideTitle": "Montaje {name}: instrucciones paso a paso en 3D",
     "guideTitleVariant": "Montaje {name} {label} (ref. {ref}): instrucciones paso a paso en 3D",
     "variantsTitle": "Acabados con esta misma guía",
-    "variantsNote": "Misma guía y mismo manual para todos los acabados: la animación es ilustrativa y solo cambia el color del producto.",
     "faqVariantsQ": "¿Esta guía sirve para otros colores o referencias de {name}?",
     "faqVariantsA": "Sí. {name} se monta exactamente igual en todos sus acabados, solo cambia el color y la referencia: {list}.",
     "guideDescription": "Cómo montar {name} ({subtitle}, ref. {ref}): {steps} pasos animados en 3D y las piezas y herrajes con su código. Más claro que el manual.",

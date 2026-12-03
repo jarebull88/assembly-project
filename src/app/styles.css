@@ -50,7 +50,6 @@ svg { width: 22px; height: 22px; flex: none; }
 .diff-dot.l4 { background: #f07c1d; }
 .diff-dot.l5 { background: #d6332a; }
 .diff-label { display: flex; flex-direction: column; font-weight: 600; font-size: 15px; line-height: 1.1; }
-.diff-label small { font: 500 11px var(--mono); color: var(--mute); text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
 .difficulty.compact { gap: 6px; white-space: nowrap; }
 .difficulty.compact .diff-dot { width: 11px; height: 11px; }
 .difficulty.compact .diff-label { font-size: 12px; font-weight: 500; color: var(--ink); }
@@ -117,7 +116,6 @@ svg { width: 22px; height: 22px; flex: none; }
 .hero-txt .sub { font-size: 18px; margin: 10px 0 2px; }
 /* acabados de la misma guía: chips con la foto de cada referencia */
 .variants { margin: 16px 0 0; }
-.variants-title { font: 500 12px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--mute); margin: 0 0 8px; }
 .variants ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr)); gap: 6px; }
 .vchip { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 4px 12px 4px 4px; background: var(--card); border: 1px solid var(--line); text-decoration: none; color: inherit; }
 .vchip:hover { border-color: var(--ink); }
@@ -127,7 +125,6 @@ svg { width: 22px; height: 22px; flex: none; }
 .vchip span { display: flex; flex-direction: column; min-width: 0; font-size: 14px; line-height: 1.2; }
 .vchip b { font-weight: 500; }
 .vchip small { color: var(--mute); font-size: 11px; margin-top: 2px; }
-.variants-note { font-size: 13px; color: var(--mute); margin: 8px 0 0; max-width: 46ch; }
 /* referencia y dificultad en una sola línea */
 .hero-txt .meta { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 20px; margin: 14px 0 0; }
 .hero-txt .meta .ref-badge { font-size: 16px; padding: 5px 8px; }
@@ -173,8 +170,7 @@ body.player-open { overflow: hidden; }
   .hero-txt .sub { margin-top: 6px; }
   .hero-txt .meta { margin-top: 10px; }
   .variants { margin-top: 12px; }
-  .variants-note { display: none; }
-  .cta { margin-top: 14px; }
+    .cta { margin-top: 14px; }
   /* botón principal y «reproducir todo» (solo icono) en la misma fila */
   .cta { flex-wrap: nowrap; }
   .cta .btn { justify-content: center; white-space: nowrap; }
