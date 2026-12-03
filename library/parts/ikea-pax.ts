@@ -5,19 +5,12 @@
  * Plástico en blanco salvo que se sepa otro color (se corrige cuando Jorge lo indique).
  */
 import * as THREE from 'three';
-import { styledMesh, type Tone } from '../../src/engine/style';
+import { styledMesh } from '../../src/engine/style';
 import { define, type LibEntry } from '../types';
 import { hardware } from './hardware';
 import { allenKey, dowel, dowelHoles } from './ikea-hardware';
-import { flutedShape, lathe } from '../shapes';
+import { box, crossSlot, cyl, decalMark, flutedShape, lathe, screwThread } from '../shapes';
 
-const cyl = (r: number, y0: number, y1: number, seg = 16) => new THREE.CylinderGeometry(r, r, y1 - y0, seg).translate(0, (y0 + y1) / 2, 0);
-const box = (w: number, h: number, d: number, x = 0, y = 0, z = 0) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
-const mark = (geo: THREE.BufferGeometry) => styledMesh(geo, { tone: 'dark', outline: false, edges: false, shadow: false, decal: true });
-const thread = (g: THREE.Group, r: number, y0: number, y1: number, pitch: number, tone: Tone = 'dark') => {
-  const ring = styledMesh(new THREE.TorusGeometry(r, r * 0.2, 5, 16).rotateX(Math.PI / 2), { tone, outline: false, edges: false });
-  for (let y = y0 + pitch / 2; y < y1; y += pitch) { const c = ring.clone(); c.position.y = y; g.add(c); }
-};
 const from = (list: LibEntry[], id: string) => list.find(e => e.id === id)!;
 
 export const pax = [
@@ -31,7 +24,7 @@ export const pax = [
       const frame = new THREE.ExtrudeGeometry(s, { depth: 0.036, bevelEnabled: false }).translate(0, 0, -0.018);
       const g = styledMesh(frame, { edges: 30 });
       g.add(styledMesh(box(0.03, 0.004, 0.036, 0, 0.036, 0)));                       // tapa superior
-      g.add(mark(new THREE.CircleGeometry(0.0055, 20).rotateX(-Math.PI / 2).translate(0, 0.0382, 0)));
+      g.add(decalMark(new THREE.CircleGeometry(0.0055, 20).rotateX(-Math.PI / 2).translate(0, 0.0382, 0)));
       g.add(styledMesh(box(0.004, 0.06, 0.03, 0, 0.004, 0), { outline: false }));      // nervio central
       const knurl = new THREE.ExtrudeGeometry(flutedShape(0.011, 18, 0.0009), { depth: 0.009, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, -0.03, 0);
       g.add(styledMesh(knurl, { tone: 'dark', edges: 20 }));
@@ -122,8 +115,8 @@ export const pax = [
     description: 'Separador de pared roscado (máx. 22 mm). Origen en la valona, cuerpo hacia +Y',
     build: () => {
       const g = new THREE.Group();
-      g.add(styledMesh(lathe([[0.004, 0], [0.012, 0], [0.012, 0.003], [0.008, 0.004], [0.008, 0.024], [0.006, 0.026], [0.004, 0.026], [0.004, 0]], 24), { edges: 40 }));
-      thread(g, 0.0082, 0.004, 0.022, 0.0028, 'body');
+      g.add(styledMesh(lathe([[0.004, 0], [0.012, 0], [0.012, 0.003], [0.0074, 0.004], [0.0074, 0.024], [0.006, 0.026], [0.004, 0.026], [0.004, 0]], 24), { edges: 40 }));
+      g.add(screwThread(0.0074, 0.0088, 0.0045, 0.022, 0.0028, 'body', 0, false));   // el cuerpo hueco hace de núcleo
       return g;
     },
   }),
@@ -143,10 +136,9 @@ export const pax = [
     description: 'Tornillo para unir dos estructuras (cabeza de estrella). Origen en la cabeza, vástago hacia −Y',
     build: () => {
       const g = new THREE.Group();
-      g.add(styledMesh(lathe([[0, 0], [0.0045, 0], [0.0045, -0.002], [0.002, -0.0025], [0.002, -0.022], [0, -0.022]], 20), { tone: 'metal', edges: 40 }));
-      thread(g, 0.0021, -0.022, -0.003, 0.0012);
-      g.add(mark(new THREE.PlaneGeometry(0.005, 0.001).rotateX(-Math.PI / 2).translate(0, 0.0002, 0)));
-      g.add(mark(new THREE.PlaneGeometry(0.001, 0.005).rotateX(-Math.PI / 2).translate(0, 0.0002, 0)));
+      g.add(styledMesh(lathe([[0, 0], [0.0045, 0], [0.0045, -0.002], [0.0019, -0.0025], [0, -0.0025]], 24), { tone: 'metal', edges: 40 }));  // cabeza
+      g.add(screwThread(0.0017, 0.0023, -0.022, -0.0025, 0.0012, 'metal', 0.0008));                                                           // rosca métrica
+      g.add(crossSlot(0.005, 0.001));
       return g;
     },
   }),
@@ -165,11 +157,11 @@ export const pax = [
 /** herraje de esquina: bloque con hueco roscado para el separador de pared y la letra L/R */
 function cornerFitting(side: 'L' | 'R') {
   const g = styledMesh(box(0.05, 0.07, 0.04));
-  const ring = styledMesh(new THREE.RingGeometry(0.006, 0.0095, 24), { tone: 'dark', outline: false, edges: false, shadow: false, decal: true });
+  const ring = decalMark(new THREE.RingGeometry(0.006, 0.0095, 24));
   ring.position.set(side === 'L' ? 0.006 : -0.006, -0.012, 0.0202);
   g.add(ring);
   // letra con dos trazos (L) o un bloque (R): marca de lado legible a distancia
-  const bar = (w: number, h: number, x: number, y: number) => { const m = mark(new THREE.PlaneGeometry(w, h)); m.position.set(x, y, 0.0202); g.add(m); };
+  const bar = (w: number, h: number, x: number, y: number) => { const m = decalMark(new THREE.PlaneGeometry(w, h)); m.position.set(x, y, 0.0202); g.add(m); };
   const x0 = side === 'L' ? -0.008 : 0.006;
   bar(0.002, 0.016, x0, 0.016);
   if (side === 'L') bar(0.008, 0.002, x0 + 0.003, 0.009);

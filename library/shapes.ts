@@ -9,6 +9,8 @@ export const lathe = (pts: number[][], seg = 24) => {
   return new THREE.LatheGeometry(ordered.map(([x, y]) => V2(x, y)), seg);
 };
 export const cyl = (r: number, y0: number, y1: number, seg = 16) => new THREE.CylinderGeometry(r, r, y1 - y0, seg).translate(0, (y0 + y1) / 2, 0);
+/** caja de w × h × d centrada en (x, y, z) */
+export const box = (w: number, h: number, d: number, x = 0, y = 0, z = 0) => new THREE.BoxGeometry(w, h, d).translate(x, y, z);
 
 /** rosca en hélice alrededor de Y (filete como tubo fino) */
 export function helix(r: number, y0: number, y1: number, pitch: number, wire: number, tone: Tone = 'metal') {
@@ -40,9 +42,12 @@ export function hexRod(path: THREE.Vector3[], r: number, tone: Tone = 'metal') {
   return styledMesh(new THREE.TubeGeometry(curve, 48, r, 6, false), { tone, edges: 30 });
 }
 
+/** marca plana oscura pegada a una cara (huecos, letras, ranuras); la geometría ya va colocada */
+export const decalMark = (geo: THREE.BufferGeometry) => styledMesh(geo, { tone: 'dark', outline: false, edges: false, shadow: false, decal: true });
+
 /** marca plana sobre la cara +Y (ranuras, huecos) */
 export function topMark(geo: THREE.BufferGeometry, y: number) {
-  const m = styledMesh(geo.rotateX(-Math.PI / 2), { tone: 'dark', outline: false, edges: false, shadow: false, decal: true });
+  const m = decalMark(geo.rotateX(-Math.PI / 2));
   m.position.y = y;
   return m;
 }
@@ -61,8 +66,9 @@ export function crossSlot(len: number, w: number) {
  * Rosca de verdad: filete en hélice con perfil en V entre el núcleo (rCore) y la
  * cresta (rOuter), más el núcleo cilíndrico. `taper`: metros finales (hacia y0)
  * donde la rosca se afina hasta la punta, como en tornillos de madera.
+ * `core: false` omite el núcleo macizo (piezas huecas cuyo cuerpo ya lo forma).
  */
-export function screwThread(rCore: number, rOuter: number, y0: number, y1: number, pitch: number, tone: Tone = 'metal', taper = 0) {
+export function screwThread(rCore: number, rOuter: number, y0: number, y1: number, pitch: number, tone: Tone = 'metal', taper = 0, core = true) {
   const turns = (y1 - y0) / pitch, perTurn = 28, n = Math.max(8, Math.ceil(turns * perTurn));
   const half = pitch * 0.42;
   const pos: number[] = [], idx: number[] = [];
@@ -83,10 +89,11 @@ export function screwThread(rCore: number, rOuter: number, y0: number, y1: numbe
   g.computeVertexNormals();
   const group = new THREE.Group();
   group.add(styledMesh(g, { tone, outline: false, edges: 70 }));
-  const core = taper > 0
+  if (!core) return group;
+  const coreGeo = taper > 0
     ? lathe([[0, y0], [rCore * 0.55, y0], [rCore, y0 + taper], [rCore, y1], [0, y1]], 20)
     : cyl(rCore, y0, y1, 20);
-  group.add(styledMesh(core, { tone, outline: false, edges: false }));
+  group.add(styledMesh(coreGeo, { tone, outline: false, edges: false }));
   return group;
 }
 
