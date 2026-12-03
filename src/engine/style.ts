@@ -25,7 +25,7 @@ export const TONES = {
   cable: '#3a3a3d',
   /** plástico negro o gris oscuro (mangos, tapas) */
   black: '#454549',
-  /** manta o alfombra: gris azulado, distinto del suelo y de las piezas */
+  /** manta, alfombra o cartón de la caja: plana (2 mm), gris azulado, distinta del suelo y de las piezas */
   soft: '#c8d1db',
   lens: '#f7f5ee',
   beam: '#fff3c4',
