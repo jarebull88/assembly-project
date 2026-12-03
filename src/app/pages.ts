@@ -220,9 +220,9 @@ export function guidePage(e: Entry, lang: Lang): Page {
 
       ${box.length ? `<section class="block">
         <h2>${esc(t('seo.partsTitle'))}</h2>
-        <ul class="parts-grid">${box.map(p => {
+        <ul class="parts-grid">${box.map((p, i) => {
           const code = partCode(e, p.part);
-          return `<li><img class="pt" data-part="${p.part}" alt="" width="44" height="44"><span class="pn">${esc(partName(e, p.part))}</span><span class="pm mono"><b>×${p.qty}</b>${code ? ` · ${code}` : ''}</span></li>`;
+          return `<li><button type="button" class="pbtn" data-pi="${i}" aria-label="${esc(t('player.openPart', { name: partName(e, p.part) }))} · ×${p.qty}"><img class="pt" data-part="${p.part}" alt="" width="44" height="44"><span class="pn">${esc(partName(e, p.part))}</span><span class="pm mono"><b>×${p.qty}</b>${code ? ` · ${code}` : ''}</span></button></li>`;
         }).join('')}</ul>
       </section>` : ''}
 

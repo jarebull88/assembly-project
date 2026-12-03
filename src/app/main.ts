@@ -63,6 +63,13 @@ function bind() {
   app.querySelectorAll<HTMLElement>('[data-play-all]').forEach(a => a.addEventListener('click', () => { playAllNext = true; }));
   void mountHeroModel();
   partThumbs();
+  app.querySelector('.parts-grid')?.addEventListener('click', async e => {
+    const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pi]');
+    if (!b || route.kind !== 'guide') return;
+    const [{ openPartDialog }, { CATALOG }, { findByRef }] = await Promise.all([import('./partdialog'), import('./products'), import('./routes')]);
+    const entry = findByRef(CATALOG, route.ref);
+    if (entry) void openPartDialog(entry, +b.dataset.pi!, b);
+  });
 }
 
 /* ---------- miniaturas de la lista de piezas (se generan del modelo al acercarse) ---------- */
