@@ -156,6 +156,7 @@ export class Stage {
   dispose() {
     cancelAnimationFrame(this.raf); this.raf = 0;
     this.ro.disconnect();
+    this.zoomRT?.dispose();
     this.renderer.dispose();
   }
 
@@ -237,8 +238,65 @@ export class Stage {
     // el grosor del contorno es por lienzo: puede haber varios escenarios en la página
     outlineMaterial.uniforms.res.value.set(this.host.clientWidth, this.host.clientHeight);
     this.renderer.render(this.scene, this.cam);
+    this.renderZoom(step, tt);
     this.onFrame?.({ step: this.cur, t: tt, duration: step.duration, playing: this.playing });
   };
+
+  /* ---------- vistas de detalle (círculo ampliado, como en el manual) ---------- */
+  private zoomRT?: THREE.WebGLRenderTarget;
+  private zoomCam = new THREE.PerspectiveCamera(30, 1, 0.001, 40);
+  private hud?: { scene: THREE.Scene; cam: THREE.OrthographicCamera; disc: THREE.Mesh; ring: THREE.Mesh; line: THREE.Mesh };
+
+  private renderZoom(step: Product['steps'][number], t: number) {
+    const z = step.zoom.find(zz => !zz.t || (t >= zz.t[0] && t <= zz.t[1]));
+    if (!z) return;
+    const w = this.host.clientWidth, h = this.host.clientHeight;
+    if (!this.zoomRT) {
+      this.zoomRT = new THREE.WebGLRenderTarget(512, 512, { samples: 4 });
+      const scene = new THREE.Scene(), cam = new THREE.OrthographicCamera(0, 1, 1, 0, -1, 1);
+      const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ map: this.zoomRT.texture }));
+      const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.04, 64), new THREE.MeshBasicMaterial({ color: THEME.ink }));
+      // línea guía como tira de 2 px (las líneas WebGL solo tienen 1 px)
+      const line = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0.5, 0, 0), new THREE.MeshBasicMaterial({ color: THEME.ink }));
+      scene.add(line, disc, ring);
+      this.hud = { scene, cam, disc, ring, line };
+    }
+    // punto de interés en el mundo y cámara de detalle en la misma dirección de mirada
+    const target = new THREE.Vector3(...z.at);
+    if (z.in) this.nodes.get(z.in)!.obj.localToWorld(target);
+    const fwd = target.clone().sub(this.cam.position).normalize();
+    const dist = z.radius / Math.tan((this.zoomCam.fov * DEG) / 2);
+    this.zoomCam.position.copy(target).addScaledVector(fwd, -dist);
+    this.zoomCam.near = dist / 50; this.zoomCam.far = dist * 20;
+    this.zoomCam.up.copy(this.cam.up);
+    this.zoomCam.lookAt(target);
+    this.zoomCam.updateProjectionMatrix();
+    outlineMaterial.uniforms.res.value.set(512, 512);
+    this.renderer.setRenderTarget(this.zoomRT);
+    this.renderer.render(this.scene, this.zoomCam);
+    this.renderer.setRenderTarget(null);
+    outlineMaterial.uniforms.res.value.set(w, h);
+    // círculo arriba a la izquierda del hueco libre, con línea guía hasta el punto
+    const { scene, cam, disc, ring, line } = this.hud!;
+    cam.right = w; cam.top = h; cam.updateProjectionMatrix();
+    const R = Math.max(56, Math.min(130, Math.min(w, h) * 0.17));
+    const cx = 16 + R, cy = h - this.insets.top - 12 - R;
+    disc.position.set(cx, cy, 0); disc.scale.setScalar(R);
+    ring.position.set(cx, cy, 0); ring.scale.setScalar(R);
+    const p = target.clone().project(this.cam);
+    const px = ((p.x + 1) / 2) * w, py = ((p.y + 1) / 2) * h;
+    const dir = new THREE.Vector2(px - cx, py - cy);
+    const start = dir.lengthSq() > R * R ? dir.clone().setLength(R) : new THREE.Vector2();
+    const len = dir.length() - start.length();
+    line.position.set(cx + start.x, cy + start.y, 0);
+    line.rotation.z = Math.atan2(dir.y, dir.x);
+    line.scale.set(Math.max(len, 0.001), 2, 1);
+    line.visible = dir.length() > R + 6;
+    this.renderer.autoClear = false;
+    this.renderer.clearDepth();
+    this.renderer.render(scene, cam);
+    this.renderer.autoClear = true;
+  }
 
   private apply(f: Frame) {
     this.lastFrame = f;

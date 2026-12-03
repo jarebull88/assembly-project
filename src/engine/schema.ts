@@ -143,6 +143,12 @@ export const step = z.object({
    * herrajes de la biblioteca, de lib.<pieza> (textos comunes, src/i18n).
    */
   parts: z.array(z.object({ part: id, qty: z.number().int().positive() }).strict()).default([]),
+  /**
+   * Vistas de detalle como las del manual: un círculo ampliado de la zona `at`
+   * (en el marco del nodo `in`), de `radius` metros, unido con una línea al punto.
+   * `t`: cuándo se muestra (por defecto, todo el paso).
+   */
+  zoom: z.array(z.object({ at: vec3, in: id.optional(), radius: z.number().positive(), t: span.optional() }).strict()).default([]),
   /** paso de comprobar el contenido de la caja: muestra la tira de miniaturas */
   inventory: z.boolean().default(false),
   notes: z.array(note).default([]),

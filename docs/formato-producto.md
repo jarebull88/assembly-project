@@ -82,6 +82,14 @@ Biblioteca disponible: `library/index.ts` (cada entrada tiene `description` y `d
 - **Pasos simétricos** (lo mismo en las dos piezas opuestas): un solo paso con las dos animaciones escalonadas unas décimas.
 - **Herramientas que no vienen ni se modelan** (nivel, escalera): `assembly.tools` con claves de texto (`tools.level`).
 
+### Vistas de detalle (`zoom`)
+
+```json
+"zoom": [{ "in": "foot-fl", "at": [-0.012, 0, 0], "radius": 0.055, "t": [1.6, 5.9] }]
+```
+
+Círculo ampliado arriba a la izquierda, con borde negro y una línea guía hasta el punto, como las lupas del manual. `at` está en el marco del nodo `in` (sigue a la pieza mientras se mueve), `radius` es el tamaño de la zona en metros y `t` cuándo se muestra (si falta, todo el paso; si hay varios, se usa el primero activo). Úsalo en pivotes que entran en ranuras, clips, excéntricas, tornillos y en los avisos con lupa del manual.
+
 ## Cámaras y estados
 
 ```json

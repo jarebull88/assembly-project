@@ -42,10 +42,14 @@ export const pax = [
   }),
   define({
     id: 'lib:ikea-10042526', category: 'hardware', ikeaCode: '10042526',
-    description: 'Clip para el zócalo trasero (se encaja en la pata)',
+    description: 'Clip del zócalo trasero: perfil en U vertical que se engancha al costado de la pata (pivotes hacia −X) y forma la guía por la que baja el zócalo (abierta hacia +X). Origen en la cara que apoya en la pata',
     build: () => {
-      const g = styledMesh(box(0.004, 0.06, 0.03));
-      g.add(styledMesh(box(0.02, 0.004, 0.03, 0.008, 0.028, 0), { outline: false }));
+      // perfil en U visto desde arriba (X hacia el centro del armario, Z en profundidad), extruido en altura
+      const W = 0.0092, T = 0.0026, L = 0.013, s = new THREE.Shape();
+      s.moveTo(0, -W - T); s.lineTo(L, -W - T); s.lineTo(L, -W); s.lineTo(T, -W); s.lineTo(T, W); s.lineTo(L, W); s.lineTo(L, W + T); s.lineTo(0, W + T); s.lineTo(0, -W - T);
+      const g = styledMesh(new THREE.ExtrudeGeometry(s, { depth: 0.058, bevelEnabled: false }).rotateX(-Math.PI / 2).translate(0, -0.029, 0), { edges: 30 });
+      g.add(styledMesh(box(0.012, 0.003, 0.024, 0.006, 0.03, 0), { outline: false }));        // pestaña superior
+      for (const y of [-0.015, 0.018]) g.add(styledMesh(cyl(0.0035, 0, 0.007, 12).rotateZ(Math.PI / 2).translate(0, y, 0), { outline: false }));
       return g;
     },
   }),

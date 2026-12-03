@@ -24,6 +24,7 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
    - **Generadores con medidas:** tablero (ancho × alto × grosor + agujeros), tubo (Ø × largo), cono (r1, r2, h), etc. Cubren la mayoría del catálogo.
    - Piezas especiales de un producto (p. ej. una pantalla) también se guardan y quedan disponibles.
    - **Fieles al manual:** espigas estriadas, roscas en hélice, excéntricas con su abertura, llaves hexagonales… (formas comunes en `library/shapes.ts`). Cuanto más fiel la pieza, más clara la instrucción.
+   - **Fidelidad de forma donde importa para encajar:** si una pieza tiene una ranura, una guía o una forma por la que entra otra (zócalo de PAX con ranuras que bajan por clips en U), se modela: es lo que explica el gesto.
    - **Agujeros automáticos:** cada herraje declara cómo entra (`holes`: dirección y radio). Con el mueble montado, el motor dibuja el agujero donde atraviesa una tabla, así que las tablas muestran desde el principio los orificios donde encaja cada pieza (`addHoles` en `src/engine/build.ts`). Pivotes que salen de una tabla: `gen:pin`; varillas que la atraviesan: `gen:cylinder` con `hole: true`.
 2. **Producto = solo datos** (`/products/<tienda>-<referencia>/product.json` + textos en `i18n/<lang>.json` + imágenes en `media/`): nombre, referencia, medidas, enlace a la tienda, árbol de piezas (referencias a la biblioteca), cámaras, estados y pasos.
 3. **Motor de animación** (`/src/engine`): lee el producto y lo anima. Cada acción se programa una vez y sirve para todos: `move`/`insert`/`slide`, `rotate`, `screw`, `lay` (tumbar), `flip`, `scale`, `show`/`hide`, `highlight`, `click`, `glow`, `arrow`, `label`, `cable`, más cámara por paso.
@@ -39,6 +40,7 @@ Referencia completa: **`docs/formato-producto.md`**. Fuente de verdad: `src/engi
 - **La ficha va al grano:** nombre, subtítulo, referencia y «Ver el montaje en 3D» junto al modelo 3D montado (se carga tras el contenido y se pausa fuera de pantalla). Nada de etiquetas ni textos largos arriba; el texto para SEO va al final. El reproductor empieza en el paso 1. Los cambios de paso tienen un fundido corto.
 - **Línea de instrucción en negro con texto blanco** para que destaque.
 - **Dificultad** (Muy fácil … Especialista) con medidor de barras en la ficha y en las tarjetas, calculada a partir de pasos, piezas, personas, herramientas extra, fijación a la pared, módulos y tamaño (`src/app/difficulty.ts`, campo `assembly` del producto). Ver `docs/formato-producto.md`.
+- **Vistas de detalle como en el manual:** un círculo ampliado (con borde negro y línea guía hasta la zona) para los gestos pequeños: pivotes que entran en ranuras, clips, excéntricas, tornillos, avisos del manual. Siguen a la pieza mientras se mueve. Campo `zoom` de cada paso.
 - **La animación manda.** Ocupa toda la pantalla. Encima solo: número de paso (02/06), barra de progreso fina y una línea de instrucción con anterior/siguiente.
 - **Piezas con miniatura y visor 3D.** En el paso de comprobar la caja (`"inventory": true`) hay una tira de miniaturas sobre la barra; en los demás pasos, las piezas del detalle llevan miniatura. Al tocar una se abre la pieza sola en grande en 3D (se puede girar) con su nombre, código IKEA y cantidad («×10 en la caja» / «×2 en este paso»). Las tablas muestran sus agujeros y la vista se orienta hacia la cara grande que más tiene. Todo se genera desde el modelo: no hay que dibujar miniaturas.
 - **Sin menú: tres controles arriba a la derecha** (simétricos al «volver» de la izquierda): centrar vista, pausa/reproducir y «Reproducir todo» (con texto en pantallas anchas, solo icono en móvil). Abajo solo se navega entre pasos. Velocidad fija 1,5× (`DEFAULT_SPEED`), sin mostrarla. El idioma y el enlace a la tienda están en la ficha.
@@ -80,7 +82,8 @@ Pendiente, sin fecha:
 2. Claude crea `products/<tienda>-<referencia>/`, usa el manual de forma temporal (en `source/`, sin subir; se borra al terminar) y guarda las imágenes publicables en `media/`.
 3. Claude identifica las piezas, reutiliza las de la biblioteca y modela solo las nuevas (que quedan en la biblioteca).
 4. Claude escribe `product.json` y los textos en cada idioma, con un paso por viñeta del manual. **Excepción:** cuando dos viñetas hacen lo mismo con piezas opuestas o simétricas (abrir los dos laterales, herrajes L y R), van en un solo paso con las dos animaciones escalonadas.
-5. `npm run validate` y revisión visual de cada paso en el navegador (`__stage.seek(t)`) antes de publicar.
+5. Vistas de detalle (`zoom`) en los gestos pequeños y en los avisos con lupa del manual.
+6. `npm run validate` y revisión visual de cada paso en el navegador (`__stage.seek(t)`) antes de publicar.
 
 ## Estructura y comandos
 

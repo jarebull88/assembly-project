@@ -80,6 +80,7 @@ for (const dir of dirs) {
     s.use.forEach(u => { if (!p.states[u]) err(where, `paso ${s.id}: estado desconocido "${u}"`); });
     Object.keys(s.state).forEach(k => part(`paso ${s.id}`, k));
     checkActions(`paso ${s.id}`, s.actions);
+    s.zoom.forEach((z, i) => part(`paso ${s.id} detalle ${i}`, z.in));
     s.actions.forEach(a => { if (a.t[1] > s.duration + 0.001 && a.do !== 'cable') err(where, `paso ${s.id}: acción ${a.do} termina después de la duración`); });
     keys.add(`steps.${s.id}.title`);
     s.parts.forEach(x => {
