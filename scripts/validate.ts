@@ -146,6 +146,12 @@ for (const dir of dirs) {
       }
     }
   }
+  // artículos relacionados: nunca a sí mismo; los que aún no tienen guía se avisan (aparecerán al publicarla)
+  const known = new Set([...cat.values()].flatMap(refsOf));
+  for (const e of cat.values()) for (const r of e.product.related) {
+    if (refsOf(e).includes(r)) err(`products/${e.product.id}`, `related: ${r} es una referencia del propio producto`);
+    else if (!known.has(r)) console.log(`· products/${e.product.id}: related ${r} aún no tiene guía (se mostrará cuando exista)`);
+  }
   // una referencia no puede estar en dos guías
   const owner = new Map<string, string>();
   for (const e of cat.values()) for (const ref of refsOf(e)) {

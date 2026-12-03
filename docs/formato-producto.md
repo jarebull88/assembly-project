@@ -44,6 +44,14 @@ Cuando varias referencias se montan exactamente igual y solo cambia el color o e
 - La web genera **una dirección por referencia y por idioma** (`…/<slug>-<referencia>/`, con el acabado en el slug), todas con el mismo contenido. Las variantes llevan `canonical` a la guía principal y no entran en el sitemap ni llevan hreflang; la ficha muestra chips con la foto, el acabado y la referencia de cada una, y el buscador de la portada las encuentra todas.
 - `npm run validate` comprueba que ninguna referencia se repita (ni dentro de la guía ni entre guías), que existan las fotos y los textos y que no haya direcciones duplicadas.
 
+### Artículos relacionados (`related`)
+
+Otros productos que **van con este**: la base de una estantería, insertos, puertas, bisagras… `"related": ["40501892"]` (referencias de 8 dígitos).
+
+- **Siempre explícitos**, nunca por el nombre de la serie: no todo KALLAX encaja con todo KALLAX (la base de 4 casillas va con la KALLAX 2×4 en horizontal o la 4×4, no con una 2×2).
+- **Basta declararlo en uno de los dos**: la ficha de cada uno muestra al otro en «Artículos relacionados» (tarjetas como las de la portada, antes de las preguntas frecuentes).
+- Puede apuntar a una referencia **sin guía todavía**: no se muestra y aparece sola cuando se publique (`npm run validate` lo avisa). Si apunta a una **variante**, la tarjeta enlaza a ese acabado.
+
 ### Montaje y dificultad (`assembly`)
 
 ```json

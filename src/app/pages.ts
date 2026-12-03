@@ -6,7 +6,7 @@
 import { BASE_LANG, LANGS, SITE_NAME, type Lang } from '../config';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
-import { mediaUrl, refsOf, variantData } from './catalog';
+import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
 import { ICON } from './icons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
 import { extraTools, inventory, isTool, partCode, partName } from './parts';
@@ -71,26 +71,32 @@ function difficultyFacts(d: Difficulty) {
 
 const allLangs = (fn: (l: Lang) => string) => Object.fromEntries(LANGS.map(l => [l, fn(l)])) as Record<Lang, string>;
 
+/** tarjeta de una guía (portada y artículos relacionados); `ref` elige el acabado si es una variante */
+function card(e: Entry, lang: Lang, ref: string = e.product.reference) {
+  const isVariant = ref !== e.product.reference;
+  const vsub = isVariant ? pt(e.texts, `variants.${ref}.subtitle`) : '';
+  const sub = vsub && vsub !== `variants.${ref}.subtitle` ? vsub : pt(e.texts, 'subtitle');
+  const photo = mediaUrl(e.product.id, variantData(e, ref).photo);
+  return `<a class="card" href="${href(guidePath(e, lang, ref))}">
+        <div class="card-img">${photo ? `<img src="${photo}" alt="${esc(t('seo.photoAlt', { name: fullName(e), subtitle: sub }))}" width="72" height="72" loading="lazy">` : ICON.cube}</div>
+        <div class="card-txt">
+          <b>${esc(e.product.name)}</b>
+          <span>${esc(sub)}</span>
+          <small><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${formatRef(ref)}">${formatRef(ref)}</span>${meter(difficulty(e), true)}</small>
+        </div>
+      </a>`;
+}
+
 /* ---------- portada ---------- */
 
 export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
   const alternates = allLangs(homePath);
   const entries = [...catalog.values()];
   const cards = entries.map(e => {
-    const sub = pt(e.texts, 'subtitle');
-    const photo = mediaUrl(e.product.id, e.product.media.photo);
     const refs = refsOf(e);
     const vtexts = e.product.variants.map(v => `${pt(e.texts, `variants.${v.reference}.subtitle`)} ${pt(e.texts, `variants.${v.reference}.label`)}`);
-    const q = [fullName(e), sub, ...vtexts, ...refs, ...refs.map(formatRef), t(`categories.${e.product.category}`)].join(' ');
-    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${refs.join(' ')}">
-      <a class="card" href="${href(guidePath(e, lang))}">
-        <div class="card-img">${photo ? `<img src="${photo}" alt="${esc(t('seo.photoAlt', { name: fullName(e), subtitle: sub }))}" width="72" height="72" loading="lazy">` : ICON.cube}</div>
-        <div class="card-txt">
-          <b>${esc(e.product.name)}</b>
-          <span>${esc(sub)}</span>
-          <small><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${formatRef(e.product.reference)}">${formatRef(e.product.reference)}</span>${meter(difficulty(e), true)}</small>
-        </div>
-      </a></li>`;
+    const q = [fullName(e), pt(e.texts, 'subtitle'), ...vtexts, ...refs, ...refs.map(formatRef), t(`categories.${e.product.category}`)].join(' ');
+    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${refs.join(' ')}">${card(e, lang)}</li>`;
   }).join('');
   const path = homePath(lang);
   return {
@@ -126,7 +132,7 @@ function variantText(e: Entry, ref: string, field: 'label' | 'subtitle'): string
 }
 
 /** `ref`: referencia de la dirección (la principal o una variante); el contenido es el mismo salvo foto, acabado y tienda */
-export function guidePage(e: Entry, lang: Lang, ref: string = e.product.reference): Page {
+export function guidePage(e: Entry, lang: Lang, ref: string = e.product.reference, catalog?: Map<string, Entry>): Page {
   const P = e.product;
   const isVariant = ref !== P.reference;
   const vdata = variantData(e, ref);
@@ -143,6 +149,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const alternates = allLangs(l => guidePath(e, l, ref));
   const photo = mediaUrl(P.id, vdata.photo);
   const allRefs = refsOf(e);
+  const related = catalog ? relatedOf(catalog, e) : [];
   const dimsImg = mediaUrl(P.id, P.media.dimensions);
   const box = inventory(e);
   const total = box.reduce((n, p) => n + p.qty, 0);
@@ -250,6 +257,11 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
           const code = partCode(e, p.part);
           return `<li><button type="button" class="pbtn" data-pi="${i}" aria-label="${esc(t('player.openPart', { name: partName(e, p.part) }))} · ×${p.qty}"><img class="pt" data-part="${p.part}" alt="" width="44" height="44"><span class="pn">${esc(partName(e, p.part))}</span><span class="pm mono"><b>×${p.qty}</b>${code ? ` · ${code}` : ''}</span></button></li>`;
         }).join('')}</ul>
+      </section>` : ''}
+
+      ${related.length ? `<section class="block related">
+        <h2>${esc(t('seo.relatedTitle'))}</h2>
+        <ul class="cards">${related.map(r => `<li>${card(r.entry, lang, r.ref)}</li>`).join('')}</ul>
       </section>` : ''}
 
       ${faq.length ? `<section class="block">

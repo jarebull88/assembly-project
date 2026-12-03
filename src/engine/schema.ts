@@ -180,6 +180,13 @@ export const product = z.object({
    * (con canonical a la principal), foto y enlace a la tienda. El 3D no cambia: sigue blanco.
    * Los nombres de cada acabado van en los textos por idioma (`variants.<referencia>`).
    */
+  /**
+   * Artículos relacionados: referencias de otros productos que van con este (la base de una estantería,
+   * insertos, puertas…). Siempre explícitos, nunca por el nombre de la serie: no todo KALLAX encaja con todo KALLAX.
+   * Basta declararlo en uno de los dos: la relación se muestra en ambos. Puede apuntar a una referencia que
+   * aún no tiene guía (aparece sola cuando se publique) o a una variante (enlaza a ese acabado).
+   */
+  related: z.array(z.string().regex(/^\d{8}$/, 'referencia de 8 dígitos sin puntos')).default([]),
   variants: z.array(z.object({
     reference: z.string().regex(/^\d{8}$/, 'referencia de 8 dígitos sin puntos'),
     /** foto de esta referencia (media/), sobre fondo blanco */

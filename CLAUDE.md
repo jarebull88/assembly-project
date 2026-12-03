@@ -83,7 +83,7 @@ Pendiente, sin fecha:
 
 ## Cómo añadir un producto (flujo objetivo)
 
-1. Jorge aporta: nombre, subtítulo y referencia (copiados de la ficha), PDF del manual, foto sobre fondo blanco, plano de medidas si lo hay y enlace a la tienda.
+1. Jorge aporta: nombre, subtítulo y referencia (copiados de la ficha), PDF del manual, foto sobre fondo blanco, plano de medidas si lo hay y enlace a la tienda. Si va con otro producto (base, insertos, puertas…), las referencias con las que encaja: van en `related` (siempre explícitas; ver `docs/formato-producto.md`).
 2. Claude crea `products/<tienda>-<referencia>/`, usa el manual de forma temporal (en `source/`, sin subir; se borra al terminar) y guarda las imágenes publicables en `media/`.
 3. Claude identifica las piezas, reutiliza las de la biblioteca y modela solo las nuevas (que quedan en la biblioteca).
 4. Claude escribe el generador `scripts/products/<id>.py` (que produce `product.json`) y los textos en cada idioma, con un paso por viñeta del manual. **Excepción:** cuando dos viñetas hacen lo mismo con piezas opuestas o simétricas (abrir los dos laterales, herrajes L y R), van en un solo paso con las dos animaciones escalonadas.

@@ -58,7 +58,7 @@ for (const lang of LANGS) {
   for (const e of catalog.values()) {
     // una página por referencia (principal y variantes); solo la principal va al sitemap, las demás llevan canonical a ella
     for (const ref of refsOf(e)) {
-      const page = guidePage(e, lang, ref);
+      const page = guidePage(e, lang, ref, catalog);
       write(page.path, page, lang);
       if (ref !== e.product.reference) continue;
       const imgs = [...refsOf(e).map(r => mediaUrl(e.product.id, variantData(e, r).photo)), mediaUrl(e.product.id, e.product.media.dimensions)].filter(Boolean) as string[];

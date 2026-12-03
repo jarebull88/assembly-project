@@ -32,7 +32,7 @@ async function render() {
     closePlayerNow();
     const [{ homePage, guidePage, notFoundPage }, { CATALOG }, { findByRef }] = await Promise.all([import('./pages'), import('./products'), import('./routes')]);
     const entry = route.kind === 'guide' ? findByRef(CATALOG, route.ref) : undefined;
-    const page = route.kind === 'home' ? homePage(CATALOG, route.lang) : entry ? guidePage(entry, route.lang, route.ref) : notFoundPage(route.lang);
+    const page = route.kind === 'home' ? homePage(CATALOG, route.lang) : entry ? guidePage(entry, route.lang, route.ref, CATALOG) : notFoundPage(route.lang);
     app.innerHTML = page.body;
     app.dataset.page = key;
     document.title = page.title;

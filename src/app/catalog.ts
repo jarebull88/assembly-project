@@ -15,6 +15,24 @@ export function variantData(e: Entry, ref: string): { reference: string; photo?:
     : { reference: e.product.reference, photo: e.product.media.photo, officialUrl: e.product.officialUrl };
 }
 
+/**
+ * Artículos relacionados de una guía, en los dos sentidos: los que declara y los que la declaran a ella.
+ * Solo devuelve los que tienen guía; `ref` es la referencia a enlazar (la variante si se declaró una variante).
+ */
+export function relatedOf(catalog: Map<string, Entry>, e: Entry): { entry: Entry; ref: string }[] {
+  const out = new Map<string, { entry: Entry; ref: string }>();
+  const mine = new Set(refsOf(e));
+  for (const ref of e.product.related) {
+    const other = [...catalog.values()].find(x => refsOf(x).includes(ref));
+    if (other && other !== e && !out.has(other.product.id)) out.set(other.product.id, { entry: other, ref });
+  }
+  for (const other of catalog.values()) {
+    if (other === e || out.has(other.product.id)) continue;
+    if (other.product.related.some(r => mine.has(r))) out.set(other.product.id, { entry: other, ref: other.product.reference });
+  }
+  return [...out.values()];
+}
+
 export function buildCatalog(products: Record<string, unknown>, texts: Record<string, Record<string, unknown>>): Map<string, Entry> {
   const out = new Map<string, Entry>();
   for (const [folder, raw] of Object.entries(products)) {
