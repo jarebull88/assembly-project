@@ -61,19 +61,19 @@ model = [
         *pair("fclip", "lib:ikea-10120505", 0.44, [0.05, 0.53]),
         *pair("brk", "lib:ikea-10046278", 0.25, [0.06, 0.013], mirror=False),
         node("cf-l", "lib:ikea-10042612", [-0.454, 2.31, 0.025]), node("cf-r", "lib:ikea-10042625", [0.454, 2.31, 0.025]),
-        *pair("cov", "lib:ikea-10042610", 0.454, [2.31, 0.046], mirror=False),
+        *pair("cov", "lib:ikea-10042610", 0.454, [2.31, 0.041], mirror=False),
         *pair("tf", "lib:ikea-10042543", 0.3, [2.338, 0.53]),
         *pair("dw", "lib:ikea-101349", 0.466, [0.085, 0.53], mirror=False),
-        *pair("ws", "lib:ikea-10046275", 0.448, [2.298, 0.005], mirror=False, rotl=[-90, 0, 0]),
-        *pair("wa", "lib:ikea-100823", 0.448, [2.298, 0.046], mirror=False, rotl=[90, 0, 0]),
+        *pair("ws", "lib:ikea-10046275", 0.442, [2.306, 0.005], mirror=False, rotl=[-90, 0, 0]),
+        *pair("wa", "lib:ikea-100823", 0.442, [2.306, 0.0266], mirror=False, rotl=[90, 0, 0]),
         node("allen", "lib:ikea-10094315", [0.466, 0.079, 0.53], visible=False),
     ]),
 ]
 # piezas sueltas para el paso de comprobar la caja
 show = [("show-foot", "lib:ikea-10108698", [0.05, 0.1, 1.0], None), ("show-clip", "lib:ikea-10042526", [0.22, 0.075, 1.0], None),
         ("show-fclip", "lib:ikea-10120505", [0.36, 0.044, 1.0], None), ("show-brk", "lib:ikea-10046278", [0.5, 0.04, 1.0], None),
-        ("show-cf-l", "lib:ikea-10042612", [0.66, 0.088, 1.0], None), ("show-cf-r", "lib:ikea-10042625", [0.84, 0.088, 1.0], None),
-        ("show-cov", "lib:ikea-10042610", [1.02, 0.088, 0.98], None),
+        ("show-cf-l", "lib:ikea-10042612", [0.66, 0.073, 1.0], None), ("show-cf-r", "lib:ikea-10042625", [0.84, 0.073, 1.0], None),
+        ("show-cov", "lib:ikea-10042610", [1.02, 0.0715, 0.98], None),
         ("show-tf", "lib:ikea-10042543", [0.05, 0.075, 1.3], None), ("show-ws", "lib:ikea-10046275", [0.22, 0.0, 1.3], None),
         ("show-wa", "lib:ikea-100823", [0.36, 0.0, 1.3], None), ("show-dw", "lib:ikea-101349", [0.5, 0.01, 1.3], [0, 0, 90]),
         ("show-screw", "lib:ikea-100402", [0.66, 0.012, 1.3], [0, 0, 90]), ("show-sleeve", "lib:ikea-100644", [0.84, 0.015, 1.3], [0, 0, 90]),
@@ -210,19 +210,19 @@ steps.append({"id": "paso-16", "duration": 4.6, "camera": "level", "use": upto("
 st, acts = seq_insert(["dw-l", "dw-r"], [[-0.466, 0.16, 0.53], [0.466, 0.16, 0.53]], [[-0.466, 0.085, 0.53], [0.466, 0.085, 0.53]], 0.6)
 steps.append({"id": "paso-17", "duration": 3.4, "camera": "level-both", "use": upto("dowels") + ["wall"], "state": st, "actions": acts, "parts": [{"part": "dw-l", "qty": 2}]})
 acts, st = [], {}
-for k, (i, x) in enumerate([("ws-l", -0.448), ("ws-r", 0.448)]):
+for k, (i, x) in enumerate([("ws-l", -0.442), ("ws-r", 0.442)]):
     s = 0.6 + k * 1.5
-    st[i] = {"visible": True, "pos": [x, 2.298, 0.05]}
-    acts += [{"do": "insert", "part": i, "to": [x, 2.298, 0.005], "t": [s, s + 1.2]}, {"do": "screw", "part": i, "axis": "y", "turns": 3, "t": [s, s + 1.2]},
+    st[i] = {"visible": True, "pos": [x, 2.306, 0.05]}
+    acts += [{"do": "insert", "part": i, "to": [x, 2.306, 0.005], "t": [s, s + 1.2]}, {"do": "screw", "part": i, "axis": "y", "turns": 3, "t": [s, s + 1.2]},
              {"do": "highlight", "part": i, "t": [s - 0.2, s + 1.5]}]
-acts.append({"do": "label", "text": "labels.max-22", "at": [0.448, 2.36, 0.0], "t": [2.2, 4.4]})
+acts.append({"do": "label", "text": "labels.max-22", "at": [0.442, 2.36, 0.0], "t": [2.2, 4.4]})
 steps.append({"id": "paso-18", "duration": 4.6, "camera": "corners", "use": upto("spacers") + ["wall"], "state": st, "actions": acts,
               "parts": [{"part": "ws-l", "qty": 2}], "notes": [{"type": "info", "text": "notes.spacer"}]})
-st, acts = seq_insert(["wa-l", "wa-r"], [[-0.448, 2.298, 0.12], [0.448, 2.298, 0.12]], [[-0.448, 2.298, 0.046], [0.448, 2.298, 0.046]], 0.6)
-acts += [{"do": "arrow", "type": "straight", "at": [x, 2.298, 0.22], "rot": [-90, 0, 0], "length": 0.12, "t": [2.6, 4.2]} for x in (-0.448, 0.448)]
+st, acts = seq_insert(["wa-l", "wa-r"], [[-0.442, 2.306, 0.12], [0.442, 2.306, 0.12]], [[-0.442, 2.306, 0.0266], [0.442, 2.306, 0.0266]], 0.6)
+acts += [{"do": "arrow", "type": "straight", "at": [x, 2.306, 0.22], "rot": [-90, 0, 0], "length": 0.12, "t": [2.6, 4.2]} for x in (-0.442, 0.442)]
 steps.append({"id": "paso-19", "duration": 4.4, "camera": "corners", "use": upto("washers") + ["wall"], "state": st, "actions": acts,
               "parts": [{"part": "wa-l", "qty": 2}], "notes": [{"type": "warning", "text": "notes.wall-fix"}]})
-st, acts = seq_insert(["cov-l", "cov-r"], [[-0.454, 2.31, 0.12], [0.454, 2.31, 0.12]], [[-0.454, 2.31, 0.046], [0.454, 2.31, 0.046]], 0.6)
+st, acts = seq_insert(["cov-l", "cov-r"], [[-0.454, 2.31, 0.12], [0.454, 2.31, 0.12]], [[-0.454, 2.31, 0.041], [0.454, 2.31, 0.041]], 0.6)
 acts += [{"do": "click", "at": [-0.454, 2.37, 0.06], "t": [1.4, 2.2]}, {"do": "click", "at": [0.454, 2.37, 0.06], "t": [2.45, 3.25]}]
 steps.append({"id": "paso-20", "duration": 3.8, "camera": "corners", "use": upto("covers") + ["wall"], "state": st, "actions": acts, "parts": [{"part": "cov-l", "qty": 2}]})
 steps.append({"id": "paso-21", "duration": 4.2, "camera": "bottom", "use": upto("bottom") + ["wall"],

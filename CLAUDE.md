@@ -98,12 +98,12 @@ El proyecto se trabaja en conversaciones separadas por área: **biblioteca de pi
 ## Estado actual
 
 - **Productos publicables en vista previa:** RAGGBERG (`ikea-20611127`, 14 pasos + comprobación) y PAX estructura (`ikea-60458208`, 19 pasos). Notas de cada uno en su `NOTAS.md`.
-- **Biblioteca:** herrajes de RAGGBERG rehechos a partir de fotos de Jorge (excéntrica, perno 118331 con cabeza plana, mango 121030 hueco con la llave dentro). Herrajes de PAX modelados desde el manual; la pata 10108698 ya está rehecha con fotos (negra). Siguen pendientes de fotos el resto de plásticos de PAX.
+- **Biblioteca:** herrajes de RAGGBERG rehechos a partir de fotos de Jorge (excéntrica, perno 118331 con cabeza plana, mango 121030 hueco con la llave dentro). Herrajes de PAX modelados desde el manual; rehechos con fotos la pata 10108698 (negra) y los herrajes de esquina L/R 10042612/10042625 (blancos; tapa y separador de pared ajustados a ellos). Siguen pendientes de fotos clips, tapa, fijación delantera y soporte del fondo.
 - **Vista previa:** el enlace común de arriba, republicado desde `main` actualizado.
 
 Pendientes concretos:
 - **Vista «manual»** (adaptación propia en dibujo de línea de cada viñeta; los dibujos de IKEA no se incrustan): falta que Jorge decida si la quiere.
-- **PAX:** confirmar colores de los plásticos que faltan (clips, herrajes de esquina, tapas, fijaciones; la pata ya es negra) y fotos de esos herrajes para afinarlos.
+- **PAX:** confirmar colores de los plásticos que faltan (clips, tapas, fijaciones; la pata ya es negra y las esquinas blancas) y fotos de esos herrajes para afinarlos.
 - **Mango 121030:** el interior es del mismo negro; valorar aclararlo un poco para que se lea hueco.
 - **Lanzamiento:** nombre y dominio (sin «ikea»), despliegue (recomendado Cloudflare Pages o Netlify), PWA, Search Console.
 - Lo de «Pendiente, sin fecha» en la hoja de ruta (MP4, SEO, piezas más realistas).

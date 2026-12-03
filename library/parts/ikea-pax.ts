@@ -57,23 +57,24 @@ export const pax = [
   }),
   define({
     id: 'lib:ikea-10042612', category: 'hardware', ikeaCode: '10042612',
-    description: 'Herraje de esquina superior L (izquierda), pivotes hacia el lateral (−X). Variantes 10046271, 10046292',
-    build: () => cornerFitting('L'),
+    description: 'Herraje de esquina superior L (izquierda), según fotos: bloque 50 × 55 × 36 mm abierto por delante (+Z), carril con dos pivotes de abeto hacia el lateral (−X), canal en S, agujero roscado Ø13 para el separador de pared 10046275 (en x +12, y −4 mm), letra L, pestaña arriba con pivote al tablero superior (+Y). Origen: centro del ancho, 35 mm bajo la cara de arriba, 20 mm delante de la de atrás. Variantes 10046271, 10046292',
+    build: (_p, c) => cornerFitting(-1, c.tone ?? 'body'),
     holes: () => cornerHoles(-1),
   }),
   define({
     id: 'lib:ikea-10042625', category: 'hardware', ikeaCode: '10042625',
-    description: 'Herraje de esquina superior R (derecha), pivotes hacia el lateral (+X). Variantes 10046294, 10046295',
-    build: () => cornerFitting('R'),
+    description: 'Herraje de esquina superior R (derecha): simétrico del L (10042612), pivotes hacia el lateral (+X), agujero roscado en x −12, y −4 mm, letra R. Variantes 10046294, 10046295',
+    build: (_p, c) => cornerFitting(1, c.tone ?? 'body'),
     holes: () => cornerHoles(1),
   }),
   define({
     id: 'lib:ikea-10042610', category: 'hardware', ikeaCode: '10042610',
-    description: 'Tapa del herraje de esquina (encaja con un clic). Variantes 10046296, 10046297',
-    build: () => {
-      const s = new THREE.Shape();
-      s.moveTo(-0.028, -0.035); s.lineTo(0.028, -0.035); s.lineTo(0.028, 0.025); s.quadraticCurveTo(0.028, 0.035, 0.018, 0.035); s.lineTo(-0.018, 0.035); s.quadraticCurveTo(-0.028, 0.035, -0.028, 0.025); s.lineTo(-0.028, -0.035);
-      return styledMesh(new THREE.ExtrudeGeometry(s, { depth: 0.012, bevelEnabled: true, bevelSize: 0.003, bevelThickness: 0.003, bevelSegments: 2 }), { edges: 40 });
+    description: 'Tapa del herraje de esquina (encaja con un clic sobre la cara abierta): 50 × 55 mm, a la altura del herraje (y de −20 a +35 mm). Origen en la cara de atrás, grosor hacia +Z. Variantes 10046296, 10046297',
+    build: (_p, c) => {
+      const s = new THREE.Shape(), x = 0.0235, y0 = -0.0185, y1 = 0.0335, r = 0.004;
+      s.moveTo(-x + r, y0); s.lineTo(x - r, y0); s.quadraticCurveTo(x, y0, x, y0 + r); s.lineTo(x, y1 - r); s.quadraticCurveTo(x, y1, x - r, y1);
+      s.lineTo(-x + r, y1); s.quadraticCurveTo(-x, y1, -x, y1 - r); s.lineTo(-x, y0 + r); s.quadraticCurveTo(-x, y0, -x + r, y0);
+      return styledMesh(new THREE.ExtrudeGeometry(s, { depth: 0.004, bevelEnabled: true, bevelSize: 0.0015, bevelThickness: 0.0015, bevelSegments: 2 }).translate(0, 0, 0.0015), { tone: c.tone ?? 'body', edges: 40 });
     },
   }),
   define({
@@ -89,11 +90,11 @@ export const pax = [
   }),
   define({
     id: 'lib:ikea-10046275', category: 'hardware', ikeaCode: '10046275',
-    description: 'Separador de pared roscado (máx. 22 mm). Origen en la valona, cuerpo hacia +Y',
+    description: 'Separador de pared roscado (máx. 22 mm): casquillo hueco Ø13 que se enrosca en el agujero del herraje de esquina. Origen en la valona, cuerpo hacia +Y',
     build: () => {
       const g = new THREE.Group();
-      g.add(styledMesh(lathe([[0.004, 0], [0.012, 0], [0.012, 0.003], [0.0074, 0.004], [0.0074, 0.024], [0.006, 0.026], [0.004, 0.026], [0.004, 0]], 24), { edges: 40 }));
-      g.add(screwThread(0.0074, 0.0088, 0.0045, 0.022, 0.0028, 'body', 0, false));   // el cuerpo hueco hace de núcleo
+      g.add(styledMesh(lathe([[0.003, 0], [0.0095, 0], [0.0095, 0.0025], [0.0054, 0.0035], [0.0054, 0.024], [0.0045, 0.026], [0.003, 0.026], [0.003, 0]], 24), { edges: 40 }));
+      g.add(screwThread(0.0054, 0.0064, 0.004, 0.0225, 0.002, 'body', 0, false));   // el cuerpo hueco hace de núcleo
       return g;
     },
   }),
@@ -131,26 +132,89 @@ export const pax = [
   }),
 ];
 
-/** herraje de esquina: bloque con hueco roscado para el separador de pared y la letra L/R */
-function cornerFitting(side: 'L' | 'R') {
-  const g = styledMesh(box(0.05, 0.07, 0.04));
-  const ring = decalMark(new THREE.RingGeometry(0.006, 0.0095, 24));
-  ring.position.set(side === 'L' ? 0.006 : -0.006, -0.012, 0.0202);
-  g.add(ring);
-  // letra con dos trazos (L) o un bloque (R): marca de lado legible a distancia
-  const bar = (w: number, h: number, x: number, y: number) => { const m = decalMark(new THREE.PlaneGeometry(w, h)); m.position.set(x, y, 0.0202); g.add(m); };
-  const x0 = side === 'L' ? -0.008 : 0.006;
-  bar(0.002, 0.016, x0, 0.016);
-  if (side === 'L') bar(0.008, 0.002, x0 + 0.003, 0.009);
-  else { bar(0.007, 0.002, x0 + 0.003, 0.023); bar(0.002, 0.007, x0 + 0.006, 0.02); bar(0.007, 0.002, x0 + 0.003, 0.016); bar(0.002, 0.008, x0 + 0.005, 0.011); }
-  g.add(styledMesh(cyl(0.004, 0.035, 0.045, 12), { outline: false }));
-  const sx = side === 'L' ? -1 : 1;
-  for (const y of [-0.016, 0.016]) g.add(styledMesh(cyl(0.0038, 0, 0.012, 12).rotateZ(-sx * Math.PI / 2).translate(sx * 0.025, y, 0), { outline: false }));
+/* ---------- herrajes de esquina 10042612 (L) y 10042625 (R) ---------- */
+// Medidas del L (pivotes hacia −X). El R es el mismo cuerpo en espejo, con la letra sin invertir.
+// x de −25 a +25 mm · y de −20 a +35 mm (cara de arriba, bajo el tablero) · z de −20 (atrás) a +16 mm (cara abierta)
+const CF = { x0: -0.025, x1: 0.025, y0: -0.02, y1: 0.035, z0: -0.02, z1: 0.016, hole: [0.012, -0.004] as P2, holeR: 0.0065, pin: [-0.001, 0.006] as P2 };
+
+/** pivote de abeto a lo largo de +Y desde el origen: tallo y tres dientes que se afinan hacia la punta */
+function firPin(len: number, r: number, tone: Tone) {
+  const s = len - 0.009;                                           // largo del tallo; los dientes ocupan los 9 mm finales
+  return styledMesh(lathe([[0, 0], [r * 0.5, 0], [r * 0.5, s], [r, s + 0.0002], [r * 0.55, s + 0.003], [r * 0.95, s + 0.0032],
+    [r * 0.5, s + 0.006], [r * 0.85, s + 0.0062], [r * 0.35, len], [0, len]], 20), { tone, edges: 40 });
+}
+
+function cornerFitting(sx: -1 | 1, tone: Tone) {
+  const { x0, x1, y0, y1, z0, z1 } = CF;
+  const g = new THREE.Group(), b = new THREE.Group();
+  b.scale.x = -sx;                                                 // el cuerpo se modela como L y se refleja para el R
+  g.add(b);
+  const ext = (sh: THREE.Shape, za: number, zb: number) => new THREE.ExtrudeGeometry(sh, { depth: zb - za, bevelEnabled: false, curveSegments: 24 }).translate(0, 0, za);
+  const add = (geo: THREE.BufferGeometry, o: Partial<{ edges: number | false; outline: boolean }> = {}) => b.add(styledMesh(geo, { tone, edges: 30, ...o }));
+  const circle = (c: P2, r: number) => new THREE.Path().absarc(c[0], c[1], r, 0, Math.PI * 2, true);
+
+  // contorno exterior (chaflán grande arriba en el lado del carril, pequeño abajo) y hueco interior
+  const outline = [V2(x0, y0 + 0.005), V2(x0 + 0.005, y0), V2(x1, y0), V2(x1, y1), V2(x0 + 0.009, y1), V2(x0, y1 - 0.009)];
+  const xi0 = -0.019, xi1 = 0.023, yi0 = -0.018, yi1 = 0.033;      // interior entre carril, costado, fondo y techo
+  const inner = [V2(xi0, yi0), V2(xi1, yi0), V2(xi1, yi1), V2(xi0 + 0.004, yi1), V2(xi0, yi1 - 0.004)];
+  const ring = new THREE.Shape(outline); ring.holes.push(new THREE.Path([...inner].reverse()));
+  add(ext(ring, z0, z1));
+  // escalón junto al carril con las dos ventanitas cuadradas
+  add(box(0.006, yi1 - yi0 - 0.004, z1 - 0.006 - z0, -0.016, (yi0 + yi1 - 0.004) / 2, (z0 + z1 - 0.006) / 2));
+  for (const y of [0.026, -0.012]) b.add(decalMark(new THREE.PlaneGeometry(0.003, 0.003).translate(-0.016, y, z1 - 0.006 + 0.0002)));
+
+  // suelo de la cavidad: losa con el canal en S y el agujero roscado; placa de fondo debajo
+  const xf0 = -0.013;
+  const floor = new THREE.Shape([V2(xf0, yi0), V2(xi1, yi0), V2(xi1, yi1), V2(xf0, yi1)]);
+  const trough: P2[] = [[-0.0077, 0.0242], [-0.0110, 0.0201], [-0.0122, 0.0150], [-0.0118, 0.0103], [-0.0080, 0.0060], [-0.0082, 0.0], [-0.0082, -0.0133],
+    [0.002, -0.0133], [0.002, 0.0093], [0.0016, 0.0144], [-0.0005, 0.0196], [-0.0035, 0.0242]];
+  floor.holes.push(new THREE.Path(trough.map(p => V2(...p))), circle(CF.hole, CF.holeR));
+  add(ext(floor, -0.009, -0.001));
+  const base = new THREE.Shape(inner); base.holes.push(circle(CF.hole, CF.holeR));
+  add(ext(base, -0.012, -0.009));
+  // reborde del agujero y rosca interior
+  const lip = new THREE.Shape().absarc(CF.hole[0], CF.hole[1], 0.008, 0, Math.PI * 2, false); lip.holes.push(circle(CF.hole, CF.holeR));
+  add(ext(lip, -0.001, 0.0015), { edges: 40 });
+  for (let z = -0.019; z < 0.001; z += 0.002) {
+    const t = styledMesh(new THREE.TorusGeometry(CF.holeR, 0.0005, 5, 24), { tone, outline: false, edges: false });
+    t.position.set(CF.hole[0], CF.hole[1], z); b.add(t);
+  }
+  // detrás: nervios y tubo del agujero
+  for (const y of [0.022, 0.008, -0.008]) add(box(xi1 - xi0, 0.0015, 0.008, (xi0 + xi1) / 2, y, -0.016), { outline: false });
+  const tube = new THREE.Shape().absarc(CF.hole[0], CF.hole[1], 0.0095, 0, Math.PI * 2, false); tube.holes.push(circle(CF.hole, CF.holeR));
+  add(ext(tube, z0, -0.012), { edges: 40 });
+  // ranura junto al agujero
+  b.add(decalMark(new THREE.PlaneGeometry(0.0012, 0.012).translate(0.0215, 0.004, -0.0008)));
+
+  // arriba: pestaña con el pivote que entra en el tablero superior y saliente inclinado del otro lado
+  add(box(0.009, 0.0015, 0.013, -0.001, 0.02675, 0.0055));
+  const pin = firPin(y1 + 0.01 - 0.0275, 0.0034, tone); pin.position.set(CF.pin[0], 0.0275, CF.pin[1]); b.add(pin);
+  const hood = new THREE.Shape([V2(-0.001, yi1), V2(-0.001, 0.031), V2(z1, 0.0295), V2(z1, yi1)]);   // perfil en (z, y), extruido en x
+  add(new THREE.ExtrudeGeometry(hood, { depth: 0.014, bevelEnabled: false }).rotateY(-Math.PI / 2).translate(0.023, 0, 0));
+
+  // pivotes de abeto en el carril, hacia el lateral (separados 32 mm, como la fila de agujeros)
+  for (const y of [-0.008, 0.024]) { const p = firPin(0.012, 0.0036, tone); p.rotation.z = Math.PI / 2; p.position.set(x0, y, 0); b.add(p); }
+
+  // letra en relieve (fuera del reflejo, para que se lea bien en los dos)
+  const lx = sx * 0.0115, st = 0.0013, mark = (geo: THREE.BufferGeometry) => g.add(decalMark(geo.translate(0, 0, -0.0008)));
+  if (sx < 0) {
+    mark(new THREE.PlaneGeometry(st, 0.0127).translate(-lx - 0.0015, 0.0136, 0));
+    mark(new THREE.PlaneGeometry(0.0055, st).translate(-lx + 0.0006, 0.00795, 0));
+  } else {
+    const x = -lx - 0.003;
+    mark(new THREE.PlaneGeometry(st, 0.0127).translate(x, 0.0136, 0));
+    mark(new THREE.RingGeometry(0.0021, 0.0021 + st, 16, 1, -Math.PI / 2, Math.PI).translate(x + st / 2, 0.0165, 0));
+    const leg = new THREE.PlaneGeometry(st, 0.0072).rotateZ(0.6).translate(x + 0.0033, 0.0103, 0);
+    mark(leg);
+  }
   return g;
 }
 
-/** agujeros de los pivotes del herraje de esquina en el lateral (sx = −1 izquierda, +1 derecha) */
-const cornerHoles = (sx: number) => [-0.016, 0.016].map(y => ({ at: [sx * 0.02, y, 0] as [number, number, number], dir: [sx, 0, 0] as [number, number, number], len: 0.02, r: 0.0042 }));
+/** pivotes del carril en el lateral y pivote de arriba en el tablero superior (sx = −1 L, +1 R) */
+const cornerHoles = (sx: number) => [
+  ...[-0.008, 0.024].map(y => ({ at: [sx * 0.022, y, 0] as [number, number, number], dir: [sx, 0, 0] as [number, number, number], len: 0.016, r: 0.0036 })),
+  { at: [-sx * CF.pin[0], CF.y1 - 0.002, CF.pin[1]] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len: 0.013, r: 0.0034 },
+];
 
 /* ---------- pata 10108698 ---------- */
 
