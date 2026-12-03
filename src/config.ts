@@ -6,7 +6,8 @@ export const BASE_LANG = 'es';
 export const LANGS = ['es', 'en'] as const;
 export type Lang = (typeof LANGS)[number];
 
-export const SPEEDS = [0.5, 1, 1.5] as const;
+/** velocidad de las animaciones (fija, no se muestra al usuario) */
+export const DEFAULT_SPEED = 1.5;
 
 /**
  * Dominio público (sin barra final). Se usa en canonical, hreflang, sitemap y

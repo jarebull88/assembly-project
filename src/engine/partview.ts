@@ -8,7 +8,9 @@
 import * as THREE from 'three';
 import { LIBRARY } from '../../library';
 import type { ModelNode } from './schema';
-import { isTone, outlineMaterial } from './style';
+import { addHoles, buildModel, type BuiltNode } from './build';
+import { outlineMaterial } from './style';
+import { restPose } from './timeline';
 import { DEG } from './timeline';
 
 export function findNode(model: ModelNode[], id: string): ModelNode | undefined {
@@ -26,33 +28,57 @@ export function partCode(model: ModelNode[], id: string): string | undefined {
   return (n && LIBRARY.get(n.use)?.ikeaCode) || undefined;
 }
 
+/**
+ * Mueble montado con sus agujeros, construido una vez por producto: de aquí se
+ * recortan las piezas del visor, así cada tabla muestra los orificios donde
+ * encajan sus herrajes, igual que en la animación.
+ */
+const assembled = new WeakMap<ModelNode[], Map<string, BuiltNode>>();
+function assembledModel(model: ModelNode[]) {
+  let nodes = assembled.get(model);
+  if (!nodes) {
+    nodes = buildModel(model, new THREE.Group());
+    addHoles(model, nodes, restPose(model));
+    assembled.set(model, nodes);
+  }
+  return nodes;
+}
+
 export function buildPartPreview(model: ModelNode[], id: string): THREE.Object3D | null {
   const root = findNode(model, id);
   if (!root) return null;
-  const build = (n: ModelNode, isRoot: boolean): THREE.Object3D | null => {
+  const nodes = assembledModel(model);
+  // qué descendientes no forman parte de la pieza: herrajes, herramientas, ocultos, haces de luz
+  const drop = new Set<string>();
+  const mark = (n: ModelNode, isRoot: boolean) => {
     const entry = n.use === 'group' ? undefined : LIBRARY.get(n.use);
-    if (!isRoot) {
-      if (n.visible === false || n.use === 'gen:beam') return null;
-      if (entry && (entry.category === 'hardware' || entry.category === 'tool')) return null;
-    }
-    const g = new THREE.Group();
-    if (entry) g.add(entry.build({ ...entry.defaults, ...n.params }, { tone: n.material && isTone(n.material) ? n.material : undefined }));
-    if (!isRoot) {
-      g.position.set(...(n.pos ?? [0, 0, 0]));
-      const r = n.rot ?? [0, 0, 0];
-      g.rotation.set(r[0] * DEG, r[1] * DEG, r[2] * DEG);
-      g.scale.setScalar(n.scale ?? 1);
-    }
-    n.children?.forEach(c => { const o = build(c, false); if (o) g.add(o); });
-    return g;
+    if (!isRoot && (n.visible === false || n.use === 'gen:beam' || (entry && (entry.category === 'hardware' || entry.category === 'tool')))) { drop.add(n.id); return; }
+    n.children?.forEach(c => mark(c, false));
   };
-  const obj = build(root, true)!;
+  mark(root, true);
+  const obj = nodes.get(id)!.obj.clone(true);
+  obj.position.set(0, 0, 0); obj.rotation.set(0, 0, 0); obj.scale.setScalar(1);
+  const remove: THREE.Object3D[] = [];
+  obj.traverse(o => { if (o !== obj && drop.has(o.name)) remove.push(o); });
+  remove.forEach(o => o.parent?.remove(o));
   // centrar en el origen
+  obj.updateMatrixWorld(true);
   const box = new THREE.Box3().setFromObject(obj);
   const center = box.getCenter(new THREE.Vector3());
   const pivot = new THREE.Group();
   obj.position.sub(center);
   pivot.add(obj);
+  // si una de las dos caras grandes tiene más agujeros, se orienta hacia ella (ahí se ve
+  // dónde encaja cada herraje); los agujeros de cantos no cuentan para no verla de canto
+  const size = box.getSize(new THREE.Vector3());
+  const thin = size.x <= size.y && size.x <= size.z ? 0 : size.y <= size.z ? 1 : 2;
+  let plus = 0, minus = 0;
+  obj.traverse(o => {
+    if (!o.userData.hole) return;
+    const n = new THREE.Vector3(0, 0, 1).transformDirection(o.matrixWorld).getComponent(thin);
+    if (n > 0.9) plus++; else if (n < -0.9) minus++;
+  });
+  if (plus !== minus) pivot.userData.facing = new THREE.Vector3().setComponent(thin, plus > minus ? 1 : -1);
   return pivot;
 }
 
@@ -124,6 +150,7 @@ export class PartViewer {
     const saved = { ...this.drag };
     this.drag = { yaw: 0.6, pitch: 0.35, auto: false };
     this.setObject(obj);
+    this.faceHoles(obj);
     r.setSize(size, size, false);
     this.draw(size, size);
     const url = r.domElement.toDataURL('image/png');
@@ -143,21 +170,31 @@ export class PartViewer {
     r.domElement.style.touchAction = 'none';
     this.drag = { yaw: 0.6, pitch: 0.35, auto: !matchMedia('(prefers-reduced-motion: reduce)').matches };
     this.setObject(obj);
+    this.faceHoles(obj);
     this.ro = new ResizeObserver(() => this.resize());
     this.ro.observe(host);
     this.resize();
     this.bindDrag(r.domElement);
     let last = performance.now();
+    const start = last; // se queda quieta un momento mostrando la cara con agujeros
     const loop = (now: number) => {
       this.raf = requestAnimationFrame(loop);
       const dt = Math.min(0.05, (now - last) / 1000); last = now;
-      if (this.drag.auto) this.drag.yaw += dt * 0.5;
+      if (this.drag.auto && now - start > 1500) this.drag.yaw += dt * 0.35;
       this.draw(host.clientWidth, host.clientHeight);
     };
     this.raf = requestAnimationFrame(loop);
   }
 
-  show(obj: THREE.Object3D) { if (this.host) { this.drag.yaw = 0.6; this.drag.pitch = 0.35; this.setObject(obj); } }
+  show(obj: THREE.Object3D) { if (this.host) { this.drag.yaw = 0.6; this.drag.pitch = 0.35; this.setObject(obj); this.faceHoles(obj); } }
+
+  /** orienta la vista hacia la cara con más agujeros (en tres cuartos, para que se lea el volumen) */
+  private faceHoles(obj: THREE.Object3D) {
+    const f = obj.userData.facing as THREE.Vector3 | undefined;
+    if (!f) return;
+    this.drag.yaw = Math.atan2(f.x, f.z) + 0.45;
+    this.drag.pitch = Math.max(-1.1, Math.min(1.1, Math.asin(Math.max(-1, Math.min(1, f.y))) * 0.8 + 0.3));
+  }
 
   close() {
     cancelAnimationFrame(this.raf); this.raf = 0;

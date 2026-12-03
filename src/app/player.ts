@@ -4,15 +4,15 @@
  * anterior/siguiente. Detalles del paso (piezas, avisos) al tocar la línea;
  * ajustes (velocidad, pausa, idioma, centrar) en el menú.
  */
-import { SPEEDS } from '../config';
+import { DEFAULT_SPEED } from '../config';
 import { PartViewer, buildPartPreview } from '../engine/partview';
 import { Stage } from '../engine/stage';
 import { formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
 import { partCode as codeOf, partName as nameOf } from './parts';
-import { HASH_MODE, guidePath, href, parseLocation, playerHref } from './routes';
+import { parseLocation, playerHref } from './routes';
 import { ICON } from './icons';
-import { LANGS, type Lang } from '../config';
+import type { Lang } from '../config';
 
 const pad = (n: number) => String(n).padStart(2, '0');
 
@@ -31,9 +31,12 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
         <div class="top-row">
           <button class="ibtn back-btn" data-i18n-label="player.backGuide">${ICON.back}</button>
           <div class="ident"><b></b><span class="ref-badge"></span></div>
-          <button class="all-pill" hidden>${ICON.stop}<span></span></button>
           <div class="counter mono" aria-live="polite"></div>
-          <button class="ibtn menu-btn" aria-haspopup="dialog" aria-expanded="false" data-i18n-label="player.menu">${ICON.menu}</button>
+          <div class="ctrls">
+            <button class="ibtn ctrl-center" data-i18n-label="player.recenter">${ICON.center}</button>
+            <button class="ibtn ctrl-play"></button>
+            <button class="ctrl-all"></button>
+          </div>
         </div>
       </header>
       <footer class="hud-bottom">
@@ -47,7 +50,6 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
           <button class="ibtn step-btn next" data-i18n-label="player.next">${ICON.stepNext}</button>
         </div>
       </footer>
-      <div class="menu" role="dialog" aria-modal="false" hidden></div>
       <div class="pv" role="dialog" aria-modal="true" aria-labelledby="pv-name" hidden>
         <div class="pv-card">
           <div class="pv-head">
@@ -65,7 +67,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     </div>`;
 
   const $ = <T extends HTMLElement>(s: string) => root.querySelector(s) as T;
-  const player = $('.player'), sheet = $('.sheet'), menu = $('.menu'), instr = $('.instr'), strip = $('.strip'), pv = $('.pv');
+  const player = $('.player'), sheet = $('.sheet'), instr = $('.instr'), strip = $('.strip'), pv = $('.pv');
   const segs = [...root.querySelectorAll<HTMLElement>('.progress b')];
 
   let stage: Stage;
@@ -79,7 +81,8 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   stage.translate = k => pt(texts, k);
   // en desarrollo: window.__stage.seek(3.2) para revisar un instante concreto
   if (import.meta.env.DEV) (window as unknown as { __stage: Stage }).__stage = stage;
-  let speed = 1;
+  // velocidad fija (no se muestra): 1,5× resulta más ágil que el tiempo real del bucle
+  stage.setSpeed(DEFAULT_SPEED);
 
   /* ---------- piezas: nombre, código, miniatura y visor 3D ---------- */
   const viewer = new PartViewer();
@@ -124,7 +127,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     if (!obj) return;
     if (pv.hidden) { pv.hidden = false; viewer.open($('.pv-stage'), obj); } else viewer.show(obj);
   };
-  const openPart = (i: number) => { pvIndex = i; closeMenu(); paintPart(); ($('.pv-close') as HTMLElement).focus(); };
+  const openPart = (i: number) => { pvIndex = i; paintPart(); ($('.pv-close') as HTMLElement).focus(); };
   const closePart = () => { if (pv.hidden) return; pv.hidden = true; viewer.close(); pvIndex = -1; };
   $('.pv-close').onclick = closePart;
   $('.pv-prev').onclick = () => { if (pvIndex > 0) { pvIndex--; paintPart(); } };
@@ -164,52 +167,20 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     ($('.next') as HTMLButtonElement).disabled = i === total - 1;
     segs.forEach((b, k) => { b.style.transform = `scaleX(${k < i ? 1 : 0})`; });
   };
-  const paintMenu = () => {
-    const playing = stage.isPlaying;
-    menu.innerHTML = `
-      <div class="menu-head"><b>${t('player.menu')}</b><button class="ibtn" data-act="close" aria-label="${t('player.close')}">${ICON.close}</button></div>
-      <div class="menu-row">
-        <button class="mbtn wide primary" data-act="all">${playAll ? ICON.stop : ICON.playAll}<span>${t(playAll ? 'player.stopAll' : 'player.playAll')}</span></button>
-      </div>
-      <div class="menu-row two">
-        <button class="mbtn" data-act="play">${playing ? ICON.pause : ICON.play}<span>${t(playing ? 'player.pause' : 'player.play')}</span></button>
-        <button class="mbtn" data-act="replay">${ICON.replay}<span>${t('player.replay')}</span></button>
-      </div>
-      <div class="menu-row">
-        <span class="mlabel">${t('player.speed')}</span>
-        <div class="seg" role="group" aria-label="${t('player.speed')}">
-          ${SPEEDS.map(v => `<button class="mono" data-speed="${v}" aria-pressed="${v === speed}">${v}×</button>`).join('')}
-        </div>
-      </div>
-      <div class="menu-row"><button class="mbtn wide" data-act="center">${ICON.center}<span>${t('player.recenter')}</span></button></div>
-      <div class="menu-row"><span class="mlabel">${t('player.language')}</span><span class="lang-slot"></span></div>
-      ${P.officialUrl ? `<a class="mlink" href="${P.officialUrl}" target="_blank" rel="noopener">${t('player.official')} ${ICON.external}</a>` : ''}
-      <p class="hint">${t('player.hint')}</p>`;
-    // cambiar de idioma es ir a la misma guía (y paso) en el otro idioma
-    const sel = document.createElement('select');
-    sel.setAttribute('aria-label', t('player.language'));
-    sel.className = 'lang-select mono';
-    for (const l of LANGS) {
-      const o = document.createElement('option');
-      o.value = l; o.textContent = l.toUpperCase(); o.selected = l === lang;
-      sel.append(o);
-    }
-    sel.addEventListener('change', () => {
-      const l = sel.value as Lang, st = P.steps[stage.step].id;
-      location.href = HASH_MODE ? playerHref(entry, l, st) : `${href(guidePath(entry, l))}#${st}`;
-    });
-    menu.querySelector('.lang-slot')!.append(sel);
+  /* ---------- controles de la vista: centrar, pausa y reproducir todo (arriba a la derecha) ---------- */
+  const paintControls = () => {
+    const playing = stage.isPlaying, play = $('.ctrl-play'), all = $('.ctrl-all');
+    play.innerHTML = playing ? ICON.pause : ICON.play;
+    play.setAttribute('aria-label', t(playing ? 'player.pause' : 'player.play'));
+    play.setAttribute('aria-pressed', String(!playing));
+    all.classList.toggle('on', playAll);
+    all.innerHTML = `${playAll ? ICON.stop : ICON.playAll}<span>${t(playAll ? 'player.playingAll' : 'player.playAll')}</span>`;
+    all.setAttribute('aria-label', t(playAll ? 'player.stopAll' : 'player.playAll'));
   };
 
   /* ---------- reproducir todo: los pasos encadenados como un vídeo ---------- */
   let playAll = false;
-  const paintAll = () => {
-    const pill = $('.all-pill');
-    pill.hidden = !playAll;
-    pill.querySelector('span')!.textContent = t('player.playingAll');
-    pill.setAttribute('aria-label', t('player.stopAll'));
-    if (!menu.hidden) paintMenu();
-  };
+  const paintAll = () => paintControls();
   function startAll() {
     playAll = true;
     stage.sequence = true;
@@ -226,7 +197,9 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     if (stage.step < total - 1) go(stage.step + 1);
     else stopAll(); // el último paso se queda en bucle
   };
-  $('.all-pill').onclick = stopAll;
+  $('.ctrl-all').onclick = () => (playAll ? stopAll() : startAll());
+  $('.ctrl-play').onclick = () => { stage.toggle(); paintControls(); };
+  $('.ctrl-center').onclick = () => stage.recenter();
 
   /** fundido breve al cambiar de paso: evita el salto brusco de una escena a otra */
   const fade = () => {
@@ -249,28 +222,12 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   };
   const openSheet = () => { if (!sheet.innerHTML.trim()) return; sheet.hidden = false; instr.setAttribute('aria-expanded', 'true'); player.classList.add('sheet-open'); measure(); };
   const closeSheet = () => { sheet.hidden = true; instr.setAttribute('aria-expanded', 'false'); player.classList.remove('sheet-open'); measure(); };
-  const openMenu = () => { paintMenu(); menu.hidden = false; $('.menu-btn').setAttribute('aria-expanded', 'true'); (menu.querySelector('[data-act=close]') as HTMLElement).focus(); };
-  const closeMenu = () => { if (menu.hidden) return; menu.hidden = true; $('.menu-btn').setAttribute('aria-expanded', 'false'); $('.menu-btn').focus(); };
 
   $('.prev').onclick = () => go(stage.step - 1);
   $('.next').onclick = () => go(stage.step + 1);
   instr.onclick = () => (sheet.hidden ? openSheet() : closeSheet());
   sheet.addEventListener('click', onPartClick);
   strip.addEventListener('click', onPartClick);
-  $('.menu-btn').onclick = () => (menu.hidden ? openMenu() : closeMenu());
-  menu.addEventListener('click', e => {
-    const b = (e.target as HTMLElement).closest('button');
-    if (!b) return;
-    if (b.dataset.speed) { speed = +b.dataset.speed; stage.setSpeed(speed); paintMenu(); return; }
-    switch (b.dataset.act) {
-      case 'close': closeMenu(); break;
-      case 'play': stage.toggle(); paintMenu(); break;
-      case 'replay': stage.replay(); paintMenu(); break;
-      case 'center': stage.recenter(); break;
-      case 'all': if (playAll) stopAll(); else { startAll(); closeMenu(); } break;
-    }
-  });
-
   // deslizar sobre la barra inferior cambia de paso
   const bar = $('.bar');
   let sx = 0, sy = 0, swiping = false;
@@ -299,8 +256,8 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     }
     if (e.key === 'ArrowRight') go(stage.step + 1);
     else if (e.key === 'ArrowLeft') go(stage.step - 1);
-    else if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); stage.toggle(); if (!menu.hidden) paintMenu(); }
-    else if (e.key === 'Escape') { closeMenu(); closeSheet(); }
+    else if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); stage.toggle(); paintControls(); }
+    else if (e.key === 'Escape') { closeSheet(); }
   };
   addEventListener('keydown', onKey);
   const onHash = () => {
@@ -325,6 +282,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   paintStatic();
   stage.load(P, stepIndex(stepId));
   go(stage.step, true);
+  paintControls();
   measure();
   if (opts.playAll) startAll();
 

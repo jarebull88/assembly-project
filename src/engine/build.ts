@@ -110,6 +110,7 @@ const ringMat = new THREE.LineBasicMaterial({ color: '#1a1a1a' });
 /** círculo oscuro con contorno, apoyado en la cara (n: 0 −X, 1 +X, 2 −Y, 3 +Y, 4 −Z, 5 +Z) */
 function holeMark(p: THREE.Vector3, n: number, r: number) {
   const g = new THREE.Group();
+  g.userData.hole = true;
   const disc = new THREE.Mesh(new THREE.CircleGeometry(r, 20), toneMaterial('dark'));
   const mat = disc.material as THREE.MeshLambertMaterial;
   mat.polygonOffset = true; mat.polygonOffsetFactor = -3; mat.polygonOffsetUnits = -3;
