@@ -89,7 +89,7 @@ Pendiente, sin fecha:
 
 El proyecto se trabaja en conversaciones separadas por área: **biblioteca de piezas**, **un producto por conversación**, **interfaz y web**, **lanzamiento** (nombre, dominio, despliegue, PWA, SEO) y **vídeo MP4**. Esta guía es la memoria común: cada conversación la lee al empezar y la actualiza al terminar (decisiones nuevas y la sección «Estado actual»).
 
-- **Vista previa común: https://jarebull88.github.io/assembly-project/** — se publica sola cada vez que algo llega a `main` (`.github/workflows/preview.yml`, tarda unos 2 minutos; lleva `noindex`). Es el único sitio donde Jorge ve el conjunto: un cambio no está «hecho» hasta que se ha fusionado a `main` y se ve ahí. Al terminar un cambio, avisar a Jorge de que ya está en la vista previa.
+- **Vista previa común (el único sitio donde Jorge ve el conjunto): https://claude.ai/artifact/TazAmnTaD3HhFAgd8Xzqbk.** Un cambio no está «hecho» hasta que está en `main` y publicado ahí. Al fusionar a `main`: `git pull` de `main` (para incluir lo de las demás conversaciones), `npm run build:single` y republicar `preview/guias-montaje.html` en ese mismo enlace con la herramienta Artifact (pasando `url`; leerlo antes si la conversación aún no lo ha leído). Publicar siempre desde `main` actualizado, nunca desde una rama, para no pisar el trabajo de otra conversación. Después, avisar a Jorge. (Además, GitHub Pages publica `main` en https://jarebull88.github.io/assembly-project/ si está activado.)
 - **`main` es la rama de referencia.** Cada conversación trabaja en su propia rama creada desde `main` y la fusiona a `main` en cuanto su trabajo está probado (`npm test`, `npm run build`), sin acumular cambios mucho tiempo.
 - **Archivos compartidos con cuidado:** `src/engine/schema.ts`, `stage.ts`, `build.ts`, `timeline.ts` y `library/shapes.ts` los usan todas las áreas. Cambios pequeños y compatibles con lo que ya existe; si se cambia el formato de producto, actualizar `docs/formato-producto.md` y regenerar los productos.
 - **`product.json` se genera, no se edita a mano:** `python3 scripts/products/<id>.py products/<id>/product.json`. Editar el script y regenerar.
@@ -99,7 +99,7 @@ El proyecto se trabaja en conversaciones separadas por área: **biblioteca de pi
 
 - **Productos publicables en vista previa:** RAGGBERG (`ikea-20611127`, 14 pasos + comprobación) y PAX estructura (`ikea-60458208`, 19 pasos). Notas de cada uno en su `NOTAS.md`.
 - **Biblioteca:** herrajes de RAGGBERG rehechos a partir de fotos de Jorge (excéntrica, perno 118331 con cabeza plana, mango 121030 hueco con la llave dentro). Herrajes de PAX modelados solo desde el manual.
-- **Vista previa:** la común de GitHub Pages (ver arriba). El Artifact privado (`npm run build:single`) queda como alternativa; no republicarlo desde varias conversaciones.
+- **Vista previa:** el enlace común de arriba, republicado desde `main` actualizado.
 
 Pendientes concretos:
 - **Vista «manual»** (adaptación propia en dibujo de línea de cada viñeta; los dibujos de IKEA no se incrustan): falta que Jorge decida si la quiere.
