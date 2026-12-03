@@ -414,6 +414,12 @@ product = {
     "id": "ikea-80275887", "brand": "IKEA", "name": "KALLAX", "reference": "80275887", "category": "storage",
     "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-80275887/",
+    # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
+    "variants": [
+        {"reference": "00324518", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-00324518/"},
+        {"reference": "90653326", "photo": "photo-nogal.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-marron-efecto-nogal-90653326/"},
+        {"reference": "20275885", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-20275885/"},
+    ],
     "manual": "AA-2703431-1",
     "dimensions": {"width_cm": 76.5, "depth_cm": 39, "height_cm": 146.5, "compartment_cm": 33.5},
     "assembly": {"people": 2, "wallFix": True, "tools": ["tools.hammer", "tools.screwdriver", "tools.pencil", "tools.level"], "difficulty": 3},

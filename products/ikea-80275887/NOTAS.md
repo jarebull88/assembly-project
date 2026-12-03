@@ -3,6 +3,7 @@
 - **Nombre:** KALLAX · **Subtítulo (es):** Estantería, blanco, 77x147 cm
 - **Referencia:** 80275887 (802.758.87) · **Manual:** AA-2703431-1 (36 páginas; el PDF se borra al terminar)
 - **Montaje:** el manual dibuja dos personas; fijación a la pared obligatoria. No incluidos: martillo, destornillador de estrella, lápiz, nivel, y tornillos y tacos de pared.
+- **Acabados con la misma guía (`variants`):** blanco 80275887 (principal), efecto roble tinte blanco 00324518, marrón efecto nogal 90653326, negro-marrón 20275885. Fotos en `media/photo-*.jpg`; el 3D sigue blanco.
 - **Medidas (plano):** 76,5 × 39 × 146,5 cm; huecos de 33,5 cm. Deducido: tablas exteriores de 38 mm, interiores de 15 mm y fieltros de 4 mm (2 × 3,8 + 1,5 + 2 × 33,7 = 76,5; 4 × 33,5 + 3 × 1,5 + 2 × 3,8 + 0,4 = 146,5).
 
 ## Dos tutoriales (`tutorials`)
