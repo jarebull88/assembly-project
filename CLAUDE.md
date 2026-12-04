@@ -36,6 +36,17 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
 
 Referencia completa: **`docs/formato-producto.md`**. Fuente de verdad: `src/engine/schema.ts` (Zod; los tipos se derivan de ahí). Ejemplo real: `products/ikea-20611127/product.json`.
 
+## Rediseño aprobado (pendiente de implementar)
+
+Jorge aprobó un rediseño completo de la interfaz en el lienzo de diseño **https://claude.ai/artifact/37HNR5yEnwnbAGAcJSM5x4** (portada, ficha simple RAGGBERG, ficha compleja KALLAX con dos montajes, acabados y relacionados, y reproductor; en móvil y escritorio). Es la referencia visual para la conversación de **interfaz y web**, que lo llevará al código; mientras tanto, lo de abajo describe la web actual.
+
+- **Estilo:** inspirado en IBM Carbon: esquinas rectas, rejilla estricta, separadores de 1 px, bloques de cabecera/pie en grafito, IBM Plex Sans/Mono.
+- **Paleta «Grafito cálido»:** papel #F5F3EE, blanco, líneas #E4E0D6, grafito #1D1B18 (texto, barras), gris piedra #5F5A50 (texto secundario), #A8A296 (texto sobre grafito). Un solo color: naranja tostado #C2410C (acción principal, enlaces #B03B0B) y naranja vivo #E8590C solo para «ahora» (paso actual, pieza resaltada, acabado elegido). Sin gris oscuro intermedio: el botón secundario es blanco con borde grafito. Dificultad de verde a rojo.
+- **Ficha:** sin migas; solo la referencia encima del nombre; foto en color pequeña y sin contorno junto al nombre; fila de datos (dificultad, pasos, personas, a la pared); «Herramientas necesarias» con iconos (la que viene en la caja primero, con la miniatura real y la etiqueta verde «✓ En la caja»; las demás sin marca); piezas: 4 primeras y «Ver las 12 piezas»; «Ver el plano» con icono; preguntas frecuentes sin línea final; en escritorio, piezas y preguntas lado a lado.
+- **Varios tutoriales:** el nombre («De pie», «En horizontal») como nota dentro del cuadro 3D y los dos botones del ancho del cuadro.
+- **Portada:** titular y buscador centrados en el bloque grafito; tarjetas en rejilla con separadores de 1 px.
+- **Pendiente para más adelante:** criterio para ordenar artículos (más buscados…); iconos de herramientas a partir de los modelos 3D cuando existan.
+
 ## Principios de UX
 
 - **La ficha va al grano:** nombre, subtítulo, referencia y «Ver el montaje en 3D» junto al modelo 3D montado (se carga tras el contenido y se pausa fuera de pantalla). Nada de etiquetas ni textos largos arriba; el texto para SEO va al final. El reproductor empieza en el paso 1. Los cambios de paso tienen un fundido corto.
