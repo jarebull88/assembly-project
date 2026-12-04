@@ -481,6 +481,8 @@ product = {
     "id": "ikea-40501892", "brand": "IKEA", "name": "KALLAX", "reference": "40501892", "category": "storage",
     "media": {"photo": "photo.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estructura-inferior-blanco-40501892/",
+    # va con la KALLAX 2x4 (77x147) puesta en horizontal: 147 de ancho, como la base
+    "related": ["80275887"],
     "manual": "AA-2703663-1",
     "dimensions": {"width_cm": 146, "depth_cm": 39, "height_cm": 18},
     "assembly": {"people": 2, "wallFix": True, "tools": ["tools.screwdriver", "tools.pencil", "tools.level"], "difficulty": 2},
