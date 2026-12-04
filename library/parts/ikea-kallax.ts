@@ -125,15 +125,16 @@ export const kallax = [
   }),
   define({
     id: 'lib:ikea-115754', category: 'hardware', ikeaCode: '115754',
-    description: 'Tapa de la escuadra de pared (encaja con un clic y la cubre del lado del mueble): perfil en L con tapa arriba. Mismo origen y orientación que la escuadra 115753. Variantes 118673, 118225, 119509, 118814, 121184, 123773',
+    description: 'Tapa de la escuadra de pared (encaja con un clic y la cubre del lado del mueble): perfil en L de dos alas del mismo grosor (3 mm), abierto arriba y abajo, con la esquina exterior redondeada. Mismo origen y orientación que la escuadra 115753. Variantes 118673, 118225, 119509, 118814, 121184, 123773',
     build: (_p, c) => {
-      const tone = c.tone ?? 'body', t = 0.0025, { wall, h } = BR, d = BR.fix + 0.004;
-      const L = new THREE.Shape([V2(-wall - 0.003, 0.0025), V2(-wall - 0.003 + t, 0.0025), V2(-wall - 0.003 + t, d - t), V2(0.0005, d - t), V2(0.0005, d), V2(-wall - 0.003, d)]);
-      const geo = new THREE.ExtrudeGeometry(L, { depth: h + 0.004, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, h / 2 + 0.002, 0);
-      const g = styledMesh(geo, { tone, edges: 30 });
-      // tapa de arriba (cierra el perfil)
-      g.add(styledMesh(box(wall + 0.0035, t, d - 0.0025, -wall / 2 - 0.00125, h / 2 + 0.002 - t / 2, (d + 0.0025) / 2), { tone, edges: 30 }));
-      return g;
+      const tone = c.tone ?? 'body', t = 0.003, rr = 0.002, { wall, h } = BR, d = BR.fix + 0.004;
+      const x0 = -wall - 0.003, x1 = 0.0005, z0 = 0.0025;
+      // ala corta a lo largo de Z (en x0) y ala ancha a lo largo de X (en z = d); esquina exterior redondeada
+      const L = new THREE.Shape();
+      L.moveTo(x0, z0); L.lineTo(x0 + t, z0); L.lineTo(x0 + t, d - t); L.lineTo(x1, d - t); L.lineTo(x1, d);
+      L.lineTo(x0 + rr, d); L.absarc(x0 + rr, d - rr, rr, Math.PI / 2, Math.PI, false); L.lineTo(x0, z0);
+      const geo = new THREE.ExtrudeGeometry(L, { depth: h + 0.004, bevelEnabled: false, curveSegments: 8 }).rotateX(Math.PI / 2).translate(0, h / 2 + 0.002, 0);
+      return styledMesh(geo, { tone, edges: 30 });
     },
   }),
   define({

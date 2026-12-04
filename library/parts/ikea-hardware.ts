@@ -30,33 +30,52 @@ export function allenKey(long = 0.07, short = 0.022, r = 0.0023) {
   ], r);
 }
 
-/** excéntrica Ø15 × 12 mm (106720 y 119250): tapa con huella, pared con abertura lateral y labio en C; origen en la tapa, cuerpo hacia −Y */
+/**
+ * excéntrica Ø15 × 11,5 mm (106720 y 119250), proporciones tomadas de un modelo CAD de excéntrica de 15 mm
+ * (el de cruz; aquí con la tapa plana y la huella de las fotos). Origen en la tapa, cuerpo hacia −Y;
+ * la entrada del perno queda centrada en +X.
+ * Tapa fina; debajo, un tambor con el cubo octogonal a la vista por una ventana; después dos platos en C
+ * (arriba y abajo) cuyo borde interior es una espiral que atrapa la cabeza del perno, unidos por la pared
+ * de atrás. Por la entrada se ve la cabeza dentro al girarla.
+ */
 export function camLock() {
-  const R = 0.0075;
-  const cArc = (rOut: number, rIn: number, open: number) => {      // anillo en C con la abertura centrada en +X
-    const s = new THREE.Shape();
-    s.moveTo(Math.cos(open) * rOut, Math.sin(open) * rOut);
-    s.absarc(0, 0, rOut, open, Math.PI * 2 - open, false);
-    s.lineTo(Math.cos(open) * rIn, -Math.sin(open) * rIn);
-    s.absarc(0, 0, rIn, -open, open, true);
-    s.lineTo(Math.cos(open) * rOut, Math.sin(open) * rOut);
-    return s;
+  const mm = 0.001, R = 7.5 * mm, Ri = 6.7 * mm, deg = Math.PI / 180;
+  const ext = (shape: THREE.Shape, y0: number, y1: number) =>
+    new THREE.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false, curveSegments: 24 }).rotateX(Math.PI / 2).translate(0, y1, 0);
+  /** sector macizo de a0 a a1 (grados, sentido de +X a +Z); el borde interior va de rIn0 a rIn1 (espiral) */
+  const sector = (rOut: number, rIn0: number, rIn1: number, a0: number, a1: number) => {
+    const n = Math.max(4, Math.ceil((a1 - a0) / 4)), pts: THREE.Vector2[] = [];
+    for (let i = 0; i <= n; i++) { const a = (a0 + ((a1 - a0) * i) / n) * deg; pts.push(new THREE.Vector2(Math.cos(a) * rOut, Math.sin(a) * rOut)); }
+    for (let i = n; i >= 0; i--) {
+      const a = (a0 + ((a1 - a0) * i) / n) * deg, r = rIn0 + ((rIn1 - rIn0) * i) / n;
+      pts.push(new THREE.Vector2(Math.cos(a) * r, Math.sin(a) * r));
+    }
+    return new THREE.Shape(pts);
   };
-  const ext = (shape: THREE.Shape, y0: number, y1: number) => new THREE.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false, curveSegments: 28 }).rotateX(Math.PI / 2).translate(0, y1, 0);
-  const g = styledMesh(lathe([[0, -0.0046], [R, -0.0046], [R, -0.0004], [R - 0.0004, 0], [0, 0]], 40), { tone: 'metal', edges: 40 });   // tapa maciza
-  g.add(styledMesh(ext(cArc(R, R - 0.0011, 0.95), -0.0102, -0.0046), { tone: 'metal', edges: 35 }));                                    // pared con la abertura
-  g.add(styledMesh(ext(cArc(R, 0.0033, 0.62), -0.012, -0.0102), { tone: 'metal', edges: 35 }));                                         // labio inferior en C
-  g.add(styledMesh(cyl(0.0024, -0.0102, -0.0046, 20), { tone: 'dark', outline: false }));                                                 // rampa interior (se ve por la abertura)
-  // huella: cruz + brazo curvo hasta el borde, y flecha en el borde
+  const add = (geo: THREE.BufferGeometry, edges = 35) => g.add(styledMesh(geo, { tone: 'metal', edges }));
+  const g = styledMesh(lathe([[0, -0.6 * mm], [R, -0.6 * mm], [R, -0.3 * mm], [R - 0.3 * mm, 0], [0, 0]], 40), { tone: 'metal', edges: 40 }); // tapa
+  // tambor bajo la tapa: pared con la ventana (43°–117°) y la entrada (−37°–37°); entre ambas, un nervio
+  add(ext(sector(R, Ri, Ri, 117, 323), -4 * mm, -0.6 * mm));
+  add(ext(sector(R, Ri, Ri, 37, 43), -4 * mm, -0.6 * mm));
+  const oct = new THREE.Shape(Array.from({ length: 8 }, (_, i) => { const a = (i + 0.5) * Math.PI / 4; return new THREE.Vector2(Math.cos(a) * 4.4 * mm, Math.sin(a) * 4.4 * mm); }));
+  add(ext(oct, -4 * mm, -0.6 * mm));                                                  // cubo octogonal
+  for (const sx of [-1, 1]) add(ext(sector(Ri + 0.1 * mm, 4.2 * mm, 4.2 * mm, 90 + sx * 90 - 8, 90 + sx * 90 + 8), -4 * mm, -0.6 * mm)); // tabiques
+  // platos en C con el borde interior en espiral (se cierra al girar) y pared de atrás que los une
+  add(ext(sector(R, 6.1 * mm, 2.9 * mm, 37, 323), -5.5 * mm, -4 * mm));
+  add(ext(sector(R, 6.1 * mm, 2.9 * mm, 37, 323), -11.5 * mm, -10.3 * mm));
+  add(ext(sector(R, Ri, Ri, 117, 280), -10.3 * mm, -5.5 * mm));
+  // dientes bajo el plato de arriba, a lo largo del borde en espiral (agarran la cabeza)
+  for (let a = 69; a <= 309; a += 16) {
+    const r = 6.1 * mm + ((2.9 - 6.1) * mm * (a - 37)) / 286;
+    add(ext(sector(r + 1.1 * mm, r, r, a - 2, a + 2), -6.1 * mm, -5.5 * mm), 30);
+  }
+  // huella de la tapa (fotos): cruz + brazo curvo hasta el borde, y flecha en el borde
   const bar = (w: number, h: number, x: number, z: number) => { const m = topMark(new THREE.PlaneGeometry(w, h), 0.0002); m.position.x = x; m.position.z = z; g.add(m); };
   bar(0.0072, 0.0018, -0.0006, 0); bar(0.0018, 0.0072, -0.0006, 0);
   const hook = new THREE.Shape(); hook.absarc(0.0016, 0.0016, 0.0042, -Math.PI / 2, 0.25, false); hook.absarc(0.0016, 0.0016, 0.0026, 0.25, -Math.PI / 2, true);
   g.add(topMark(new THREE.ShapeGeometry(hook, 16), 0.0002));
   const arrow = new THREE.Shape([new THREE.Vector2(-0.0066, 0.0016), new THREE.Vector2(-0.0058, 0.0025), new THREE.Vector2(-0.0058, 0.0007)]);
   g.add(topMark(new THREE.ShapeGeometry(arrow), 0.0002));
-  // ventanita con remache en la tapa, del lado opuesto a la abertura
-  const win = styledMesh(new THREE.PlaneGeometry(0.0024, 0.0026), { tone: 'dark', outline: false, edges: false, shadow: false, decal: true });
-  win.position.set(-R - 0.0001, -0.0024, 0); win.rotation.y = -Math.PI / 2; g.add(win);
   return g;
 }
 export const camLockHoles = () => [{ at: [0, -0.0125, 0] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len: 0.0128, r: 0.0075 }];
@@ -70,24 +89,27 @@ export const ikeaHardware = [
   }),
   define({
     id: 'lib:ikea-118331', category: 'hardware', ikeaCode: '118331',
-    description: 'Perno para excéntrica (proporciones medidas en foto): rosca gruesa de madera con punta lisa (−Y), valona metálica fina, cuello, manguito de plástico gris de paneles planos con nervios finos, cuello largo y cabeza cilíndrica plana con huella de estrella. Centro de la cabeza a 34 mm (+Y)',
+    description: 'Perno para excéntrica: perfil de metal tomado de un modelo CAD de perno de 41 mm (rosca de madera de paso 1,75 cuya cresta se afina hacia la punta (−Y), valona cónica Ø7,5, cuello cónico, garganta Ø4 con radio y cabeza Ø6 redondeada con huella de estrella) y manguito de plástico gris de paneles planos de las fotos. Centro de la cabeza a 34 mm (+Y)',
     build: () => {
-      const g = new THREE.Group();
-      g.add(styledMesh(lathe([[0, -0.0119], [0.0017, -0.0119], [0.0019, -0.0115], [0.0019, -0.0094], [0, -0.0094]], 24), { tone: 'metal', edges: 40 })); // punta lisa
-      g.add(screwThread(0.0024, 0.0042, -0.0095, -0.0008, 0.0018, 'metal', 0.0012));                  // rosca gruesa
-      g.add(styledMesh(lathe([[0, -0.0008], [0.0024, -0.0008], [0.0026, 0], [0.0045, 0], [0.0045, 0.001], [0.0018, 0.0012],
-        [0.0018, 0.0034], [0, 0.0034]], 32), { tone: 'metal', edges: 40 }));                          // valona y cuello corto
+      const g = new THREE.Group(), mm = 0.001;
+      const arc = (cy: number, cr: number, rad: number, a0: number, a1: number, n = 6): [number, number][] =>
+        Array.from({ length: n + 1 }, (_, i) => { const a = a0 + ((a1 - a0) * i) / n; return [(cr + Math.cos(a) * rad) * mm, (cy + Math.sin(a) * rad) * mm]; });
+      g.add(screwThread(2 * mm, 3 * mm, -10.8 * mm, -0.3 * mm, 1.75 * mm, 'metal', 9.5 * mm));          // rosca que se afina hacia la punta
+      g.add(styledMesh(lathe([[0, -0.4 * mm], [2 * mm, -0.4 * mm], [2 * mm, 0], [3.75 * mm, 0], [3 * mm, 1.5 * mm], [3 * mm, 3.4 * mm], [0, 3.4 * mm]], 32), { tone: 'metal', edges: 40 })); // valona
       g.add(facetedSleeve(0.0053, 0.0034, 0.0277, 4, 'dark', 0.78));                                  // manguito de plástico
-      g.add(styledMesh(cyl(0.00155, 0.0277, 0.0333, 20), { tone: 'metal' }));                         // cuello largo
-      g.add(styledMesh(lathe([[0, 0.0331], [0.0037, 0.0331], [0.0037, 0.0352], [0.0032, 0.0357], [0, 0.0357]], 32), { tone: 'metal', edges: 40 })); // cabeza plana
-      g.add(starMark(0.0024, 0.03575));
+      g.add(styledMesh(lathe([
+        [0, 27.6 * mm], [3 * mm, 27.6 * mm], [3 * mm, 28.2 * mm], [2.95 * mm, 28.25 * mm], [2 * mm, 29.6 * mm], [2 * mm, 32 * mm], // banda, cono y garganta
+        ...arc(32, 2.75, 0.75, Math.PI, Math.PI / 2), [3 * mm, 32.75 * mm], [3 * mm, 34.25 * mm],                              // radio bajo la cabeza y cabeza Ø6
+        ...arc(34.25, 2, 1, 0, Math.PI / 2), [0, 35.25 * mm],                                                                   // canto redondeado
+      ], 32), { tone: 'metal', edges: 40 }));
+      g.add(starMark(1.6 * mm, 35.26 * mm));
       return g;
     },
     holes: () => [{ at: [0, -0.012, 0], dir: [0, 1, 0], len: 0.0123, r: 0.003 }, { at: [0, 0.0006, 0], dir: [0, 1, 0], len: 0.034, r: 0.0054 }],
   }),
   define({
     id: 'lib:ikea-106720', category: 'hardware', ikeaCode: '106720',
-    description: 'Excéntrica Ø15 × 12 mm: tapa maciza con cruz, brazo curvo hasta el borde y flecha; debajo, pared fina con gran abertura lateral por donde entra la cabeza del perno y labio inferior en C. Origen en la cara de la tapa (enrasada), cuerpo hacia −Y',
+    description: 'Excéntrica Ø15 × 11,5 mm: tapa plana con cruz, brazo curvo hasta el borde y flecha; debajo, tambor con ventana y cubo octogonal, y dos platos en C con el borde en espiral que atrapan la cabeza del perno (entrada en +X). Origen en la cara de la tapa (enrasada), cuerpo hacia −Y',
     build: () => camLock(),
     holes: () => camLockHoles(),
   }),
