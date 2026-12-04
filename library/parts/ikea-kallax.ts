@@ -156,8 +156,8 @@ export const kallax = [
   }),
   define({
     id: 'lib:ikea-119250', category: 'hardware', ikeaCode: '119250',
-    description: 'Excéntrica Ø15 × 12 mm de la KALLAX 1x4 (variantes 131381, 119252, 10234744): mismo dibujo que la 106720. Origen en la cara de la tapa (enrasada), cuerpo hacia −Y',
-    build: () => camLock(),
+    description: 'Excéntrica Ø15 × 12 mm de la KALLAX 1x4 (variantes 131381, 119252, 10234744): cuerpo como la 106720, pero la tapa tiene un hueco en cruz para destornillador de estrella, con flecha, «−» y «+». Origen en la cara de la tapa (enrasada), cuerpo hacia −Y',
+    build: () => camLock('cross'),
     holes: () => camLockHoles(),
   }),
   define({

@@ -38,7 +38,7 @@ export function allenKey(long = 0.07, short = 0.022, r = 0.0023) {
  * (arriba y abajo) cuyo borde interior es una espiral que atrapa la cabeza del perno, unidos por la pared
  * de atrás. Por la entrada se ve la cabeza dentro al girarla.
  */
-export function camLock() {
+export function camLock(top: 'cross' | 'slot' = 'cross') {
   const mm = 0.001, R = 7.5 * mm, Ri = 6.7 * mm, deg = Math.PI / 180;
   const ext = (shape: THREE.Shape, y0: number, y1: number) =>
     new THREE.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false, curveSegments: 24 }).rotateX(Math.PI / 2).translate(0, y1, 0);
@@ -53,12 +53,22 @@ export function camLock() {
     return new THREE.Shape(pts);
   };
   const add = (geo: THREE.BufferGeometry, edges = 35) => g.add(styledMesh(geo, { tone: 'metal', edges }));
-  const g = styledMesh(lathe([[0, -0.6 * mm], [R, -0.6 * mm], [R, -0.3 * mm], [R - 0.3 * mm, 0], [0, 0]], 40), { tone: 'metal', edges: 40 }); // tapa
+  // hueco de la tapa: cruz para destornillador de estrella (como el CAD) o ranura para destornillador plano
+  const V = (x: number, z: number) => new THREE.Vector2(x * mm, z * mm);
+  const recess = () => top === 'cross'
+    ? new THREE.Path([V(-3.8, -0.8), V(-0.8, -0.8), V(-0.8, -3.8), V(0.8, -3.8), V(0.8, -0.8), V(3.8, -0.8), V(3.8, 0.8), V(0.8, 0.8), V(0.8, 3.8), V(-0.8, 3.8), V(-0.8, 0.8), V(-3.8, 0.8)])
+    : new THREE.Path([V(-3.9, -0.6), V(3.9, -0.6), V(3.9, 0.6), V(-3.9, 0.6)]);
+  const depth = (top === 'cross' ? 3 : 2) * mm;
+  const disc = new THREE.Shape().absarc(0, 0, R - 0.25 * mm, 0, Math.PI * 2, false); disc.holes.push(recess());
+  const lid = new THREE.ExtrudeGeometry(disc, { depth: 0.35 * mm, bevelEnabled: true, bevelThickness: 0.125 * mm, bevelSize: 0.25 * mm, bevelSegments: 1, curveSegments: 40 })
+    .rotateX(Math.PI / 2).translate(0, -0.125 * mm, 0);
+  const g = styledMesh(lid, { tone: 'metal', edges: 40 });                           // tapa con el hueco
   // tambor bajo la tapa: pared con la ventana (43°–117°) y la entrada (−37°–37°); entre ambas, un nervio
   add(ext(sector(R, Ri, Ri, 117, 323), -4 * mm, -0.6 * mm));
   add(ext(sector(R, Ri, Ri, 37, 43), -4 * mm, -0.6 * mm));
   const oct = new THREE.Shape(Array.from({ length: 8 }, (_, i) => { const a = (i + 0.5) * Math.PI / 4; return new THREE.Vector2(Math.cos(a) * 4.4 * mm, Math.sin(a) * 4.4 * mm); }));
-  add(ext(oct, -4 * mm, -0.6 * mm));                                                  // cubo octogonal
+  const octHole = oct.clone(); octHole.holes.push(recess());
+  add(ext(octHole, -depth, -0.6 * mm)); add(ext(oct, -4 * mm, -depth));               // cubo octogonal (con el hueco arriba)
   for (const sx of [-1, 1]) add(ext(sector(Ri + 0.1 * mm, 4.2 * mm, 4.2 * mm, 90 + sx * 90 - 8, 90 + sx * 90 + 8), -4 * mm, -0.6 * mm)); // tabiques
   // platos en C con el borde interior en espiral (se cierra al girar) y pared de atrás que los une
   add(ext(sector(R, 6.1 * mm, 2.9 * mm, 37, 323), -5.5 * mm, -4 * mm));
@@ -69,13 +79,20 @@ export function camLock() {
     const r = 6.1 * mm + ((2.9 - 6.1) * mm * (a - 37)) / 286;
     add(ext(sector(r + 1.1 * mm, r, r, a - 2, a + 2), -6.1 * mm, -5.5 * mm), 30);
   }
-  // huella de la tapa (fotos): cruz + brazo curvo hasta el borde, y flecha en el borde
-  const bar = (w: number, h: number, x: number, z: number) => { const m = topMark(new THREE.PlaneGeometry(w, h), 0.0002); m.position.x = x; m.position.z = z; g.add(m); };
-  bar(0.0072, 0.0018, -0.0006, 0); bar(0.0018, 0.0072, -0.0006, 0);
-  const hook = new THREE.Shape(); hook.absarc(0.0016, 0.0016, 0.0042, -Math.PI / 2, 0.25, false); hook.absarc(0.0016, 0.0016, 0.0026, 0.25, -Math.PI / 2, true);
-  g.add(topMark(new THREE.ShapeGeometry(hook, 16), 0.0002));
-  const arrow = new THREE.Shape([new THREE.Vector2(-0.0066, 0.0016), new THREE.Vector2(-0.0058, 0.0025), new THREE.Vector2(-0.0058, 0.0007)]);
-  g.add(topMark(new THREE.ShapeGeometry(arrow), 0.0002));
+  // marcas en relieve de la tapa: flecha curva del sentido de apriete y triángulo que señala la entrada;
+  // la de cruz lleva además «−» y «+» como el CAD
+  const mark = (shape: THREE.Shape) => g.add(topMark(new THREE.ShapeGeometry(shape, 16), 0.0002));
+  const arc = new THREE.Shape(); const a0 = 0.35 * Math.PI, a1 = 0.85 * Math.PI;
+  arc.absarc(0, 0, 6.3 * mm, a0, a1, false); arc.absarc(0, 0, 5.3 * mm, a1, a0, true);
+  mark(arc);
+  const hx = Math.cos(a1), hz = Math.sin(a1), tx = -hz, tz = hx;                     // punta de la flecha en a1
+  mark(new THREE.Shape([V(hx * 4.8, hz * 4.8), V(hx * 6.8, hz * 6.8), V((hx * 5.8 + tx * 1.6), (hz * 5.8 + tz * 1.6))]));
+  mark(new THREE.Shape([V(6.6, 0), V(5.2, -0.8), V(5.2, 0.8)]));                      // triángulo hacia la entrada (+X)
+  if (top === 'cross') {
+    mark(new THREE.Shape([V(-6.2, -0.25), V(-4.8, -0.25), V(-4.8, 0.25), V(-6.2, 0.25)]));            // −
+    mark(new THREE.Shape([V(-0.25, -6.2), V(0.25, -6.2), V(0.25, -4.8), V(-0.25, -4.8)]));            // + (barra)
+    mark(new THREE.Shape([V(-0.7, -5.75), V(0.7, -5.75), V(0.7, -5.25), V(-0.7, -5.25)]));            // + (barra)
+  }
   return g;
 }
 export const camLockHoles = () => [{ at: [0, -0.0125, 0] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len: 0.0128, r: 0.0075 }];
@@ -109,8 +126,8 @@ export const ikeaHardware = [
   }),
   define({
     id: 'lib:ikea-106720', category: 'hardware', ikeaCode: '106720',
-    description: 'Excéntrica Ø15 × 11,5 mm: tapa plana con cruz, brazo curvo hasta el borde y flecha; debajo, tambor con ventana y cubo octogonal, y dos platos en C con el borde en espiral que atrapan la cabeza del perno (entrada en +X). Origen en la cara de la tapa (enrasada), cuerpo hacia −Y',
-    build: () => camLock(),
+    description: 'Excéntrica Ø15 × 11,5 mm (se gira con destornillador plano): tapa con ranura, flecha curva y triángulo hacia la entrada; debajo, tambor con ventana y cubo octogonal, y dos platos en C con el borde en espiral que atrapan la cabeza del perno (entrada en +X). Origen en la cara de la tapa (enrasada), cuerpo hacia −Y',
+    build: () => camLock('slot'),
     holes: () => camLockHoles(),
   }),
   define({

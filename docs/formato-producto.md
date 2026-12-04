@@ -119,7 +119,7 @@ Círculo ampliado arriba a la izquierda, con borde negro y una línea guía hast
          { "in": "ex-ws-no", "at": [0, 0, 0.002], "radius": 0.028, "only": ["ex-ws-no"], "view": [-1, -0.3, -0.45], "mark": "no" }]
 ```
 
-**Personas** (pasos que el manual dibuja con dos): `lib:person` con `params` `hand` (altura de las manos), `reach` (distancia por delante) y `spread`; dobla los brazos y, si las manos van bajas, las rodillas. Se colocan una a cada lado del mueble, mirándolo.
+**Personas y herramientas en uso** no se modelan en 3D ni se animan: son ilustraciones planas (acción `tool`, ver abajo). En los scripts, `scripts/products/flat_tools.py` da `tool()`, `people()` (dos figuras a los lados del mueble), `fit_tools()` (las ilustraciones sin final duran hasta el final del paso) y `widen()` (alejar la cámara de los pasos con personas). Las herramientas que no vienen en la caja van en `assembly.tools` para la ficha.
 
 **Herramientas que no vienen en la caja**, también en la animación: `lib:hammer` (empuja las espigas), `lib:level` (encima del mueble al marcar), `lib:pencil` (marca la pared), además del destornillador `lib:screwdriver-cross`.
 
@@ -191,6 +191,7 @@ Todas llevan `t: [inicio, fin]` en segundos.
 | `click` | `at`, `in?`, `part?` | etiqueta «¡Clic!» y pulso de resaltado |
 | `glow` | `part`, `from`, `to` | encender bombilla y haz |
 | `arrow` | `type: straight\|arc`, `at`, `rot?`, `in?`, `length` \| `radius,from,to` | flechas negras del manual |
+| `tool` | `icon`, `at`, `in?`, `size?`, `tilt?` (grados en pantalla), `flip?`, `hand?` (personas: altura de las manos, fracción del alto) | ilustración plana (blanco con contorno negro) que aparece flotando: «ahora toca usar esto». Iconos: `hammer`, `screwdriver-cross`, `screwdriver-flat`, `allen`, `allen-z`, `level`, `pencil`, `person`. Las herramientas miran a la cámara y se dibujan siempre encima (como una viñeta); las personas, de pie en el suelo, giran solo sobre el eje vertical y quedan delante o detrás del mueble. La pieza hace el gesto sola (el tornillo gira y entra), la herramienta no se anima |
 | `label` | `text`, `at`, `in?`, `style?`, `dy?` | etiqueta (clave de texto) |
 | `cable` | `keys: [{t, pts}]`, `in?`, `r?` | cable flexible por fotogramas clave |
 

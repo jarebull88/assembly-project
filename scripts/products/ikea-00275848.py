@@ -11,6 +11,7 @@ el lateral de abajo, 3 escuadras, marcar, tornillos, placas y tapas).
 Coordenadas: la estantería de pie, x a lo ancho, y arriba, z hacia delante (trasera en z = −0,195).
 """
 import json, re, sys
+from flat_tools import tool, people, fit_tools
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -50,7 +51,6 @@ for corner, (sx, top) in {"tl": (-1, True), "tr": (1, True), "bl": (-1, False), 
     SC[corner] = [node(f"sc-{corner}{i+1}", "lib:ikea-104321", [sx * XS, H if top else FELT, z], rot=None if top else [180, 0, 0]) for i, z in enumerate(SZ)]
 key = node("key-tool", "group", [-XS, H, SZ[0]], visible=False, children=[node("key", "lib:ikea-100001", rot=[0, 0, 90])])
 # destornillador de las excéntricas (punta en la tapa, mango hacia fuera de la balda)
-csd = node("csd-tool", "group", [0, 0, 0], rot=[180, 0, 0], visible=False, children=[node("csd", "lib:screwdriver-cross")])
 
 def bracket(name, y):
     """escuadra de pared en la cara interior del lateral derecho (de pie: lt la gemela en el izquierdo)"""
@@ -67,7 +67,6 @@ BRY = {"rt": r(Y1 - OFF), "lt": r(Y1 - OFF),                        # de pie: ar
 BR, HOLE = {}, {}
 for nm, y in BRY.items():
     BR[nm], HOLE[nm] = bracket(nm, y)
-sd = node("sd-tool", "group", [XI - 0.002, BRY["rt"] + 0.018, ZB + 0.023], rot=[0, 0, 90], visible=False, children=[node("sd", "lib:screwdriver-cross")])
 
 FV = [node(f"fv{i+1}", "lib:ikea-10002300", [x, FELT, z]) for i, (x, z) in enumerate([(-0.15, 0.16), (0.15, 0.16), (-0.15, -0.16), (0.15, -0.16)])]
 FH = [node(f"fh{i+1}", "lib:ikea-10002300", [-W / 2, y, z], rot=[0, 0, -90]) for i, (y, z) in enumerate([(y, z) for y in (0.1, 0.55, 0.92, 1.37) for z in (0.16, -0.16)])]
@@ -78,8 +77,8 @@ kallax_children = [
     board("side-l", [-XS, (Y0 + Y1) / 2, 0], T, Y1 - Y0, D),
     board("side-r", [XS, (Y0 + Y1) / 2, 0], T, Y1 - Y0, D),
     *[board(f"s{k+1}", [0, SY[k], 0], W - 2 * T, t, D) for k in range(3)],
-    *sum(BOLTS.values(), []), *sum(CAMS.values(), []), *sum(SC.values(), []), key, csd,
-    *sum(BR.values(), []), sd, *FV, *FH,
+    *sum(BOLTS.values(), []), *sum(CAMS.values(), []), *sum(SC.values(), []), key,
+    *sum(BR.values(), []), *FV, *FH,
 ]
 
 HPOS, HROT = [r(H / 2), r(W / 2 + FELT), 0], [0, 0, 90]
@@ -115,8 +114,6 @@ model = [
     node("kallax", "group", children=kallax_children),
     *wall_items,
     *[node(i, u, p, rot=rt, scale=s, visible=False, params={"count": 4} if i == "show-felt" else None) for i, u, p, rt, s in SHOW],
-    node("pen-tool", "group", visible=False, children=[node("pen", "lib:pencil")]),
-    node("lvl-tool", "group", visible=False, children=[node("lvl", "lib:level")]),
 ]
 
 # ---------------- visibilidad ----------------
@@ -168,23 +165,21 @@ def board_in(b, axis, dist, t0, dur=1.6):
     return {b: {"visible": True, "pos": q}}, [{"do": "insert", "part": b, "to": p, "t": [t0, t0 + dur]}, {"do": "highlight", "part": b, "t": [t0, t0 + dur + 0.4]}]
 
 def screw_seq(ids_, t0, per=1.6):
-    """tornillos de unión con la llave en Z: entran girando; la llave va de uno a otro"""
-    st, acts = {"key-tool": {"visible": True}}, []
+    """tornillos de unión: la llave en Z aparece dibujada junto al primero y los tornillos entran girando solos"""
+    st, acts = {}, []
     for k, i in enumerate(ids_):
         n = next(x for x in model[2]["children"] if x["id"] == i)
         p = n["pos"]; down = n.get("rot") is None            # los del techo entran hacia −Y; los del fondo, hacia +Y
         adv = -0.04 if down else 0.04
         st[i] = {"visible": True, "pos": [p[0], r(p[1] - adv), p[2]]}
         a = t0 + k * per
-        kp = [p[0], r(p[1] - adv), p[2]]
         acts += [
-            {"do": "lay", "part": "key-tool", "to": {"pos": kp, "rot": n.get("rot", [0, 0, 0])}, "t": [a, a + 0.2]},
             {"do": "screw", "part": i, "axis": "y", "turns": 5, "advance": adv, "t": [a + 0.25, a + per - 0.15]},
-            {"do": "screw", "part": "key-tool", "axis": "y", "turns": 5, "advance": adv, "t": [a + 0.25, a + per - 0.15]},
             {"do": "highlight", "part": i, "t": [a, a + per]},
         ]
-    st["key-tool"].update({"pos": st[ids_[0]]["pos"], "rot": next(x for x in model[2]["children"] if x["id"] == ids_[0]).get("rot", [0, 0, 0])})
-    acts.append({"do": "hide", "part": "key-tool", "t": [t0 + len(ids_) * per, t0 + len(ids_) * per + 0.3]})
+    n = next(x for x in model[2]["children"] if x["id"] == ids_[0]); p = n["pos"]
+    out = 1 if n.get("rot") is None else -1
+    acts.append(tool("allen-z", [p[0] + (0.14 if p[0] < 0 else -0.14), r(p[1] + out * 0.03), p[2]], [t0, t0 + len(ids_) * per], in_="kallax"))
     return st, acts
 
 arrow = lambda at, rot, t, length=0.12: {"do": "arrow", "type": "straight", "in": "kallax", "at": at, "rot": rot, "length": length, "t": t}
@@ -256,7 +251,8 @@ done_bo += R_BO
 
 # --- 4 las 12 excéntricas: entran por debajo de cada balda y se giran con el destornillador
 def cams_seq(t0):
-    st, acts = {"csd-tool": {"visible": True}}, []
+    """las excéntricas entran y giran solas; el destornillador de estrella aparece dibujado junto a cada fila"""
+    st, acts = {}, []
     a = t0
     for k in range(3):
         grp = CAMS[f"l{k+1}"] + CAMS[f"r{k+1}"]
@@ -264,15 +260,12 @@ def cams_seq(t0):
             p = n["pos"]; st[n["id"]] = {"visible": True, "pos": [p[0], r(p[1] - 0.03), p[2]]}
             acts.append({"do": "insert", "part": n["id"], "to": p, "t": [a, a + 0.4]})
         acts.append({"do": "highlight", "part": [n["id"] for n in grp], "t": [a, a + 0.5 + 4 * 0.55]})
+        p = grp[0]["pos"]
+        acts.append(tool("screwdriver-cross", [p[0], r(p[1] - 0.1), r(p[2] + 0.04)], [a + 0.3, a + 0.5 + 4 * 0.55], in_="kallax", tilt=180))
         for j, n in enumerate(grp):
-            b = a + 0.5 + j * 0.55; p = n["pos"]
-            acts += [{"do": "lay", "part": "csd-tool", "to": {"pos": p, "rot": [180, 0, 0]}, "t": [b, b + 0.1]},
-                     {"do": "screw", "part": n["id"], "axis": "y", "turns": 0.5, "t": [b + 0.1, b + 0.5]},
-                     {"do": "screw", "part": "csd", "axis": "y", "turns": 0.5, "t": [b + 0.1, b + 0.5]}]
+            b = a + 0.5 + j * 0.55
+            acts.append({"do": "screw", "part": n["id"], "axis": "y", "turns": 0.5, "t": [b + 0.1, b + 0.5]})
         a += 0.6 + 4 * 0.55
-    first = CAMS["l1"][0]["pos"]
-    st["csd-tool"].update({"pos": first, "rot": [180, 0, 0]})
-    acts.append({"do": "hide", "part": "csd-tool", "t": [a, a + 0.3]})
     return st, acts, a + 0.3
 st = build("side-r", done_bo); st.update(LYING)
 s_, a_, end = cams_seq(0.4); st.update(s_)
@@ -296,42 +289,33 @@ steps.append({"id": "paso-6", "duration": r(0.8 + 8 * 1.2), "camera": "lying-all
 FRAME = build("bottom", done_bo + done_cm, order)
 LY = ["bare"]
 def bracket_seq(names, t0, per=2.6):
-    """escuadras: llegan a su sitio y se atornillan con 2 tornillos cada una"""
-    st, acts = {"sd-tool": {"visible": True}}, []
+    """escuadras: llegan a su sitio y se atornillan con 2 tornillos cada una (el destornillador, dibujado dentro del mueble)"""
+    st, acts = {}, []
     for k, nm in enumerate(names):
         a = t0 + k * per
         br = next(x for x in model[2]["children"] if x["id"] == f"br-{nm}")
         p = br["pos"]; sx = 1 if p[0] > 0 else -1
         st[f"br-{nm}"] = {"visible": True, "pos": [r(p[0] - sx * 0.08), p[1], p[2]]}
         acts += [{"do": "insert", "part": f"br-{nm}", "to": p, "t": [a, a + 0.6]}, {"do": "highlight", "part": f"br-{nm}", "t": [a, a + per]}]
+        acts.append(tool("screwdriver-cross", [r(p[0] - sx * 0.09), r(p[1] - 0.02), r(p[2] + 0.07)], [a + 0.5, a + per - 0.1], in_="kallax", tilt=sx * 60))
         for j in (1, 2):
             sc = next(x for x in model[2]["children"] if x["id"] == f"bs-{nm}{j}")
             q = sc["pos"]; out = [r(q[0] - sx * 0.012), q[1], q[2]]
             st[sc["id"]] = {"visible": False, "pos": out}
             b = a + 0.7 + (j - 1) * 0.9
             acts += [{"do": "show", "part": sc["id"], "t": [b, b + 0.1]},
-                     {"do": "lay", "part": "sd-tool", "to": {"pos": out, "rot": sc["rot"]}, "t": [b, b + 0.15]},
-                     {"do": "screw", "part": sc["id"], "axis": "x", "turns": 4, "advance": r(sx * 0.012), "t": [b + 0.15, b + 0.85]},
-                     {"do": "screw", "part": "sd-tool", "axis": "x", "turns": 4, "advance": r(sx * 0.012), "t": [b + 0.15, b + 0.85]}]
-    first = next(x for x in model[2]["children"] if x["id"] == f"bs-{names[0]}1")
-    st["sd-tool"].update({"pos": [r(first["pos"][0] - (1 if first["pos"][0] > 0 else -1) * 0.012), first["pos"][1], first["pos"][2]], "rot": first["rot"]})
-    acts.append({"do": "hide", "part": "sd-tool", "t": [t0 + len(names) * per, t0 + len(names) * per + 0.3]})
+                     {"do": "screw", "part": sc["id"], "axis": "x", "turns": 4, "advance": r(sx * 0.012), "t": [b + 0.15, b + 0.85]}]
     return st, acts
 
 def wall_mark(keys_, t0, level=None):
-    """marcar en la pared el centro del agujero de cada escuadra: el nivel encima del mueble y el lápiz en cada agujero"""
+    """marcar en la pared el centro del agujero de cada escuadra: el nivel encima del mueble y el lápiz en cada agujero (dibujados)"""
     acts = []
     if level:
-        acts += [{"do": "lay", "part": "lvl-tool", "to": {"pos": [r(v) for v in level], "rot": [0, 0, 0]}, "t": [max(0, t0 - 0.4), max(0, t0 - 0.39)]},
-                 {"do": "show", "part": "lvl-tool", "t": [max(0, t0 - 0.4), max(0, t0 - 0.3)]},
-                 {"do": "highlight", "part": "lvl-tool", "t": [max(0, t0 - 0.3), t0 + 0.5]}]
+        acts.append(tool("level", [level[0], level[1] + 0.03, 0.12], [max(0, t0 - 0.4), t0 + len(keys_) * 0.9], size=0.32))
     for i, k in enumerate(keys_):
         x, y = WALL[k][0], WALL[k][1]; a = t0 + i * 0.9
-        acts += [{"do": "lay", "part": "pen-tool", "to": {"pos": [x, y, r(ZB + 0.08)], "rot": [90, 0, 0]}, "t": [a, a + 0.01]},
-                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB - 0.0005)], "t": [a + 0.05, a + 0.35]},
-                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB + 0.08)], "t": [a + 0.55, a + 0.8]},
+        acts += [tool("pencil", [x - (0.06 if x > 0 else -0.06), y - 0.07, ZB + 0.05], [a, a + 0.85], tilt=(150 if x > 0 else 210)),
                  {"do": "click", "at": [x, y, ZB - 0.001], "t": [a + 0.3, a + 0.9]}]
-    acts += [{"do": "show", "part": "pen-tool", "t": [t0, t0 + 0.05]}, {"do": "hide", "part": "pen-tool", "t": [t0 + len(keys_) * 0.9, t0 + len(keys_) * 0.9 + 0.1]}]
     return acts
 
 def wall_screws(keys_, away, t0):
@@ -496,6 +480,7 @@ product = {
         {"id": "horizontal", "steps": COMMON + ["paso-7h", "paso-8h", "paso-9h", "paso-10h", "paso-11h", "fin-h"]},
     ],
 }
+fit_tools(product["steps"] if "steps" in product else steps)
 out = json.dumps(product, ensure_ascii=False, indent=2)
 out = re.sub(r'\[\s+([-\d.,\s]+?)\s+\]', lambda m: '[' + ', '.join(x.strip() for x in m.group(1).split(',')) + ']', out)
 open(sys.argv[1], 'w').write(out + '\n')

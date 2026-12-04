@@ -7,6 +7,7 @@
  * Referencia completa: docs/formato-producto.md
  */
 import { z } from 'zod';
+import { FLAT_ICONS } from './flaticons';
 
 const vec3 = z.tuple([z.number(), z.number(), z.number()]);
 const span = z.tuple([z.number(), z.number()]).refine(([a, b]) => b >= a, 't: [inicio, fin] con fin >= inicio');
@@ -105,6 +106,14 @@ export const action = z.discriminatedUnion('do', [
     length: z.number().positive().optional(),
     radius: z.number().positive().optional(), from: z.number().optional(), to: z.number().optional(),
     thickness: z.number().positive().optional(),
+  }).strict(),
+  /** ilustración plana (herramienta o persona) que aparece flotando: «ahora toca usar esto» */
+  z.object({
+    do: z.literal('tool'), ...base, in: id.optional(), at: vec3,
+    icon: z.enum(FLAT_ICONS), size: z.number().positive().optional(),
+    flip: z.boolean().default(false), tilt: z.number().default(0),
+    /** personas: altura de las manos (fracción del alto) */
+    hand: z.number().min(0.2).max(1.3).optional(),
   }).strict(),
   z.object({
     do: z.literal('label'), ...base, in: id.optional(), at: vec3,

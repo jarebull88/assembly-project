@@ -9,6 +9,7 @@ tutoriales (`tutorials`): de pie (13–17) o en horizontal (13h–17h).
 Coordenadas: la estantería de pie, x a lo ancho, y arriba, z hacia delante (trasera en z = −0,195).
 """
 import json, re, sys
+from flat_tools import tool, people, fit_tools, widen
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -67,8 +68,6 @@ BR = {}
 HOLE = {}
 for name, side, end in [("rt", "r", "top"), ("lt", "l", "top"), ("rb", "r", "bot")]:
     BR[name], HOLE[name] = bracket(name, side, end)
-# sitio del destornillador (oculto): en el primer tornillo de cada escuadra
-sd = node("sd-tool", "group", [XI - 0.002, BRY["top"] + 0.018, ZB + 0.023], rot=[0, 0, 90], visible=False, children=[node("sd", "lib:screwdriver-cross")])
 
 # fieltros: 4 debajo (de pie) u 8 en el lateral izquierdo (en horizontal)
 FV = [node(f"fv{i+1}", "lib:ikea-10002300", [x, FELT, z]) for i, (x, z) in enumerate([(-0.3, 0.16), (0.3, 0.16), (-0.3, -0.16), (0.3, -0.16)])]
@@ -82,8 +81,7 @@ kallax_children = [
     *[board(f"s{k+1}", [0, SY[k], 0], W - 2 * T, t, D) for k in range(2)],
     *[board(f"d{k+1}", [0, DY[k], 0], t, C, D) for k in range(3)],
     *sum(DW.values(), []), *sum(SC.values(), []), key,
-    node("hm-tool", "group", visible=False, children=[node("hm", "lib:hammer")]),
-    *sum(BR.values(), []), sd, *FV, *FH,
+    *sum(BR.values(), []), *FV, *FH,
 ]
 
 # tornillos de pared y placas: van en la pared (fuera del mueble, que se aparta en el paso 18)
@@ -121,8 +119,6 @@ model = [
     node("kallax", "group", children=kallax_children),
     *wall_items,
     *[node(i, u, p, rot=rt, scale=s, visible=False, params={"count": 4} if i == "show-felt" else None) for i, u, p, rt, s in SHOW],
-    node("pen-tool", "group", visible=False, children=[node("pen", "lib:pencil")]),
-    node("lvl-tool", "group", visible=False, children=[node("lvl", "lib:level")]),
 ]
 
 # ---------------- visibilidad ----------------
@@ -167,16 +163,10 @@ def dowel_in(ids_, axis, sign, t0, dur=0.7):
         st[i] = {"visible": True, "pos": q}
         acts.append({"do": "insert", "part": i, "to": p, "t": [t0, t0 + dur]})
     acts.append({"do": "highlight", "part": list(ids_), "t": [max(0, t0 - 0.2), t0 + dur + 0.3]})
-    # el martillo empuja la primera espiga: la cara de golpe sigue su extremo (la espiga mide 50 mm)
-    n = next(x for x in model[2]["children"] if x["id"] == ids_[0]); p = list(n["pos"]); ax = "xyz".index(axis)
-    d = -sign                                    # sentido en que entra la espiga
-    rot = {("y", 1): [180, 0, 0], ("y", -1): [0, 0, 0], ("x", 1): [0, 0, 90], ("x", -1): [0, 0, -90]}[(axis, d)]
-    end = lambda c: [r(v - (d * 0.025 if k == ax else 0)) for k, v in enumerate(c)]
-    q = list(p); q[ax] = r(q[ax] + sign * 0.05)
-    acts += [{"do": "lay", "part": "hm-tool", "to": {"pos": end(q), "rot": rot}, "t": [t0, t0 + 0.01]},
-             {"do": "show", "part": "hm-tool", "t": [t0, t0 + 0.05]},
-             {"do": "move", "part": "hm-tool", "to": end(p), "t": [t0, t0 + dur]},
-             {"do": "hide", "part": "hm-tool", "t": [t0 + dur + 0.1, t0 + dur + 0.2]}]
+    # martillo: ilustración plana junto a la primera espiga (la espiga entra sola)
+    n = next(x for x in model[2]["children"] if x["id"] == ids_[0]); q = list(n["pos"]); ax = "xyz".index(axis)
+    q[ax] = r(q[ax] + sign * 0.1); q[0 if ax == 1 else 1] = r(q[0 if ax == 1 else 1] + 0.05)
+    acts.append(tool("hammer", q, [max(0, t0 - 0.3), t0 + dur + 0.3], in_="kallax", tilt=-30))
     return st, acts
 
 def board_in(b, axis, dist, t0, dur=1.6):
@@ -186,38 +176,30 @@ def board_in(b, axis, dist, t0, dur=1.6):
     return {b: {"visible": True, "pos": q}}, [{"do": "insert", "part": b, "to": p, "t": [t0, t0 + dur]}, {"do": "highlight", "part": b, "t": [t0, t0 + dur + 0.4]}]
 
 def screw_seq(ids_, t0, per=1.6):
-    """tornillos de unión con la llave en Z: entran girando; la llave va de uno a otro"""
-    st, acts = {"key-tool": {"visible": True}}, []
+    """tornillos de unión: la llave en Z aparece dibujada junto al primero y los tornillos entran girando solos"""
+    st, acts = {}, []
     for k, i in enumerate(ids_):
         n = next(x for x in model[2]["children"] if x["id"] == i)
         p = n["pos"]; down = n.get("rot") is None            # los del techo entran hacia −Y; los del fondo, hacia +Y
         adv = -0.04 if down else 0.04
         st[i] = {"visible": True, "pos": [p[0], r(p[1] - adv), p[2]]}
         a = t0 + k * per
-        kp = [p[0], r(p[1] - adv), p[2]]
         acts += [
-            {"do": "lay", "part": "key-tool", "to": {"pos": kp, "rot": n.get("rot", [0, 0, 0])}, "t": [a, a + 0.2]},
             {"do": "screw", "part": i, "axis": "y", "turns": 5, "advance": adv, "t": [a + 0.25, a + per - 0.15]},
-            {"do": "screw", "part": "key-tool", "axis": "y", "turns": 5, "advance": adv, "t": [a + 0.25, a + per - 0.15]},
             {"do": "highlight", "part": i, "t": [a, a + per]},
         ]
-    st["key-tool"].update({"pos": st[ids_[0]]["pos"], "rot": next(x for x in model[2]["children"] if x["id"] == ids_[0]).get("rot", [0, 0, 0])})
-    acts.append({"do": "hide", "part": "key-tool", "t": [t0 + len(ids_) * per, t0 + len(ids_) * per + 0.3]})
+    n = next(x for x in model[2]["children"] if x["id"] == ids_[0]); p = n["pos"]
+    out = 1 if n.get("rot") is None else -1
+    acts.append(tool("allen-z", [p[0] + (0.14 if p[0] < 0 else -0.14), r(p[1] + out * 0.03), p[2]], [t0, t0 + len(ids_) * per], in_="kallax"))
     return st, acts
 
 arrow = lambda at, rot, t, length=0.12: {"do": "arrow", "type": "straight", "in": "kallax", "at": at, "rot": rot, "length": length, "t": t}
-# personas (pasos que el manual dibuja con dos): una a cada lado, mirando al mueble
-PEOPLE = []
-def pair(name, x0, x1, z, hand, reach=0.22, spread=0.14):
-    """dos personas en los costados x0 (izquierda) y x1 (derecha) del mueble, con las manos a `hand` de altura"""
-    pa = node(f"pp-{name}-a", "lib:person", [x0 - reach, 0, z], rot=[0, 90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
-    pb = node(f"pp-{name}-b", "lib:person", [x1 + reach, 0, z], rot=[0, -90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
-    PEOPLE.extend([pa, pb])
-    return [pa["id"], pb["id"]]
-def show_people(ids_, t0, t1=None):
-    acts = [{"do": "show", "part": i, "t": [t0, t0 + 0.3]} for i in ids_]
-    if t1 is not None: acts += [{"do": "hide", "part": i, "t": [t1, t1 + 0.3]} for i in ids_]
-    return acts
+# personas (pasos que el manual dibuja con dos): dos figuras planas, una a cada lado del mueble
+def pair(name, x0, x1, z, hand):
+    return (x0, x1, z, hand)
+def show_people(spec, t0, t1=None):
+    x0, x1, z, hand = spec
+    return people(x0, x1, z, hand, t0, t1)
 
 steps = []
 LY = ["bare", "lying"]
@@ -307,48 +289,39 @@ for k, f in enumerate(FV):
     acts.append({"do": "insert", "part": f["id"], "to": p, "t": [0.4 + k * 0.35, 0.9 + k * 0.35]})
 acts += [{"do": "highlight", "part": [f["id"] for f in FV], "t": [0.3, 2.3]},
          {"do": "lay", "part": "kallax", "to": {"pos": [0, 0, 0], "rot": [0, 0, 0]}, "t": [2.8, 4.8]},
-         {"do": "hide", "part": "blanket", "t": [4.8, 5.0]}, *show_people(pair("up", -W / 2, W / 2, 0, H * 0.62), 4.7)]
+         {"do": "hide", "part": "blanket", "t": [4.8, 5.0]}, *show_people(pair("up", -W / 2, W / 2, 0, H * 0.62), 2.4)]
 steps.append({"id": "paso-13", "duration": 6.6, "camera": "felts", "use": LY, "state": st, "actions": acts,
     "parts": [{"part": "show-felt", "qty": 1}], "notes": [{"type": "info", "text": "notes.felts-v"}]})
 FRAME_V = dict(FRAME); FRAME_V.update(vis([f["id"] for f in FV]))
 
 def bracket_seq(names, t0, per=2.6):
-    """escuadras: llegan a su sitio y se atornillan con 2 tornillos cada una"""
-    st, acts = {"sd-tool": {"visible": True}}, []
+    """escuadras: llegan a su sitio y se atornillan con 2 tornillos cada una (el destornillador, dibujado dentro del mueble)"""
+    st, acts = {}, []
     for k, nm in enumerate(names):
         a = t0 + k * per
         br = next(x for x in model[2]["children"] if x["id"] == f"br-{nm}")
         p = br["pos"]; sx = 1 if p[0] > 0 else -1
         st[f"br-{nm}"] = {"visible": True, "pos": [r(p[0] - sx * 0.08), p[1], p[2]]}
         acts += [{"do": "insert", "part": f"br-{nm}", "to": p, "t": [a, a + 0.6]}, {"do": "highlight", "part": f"br-{nm}", "t": [a, a + per]}]
+        acts.append(tool("screwdriver-cross", [r(p[0] - sx * 0.09), r(p[1] - 0.02), r(p[2] + 0.07)], [a + 0.5, a + per - 0.1], in_="kallax", tilt=sx * 60))
         for j in (1, 2):
             sc = next(x for x in model[2]["children"] if x["id"] == f"bs-{nm}{j}")
             q = sc["pos"]; out = [r(q[0] - sx * 0.012), q[1], q[2]]
             st[sc["id"]] = {"visible": False, "pos": out}
             b = a + 0.7 + (j - 1) * 0.9
             acts += [{"do": "show", "part": sc["id"], "t": [b, b + 0.1]},
-                     {"do": "lay", "part": "sd-tool", "to": {"pos": out, "rot": sc["rot"]}, "t": [b, b + 0.15]},
-                     {"do": "screw", "part": sc["id"], "axis": "x", "turns": 4, "advance": r(sx * 0.012), "t": [b + 0.15, b + 0.85]},
-                     {"do": "screw", "part": "sd-tool", "axis": "x", "turns": 4, "advance": r(sx * 0.012), "t": [b + 0.15, b + 0.85]}]
-    first = next(x for x in model[2]["children"] if x["id"] == f"bs-{names[0]}1")
-    st["sd-tool"].update({"pos": [r(first["pos"][0] - (1 if first["pos"][0] > 0 else -1) * 0.012), first["pos"][1], first["pos"][2]], "rot": first["rot"]})
-    acts.append({"do": "hide", "part": "sd-tool", "t": [t0 + len(names) * per, t0 + len(names) * per + 0.3]})
+                     {"do": "screw", "part": sc["id"], "axis": "x", "turns": 4, "advance": r(sx * 0.012), "t": [b + 0.15, b + 0.85]}]
     return st, acts
 
 def wall_mark(keys_, t0, level=None):
-    """marcar en la pared el centro del agujero de cada escuadra: el nivel encima del mueble y el lápiz en cada agujero"""
+    """marcar en la pared el centro del agujero de cada escuadra: el nivel encima del mueble y el lápiz en cada agujero (dibujados)"""
     acts = []
     if level:
-        acts += [{"do": "lay", "part": "lvl-tool", "to": {"pos": [r(v) for v in level], "rot": [0, 0, 0]}, "t": [max(0, t0 - 0.4), max(0, t0 - 0.39)]},
-                 {"do": "show", "part": "lvl-tool", "t": [max(0, t0 - 0.4), max(0, t0 - 0.3)]},
-                 {"do": "highlight", "part": "lvl-tool", "t": [max(0, t0 - 0.3), t0 + 0.5]}]
+        acts.append(tool("level", [level[0], level[1] + 0.03, 0.12], [max(0, t0 - 0.4), t0 + len(keys_) * 0.9], size=0.32))
     for i, k in enumerate(keys_):
         x, y = WALL[k][0], WALL[k][1]; a = t0 + i * 0.9
-        acts += [{"do": "lay", "part": "pen-tool", "to": {"pos": [x, y, r(ZB + 0.08)], "rot": [90, 0, 0]}, "t": [a, a + 0.01]},
-                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB - 0.0005)], "t": [a + 0.05, a + 0.35]},
-                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB + 0.08)], "t": [a + 0.55, a + 0.8]},
+        acts += [tool("pencil", [x - (0.06 if x > 0 else -0.06), y - 0.07, ZB + 0.05], [a, a + 0.85], tilt=(150 if x > 0 else 210)),
                  {"do": "click", "at": [x, y, ZB - 0.001], "t": [a + 0.3, a + 0.9]}]
-    acts += [{"do": "show", "part": "pen-tool", "t": [t0, t0 + 0.05]}, {"do": "hide", "part": "pen-tool", "t": [t0 + len(keys_) * 0.9, t0 + len(keys_) * 0.9 + 0.1]}]
     return acts
 
 def wall_screws(keys_, away, t0):
@@ -410,7 +383,7 @@ for k, f in enumerate(FH):
     acts.append({"do": "insert", "part": f["id"], "to": p, "t": [0.4 + k * 0.25, 0.9 + k * 0.25]})
 acts += [{"do": "highlight", "part": [f["id"] for f in FH], "t": [0.3, 2.6]},
          {"do": "lay", "part": "kallax", "to": {"pos": HPOS, "rot": HROT}, "t": [3.0, 5.0]},
-         {"do": "hide", "part": "blanket", "t": [5.0, 5.2]}, *show_people(pair("hz", -H / 2, H / 2, 0, W + FELT - 0.06), 4.9)]
+         {"do": "hide", "part": "blanket", "t": [5.0, 5.2]}, *show_people(pair("hz", -H / 2, H / 2, 0, W + FELT - 0.06), 2.6)]
 steps.append({"id": "paso-13h", "duration": 6.8, "camera": "felts-h", "use": LY, "state": st, "actions": acts,
     "parts": [{"part": "show-felt", "qty": 2}], "notes": [{"type": "info", "text": "notes.felts-h"}]})
 FRAME_H = dict(FRAME); FRAME_H.update(vis([f["id"] for f in FH]))
@@ -447,7 +420,6 @@ for st_ in steps:
     if st_["id"] in ZOOM: st_["zoom"] = ZOOM[st_["id"]]
 
 COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 13)]
-model.extend(PEOPLE)
 # --- vistas de detalle «sí / no» del manual (ejemplos sueltos, lejos de la escena, que solo se ven en el círculo)
 EX_Y = -50.0
 def example(name, x, screw, out):
@@ -505,6 +477,8 @@ product = {
         {"id": "horizontal", "steps": COMMON + ["paso-13h", "paso-14h", "paso-15h", "paso-16h", "paso-17h", "fin-h"]},
     ],
 }
+widen(product["cameras"], ['felts', 'felts-h'])
+fit_tools(product["steps"] if "steps" in product else steps)
 out = json.dumps(product, ensure_ascii=False, indent=2)
 out = re.sub(r'\[\s+([-\d.,\s]+?)\s+\]', lambda m: '[' + ', '.join(x.strip() for x in m.group(1).split(',')) + ']', out)
 open(sys.argv[1], 'w').write(out + '\n')

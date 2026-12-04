@@ -21,6 +21,7 @@ export interface NodeState {
 }
 
 export interface ArrowOut { key: string; scale: number }
+export interface ToolOut { key: string; scale: number; bob: number }
 export interface LabelOut { key: string; text: string; in?: string; at: Vec3; style: 'normal' | 'accent'; dy: number }
 export interface CableOut { key: string; in?: string; r: number; pts: Vec3[] }
 
@@ -29,6 +30,7 @@ export interface Frame {
   highlight: Map<string, number>;
   glow: Map<string, number>;
   arrows: ArrowOut[];
+  tools: ToolOut[];
   labels: LabelOut[];
   cables: CableOut[];
 }
@@ -108,7 +110,7 @@ export function evaluate(product: Product, step: Step, t: number, rest = restPos
   }
   for (const [k, o] of Object.entries(step.state)) applyOverride(node(k), o);
 
-  const frame: Frame = { nodes, highlight: new Map(), glow: new Map(), arrows: [], labels: [], cables: [] };
+  const frame: Frame = { nodes, highlight: new Map(), glow: new Map(), arrows: [], tools: [], labels: [], cables: [] };
   const seen = new Set<string>();
   /** ¿debe aplicarse esta acción a este canal ahora? */
   const gate = (part: string, ch: string, t0: number) => {
@@ -193,6 +195,11 @@ export function evaluate(product: Product, step: Step, t: number, rest = restPos
       case 'arrow': {
         const s = progress(t, [t0, t0 + 0.4], 'back') * clamp((t1 - t) / 0.3);
         if (s > 0.01) frame.arrows.push({ key, scale: s });
+        break;
+      }
+      case 'tool': {
+        const s = progress(t, [t0, t0 + 0.35], 'back') * clamp((t1 - t) / 0.25);
+        if (s > 0.01) frame.tools.push({ key, scale: s, bob: Math.sin((t - t0) * 4.5) });
         break;
       }
       case 'label': {

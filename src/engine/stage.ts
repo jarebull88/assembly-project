@@ -5,12 +5,14 @@
  */
 import * as THREE from 'three';
 import { addHoles, buildModel, type BuiltNode } from './build';
+import { makeFlat } from './flat';
 import type { Action, Camera, Product, Vec3 } from './schema';
 import { ACCENT, THEME, outlineMaterial, toneMaterial } from './style';
 import { DEG, clamp, evaluate, posterTime, restPose, stepActions, type Frame, type NodeState } from './timeline';
 
 export interface FrameInfo { step: number; t: number; duration: number; playing: boolean; /** piezas resaltadas en naranja ahora (id → intensidad 0–1) */ highlight: ReadonlyMap<string, number> }
 type ArrowAction = Extract<Action, { do: 'arrow' }>;
+type ToolAction = Extract<Action, { do: 'tool' }>;
 
 /** pausa al final de cada paso en modo secuencia (s) */
 const SEQ_HOLD = 0.6;
@@ -32,6 +34,7 @@ export class Stage {
   private nodes = new Map<string, BuiltNode>();
   private rest = new Map<string, NodeState>();
   private arrows = new Map<string, THREE.Group>();
+  private flats = new Map<string, THREE.Group>();
   private cables = new Map<string, { mesh: THREE.Mesh; sig: string }>();
   private labelEls = new Map<string, HTMLDivElement>();
   private allMeshes: THREE.Mesh[] = [];
@@ -100,7 +103,7 @@ export class Stage {
   /* ---------- carga de producto ---------- */
   load(product: Product, startStep = 0) {
     this.world.clear();
-    this.arrows.clear(); this.cables.clear();
+    this.arrows.clear(); this.flats.clear(); this.cables.clear();
     this.labelsEl.innerHTML = ''; this.labelEls.clear();
     this.product = product;
     this.nodes = buildModel(product.model, this.world);
@@ -110,6 +113,13 @@ export class Stage {
     // flechas: se crean una vez por acción y se cuelgan del nodo indicado
     product.steps.forEach(step => {
       for (const { a, key } of stepActions(product, step)) {
+        if (a.do === 'tool') {
+          const f = makeFlatTool(a);
+          f.visible = false;
+          this.parentOf(a.in).add(f);
+          this.flats.set(key, f);
+          continue;
+        }
         if (a.do !== 'arrow') continue;
         const g = makeArrow(a);
         g.visible = false;
@@ -381,6 +391,16 @@ export class Stage {
       const g = this.arrows.get(a.key);
       if (g) { g.visible = true; g.scale.setScalar(a.scale); this.faceCamera(g); }
     }
+    // ilustraciones planas (herramientas y personas)
+    this.flats.forEach(g => (g.visible = false));
+    for (const a of f.tools) {
+      const g = this.flats.get(a.key);
+      if (!g) continue;
+      const inner = g.children[0] as THREE.Group;
+      g.visible = true; g.scale.setScalar(a.scale);
+      inner.position.y = (inner.userData.bob ?? 0) * a.bob;
+      this.faceCamera(g);
+    }
     // cables: se regeneran solo si cambian los puntos
     const live = new Set<string>();
     for (const c of f.cables) {
@@ -452,6 +472,13 @@ export class Stage {
     const inner = outer.children[0] as THREE.Group | undefined;
     if (!inner?.userData.billboard) return;
     outer.updateWorldMatrix(true, false);
+    if (inner.userData.billboard === 'full') {
+      // de frente a la cámara: deshace el giro del padre y copia el de la cámara
+      const q = new THREE.Quaternion();
+      outer.getWorldQuaternion(q);
+      inner.quaternion.copy(q.invert().multiply(this.cam.quaternion));
+      return;
+    }
     const local = outer.worldToLocal(this.cam.position.clone());
     if (Math.hypot(local.x, local.z) > 1e-6) inner.rotation.y = Math.atan2(local.x, local.z);
   }
@@ -491,4 +518,10 @@ function makeArrow(a: ArrowAction): THREE.Group {
   outer.position.set(...a.at);
   if (a.rot) outer.rotation.set(a.rot[0] * DEG, a.rot[1] * DEG, a.rot[2] * DEG);
   return outer;
+}
+
+function makeFlatTool(a: ToolAction): THREE.Group {
+  const g = makeFlat(a.icon, { size: a.size, flip: a.flip, tilt: a.tilt, hand: a.hand });
+  g.position.set(...a.at);
+  return g;
 }

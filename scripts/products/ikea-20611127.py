@@ -4,6 +4,7 @@ Uso: python3 scripts/products/ikea-20611127.py products/ikea-20611127/product.js
 Editar este script y regenerar; no editar el JSON a mano. Los textos (i18n) no se tocan aquí.
 """
 import json, re, sys
+from flat_tools import tool, fit_tools
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -92,26 +93,22 @@ def cam_seq(cam, x, y_final, t0):
         {"do": "show", "part": cam, "t": [t0, t0 + 0.3]},
         {"do": "highlight", "part": cam, "t": [t0, t0 + 2.2]},
         {"do": "insert", "part": cam, "to": [x, y_final, 0], "t": [t0 + 0.3, t0 + 0.8]},
-        {"do": "show", "part": sd, "t": [t0 + 0.8, t0 + 1.0]},
+        tool("screwdriver-flat", [0, 0.075, 0], [t0 + 0.7, t0 + 2.0], in_=cam),
         {"do": "screw", "part": cam, "axis": "y", "turns": 0.5, "t": [t0 + 1.05, t0 + 1.8]},
-        {"do": "hide", "part": sd, "t": [t0 + 1.85, t0 + 2.05]},
     ]
 def cam_state(cam, x, y_final):
     return {cam: {"pos": [x, r(y_final - 0.03), 0]}}
 
 def screw_seq(side, sign, t0):
-    s1, s2, tool = f"screw-{side}1", f"screw-{side}2", f"tool-{side}"
+    s1, s2 = f"screw-{side}1", f"screw-{side}2"
     x0 = r(0.049 * sign)
     return [
-        {"do": "show", "part": tool, "t": [t0, t0 + 0.3]},
+        tool("allen", [x0 + sign * 0.09, 0.49, 0.12], [t0, t0 + 2.4], in_=f"side-{side}", flip=sign < 0),
         {"do": "highlight", "part": s1, "t": [t0 + 0.3, t0 + 2.4]},
         {"do": "screw", "part": s1, "axis": "x", "turns": 4, "advance": r(-0.04 * sign), "t": [t0 + 0.5, t0 + 2.2]},
-        {"do": "screw", "part": tool, "axis": "x", "turns": 4, "advance": r(-0.04 * sign), "t": [t0 + 0.5, t0 + 2.2]},
-        {"do": "move", "part": tool, "to": [x0, 0.441, -0.12], "t": [t0 + 2.4, t0 + 2.9]},
+        tool("allen", [x0 + sign * 0.09, 0.49, -0.12], [t0 + 2.6, t0 + 5.0], in_=f"side-{side}", flip=sign < 0),
         {"do": "highlight", "part": s2, "t": [t0 + 2.9, t0 + 5.0]},
         {"do": "screw", "part": s2, "axis": "x", "turns": 4, "advance": r(-0.04 * sign), "t": [t0 + 3.1, t0 + 4.8]},
-        {"do": "screw", "part": tool, "axis": "x", "turns": 4, "advance": r(-0.04 * sign), "t": [t0 + 3.1, t0 + 4.8]},
-        {"do": "hide", "part": tool, "t": [t0 + 5.0, t0 + 5.3]},
     ]
 def screw_state(side, sign):
     x0 = r(0.049 * sign)
@@ -303,6 +300,7 @@ product = {
     "states": states,
     "steps": steps,
 }
+fit_tools(product["steps"])
 out = json.dumps(product, ensure_ascii=False, indent=2)
 # arrays numéricos en una línea
 out = re.sub(r'\[\s+([-\d.,\s]+?)\s+\]', lambda m: '[' + ', '.join(x.strip() for x in m.group(1).split(',')) + ']', out)
