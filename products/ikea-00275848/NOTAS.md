@@ -3,7 +3,8 @@
 - **Nombre:** KALLAX · **Subtítulo (es):** Estantería, blanco, 42x147 cm
 - **Referencia:** 00275848 (002.758.48) · **Manual:** AA-2702863-1 (28 páginas; el PDF se borra al terminar)
 - **Medidas (plano):** 41,5 × 39 × 146,5 cm, huecos de 33,5 cm. Tablas exteriores de 38 mm, baldas de 15 mm y fieltros de 4 mm, como el resto de KALLAX.
-- **Relacionados:** ninguno declarado todavía (pendiente de que Jorge lo indique).
+- **Relacionado (`related`):** 40501892, la estructura inferior de 146 (y su acabado negro): en horizontal la 1x4 mide 147 de ancho.
+- **Acabados con la misma guía (`variants`):** blanco 00275848 (principal), efecto roble tinte blanco 40324516, marrón efecto nogal 80653322 y negro-marrón 40275846 (fotos en `media/photo-*.jpg`). El 3D sigue blanco.
 - **Montaje:** una persona; fijación a la pared. No incluidos: destornillador de estrella, lápiz, nivel, tornillos y tacos de pared.
 
 ## Distinta de las KALLAX anchas

@@ -108,5 +108,22 @@
   "tutorials": {
     "de-pie": "De pie",
     "horizontal": "En horizontal"
+  },
+  "variants": {
+    "00275848": {
+      "label": "blanco"
+    },
+    "40324516": {
+      "label": "efecto roble tinte blanco",
+      "subtitle": "Estantería, efecto roble tinte blanco, 42x147 cm"
+    },
+    "80653322": {
+      "label": "marrón efecto nogal",
+      "subtitle": "Estantería, marrón efecto nogal, 42x147 cm"
+    },
+    "40275846": {
+      "label": "negro-marrón",
+      "subtitle": "Estantería, negro-marrón, 42x147 cm"
+    }
   }
 }

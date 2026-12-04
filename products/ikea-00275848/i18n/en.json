@@ -108,5 +108,22 @@
   "tutorials": {
     "de-pie": "Upright",
     "horizontal": "Horizontal"
+  },
+  "variants": {
+    "00275848": {
+      "label": "white"
+    },
+    "40324516": {
+      "label": "white stained oak effect",
+      "subtitle": "Shelving unit, white stained oak effect, 42x147 cm"
+    },
+    "80653322": {
+      "label": "brown walnut effect",
+      "subtitle": "Shelving unit, brown walnut effect, 42x147 cm"
+    },
+    "40275846": {
+      "label": "black-brown",
+      "subtitle": "Shelving unit, black-brown, 42x147 cm"
+    }
   }
 }
