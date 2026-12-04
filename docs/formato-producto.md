@@ -110,7 +110,18 @@ Biblioteca disponible: `library/index.ts` (cada entrada tiene `description` y `d
 "zoom": [{ "in": "foot-fl", "at": [-0.012, 0, 0], "radius": 0.055, "t": [1.6, 5.9] }]
 ```
 
-Círculo ampliado arriba a la izquierda, con borde negro y una línea guía hasta el punto, como las lupas del manual. `at` está en el marco del nodo `in` (sigue a la pieza mientras se mueve), `radius` es el tamaño de la zona en metros y `t` cuándo se muestra (si falta, todo el paso; si hay varios, se usa el primero activo). Úsalo en pivotes que entran en ranuras, clips, excéntricas, tornillos y en los avisos con lupa del manual.
+Círculo ampliado arriba a la izquierda, con borde negro y una línea guía hasta el punto, como las lupas del manual. `at` está en el marco del nodo `in` (sigue a la pieza mientras se mueve), `radius` es el tamaño de la zona en metros y `t` cuándo se muestra (si falta, todo el paso). Se ven **hasta dos a la vez** (el segundo, a la derecha del primero). Úsalo en pivotes que entran en ranuras, clips, excéntricas, tornillos y en los avisos con lupa del manual.
+
+**«Sí / no» del manual** (lo que NO hay que hacer: este tornillo no, no apretarlo del todo…): dos círculos, el correcto y el incorrecto con `"mark": "no"` (aspa negra encima). Los ejemplos son nodos sueltos lejos de la escena (p. ej. a `y = −50`, visibles solo en ese paso) y el círculo los pinta aislados con `"only": [ids]` (sin línea guía); `"view"` fija la dirección de la mirada.
+
+```json
+"zoom": [{ "in": "ex-ws-ok", "at": [0, 0, 0.004], "radius": 0.028, "only": ["ex-ws-ok"], "view": [-1, -0.3, -0.45] },
+         { "in": "ex-ws-no", "at": [0, 0, 0.002], "radius": 0.028, "only": ["ex-ws-no"], "view": [-1, -0.3, -0.45], "mark": "no" }]
+```
+
+**Personas** (pasos que el manual dibuja con dos): `lib:person` con `params` `hand` (altura de las manos), `reach` (distancia por delante) y `spread`; dobla los brazos y, si las manos van bajas, las rodillas. Se colocan una a cada lado del mueble, mirándolo.
+
+**Herramientas que no vienen en la caja**, también en la animación: `lib:hammer` (empuja las espigas), `lib:level` (encima del mueble al marcar), `lib:pencil` (marca la pared), además del destornillador `lib:screwdriver-cross`.
 
 ## Cámaras y estados
 

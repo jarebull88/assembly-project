@@ -215,4 +215,14 @@ export const kallax = [
       return g;
     },
   }),
+  define({
+    id: 'lib:wall-screw-countersunk', category: 'hardware', ikeaCode: null,
+    description: 'Tornillo de pared de cabeza avellanada (plana), el que el manual dice que NO se use con la escuadra: la cabeza queda enrasada y la placa no engancha. Origen en la cara de la cabeza, vástago hacia −Y',
+    build: () => {
+      const g = styledMesh(lathe([[0, 0], [0.0042, 0], [0.0042, -0.0004], [0.0017, -0.0032], [0, -0.0032]], 32), { tone: 'metal', edges: 40 });
+      g.add(topMark(new THREE.PlaneGeometry(0.0075, 0.0009), 0.0002));
+      g.add(screwThread(0.0016, 0.0026, -0.04, -0.003, 0.0022, 'metal', 0.006));
+      return g;
+    },
+  }),
 ];

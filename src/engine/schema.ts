@@ -148,7 +148,12 @@ export const step = z.object({
    * (en el marco del nodo `in`), de `radius` metros, unido con una línea al punto.
    * `t`: cuándo se muestra (por defecto, todo el paso).
    */
-  zoom: z.array(z.object({ at: vec3, in: id.optional(), radius: z.number().positive(), t: span.optional() }).strict()).default([]),
+  /** vistas de detalle: hasta dos a la vez (la segunda, a la derecha). `mark: "no"` = lo que NO hay que hacer (aspa);
+   *  `only`: dibujar solo esos nodos (ejemplos fuera de escena, sin línea guía); `view`: dirección de la mirada */
+  zoom: z.array(z.object({
+    at: vec3, in: id.optional(), radius: z.number().positive(), t: span.optional(),
+    mark: z.enum(['no']).optional(), only: z.array(id).optional(), view: vec3.optional(),
+  }).strict()).default([]),
   /** paso de comprobar el contenido de la caja: muestra la tira de miniaturas */
   inventory: z.boolean().default(false),
   notes: z.array(note).default([]),

@@ -103,7 +103,8 @@
     "hammer": "Martillo",
     "level": "Nivel",
     "pencil": "Lápiz",
-    "person": "Persona"
+    "person": "Persona",
+    "wall-screw-countersunk": "Tornillo de cabeza plana (no usar)"
   },
   "seo": {
     "factSteps": "Pasos",
