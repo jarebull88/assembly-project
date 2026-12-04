@@ -8,10 +8,18 @@ import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
 import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
 import { ICON, TOOL_ICON } from './icons';
+import { FLAT_FILE, flatUrl, type FlatIcon } from '../engine/flaticons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
 import { extraTools, inventory, isTool, partCode, partName, toolItems } from './parts';
 import { absolute, fullName, guidePath, homePath, href, playerHref, slugify } from './routes';
 import { stepHash, tutorials, type Tutorial } from './tutorials';
+
+/** icono de herramienta de la ficha: la misma ilustración que flota en la animación, o el icono de trazo si no la hay */
+const FLAT_ALIAS: Record<string, FlatIcon> = { screwdriver: 'screwdriver-cross', 'allen-key': 'allen' };
+function toolIcon(icon?: string): string {
+  const file = FLAT_FILE[(FLAT_ALIAS[icon ?? ''] ?? icon) as FlatIcon];
+  return file ? `<img src="${flatUrl(file)}" alt="" width="36" height="36" loading="lazy">` : TOOL_ICON[icon ?? ''] ?? TOOL_ICON.wrench;
+}
 
 export interface Page {
   title: string;
@@ -244,7 +252,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const toolList = toolItems(e);
   const toolsBlock = toolList.length ? `<div class="tools-block">
             <p class="g-label">${esc(t('seo.toolsTitle'))}</p>
-            <ul class="tools">${toolList.map(tl => `<li class="tool"><span class="tool-ic">${tl.inBox ? `<img data-part="${tl.part}" alt="" width="36" height="36">` : TOOL_ICON[tl.icon ?? ''] ?? TOOL_ICON.wrench}</span><span class="tool-name">${esc(cap(tl.name))}${tl.inBox ? `<small class="in-box">${ICON.check}${esc(t('seo.inBox'))}</small>` : ''}</span></li>`).join('')}</ul>
+            <ul class="tools">${toolList.map(tl => `<li class="tool"><span class="tool-ic">${tl.inBox ? `<img data-part="${tl.part}" alt="" width="36" height="36">` : toolIcon(tl.icon)}</span><span class="tool-name">${esc(cap(tl.name))}${tl.inBox ? `<small class="in-box">${ICON.check}${esc(t('seo.inBox'))}</small>` : ''}</span></li>`).join('')}</ul>
           </div>` : '';
   const official = vdata.officialUrl ? `<a class="official" href="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))}${ICON.external}</a>` : '';
 

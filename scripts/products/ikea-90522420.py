@@ -9,7 +9,7 @@ tutoriales (`tutorials`): de pie (13–17) o en horizontal (13h–17h).
 Coordenadas: la estantería de pie, x a lo ancho, y arriba, z hacia delante (trasera en z = −0,195).
 """
 import json, re, sys
-from flat_tools import tool, people, fit_tools, widen
+from flat_tools import tool, people, fit_tools, widen, POSES
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -198,10 +198,10 @@ def screw_seq(ids_, t0, per=1.6):
 arrow = lambda at, rot, t, length=0.12: {"do": "arrow", "type": "straight", "in": "kallax", "at": at, "rot": rot, "length": length, "t": t}
 # personas (pasos que el manual dibuja con dos): dos figuras planas, una a cada lado del mueble
 def pair(name, x0, x1, z, hand):
-    return (x0, x1, z, hand)
+    return (x0, x1, z, hand, name)
 def show_people(spec, t0, t1=None):
-    x0, x1, z, hand = spec
-    return people(x0, x1, z, hand, t0, t1)
+    x0, x1, z, hand, name = spec
+    return people(x0, x1, z, hand, t0, t1, pose=POSES[name])
 
 steps = []
 LY = ["bare", "lying"]
@@ -480,6 +480,9 @@ product = {
     ],
 }
 widen(product["cameras"], ['felts', 'felts-h'])
+# en horizontal las personas quedan más altas que el mueble: un poco más lejos y mirando más arriba
+widen(product["cameras"], ['felts-h'], 1.15)
+for k in ("pos", "target"): product["cameras"]["felts-h"][k][1] = round(product["cameras"]["felts-h"][k][1] + 0.3, 4)
 # piezas a escala real: la cámara baja un poco para que la fila de herrajes no quede bajo la tira de miniaturas
 for _k in ("pos", "target"): product["cameras"]["parts"][_k][2] = round(product["cameras"]["parts"][_k][2] + 0.4, 4)
 widen(product["cameras"], ["parts"], 1.12)

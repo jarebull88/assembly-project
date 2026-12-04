@@ -10,7 +10,7 @@ tutorial 4x4 de la estructura de 146 cm (ikea-40501892.py), del que sale este sc
 Coordenadas: x a lo ancho, y arriba, z hacia delante; la trasera (z = −0,195) contra la pared.
 """
 import json, math, re, sys
-from flat_tools import tool, people, fit_tools, widen
+from flat_tools import tool, people, fit_tools, widen, POSES
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -262,10 +262,10 @@ def merge(*ds):
 
 # personas (pasos que el manual dibuja con dos): dos figuras planas, una a cada lado del mueble
 def pair(name, x0, x1, z, hand):
-    return (x0, x1, z, hand)
+    return (x0, x1, z, hand, name)
 def show_people(spec, t0, t1=None):
-    x0, x1, z, hand = spec
-    return people(x0, x1, z, hand, t0, t1)
+    x0, x1, z, hand, name = spec
+    return people(x0, x1, z, hand, t0, t1, pose=POSES[name])
 
 steps = []
 

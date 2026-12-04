@@ -521,7 +521,7 @@ function makeArrow(a: ArrowAction): THREE.Group {
 }
 
 function makeFlatTool(a: ToolAction): THREE.Group {
-  const g = makeFlat(a.icon, { size: a.size, flip: a.flip, tilt: a.tilt, hand: a.hand });
+  const g = makeFlat(a.icon, { size: a.size, flip: a.flip, tilt: a.tilt, hand: a.hand, pose: a.pose });
   g.position.set(...a.at);
   return g;
 }

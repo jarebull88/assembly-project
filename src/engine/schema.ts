@@ -7,7 +7,7 @@
  * Referencia completa: docs/formato-producto.md
  */
 import { z } from 'zod';
-import { FLAT_ICONS } from './flaticons';
+import { FLAT_ICONS, PERSON_POSES } from './flaticons';
 
 const vec3 = z.tuple([z.number(), z.number(), z.number()]);
 const span = z.tuple([z.number(), z.number()]).refine(([a, b]) => b >= a, 't: [inicio, fin] con fin >= inicio');
@@ -114,6 +114,8 @@ export const action = z.discriminatedUnion('do', [
     flip: z.boolean().default(false), tilt: z.number().default(0),
     /** personas: altura de las manos (fracción del alto) */
     hand: z.number().min(0.2).max(1.3).optional(),
+    /** personas: postura (levantar en cuclillas, llevar, empujar para inclinar, sujetar en alto contra la pared) */
+    pose: z.enum(PERSON_POSES).optional(),
   }).strict(),
   z.object({
     do: z.literal('label'), ...base, in: id.optional(), at: vec3,

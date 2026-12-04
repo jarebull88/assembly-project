@@ -11,11 +11,15 @@ def tool(icon, at, t, in_=None, **kw):
     a.update({k: v for k, v in kw.items() if v is not None})
     return a
 
-def people(x0, x1, z, hand, t0, t1=None, reach=0.42):
+# postura de cada momento: levantar desde el suelo (en cuclillas), llevar entre dos, empujar para
+# inclinar o tumbar, y sujetar en alto contra la pared (public/flat/person-<pose>.webp)
+POSES = {"up": "lift", "hz": "tilt", "h": "carry", "q": "carry", "hold": "wall"}
+
+def people(x0, x1, z, hand, t0, t1=None, reach=0.42, pose=None):
     """dos personas de pie en los costados x0 (izquierda) y x1 (derecha), con las manos a `hand` metros"""
     h = max(0.3, min(1.25, hand / 1.7))
-    return [tool("person", [x0 - reach, 0, z], [t0, t1], hand=R4(h)),
-            tool("person", [x1 + reach, 0, z], [t0, t1], hand=R4(h), flip=True)]
+    return [tool("person", [x0 - reach, 0, z], [t0, t1], hand=R4(h), pose=pose),
+            tool("person", [x1 + reach, 0, z], [t0, t1], hand=R4(h), pose=pose, flip=True)]
 
 def fit_tools(steps):
     """las ilustraciones sin final duran hasta el final de su paso"""

@@ -10,7 +10,7 @@ Sale del generador de la 2x4 (ikea-80275887.py): mismas tablas y herrajes, 2 fil
 Coordenadas: la estantería de pie, x a lo ancho, y arriba, z hacia delante (trasera en z = −0,195).
 """
 import json, re, sys
-from flat_tools import tool, people, fit_tools, widen
+from flat_tools import tool, people, fit_tools, widen, POSES
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -184,10 +184,10 @@ def screw_seq(ids_, t0, per=1.6):
 arrow = lambda at, rot, t, length=0.12: {"do": "arrow", "type": "straight", "in": "kallax", "at": at, "rot": rot, "length": length, "t": t}
 # personas (pasos que el manual dibuja con dos): dos figuras planas, una a cada lado del mueble
 def pair(name, x0, x1, z, hand):
-    return (x0, x1, z, hand)
+    return (x0, x1, z, hand, name)
 def show_people(spec, t0, t1=None):
-    x0, x1, z, hand = spec
-    return people(x0, x1, z, hand, t0, t1)
+    x0, x1, z, hand, name = spec
+    return people(x0, x1, z, hand, t0, t1, pose=POSES[name])
 
 steps = []
 LY = ["bare", "lying"]

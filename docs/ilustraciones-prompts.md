@@ -61,7 +61,7 @@ Body white, vials grey.
 A carpenter's pencil, flat rectangular section, sharpened: a cone and a pointed tip.
 Body white with grey shadow face, cone white, tip black.
 ```
-6. `tool-allen-l.png`
+6. `tool-allen.png`
 ```
 An L-shaped hex (Allen) key, hexagonal section clearly visible at both ends, long arm and short arm with a
 smooth rounded bend. White with grey shadow faces.
@@ -117,6 +117,14 @@ shoulders, palms forward, looking up slightly.
 ```
 Kneeling on one knee on the floor, both hands forward at knee height, holding a board steady.
 ```
+
+## Estado
+
+Hechas (en `public/flat/`): destornilladores de estrella y plano, martillo, nivel, llaves L y Z, y las personas
+`lift`, `carry`, `tilt` y `wall`. Falta el **lápiz** (prompt 5); el metro y la persona de rodillas, solo si hacen falta.
+
+Para añadir o rehacer una: guardar los PNG con su nombre en una carpeta y ejecutar
+`python3 scripts/flat-images.py <carpeta>` (quita el fondo, recorta y guarda el WebP).
 
 ## Entrega a Claude
 
