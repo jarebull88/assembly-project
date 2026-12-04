@@ -51,13 +51,14 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
         <div class="progress">${P.steps.map(() => '<i><b></b></i>').join('')}</div>
       </header>
       <footer class="hud-bottom">
-        <section class="sheet" hidden></section>
         <div class="strip" hidden></div>
         <div class="bar">
           <button class="step-btn prev" data-i18n-label="player.prev"><span class="lbl">${t('player.prevShort')}</span>${ICON.stepPrev}</button>
-          <button class="instr" aria-expanded="false">
-            <span class="instr-ic"></span><span class="instr-txt" aria-live="polite"></span>
-          </button>
+          <div class="instr" aria-live="polite">
+            <p class="instr-txt"></p>
+            <p class="instr-detail" hidden></p>
+            <ul class="instr-notes" hidden></ul>
+          </div>
           <button class="step-btn next" data-i18n-label="player.next"><span class="lbl">${t('player.nextShort')}</span>${ICON.stepNext}</button>
         </div>
       </footer>
@@ -78,7 +79,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     </div>`;
 
   const $ = <T extends HTMLElement>(s: string) => root.querySelector(s) as T;
-  const player = $('.player'), sheet = $('.sheet'), instr = $('.instr'), strip = $('.strip'), pv = $('.pv');
+  const strip = $('.strip'), pv = $('.pv');
   const segs = [...root.querySelectorAll<HTMLElement>('.progress b')];
 
   let stage: Stage;
@@ -159,15 +160,13 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     const i = stage.step, s = P.steps[i];
     $('.counter').innerHTML = `<span class="w">${t('player.stepWord')}</span> <b>${pad(i + 1)}</b><span> / ${pad(total)}</span>`;
     $('.counter').setAttribute('aria-label', t('player.step', { n: i + 1, total }));
+    // la instrucción completa siempre a la vista (título, detalle y avisos): quien monta no tiene que tocar para leerla
     $('.instr-txt').textContent = pt(texts, `steps.${s.id}.title`);
-    const warn = s.notes.some(n => n.type === 'warning');
-    $('.instr-ic').innerHTML = s.notes.length ? (warn ? ICON.warning : ICON.info) : '';
-    $('.instr-ic').className = `instr-ic${warn ? ' warn' : ''}`;
-    instr.setAttribute('aria-label', `${pt(texts, `steps.${s.id}.title`)}. ${t('player.details')}`);
-    sheet.innerHTML = `
-      ${pt(texts, `steps.${s.id}.detail`) ? `<p class="detail">${pt(texts, `steps.${s.id}.detail`)}</p>` : ''}
-      ${s.notes.map(n => `<p class="note ${n.type}">${n.type === 'warning' ? ICON.warning : ICON.info}<span>${pt(texts, n.text)}</span></p>`).join('')}`;
-    // las piezas del paso están en la tira de miniaturas (siempre visible), no se repiten en el detalle
+    const detail = pt(texts, `steps.${s.id}.detail`), det = $('.instr-detail'), notes = $('.instr-notes');
+    det.hidden = !detail;
+    det.innerHTML = detail || '';
+    notes.hidden = !s.notes.length;
+    notes.innerHTML = s.notes.map(n => `<li class="${n.type}">${n.type === 'warning' ? ICON.warning : ICON.info}<span>${pt(texts, n.text)}</span></li>`).join('');
     // tira de miniaturas siempre visible: las piezas que se usan en este paso (o el contenido de la caja)
     strip.hidden = !s.parts.length;
     strip.innerHTML = s.parts.map((p, i) => partButton(p, i, true)).join('');
@@ -226,18 +225,13 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     closePart();
     fade();
     stage.setStep(i);
-    closeSheet();
     paintStep();
     const hash = playerHref(entry, lang, toHash(P.steps[i].id), opts.ref);
     if (!fromHash && location.hash !== hash) { try { history.replaceState(null, '', hash); } catch { /* entorno aislado */ } }
   };
-  const openSheet = () => { if (!sheet.innerHTML.trim()) return; sheet.hidden = false; instr.setAttribute('aria-expanded', 'true'); player.classList.add('sheet-open'); measure(); };
-  const closeSheet = () => { sheet.hidden = true; instr.setAttribute('aria-expanded', 'false'); player.classList.remove('sheet-open'); measure(); };
 
   $('.prev').onclick = () => go(stage.step - 1);
   $('.next').onclick = () => go(stage.step + 1);
-  instr.onclick = () => (sheet.hidden ? openSheet() : closeSheet());
-  sheet.addEventListener('click', onPartClick);
   strip.addEventListener('click', onPartClick);
   // deslizar sobre la barra inferior cambia de paso
   const bar = $('.bar');
@@ -268,7 +262,6 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     if (e.key === 'ArrowRight') go(stage.step + 1);
     else if (e.key === 'ArrowLeft') go(stage.step - 1);
     else if (e.key === ' ' && tag !== 'BUTTON') { e.preventDefault(); stage.toggle(); paintControls(); }
-    else if (e.key === 'Escape') { closeSheet(); }
   };
   addEventListener('keydown', onKey);
   const onHash = () => {

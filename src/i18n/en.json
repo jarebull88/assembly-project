@@ -29,7 +29,6 @@
     "prev": "Previous step",
     "next": "Next step",
     "step": "Step {n} of {total}",
-    "details": "Show step details",
     "parts": "Parts in this step",
     "notes": "Warnings",
     "play": "Play",

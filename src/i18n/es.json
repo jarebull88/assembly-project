@@ -29,7 +29,6 @@
     "prev": "Paso anterior",
     "next": "Paso siguiente",
     "step": "Paso {n} de {total}",
-    "details": "Ver detalles del paso",
     "parts": "Piezas de este paso",
     "notes": "Avisos",
     "play": "Reproducir",
