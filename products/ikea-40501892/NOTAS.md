@@ -2,6 +2,7 @@
 
 - **Nombre:** KALLAX · **Subtítulo (es):** Estructura inferior, blanco, 146x39x18 cm
 - **Referencia:** 40501892 (405.018.92) · **Manual:** AA-2703663-1 (32 páginas; el PDF se borra al terminar)
+- **Acabados con la misma guía (`variants`):** blanco 40501892 (principal) y negro 00501889 (`media/photo-negro.png`). El 3D sigue blanco.
 - **Montaje:** el manual dibuja dos personas para subir la KALLAX y fijación a la pared obligatoria. No incluidos: destornillador de estrella, lápiz, nivel, y tornillos y tacos de pared. La llave en Z (100001) sí viene.
 - **Medidas:** 146 × 39 × 18 cm. Deducido de la foto: patas de 44 × 44 mm (16,8 cm + el perno), travesaños de 40 × 22 mm enrasados arriba y por fuera.
 

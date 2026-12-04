@@ -119,5 +119,14 @@
   "tutorials": {
     "horizontal": "KALLAX en horizontal",
     "4x4": "KALLAX 4x4"
+  },
+  "variants": {
+    "40501892": {
+      "label": "blanco"
+    },
+    "00501889": {
+      "label": "negro",
+      "subtitle": "Estructura inferior, negro, 146x39x18 cm"
+    }
   }
 }

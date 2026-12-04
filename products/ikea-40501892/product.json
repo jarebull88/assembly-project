@@ -11,6 +11,13 @@
   "related": [
     "80275887"
   ],
+  "variants": [
+    {
+      "reference": "00501889",
+      "photo": "photo-negro.png",
+      "officialUrl": "https://www.ikea.com/es/es/p/kallax-estructura-inferior-negro-00501889/"
+    }
+  ],
   "manual": "AA-2703663-1",
   "dimensions": {
     "width_cm": 146,
