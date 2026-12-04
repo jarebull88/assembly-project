@@ -77,5 +77,14 @@
       "title": "¡Lista!",
       "detail": "La KALLAX queda apoyada en la estructura y fijada a la pared."
     }
+  },
+  "variants": {
+    "90495596": {
+      "label": "blanco"
+    },
+    "30495599": {
+      "label": "negro",
+      "subtitle": "Estructura inferior, negro, 76x39x18 cm"
+    }
   }
 }

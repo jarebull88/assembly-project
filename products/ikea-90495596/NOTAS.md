@@ -2,6 +2,7 @@
 
 - **Nombre:** KALLAX · **Subtítulo (es):** Estructura inferior, blanco, 76x39x18 cm
 - **Referencia:** 90495596 (904.955.96) · **Manual:** AA-2703667-1 (24 páginas; el PDF se borra al terminar)
+- **Acabados con la misma guía (`variants`):** blanco 90495596 (principal) y negro 30495599 (`media/photo-negro.png`). El 3D sigue blanco.
 - **Relacionado (`related`):** 80275887, la KALLAX 2x4 de pie (77x147). Jorge lo indicó así; la base sirve para las KALLAX de 77 cm de ancho (2x4 y 2x2 de pie, 1x2 en horizontal).
 - **Montaje:** dos personas para subir la KALLAX y fijación a la pared. No incluidos: destornillador de estrella, lápiz, nivel, tornillos y tacos de pared. La llave en Z (100001) sí viene.
 

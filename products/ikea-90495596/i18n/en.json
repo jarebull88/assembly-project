@@ -77,5 +77,14 @@
       "title": "Done!",
       "detail": "The KALLAX rests on the underframe and is fixed to the wall."
     }
+  },
+  "variants": {
+    "90495596": {
+      "label": "white"
+    },
+    "30495599": {
+      "label": "black",
+      "subtitle": "Underframe, black, 76x39x18 cm"
+    }
   }
 }
