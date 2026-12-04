@@ -3,7 +3,8 @@
 - **Nombre:** KALLAX · **Subtítulo (es):** Estantería, blanco, 77x112 cm
 - **Referencia:** 90522420 (905.224.20) · **Manual:** AA-2731159-1 (32 páginas; el PDF se borra al terminar)
 - **Medidas (plano):** 76,5 × 39 × 111,5 cm, huecos de 33,5 cm (tablas de 38 y 15 mm, fieltros de 4 mm).
-- **Relacionados:** ninguno declarado todavía (pendiente de que Jorge lo indique).
+- **Relacionado (`related`):** 90495596, la estructura inferior de 76 (y su acabado negro).
+- **Acabados con la misma guía (`variants`):** blanco 90522420 (principal), efecto roble tinte blanco 50522417 y negro-marrón 70522421 (referencia tomada del enlace: en el mensaje venía repetida la del roble). Fotos en `media/photo-*.jpg`; el 3D sigue blanco.
 - **Montaje:** el manual dibuja dos personas para levantarla; fijación a la pared. No incluidos: martillo, destornillador de estrella, lápiz, nivel, tornillos y tacos de pared.
 
 ## Pasos

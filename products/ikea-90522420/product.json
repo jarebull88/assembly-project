@@ -9,6 +9,21 @@
     "dimensions": "dimensions.png"
   },
   "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-90522420/",
+  "related": [
+    "90495596"
+  ],
+  "variants": [
+    {
+      "reference": "50522417",
+      "photo": "photo-roble.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-50522417/"
+    },
+    {
+      "reference": "70522421",
+      "photo": "photo-negro-marron.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-70522421/"
+    }
+  ],
   "manual": "AA-2731159-1",
   "dimensions": {
     "width_cm": 76.5,
