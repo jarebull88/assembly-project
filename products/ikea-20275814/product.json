@@ -8,6 +8,23 @@
     "photo": "photo.png"
   },
   "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-20275814/",
+  "variants": [
+    {
+      "reference": "60324520",
+      "photo": "photo-roble.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-60324520/"
+    },
+    {
+      "reference": "20653320",
+      "photo": "photo-nogal.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-marron-efecto-nogal-20653320/"
+    },
+    {
+      "reference": "60275812",
+      "photo": "photo-negro-marron.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-60275812/"
+    }
+  ],
   "related": [
     "90495596"
   ],

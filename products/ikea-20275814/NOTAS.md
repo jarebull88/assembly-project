@@ -2,6 +2,7 @@
 
 - **Nombre:** KALLAX · **Subtítulo (es):** Estantería, blanco, 77x77 cm
 - **Referencia:** 20275814 (202.758.14) · **Manual:** AA-1009450-15 (24 páginas; el PDF se borra al terminar)
+- **Acabados con la misma guía (`variants`):** blanco 20275814 (principal), efecto roble tinte blanco 60324520, marrón efecto nogal 20653320 y negro-marrón 60275812 (fotos en `media/photo-*.jpg`). El 3D sigue blanco.
 - **Relacionado (`related`):** 90495596, la estructura inferior de 76 (y con ella sus acabados, p. ej. el negro 30495599).
 - **Montaje:** en el suelo, una persona; colgada en la pared, dos. Fijación a la pared siempre. No incluidos: martillo, destornillador de estrella, lápiz, nivel, tornillos y tacos de pared.
 

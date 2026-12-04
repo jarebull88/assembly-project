@@ -113,5 +113,22 @@
   "tutorials": {
     "suelo": "En el suelo",
     "pared": "Colgada en la pared"
+  },
+  "variants": {
+    "20275814": {
+      "label": "blanco"
+    },
+    "60324520": {
+      "label": "efecto roble tinte blanco",
+      "subtitle": "Estantería, efecto roble tinte blanco, 77x77 cm"
+    },
+    "20653320": {
+      "label": "marrón efecto nogal",
+      "subtitle": "Estantería, marrón efecto nogal, 77x77 cm"
+    },
+    "60275812": {
+      "label": "negro-marrón",
+      "subtitle": "Estantería, negro-marrón, 77x77 cm"
+    }
   }
 }

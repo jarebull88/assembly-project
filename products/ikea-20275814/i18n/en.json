@@ -113,5 +113,22 @@
   "tutorials": {
     "suelo": "On the floor",
     "pared": "Wall-mounted"
+  },
+  "variants": {
+    "20275814": {
+      "label": "white"
+    },
+    "60324520": {
+      "label": "white stained oak effect",
+      "subtitle": "Shelving unit, white stained oak effect, 77x77 cm"
+    },
+    "20653320": {
+      "label": "brown walnut effect",
+      "subtitle": "Shelving unit, brown walnut effect, 77x77 cm"
+    },
+    "60275812": {
+      "label": "black-brown",
+      "subtitle": "Shelving unit, black-brown, 77x77 cm"
+    }
   }
 }
