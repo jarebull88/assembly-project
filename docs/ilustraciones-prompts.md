@@ -13,17 +13,21 @@ Jorge las genera con Gemini y Claude las vectoriza y las usa en dos sitios: flot
 
 ## Bloque de estilo (va delante de cada prompt)
 
+Importante: pedir **pictograma / icono vectorial plano**. Si no, Gemini hace una foto o un render 3D.
+Por eso los prompts de cada pieza no hablan de materiales (acero, goma, madera, brillo): solo de formas.
+
 ```
-Illustration style for a furniture assembly guide. Hand-drawn editorial line illustration, friendly and
-precise, like a premium instruction booklet. Rules for every image in this set:
+Flat vector pictogram, icon style, for the tool icons of a furniture assembly guide.
+NOT a photograph, NOT a 3D render, NOT realistic: a clean 2D line illustration like the pictograms
+in a furniture instruction booklet or a modern icon set. Rules for every image in this set:
 - One single subject, centred, filling about 80% of a square canvas, plain pure white background.
-- Confident black ink outline (#1D1B18), uniform weight (about 6 px on a 2048 px canvas), round line caps
-  and joins, slightly organic hand-drawn line, no sketchy double lines, no hatching, no cross-hatching.
-- Flat fills only: white (#FFFFFF) as the main fill and one warm light grey (#D9D4CA) for the shadow side and
-  for parts that are further away. No other colours, no gradients, no textures, no drop shadow, no ground line.
-- Simple, readable shapes with realistic proportions and a few well-chosen details. Three-quarter view
-  slightly from above unless stated otherwise.
-- No text, no numbers, no logos, no brand names, no hands unless stated, no background objects.
+- Thick black outline (#1D1B18) of uniform weight (about 24 px on a 2048 px canvas) around every shape,
+  round line caps and joins, a few inner lines for the main details only.
+- Exactly two flat fills: white (#FFFFFF) and one warm light grey (#D9D4CA) for the shadow side.
+  No other colours, no gradients, no shading, no highlights, no reflections, no textures, no shadow
+  on the ground, no ground line, no perspective blur.
+- Simplified, geometric, friendly shapes with correct proportions; few details, readable at 64 px.
+- No text, no numbers, no logos, no brand names, no hands, no background objects.
 ```
 
 ## Herramientas
@@ -32,9 +36,9 @@ Todas en la misma orientación: en diagonal, la punta abajo a la izquierda, el m
 
 1. `tool-screwdriver-cross.png`
 ```
-A Phillips (cross-head) screwdriver: rounded ergonomic handle with soft grooves and a small hanging hole at
-the end, short metal ferrule, long round steel shaft, cross-shaped tip clearly visible. Handle in white with
-the grey tone on its shadow side; shaft in white with a thin grey reflection band.
+A Phillips (cross-head) screwdriver: rounded handle with two grooves and a small hanging hole at the end, short
+collar, long straight shaft, cross-shaped tip clearly visible. Handle white with grey on its shadow side,
+shaft white.
 ```
 2. `tool-screwdriver-flat.png`
 ```
@@ -43,18 +47,19 @@ set; only the tip changes: a flat blade tip, slightly wider than the shaft.
 ```
 3. `tool-hammer.png`
 ```
-A claw hammer: steel head with a round striking face and a curved split claw, wooden handle with a rubber
-grip and a hanging hole at the end. Head white with grey shadow side, grip in the grey tone.
+A claw hammer: head with a round striking face and a curved split claw, straight handle with a grip on the
+lower half. Head white with grey shadow side, grip grey.
 ```
 4. `tool-level.png`
 ```
 A small torpedo spirit level, about 25 cm long, lying diagonally: rectangular body with bevelled ends, three
-vials (one in the centre, one at each end), the bubble in the centre vial visible. Body white, vials in grey.
+vials (one in the centre, one at each end), the bubble in the centre vial drawn as a small circle.
+Body white, vials grey.
 ```
 5. `tool-pencil.png`
 ```
-A carpenter's pencil, flat rectangular section, sharpened with a knife: visible wood cone and graphite tip.
-Body white with grey shadow face, wood cone white, graphite tip in black.
+A carpenter's pencil, flat rectangular section, sharpened: a cone and a pointed tip.
+Body white with grey shadow face, cone white, tip black.
 ```
 6. `tool-allen-l.png`
 ```
@@ -69,16 +74,18 @@ White with grey shadow faces.
 ```
 8. `tool-tape.png` (por si hace falta medir)
 ```
-A compact tape measure with the tape slightly pulled out and its metal hook at the end. Case white with grey
-shadow side, tape in grey.
+A compact tape measure with the tape slightly pulled out and a small hook at the end. Case white with grey
+shadow side, tape grey.
 ```
 
 ## Personas
 
-Mismo bloque de estilo y además (pegarlo detrás del bloque):
+Mismo bloque de estilo y además (pegarlo detrás del bloque). Son pictogramas de persona, como los del manual,
+no dibujos realistas:
 
 ```
-People in this set: adults of neutral build and neutral gender, simple faceless heads (no eyes, no mouth,
+People in this set: pictogram figures like the people in a furniture instruction booklet,
+simplified but with natural human proportions (not a stick figure). Adults of neutral build and neutral gender, simple faceless heads (no eyes, no mouth,
 short neat hair shape only), casual clothes drawn as simple shapes (t-shirt, trousers, shoes), white fill
 with the grey tone for the far-side arm and leg, so the figure reads as one continuous silhouette with depth.
 Side view (profile) facing right, full body, feet on an invisible floor at the bottom of the canvas.
