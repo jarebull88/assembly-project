@@ -50,6 +50,7 @@ Otros productos que **van con este**: la base de una estantería, insertos, puer
 
 - **Siempre explícitos**, nunca por el nombre de la serie: no todo KALLAX encaja con todo KALLAX (la base de 4 casillas va con la KALLAX 2×4 en horizontal o la 4×4, no con una 2×2).
 - **Basta declararlo en uno de los dos**: la ficha de cada uno muestra al otro en «Artículos relacionados» (tarjetas como las de la portada, antes de las preguntas frecuentes).
+- **Cubre todas las variantes:** la relación es entre productos; declarar la referencia principal vincula también sus acabados (`variants`), y la ficha de cada acabado muestra los relacionados.
 - Puede apuntar a una referencia **sin guía todavía**: no se muestra y aparece sola cuando se publique (`npm run validate` lo avisa). Si apunta a una **variante**, la tarjeta enlaza a ese acabado.
 
 ### Montaje y dificultad (`assembly`)

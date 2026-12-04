@@ -1,0 +1,117 @@
+{
+  "subtitle": "Shelving unit, white, 77x77 cm",
+  "parts": {
+    "side-l": "Side panel",
+    "side-r": "Side panel",
+    "top": "Top and bottom panel",
+    "bottom": "Bottom panel",
+    "s1": "Shelf",
+    "d1": "Divider",
+    "d2": "Divider"
+  },
+  "labels": {},
+  "notes": {
+    "soft-surface": "Assemble the unit lying down on a rug or blanket to avoid scratches. You need a hammer and a Phillips screwdriver (not included).",
+    "holes-out": "Mind the holes: the screw holes must face outwards and the dowel holes inwards.",
+    "wall-fix": "Fix the unit to the wall so it cannot tip over. Wall screws and plugs are not included.",
+    "mark": "Check with the level that the unit is straight before marking.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
+    "two-people": "Hanging it on the wall takes two people; on the floor you can assemble it alone.",
+    "felts": "The felt pads go on the four corners of the underside: they protect the floor.",
+    "wall-hang": "When hung, the unit is held only by the brackets: use screws and plugs suitable for your wall and the load.",
+    "two-people-hold": "Two people: one holds the unit at the chosen height, the other checks with the level and marks.",
+    "other-way": "The KALLAX 2x2 can stand on the floor or hang on the wall: both tutorials are on the guide page."
+  },
+  "tools": {
+    "hammer": "hammer",
+    "screwdriver": "Phillips screwdriver",
+    "pencil": "pencil",
+    "level": "spirit level"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts",
+      "detail": "Tap a part to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "Join the top panel to a side with 2 screws",
+      "detail": "With the Allen key. Assemble the unit lying down, front facing up."
+    },
+    "paso-2": {
+      "title": "Put 2 dowels in the top panel and fit the first divider",
+      "detail": "In the middle of the top panel. Tap gently with a hammer if needed."
+    },
+    "paso-3": {
+      "title": "Put in 4 dowels and fit the shelf",
+      "detail": "Two in the side and two in the edge of the divider. The shelf goes onto all four at once."
+    },
+    "paso-4": {
+      "title": "Put 2 dowels in the shelf",
+      "detail": "On the other face, for the second divider."
+    },
+    "paso-5": {
+      "title": "Fit the second divider",
+      "detail": ""
+    },
+    "paso-6": {
+      "title": "Put in the remaining 6 dowels",
+      "detail": "Two in the end of the shelf, two in the divider and two in the top panel."
+    },
+    "paso-7": {
+      "title": "Fit the other side panel",
+      "detail": "With the screw holes facing out."
+    },
+    "paso-8": {
+      "title": "Fit the bottom panel and the remaining 6 screws",
+      "detail": "With the Allen key."
+    },
+    "paso-9": {
+      "title": "Stick on the 4 felt pads and stand it up",
+      "detail": "On the corners of the underside."
+    },
+    "paso-10": {
+      "title": "Screw on the 2 wall brackets",
+      "detail": "In the two top compartments, against the back."
+    },
+    "paso-11": {
+      "title": "Mark the centre of the holes on the wall",
+      "detail": "Check with the level first that the unit is straight."
+    },
+    "paso-12": {
+      "title": "Fit the 2 wall screws",
+      "detail": "Move the unit away, screw in at the marks and leave the head a few millimetres out."
+    },
+    "paso-13": {
+      "title": "Hang the plates, tighten them and fit the covers",
+      "detail": "Each plate goes onto the bracket through the large opening and slides down until the slot holds the screw. Tighten and close with the cover."
+    },
+    "fin": {
+      "title": "Done!",
+      "detail": "The unit stands on the floor and is fixed to the wall."
+    },
+    "paso-9p": {
+      "title": "Stand it up and screw on the 2 wall brackets",
+      "detail": "In the two top compartments, against the back."
+    },
+    "paso-10p": {
+      "title": "Hold it against the wall and mark the holes",
+      "detail": "Two people, at the height you want. Check with the level that it is straight."
+    },
+    "paso-11p": {
+      "title": "Fit the 2 wall screws",
+      "detail": "Put the unit down, screw in at the marks and leave the head a few millimetres out."
+    },
+    "paso-12p": {
+      "title": "Hang it: plates, tighten and fit the covers",
+      "detail": "Two people. Each plate goes onto the bracket through the large opening and slides down until the slot holds the screw."
+    },
+    "fin-p": {
+      "title": "Done!",
+      "detail": "The unit hangs on the wall."
+    }
+  },
+  "tutorials": {
+    "suelo": "On the floor",
+    "pared": "Wall-mounted"
+  }
+}
