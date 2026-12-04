@@ -18,99 +18,78 @@
   "notes": {
     "two-people": "Two people are needed: the panels are over 2 m tall.",
     "tools": "Not included: flat screwdriver, spirit level, step ladder, and screws and plugs suitable for your wall.",
-    "tape": "Peel the tape off upwards. Don't cut it with scissors or a knife: you may damage the panels.",
+    "tape": "Don't cut it with scissors or a knife: you may damage the panels.",
     "feet-lowest": "Before fitting them, turn the base of each leg to its lowest position.",
     "plinth-side": "Make sure the plinth's finished side faces outwards.",
     "top-panel": "Hold the panel with both hands while fitting it so it doesn't fall into the wardrobe.",
-    "level": "Check with the level that the wardrobe is straight, on top and on the side.",
-    "spacer": "Maximum gap between the wardrobe and the wall: 22 mm (for the skirting board).",
+    "level": "Check with the level that it is straight, on top and on the side.",
+    "spacer": "No more than 22 mm between the wardrobe and the wall (for the skirting board).",
     "wall-fix": "Fix the wardrobe to the wall so it can't tip over. Screws and plugs are not included: choose ones suitable for your wall and ask for advice if unsure.",
     "join-frames": "If you join two PAX frames: drill a Ø 5 mm hole in hole 5 and join them with screws 100402 and sleeves 100644 (included)."
   },
   "steps": {
     "piezas": {
-      "title": "Check you have all the parts",
-      "detail": "Tap a part to see it in 3D and how many there are."
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
     },
     "paso-1": {
-      "title": "Lift the folded pack up, two people together",
-      "detail": "Stand it up carefully without removing the tape yet."
+      "title": "Lift the folded pack together and stand it up carefully, without removing the tape yet."
     },
     "paso-2": {
-      "title": "Peel off both tapes, pulling upwards",
-      "detail": "No scissors or knives."
+      "title": "Peel off both tapes, pulling upwards."
     },
     "paso-3": {
-      "title": "Open both side panels",
-      "detail": "First the outer one, then the other, until both are at a right angle to the back."
+      "title": "Open both side panels, first the outer one and then the other, until they are at a right angle to the back."
     },
     "paso-4": {
-      "title": "Hook the 4 legs onto the side panels",
-      "detail": "Fit them into the slots at the bottom and push them down."
+      "title": "Hook the 4 legs into the slots at the bottom of the side panels and push them down."
     },
     "paso-5": {
-      "title": "Fit the clips on the rear legs",
-      "detail": "One on each rear leg, pressing in."
+      "title": "Press a clip onto each rear leg."
     },
     "paso-6": {
-      "title": "Lower the rear plinth onto the legs",
-      "detail": "It fits between the two rear legs."
+      "title": "Lower the rear plinth between the two rear legs."
     },
     "paso-7": {
-      "title": "Fit the front plinth",
-      "detail": "Slide it in from the front and lower it until it clicks into the legs."
+      "title": "Slide the front plinth in from the front and lower it until it clicks into the legs."
     },
     "paso-8": {
-      "title": "Fit the front plinth clips",
-      "detail": "One at each end."
+      "title": "Fit the clips at both ends of the front plinth."
     },
     "paso-9": {
-      "title": "Fit the bottom panel brackets",
-      "detail": "In the lower holes of the back."
+      "title": "Fit the bottom panel brackets in the lower holes of the back."
     },
     "paso-10": {
-      "title": "Fit the corner fittings: R at the top right and L at the top left",
-      "detail": "Push them onto the pins of each side panel."
+      "title": "Push the corner fittings onto the pins of the side panels: R at the top right and L at the top left."
     },
     "paso-11": {
-      "title": "Fit the top panel",
-      "detail": "Insert it tilted, raise it to the pins and push it back."
+      "title": "Insert the top panel tilted, raise it to the pins and push it back."
     },
     "paso-12": {
-      "title": "Push both corner fittings up to lock them",
-      "detail": "The top must be flush with the side panels."
+      "title": "Push both corner fittings up to lock them, with the top flush with the side panels."
     },
     "paso-13": {
-      "title": "Turn the front top panel fittings",
-      "detail": "Until they click into the holes under the top panel."
+      "title": "Turn the front fittings until they click into the holes under the top panel."
     },
     "paso-14": {
-      "title": "Level the wardrobe with the Allen key",
-      "detail": "Turn the legs from above until it is straight."
+      "title": "Level the wardrobe by turning the legs from above with the Allen key."
     },
     "paso-15": {
-      "title": "Put the dowels in the front legs",
-      "detail": "In the top hole of each leg."
+      "title": "Put a dowel in the top hole of each front leg."
     },
     "paso-16": {
-      "title": "Screw the wall spacers into the fittings",
-      "detail": "Until they touch the wall, no more than 22 mm."
+      "title": "Screw the wall spacers into the fittings until they touch the wall."
     },
     "paso-17": {
-      "title": "Fix the wardrobe to the wall",
-      "detail": "With a washer and a suitable screw in each corner fitting."
+      "title": "Fix the wardrobe to the wall with a washer and a screw in each corner fitting."
     },
     "paso-18": {
-      "title": "Fit the corner fitting covers",
-      "detail": "Push them on until they click."
+      "title": "Fit the corner fitting covers: they click into place."
     },
     "paso-19": {
-      "title": "Fit the bottom panel",
-      "detail": "Lower it until it rests on the brackets and clicks."
+      "title": "Lower the bottom panel until it rests on the brackets and clicks."
     },
     "fin": {
-      "title": "Frame assembled",
-      "detail": "You can now add PAX doors, shelves or drawers."
+      "title": "Frame assembled. You can now add PAX doors, shelves or drawers."
     }
   }
 }

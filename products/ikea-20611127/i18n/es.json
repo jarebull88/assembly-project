@@ -10,73 +10,57 @@
   "labels": {},
   "notes": {
     "soft-surface": "Monta el banco sobre una alfombra o una manta para no rayarlo. Necesitas un destornillador plano (no incluido).",
-    "rods-flush": "Empuja hasta que los largueros toquen los listones: las varillas deben quedar dentro, sin asomar.",
+    "rods-flush": "Empuja hasta que las varillas queden dentro, sin asomar.",
     "no-stack": "No apiles un banco encima de otro."
   },
   "steps": {
     "piezas": {
-      "title": "Comprueba que tienes todas las piezas",
-      "detail": "Toca una pieza para verla en 3D y saber cuántas vienen."
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
     },
     "paso-1": {
-      "title": "Enrosca a mano los 6 pernos en los laterales",
-      "detail": "Con los laterales tumbados, la cara de los agujeros hacia arriba."
+      "title": "Enrosca a mano los 6 pernos en los laterales, tumbados con la cara de los agujeros hacia arriba."
     },
     "paso-2": {
-      "title": "Encaja las regletas en el canto inferior de los laterales",
-      "detail": "Presiona con la mano hasta que entren los pivotes."
+      "title": "Encaja las regletas en el canto inferior de los laterales, presionando hasta que entren los pivotes."
     },
     "paso-3": {
-      "title": "Pon las espigas en los largueros y el travesaño",
-      "detail": "Una en cada extremo: 6 en total."
+      "title": "Pon una espiga en cada extremo de los largueros y del travesaño: 6 en total."
     },
     "paso-4": {
-      "title": "Une los largueros a los listones de la balda",
-      "detail": "Empuja los dos largueros a la vez hacia los listones."
+      "title": "Empuja los dos largueros a la vez hasta que toquen los listones de la balda."
     },
     "paso-5": {
-      "title": "Coloca la balda sobre un lateral tumbado",
-      "detail": "Las espigas y los pernos entran en los agujeros de la balda."
+      "title": "Coloca la balda sobre un lateral tumbado, con las espigas y los pernos en sus agujeros."
     },
     "paso-6": {
-      "title": "Mete las 2 excéntricas de la balda y gíralas",
-      "detail": "Con el destornillador plano, hasta que agarren el perno."
+      "title": "Mete las 2 excéntricas de la balda y gíralas con el destornillador plano hasta que agarren el perno."
     },
     "paso-7": {
-      "title": "Coloca el travesaño en el lateral",
-      "detail": "En la parte de atrás, junto al tablero superior."
+      "title": "Coloca el travesaño en el lateral, atrás y junto al tablero superior."
     },
     "paso-8": {
-      "title": "Mete la excéntrica del travesaño y gírala",
-      "detail": "Igual que las de la balda."
+      "title": "Mete la excéntrica del travesaño y gírala igual que las de la balda."
     },
     "paso-9": {
-      "title": "Pon las 4 espigas en el tablero superior",
-      "detail": "Dos en cada extremo."
+      "title": "Pon 2 espigas en cada extremo del tablero superior."
     },
     "paso-10": {
-      "title": "Coloca el tablero superior en el lateral",
-      "detail": ""
+      "title": "Coloca el tablero superior en el lateral."
     },
     "paso-11": {
-      "title": "Pon el otro lateral encima",
-      "detail": "Las espigas y los pernos deben entrar a la vez."
+      "title": "Pon el otro lateral encima: las espigas y los pernos deben entrar a la vez."
     },
     "paso-12": {
-      "title": "Mete y gira las 3 excéntricas de este lateral",
-      "detail": "Dos en la balda y una en el travesaño."
+      "title": "Mete y gira las 3 excéntricas de este lateral: dos en la balda y una en el travesaño."
     },
     "paso-13": {
-      "title": "Atornilla el tablero con la llave Allen",
-      "detail": "Mete la llave en el mango por el extremo marcado y aprieta los 2 tornillos."
+      "title": "Mete la llave Allen en el mango por el extremo marcado y aprieta los 2 tornillos del tablero."
     },
     "paso-14": {
-      "title": "Pon el banco de pie y atornilla el otro lateral",
-      "detail": "Otros 2 tornillos, igual que antes."
+      "title": "Pon el banco de pie y atornilla el otro lateral con otros 2 tornillos."
     },
     "fin": {
-      "title": "Banco montado",
-      "detail": "Arrastra para verlo desde cualquier ángulo."
+      "title": "Banco montado. Arrastra para verlo desde cualquier ángulo."
     }
   }
 }

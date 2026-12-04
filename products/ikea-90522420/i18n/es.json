@@ -15,9 +15,9 @@
   "notes": {
     "two-people": "Mejor entre dos personas: la estantería mide más de 1 m y pesa.",
     "soft-surface": "Monta la estantería tumbada sobre una alfombra o una manta para no rayarla. Necesitas martillo y destornillador de estrella (no incluidos).",
-    "holes-out": "Fíjate en los agujeros: los de los tornillos deben quedar hacia fuera y los de las espigas, hacia dentro.",
-    "felts-v": "Los fieltros van en las cuatro esquinas de la cara de abajo: protegen el suelo.",
-    "felts-h": "En horizontal, los 8 fieltros van en el lateral que queda abajo.",
+    "holes-out": "Los agujeros de los tornillos quedan hacia fuera y los de las espigas, hacia dentro.",
+    "felts-v": "Van en las cuatro esquinas de la cara de abajo.",
+    "felts-h": "En horizontal van en el lateral que queda abajo.",
     "wall-fix": "Fija la estantería a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
     "mark": "Comprueba con el nivel que la estantería está recta antes de marcar.",
     "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
@@ -31,104 +31,83 @@
   },
   "steps": {
     "piezas": {
-      "title": "Comprueba que tienes todas las piezas",
-      "detail": "Toca una pieza para verla en 3D y saber cuántas vienen."
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
     },
     "paso-1": {
-      "title": "Une el tablero superior a un lateral con 2 tornillos",
-      "detail": "Con la llave en Z. La estantería se monta tumbada, con la parte de delante hacia arriba."
+      "title": "Une el tablero superior a un lateral con 2 tornillos y la llave en Z.",
+      "detail": "La estantería se monta tumbada, con la parte de delante hacia arriba."
     },
     "paso-2": {
-      "title": "Pon 4 espigas en el tablero y encaja la primera divisoria",
-      "detail": "En el centro del tablero superior. Si cuestan, golpea suave con el martillo."
+      "title": "Pon 4 espigas en el centro del tablero superior y encaja la primera divisoria.",
+      "detail": "Si cuestan, golpea suave con el martillo."
     },
     "paso-3": {
-      "title": "Pon 4 espigas en el lateral y encaja la primera balda",
-      "detail": "La balda apoya en la divisoria."
+      "title": "Pon 4 espigas en el lateral y encaja la primera balda, apoyada en la divisoria."
     },
     "paso-4": {
-      "title": "Mete 4 espigas por los agujeros de la balda",
-      "detail": "Atraviesan la balda y entran en la divisoria de arriba."
+      "title": "Mete 4 espigas por los agujeros de la balda hasta la divisoria de arriba."
     },
     "paso-5": {
-      "title": "Encaja la segunda divisoria",
-      "detail": ""
+      "title": "Encaja la segunda divisoria."
     },
     "paso-6": {
-      "title": "Pon 4 espigas en el lateral y encaja la segunda balda",
-      "detail": ""
+      "title": "Pon 4 espigas en el lateral y encaja la segunda balda."
     },
     "paso-7": {
-      "title": "Mete 4 espigas por los agujeros de la balda",
-      "detail": ""
+      "title": "Mete 4 espigas por los agujeros de la balda."
     },
     "paso-8": {
-      "title": "Encaja la última divisoria",
-      "detail": ""
+      "title": "Encaja la última divisoria."
     },
     "paso-9": {
-      "title": "Pon las 12 espigas que faltan",
-      "detail": "En los extremos de las baldas y debajo de la última divisoria."
+      "title": "Pon las 12 espigas que faltan, en los extremos de las baldas y debajo de la última divisoria."
     },
     "paso-10": {
-      "title": "Encaja el otro lateral",
-      "detail": "Con los agujeros de los tornillos hacia fuera."
+      "title": "Encaja el otro lateral."
     },
     "paso-11": {
-      "title": "Coloca el tablero inferior",
-      "detail": ""
+      "title": "Coloca el tablero inferior."
     },
     "paso-12": {
-      "title": "Atornilla los 6 tornillos que faltan",
-      "detail": "Con la llave en Z."
+      "title": "Atornilla los 6 tornillos que faltan con la llave en Z."
     },
     "paso-13": {
-      "title": "Pega 4 fieltros debajo y pon la estantería de pie",
-      "detail": ""
+      "title": "Pega 4 fieltros debajo y pon la estantería de pie."
     },
     "paso-14": {
-      "title": "Atornilla las 2 escuadras de pared arriba",
-      "detail": "Una en cada hueco de arriba, en el lateral y junto a la pared, con 2 tornillos cada una."
+      "title": "Atornilla las 2 escuadras de pared en los huecos de arriba, una en cada lateral junto a la pared, con 2 tornillos cada una."
     },
     "paso-15": {
-      "title": "Marca en la pared el centro del agujero de cada escuadra",
-      "detail": "Con un lápiz, a través del agujero grande."
+      "title": "Marca con un lápiz, a través del agujero grande, el centro de cada escuadra en la pared."
     },
     "paso-16": {
-      "title": "Atornilla los tornillos de pared dejando la cabeza fuera",
-      "detail": "Aparta la estantería para taladrar y vuelve a acercarla."
+      "title": "Aparta la estantería, atornilla los tornillos de pared en las marcas y vuelve a acercarla."
     },
     "paso-17": {
-      "title": "Encaja las placas en los tornillos, apriétalos y pon las tapas",
-      "detail": "La placa entra por la boca ancha, baja por las guías de la escuadra y se aprieta el tornillo. La tapa encaja con un clic."
+      "title": "Cuelga cada placa en su tornillo: entra por la boca grande y baja hasta que la ranura lo sujeta.",
+      "detail": "Aprieta los tornillos y cierra las escuadras con las tapas."
     },
     "paso-13h": {
-      "title": "Pega 8 fieltros en un lateral y pon la estantería en horizontal",
-      "detail": "El lateral con los fieltros queda abajo."
+      "title": "Pega 8 fieltros en un lateral y pon la estantería en horizontal, con ese lateral abajo."
     },
     "paso-14h": {
-      "title": "Atornilla las 2 escuadras de pared bajo el tablero de arriba",
-      "detail": "Una en cada hueco de los extremos, junto a la pared, con 2 tornillos cada una."
+      "title": "Atornilla las 2 escuadras de pared bajo el tablero de arriba, en los huecos de los extremos junto a la pared, con 2 tornillos cada una."
     },
     "paso-15h": {
-      "title": "Marca en la pared el centro del agujero de cada escuadra",
-      "detail": "Con un lápiz, a través del agujero grande."
+      "title": "Marca con un lápiz, a través del agujero grande, el centro de cada escuadra en la pared."
     },
     "paso-16h": {
-      "title": "Atornilla los tornillos de pared dejando la cabeza fuera",
-      "detail": "Aparta la estantería para taladrar y vuelve a acercarla."
+      "title": "Aparta la estantería, atornilla los tornillos de pared en las marcas y vuelve a acercarla."
     },
     "paso-17h": {
-      "title": "Encaja las placas en los tornillos, apriétalos y pon las tapas",
-      "detail": "La placa entra por la boca ancha, se ajusta en las guías de la escuadra y se aprieta el tornillo. La tapa encaja con un clic."
+      "title": "Cuelga cada placa en su tornillo: entra por la boca grande y baja hasta que la ranura lo sujeta.",
+      "detail": "Aprieta los tornillos y cierra las escuadras con las tapas."
     },
     "fin": {
-      "title": "La estantería está montada",
-      "detail": ""
+      "title": "La estantería está montada."
     },
     "fin-h": {
-      "title": "La estantería está montada",
-      "detail": ""
+      "title": "La estantería está montada."
     }
   },
   "tutorials": {

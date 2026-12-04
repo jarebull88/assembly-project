@@ -15,9 +15,9 @@
   "notes": {
     "two-people": "Best done by two people: the unit is over 1 m tall and heavy.",
     "soft-surface": "Assemble the unit lying down on a rug or blanket to avoid scratches. You need a hammer and a Phillips screwdriver (not included).",
-    "holes-out": "Mind the holes: the screw holes must face outwards and the dowel holes inwards.",
-    "felts-v": "The felt pads go on the four corners of the underside: they protect the floor.",
-    "felts-h": "When horizontal, the 8 felt pads go on the side panel that rests on the floor.",
+    "holes-out": "The screw holes face outwards and the dowel holes inwards.",
+    "felts-v": "They go on the four corners of the underside.",
+    "felts-h": "When horizontal, they go on the side panel at the bottom.",
     "wall-fix": "Fix the unit to the wall so it cannot tip over. Wall screws and plugs are not included.",
     "mark": "Check with the level that the unit is straight before marking.",
     "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
@@ -31,104 +31,83 @@
   },
   "steps": {
     "piezas": {
-      "title": "Check that you have all the parts",
-      "detail": "Tap a part to see it in 3D and how many come in the box."
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
     },
     "paso-1": {
-      "title": "Join the top panel to a side panel with 2 screws",
-      "detail": "With the Z-shaped key. The unit is assembled lying down, front facing up."
+      "title": "Join the top panel to a side panel with 2 screws and the Allen key.",
+      "detail": "The unit is assembled lying down, front facing up."
     },
     "paso-2": {
-      "title": "Put 4 dowels in the top panel and fit the first divider",
-      "detail": "In the middle of the top panel. Tap gently with a hammer if needed."
+      "title": "Put 4 dowels in the middle of the top panel and fit the first divider.",
+      "detail": "If they are tight, tap gently with the hammer."
     },
     "paso-3": {
-      "title": "Put 4 dowels in the side and fit the first shelf",
-      "detail": "The shelf rests on the divider."
+      "title": "Put 4 dowels in the side and fit the first shelf, resting on the divider."
     },
     "paso-4": {
-      "title": "Push 4 dowels through the holes in the shelf",
-      "detail": "They go through the shelf into the divider above."
+      "title": "Push 4 dowels through the holes in the shelf into the divider above."
     },
     "paso-5": {
-      "title": "Fit the second divider",
-      "detail": ""
+      "title": "Fit the second divider."
     },
     "paso-6": {
-      "title": "Put 4 dowels in the side and fit the second shelf",
-      "detail": ""
+      "title": "Put 4 dowels in the side and fit the second shelf."
     },
     "paso-7": {
-      "title": "Push 4 dowels through the holes in the shelf",
-      "detail": ""
+      "title": "Push 4 dowels through the holes in the shelf."
     },
     "paso-8": {
-      "title": "Fit the last divider",
-      "detail": ""
+      "title": "Fit the last divider."
     },
     "paso-9": {
-      "title": "Put in the remaining 12 dowels",
-      "detail": "At the ends of the shelves and under the last divider."
+      "title": "Put in the remaining 12 dowels, at the ends of the shelves and under the last divider."
     },
     "paso-10": {
-      "title": "Fit the other side panel",
-      "detail": "With the screw holes facing out."
+      "title": "Fit the other side panel."
     },
     "paso-11": {
-      "title": "Fit the bottom panel",
-      "detail": ""
+      "title": "Fit the bottom panel."
     },
     "paso-12": {
-      "title": "Fit the remaining 6 screws",
-      "detail": "With the Allen key."
+      "title": "Fit the remaining 6 screws with the Allen key."
     },
     "paso-13": {
-      "title": "Stick 4 felt pads underneath and stand the unit up",
-      "detail": ""
+      "title": "Stick 4 felt pads underneath and stand the unit up."
     },
     "paso-14": {
-      "title": "Screw the 2 wall brackets in at the top",
-      "detail": "One in each top compartment, on the side panel next to the wall, with 2 screws each."
+      "title": "Screw the 2 wall brackets into the top compartments, one on each side next to the wall, with 2 screws each."
     },
     "paso-15": {
-      "title": "Mark the centre of each bracket hole on the wall",
-      "detail": "With a pencil, through the large hole."
+      "title": "Mark the centre of each bracket on the wall with a pencil, through the large hole."
     },
     "paso-16": {
-      "title": "Drive in the wall screws, leaving the heads out",
-      "detail": "Move the unit away to drill and push it back."
+      "title": "Move the unit away, fit the wall screws at the marks and move it back."
     },
     "paso-17": {
-      "title": "Hook the plates on the screws, tighten them and fit the covers",
-      "detail": "The plate goes over the head through the wide opening, slides down the bracket guides and the screw is tightened. The cover clicks into place."
+      "title": "Hang each plate on its screw: it goes in through the large opening and slides down until the slot holds it.",
+      "detail": "Tighten the screws and close the brackets with the covers."
     },
     "paso-13h": {
-      "title": "Stick 8 felt pads on a side panel and lay the unit horizontally",
-      "detail": "The side panel with the felt pads goes at the bottom."
+      "title": "Stick 8 felt pads on a side panel and lay the unit horizontally, with that side at the bottom."
     },
     "paso-14h": {
-      "title": "Screw the 2 wall brackets in under the top panel",
-      "detail": "One in each end compartment, next to the wall, with 2 screws each."
+      "title": "Screw the 2 wall brackets under the top panel, in the end compartments next to the wall, with 2 screws each."
     },
     "paso-15h": {
-      "title": "Mark the centre of each bracket hole on the wall",
-      "detail": "With a pencil, through the large hole."
+      "title": "Mark the centre of each bracket on the wall with a pencil, through the large hole."
     },
     "paso-16h": {
-      "title": "Drive in the wall screws, leaving the heads out",
-      "detail": "Move the unit away to drill and push it back."
+      "title": "Move the unit away, fit the wall screws at the marks and move it back."
     },
     "paso-17h": {
-      "title": "Hook the plates on the screws, tighten them and fit the covers",
-      "detail": "The plate goes over the head through the wide opening, is adjusted in the bracket guides and the screw is tightened. The cover clicks into place."
+      "title": "Hang each plate on its screw: it goes in through the large opening and slides down until the slot holds it.",
+      "detail": "Tighten the screws and close the brackets with the covers."
     },
     "fin": {
-      "title": "The shelving unit is assembled",
-      "detail": ""
+      "title": "The shelving unit is assembled."
     },
     "fin-h": {
-      "title": "The shelving unit is assembled",
-      "detail": ""
+      "title": "The shelving unit is assembled."
     }
   },
   "tutorials": {

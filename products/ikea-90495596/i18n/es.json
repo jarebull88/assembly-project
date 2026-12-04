@@ -9,10 +9,10 @@
   },
   "labels": {},
   "notes": {
-    "hooks": "Los ganchos de los extremos del travesaño encajan en las escuadras de las esquinas: mételo por dentro y bájalo.",
+    "hooks": "Los ganchos de los extremos de cada travesaño encajan en las escuadras de las esquinas.",
     "level": "Si el suelo no es plano, gira los pernos para nivelar la estructura.",
-    "lying": "Tumba la KALLAX sobre una alfombra o una manta, con la parte de delante hacia arriba. Usa la llave en Z que viene con la estructura.",
-    "carry": "Levántala recta y bájala con cuidado sobre la estructura, con los tacos encima de los pernos de las patas.",
+    "lying": "Tumba la KALLAX sobre una alfombra o una manta, con la parte de delante hacia arriba, y usa la llave en Z que viene con la estructura.",
+    "carry": "Levántala recta y bájala con cuidado.",
     "wall-fix": "Fija la KALLAX a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
     "mark": "Comprueba con el nivel que la KALLAX está recta antes de marcar.",
     "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
@@ -26,56 +26,45 @@
   },
   "steps": {
     "piezas": {
-      "title": "Comprueba que tienes todas las piezas",
-      "detail": "Toca una pieza para verla en 3D y saber cuántas vienen. Los dos laterales largos ya traen las patas puestas."
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen.",
+      "detail": "Los dos laterales largos ya traen las patas puestas."
     },
     "paso-1": {
-      "title": "Encaja los dos travesaños cortos entre los laterales",
-      "detail": "Mete cada travesaño por dentro y bájalo hasta que los ganchos encajen en las escuadras."
+      "title": "Encaja los dos travesaños cortos entre los laterales: mételos por dentro y bájalos hasta que los ganchos entren en las escuadras."
     },
     "paso-2": {
-      "title": "Pon un tornillo en cada esquina",
-      "detail": "Atraviesa la escuadra en diagonal y entra en la pata. Con destornillador de estrella."
+      "title": "Pon un tornillo en cada esquina con el destornillador de estrella: atraviesa la escuadra en diagonal y entra en la pata."
     },
     "paso-3": {
-      "title": "Enrosca un perno en la parte de arriba de cada pata",
-      "detail": "A mano. La KALLAX apoya en las cabezas de los pernos."
+      "title": "Enrosca a mano un perno en la parte de arriba de cada pata. La KALLAX apoya en sus cabezas."
     },
     "paso-4": {
-      "title": "Quita los 4 tornillos del tablero de abajo",
-      "detail": "Con la llave en Z, con la KALLAX tumbada sobre una manta."
+      "title": "Quita con la llave en Z los 4 tornillos del tablero de abajo."
     },
     "paso-5": {
-      "title": "Pon un taco en cada esquina con los mismos tornillos",
-      "detail": "El hueco del taco queda hacia fuera: es donde entra la cabeza del perno."
+      "title": "Pon un taco en cada esquina con los mismos tornillos, con el hueco hacia fuera: ahí entra la cabeza del perno."
     },
     "paso-6": {
-      "title": "Pon la KALLAX encima de la estructura",
-      "detail": "Entre dos personas. Los tacos asientan en los pernos de las patas."
+      "title": "Pon la KALLAX encima de la estructura, con los tacos sobre los pernos de las patas."
     },
     "paso-7": {
-      "title": "Atornilla las 2 escuadras de pared",
-      "detail": "En los dos huecos de arriba, pegadas a la trasera."
+      "title": "Atornilla las 2 escuadras de pared en los dos huecos de arriba, pegadas a la trasera."
     },
     "paso-8": {
-      "title": "Marca en la pared el centro de los agujeros",
-      "detail": "Comprueba antes con el nivel que la KALLAX está recta."
+      "title": "Marca en la pared el centro de los agujeros de las escuadras."
     },
     "paso-9": {
-      "title": "Atornilla los 2 tornillos de pared",
-      "detail": "Aparta el mueble, atornilla en las marcas y deja la cabeza unos milímetros fuera."
+      "title": "Aparta el mueble y atornilla los 2 tornillos de pared en las marcas."
     },
     "paso-10": {
-      "title": "Cuelga las placas y apriétalas",
-      "detail": "Cada placa entra en la escuadra por la boca grande y baja hasta que la ranura sujeta el tornillo."
+      "title": "Cuelga cada placa en su tornillo: entra por la boca grande y baja hasta que la ranura lo sujeta.",
+      "detail": "Aprieta los tornillos."
     },
     "paso-11": {
-      "title": "Pon las tapas de las escuadras",
-      "detail": "Encajan con un clic."
+      "title": "Pon las tapas de las escuadras: encajan con un clic."
     },
     "fin": {
-      "title": "¡Lista!",
-      "detail": "La KALLAX queda apoyada en la estructura y fijada a la pared."
+      "title": "¡Lista! La KALLAX queda apoyada en la estructura y fijada a la pared."
     }
   },
   "variants": {

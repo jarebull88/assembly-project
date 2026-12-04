@@ -11,15 +11,15 @@
   },
   "labels": {},
   "notes": {
-    "holes-out": "Fíjate en los agujeros: los de los tornillos deben quedar hacia fuera y los de las espigas, hacia dentro.",
-    "felts-v": "Los fieltros van en las cuatro esquinas de la cara de abajo: protegen el suelo.",
-    "felts-h": "En horizontal, los 8 fieltros van en el lateral que queda abajo.",
+    "holes-out": "Los agujeros de los tornillos quedan hacia fuera y los de las espigas, hacia dentro.",
+    "felts-v": "Van en las cuatro esquinas de la cara de abajo.",
+    "felts-h": "En horizontal van en el lateral que queda abajo.",
     "wall-fix": "Fija la estantería a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
     "mark": "Comprueba con el nivel que la estantería está recta antes de marcar.",
     "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
     "soft-surface": "Monta la estantería tumbada sobre una alfombra o una manta para no rayarla. Necesitas destornillador de estrella (no incluido).",
-    "bolts": "Los pernos se enroscan en la cara de dentro de los dos laterales: 6 en cada uno.",
-    "cams": "Gira cada excéntrica hasta que agarre la cabeza del perno: la flecha apunta hacia él.",
+    "bolts": "Se monta con un lateral tumbado sobre la manta.",
+    "cams": "La flecha de cada excéntrica apunta hacia la cabeza del perno.",
     "other-way": "La KALLAX 1x4 se puede usar de pie o en horizontal: en la ficha tienes los dos tutoriales."
   },
   "tools": {
@@ -29,80 +29,63 @@
   },
   "steps": {
     "piezas": {
-      "title": "Comprueba que tienes todas las piezas",
-      "detail": "Toca una pieza para verla en 3D y saber cuántas vienen."
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
     },
     "paso-1": {
-      "title": "Enrosca los pernos en los laterales",
-      "detail": "6 en cada lateral, en la cara de dentro. Se monta con un lateral tumbado sobre la manta."
+      "title": "Enrosca 6 pernos en la cara de dentro de cada lateral."
     },
     "paso-2": {
-      "title": "Coloca las 3 baldas sobre los pernos",
-      "detail": "De pie sobre el lateral de abajo."
+      "title": "Coloca las 3 baldas de pie sobre los pernos del lateral de abajo."
     },
     "paso-3": {
-      "title": "Pon el otro lateral encima",
-      "detail": "Sus pernos entran en las baldas."
+      "title": "Pon el otro lateral encima, con sus pernos dentro de las baldas."
     },
     "paso-4": {
-      "title": "Pon las 12 excéntricas y gíralas",
-      "detail": "En los agujeros de la cara de las baldas. Gíralas con el destornillador hasta que aprieten."
+      "title": "Mete las 12 excéntricas en los agujeros de las baldas y gíralas con el destornillador hasta que aprieten."
     },
     "paso-5": {
-      "title": "Coloca el tablero superior y el inferior",
-      "detail": "Con los agujeros de los tornillos hacia fuera."
+      "title": "Coloca el tablero superior y el inferior."
     },
     "paso-6": {
-      "title": "Atornilla los 8 tornillos de unión",
-      "detail": "Con la llave en Z, dos en cada esquina."
+      "title": "Atornilla los 8 tornillos de unión con la llave en Z, dos en cada esquina."
     },
     "paso-7": {
-      "title": "Pega los 4 fieltros y ponla de pie",
-      "detail": "En las esquinas de la cara de abajo."
+      "title": "Pega los 4 fieltros y pon la estantería de pie."
     },
     "paso-8": {
-      "title": "Atornilla las 2 escuadras de pared",
-      "detail": "En el hueco de arriba, una en cada lateral, pegadas a la trasera."
+      "title": "Atornilla las 2 escuadras de pared en el hueco de arriba, una en cada lateral y pegadas a la trasera."
     },
     "paso-9": {
-      "title": "Marca en la pared el centro de los agujeros",
-      "detail": "Comprueba antes con el nivel que la estantería está recta."
+      "title": "Marca en la pared el centro de los agujeros de las escuadras."
     },
     "paso-10": {
-      "title": "Atornilla los 2 tornillos de pared",
-      "detail": "Aparta la estantería, atornilla en las marcas y deja la cabeza unos milímetros fuera."
+      "title": "Aparta la estantería y atornilla los 2 tornillos de pared en las marcas."
     },
     "paso-11": {
-      "title": "Cuelga las placas, apriétalas y pon las tapas",
-      "detail": "Cada placa entra en la escuadra por la boca grande y baja hasta que la ranura sujeta el tornillo. Aprieta y cierra con la tapa."
+      "title": "Cuelga cada placa en su tornillo: entra por la boca grande y baja hasta que la ranura lo sujeta.",
+      "detail": "Aprieta los tornillos y cierra las escuadras con las tapas."
     },
     "fin": {
-      "title": "¡Lista!",
-      "detail": "La estantería queda de pie y fijada a la pared."
+      "title": "¡Lista! La estantería queda de pie y fijada a la pared."
     },
     "paso-7h": {
-      "title": "Pega los 8 fieltros en el lateral de abajo",
-      "detail": "Levántala un poco para pegarlos."
+      "title": "Pega los 8 fieltros en el lateral de abajo, levantando un poco la estantería."
     },
     "paso-8h": {
-      "title": "Atornilla las 3 escuadras de pared",
-      "detail": "Debajo del tablero de arriba, en tres de los huecos, pegadas a la trasera."
+      "title": "Atornilla las 3 escuadras de pared debajo del tablero de arriba, en tres de los huecos y pegadas a la trasera."
     },
     "paso-9h": {
-      "title": "Marca en la pared el centro de los agujeros",
-      "detail": "Comprueba antes con el nivel que la estantería está recta."
+      "title": "Marca en la pared el centro de los agujeros de las escuadras."
     },
     "paso-10h": {
-      "title": "Atornilla los 3 tornillos de pared",
-      "detail": "Aparta la estantería, atornilla en las marcas y deja la cabeza unos milímetros fuera."
+      "title": "Aparta la estantería y atornilla los 3 tornillos de pared en las marcas."
     },
     "paso-11h": {
-      "title": "Cuelga las placas, apriétalas y pon las tapas",
-      "detail": "Cada placa entra en la escuadra por la boca grande y baja hasta que la ranura sujeta el tornillo. Aprieta y cierra con la tapa."
+      "title": "Cuelga cada placa en su tornillo: entra por la boca grande y baja hasta que la ranura lo sujeta.",
+      "detail": "Aprieta los tornillos y cierra las escuadras con las tapas."
     },
     "fin-h": {
-      "title": "¡Lista!",
-      "detail": "La estantería queda en horizontal y fijada a la pared."
+      "title": "¡Lista! La estantería queda en horizontal y fijada a la pared."
     }
   },
   "tutorials": {

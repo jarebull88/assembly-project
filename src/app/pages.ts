@@ -218,7 +218,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
       tool: [...tools, ...extra].map(n => ({ '@type': 'HowToTool', name: n })),
       step: tu.product.steps.map((s, i) => ({
         '@type': 'HowToStep', position: i + 1, name: stepText(s.id),
-        text: [stepText(s.id), stepDetail(s.id), ...s.notes.map(n => pt(e.texts, n.text))].filter(Boolean).join('. '),
+        text: [stepText(s.id), stepDetail(s.id), ...s.notes.map(n => pt(e.texts, n.text))].filter(Boolean).map(x => /[.!?:]$/.test(x) ? x : `${x}.`).join(' '),
         url: `${canonical}#${stepHash(tu, s.id)}`,
       })),
     })),
