@@ -115,6 +115,8 @@ model = [
     node("kallax", "group", children=kallax_children),
     *wall_items,
     *[node(i, u, p, rot=rt, scale=s, visible=False, params={"count": 4} if i == "show-felt" else None) for i, u, p, rt, s in SHOW],
+    node("pen-tool", "group", visible=False, children=[node("pen", "lib:pencil")]),
+    node("lvl-tool", "group", visible=False, children=[node("lvl", "lib:level")]),
 ]
 
 # ---------------- visibilidad ----------------
@@ -316,9 +318,21 @@ def bracket_seq(names, t0, per=2.6):
     acts.append({"do": "hide", "part": "sd-tool", "t": [t0 + len(names) * per, t0 + len(names) * per + 0.3]})
     return st, acts
 
-def wall_mark(keys_, t0):
-    """marcar en la pared el centro del agujero de cada escuadra (con el nivel)"""
-    return [{"do": "click", "at": [WALL[k][0], WALL[k][1], ZB - 0.001], "t": [t0 + i * 0.9, t0 + i * 0.9 + 0.8]} for i, k in enumerate(keys_)]
+def wall_mark(keys_, t0, level=None):
+    """marcar en la pared el centro del agujero de cada escuadra: el nivel encima del mueble y el lápiz en cada agujero"""
+    acts = []
+    if level:
+        acts += [{"do": "lay", "part": "lvl-tool", "to": {"pos": [r(v) for v in level], "rot": [0, 0, 0]}, "t": [max(0, t0 - 0.4), max(0, t0 - 0.39)]},
+                 {"do": "show", "part": "lvl-tool", "t": [max(0, t0 - 0.4), max(0, t0 - 0.3)]},
+                 {"do": "highlight", "part": "lvl-tool", "t": [max(0, t0 - 0.3), t0 + 0.5]}]
+    for i, k in enumerate(keys_):
+        x, y = WALL[k][0], WALL[k][1]; a = t0 + i * 0.9
+        acts += [{"do": "lay", "part": "pen-tool", "to": {"pos": [x, y, r(ZB + 0.08)], "rot": [90, 0, 0]}, "t": [a, a + 0.01]},
+                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB - 0.0005)], "t": [a + 0.05, a + 0.35]},
+                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB + 0.08)], "t": [a + 0.55, a + 0.8]},
+                 {"do": "click", "at": [x, y, ZB - 0.001], "t": [a + 0.3, a + 0.9]}]
+    acts += [{"do": "show", "part": "pen-tool", "t": [t0, t0 + 0.05]}, {"do": "hide", "part": "pen-tool", "t": [t0 + len(keys_) * 0.9, t0 + len(keys_) * 0.9 + 0.1]}]
+    return acts
 
 def wall_screws(keys_, away, t0):
     """se aparta el mueble, se atornillan los tornillos de pared (la cabeza fuera) y vuelve"""
@@ -370,7 +384,7 @@ st = dict(F_V); st.update(covers_hidden(VB)); s_, a_ = bracket_seq(VB, 0.5); st.
 steps.append({"id": "paso-8", "duration": r(0.8 + 2 * 2.6), "camera": "brackets", "use": ["bare", "wall"], "state": st, "actions": a_,
     "parts": [{"part": "br-rt", "qty": 2}, {"part": "bs-rt1", "qty": 4}], "notes": [{"type": "warning", "text": "notes.wall-fix"}]})
 F_VB = dict(F_V); F_VB.update(vis([f"br-{n}" for n in VB] + [f"bs-{n}{j}" for n in VB for j in (1, 2)]))
-steps.append({"id": "paso-9", "duration": 3.4, "camera": "brackets", "use": ["bare", "wall"], "state": dict(F_VB), "actions": wall_mark(["v1", "v2"], 0.5),
+steps.append({"id": "paso-9", "duration": 3.4, "camera": "brackets", "use": ["bare", "wall"], "state": dict(F_VB), "actions": wall_mark(["v1", "v2"], 0.5, level=[0, H, 0]),
     "notes": [{"type": "info", "text": "notes.mark"}]})
 st = dict(F_VB); s_, a_ = wall_screws(["v1", "v2"], [0, 0, 0.6], 0.3); st.update(s_)
 a_.append({"do": "move", "part": "kallax", "to": [0, 0, 0], "t": [4.0, 5.0]})
@@ -401,7 +415,7 @@ steps.append({"id": "paso-8h", "duration": r(0.8 + 3 * 2.6), "camera": "brackets
     "parts": [{"part": "br-rt", "qty": 3}, {"part": "bs-rt1", "qty": 6}], "notes": [{"type": "warning", "text": "notes.wall-fix"}]})
 F_HB = dict(F_H); F_HB.update(vis([f"br-{n}" for n in HB] + [f"bs-{n}{j}" for n in HB for j in (1, 2)]))
 HK = ["h1", "h2", "h3"]
-steps.append({"id": "paso-9h", "duration": 3.6, "camera": "brackets-h", "use": ["bare", "horiz", "wall"], "state": dict(F_HB), "actions": wall_mark(HK, 0.4),
+steps.append({"id": "paso-9h", "duration": 3.6, "camera": "brackets-h", "use": ["bare", "horiz", "wall"], "state": dict(F_HB), "actions": wall_mark(HK, 0.4, level=[0, W + FELT, 0]),
     "notes": [{"type": "info", "text": "notes.mark"}]})
 st = dict(F_HB); s_, a_ = wall_screws(HK, [HPOS[0], HPOS[1], 0.6], 0.3); st.update(s_)
 a_.append({"do": "move", "part": "kallax", "to": HPOS, "t": [5.0, 6.0]})

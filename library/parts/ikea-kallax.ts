@@ -171,6 +171,40 @@ export const kallax = [
     },
   }),
   define({
+    id: 'lib:hammer', category: 'tool', ikeaCode: null,
+    description: 'Martillo (no incluido): cabeza de acero con cara redonda y uña, mango hacia +X. Origen en el centro de la cara de golpe, que mira hacia −Y',
+    build: () => {
+      const g = new THREE.Group();
+      g.add(styledMesh(lathe([[0, 0], [0.0125, 0], [0.0135, 0.004], [0.0105, 0.012], [0.0105, 0.05], [0, 0.05]], 28), { tone: 'metal', edges: 35 }));   // cara y cuello
+      g.add(styledMesh(box(0.024, 0.045, 0.02, 0, 0.07, 0), { tone: 'metal', edges: 30 }));                                                       // cuerpo
+      const claw = new THREE.Shape([V2(-0.01, 0), V2(0.01, 0), V2(0.006, 0.05), V2(0.002, 0.052), V2(-0.002, 0.052), V2(-0.006, 0.05)]);
+      g.add(styledMesh(new THREE.ExtrudeGeometry(claw, { depth: 0.008, bevelEnabled: false }).translate(0, 0.0925, -0.004), { tone: 'metal', edges: 30 }));
+      g.add(styledMesh(box(0.27, 0.028, 0.02, 0.145, 0.07, 0), { tone: 'tool', edges: 30 }));                                                    // mango
+      return g;
+    },
+  }),
+  define({
+    id: 'lib:level', category: 'tool', ikeaCode: null,
+    description: 'Nivel de burbuja (no incluido), 40 cm: perfil rectangular con dos ventanas de burbuja. Largo en X; origen en el centro de la cara de apoyo, alto hacia +Y',
+    build: () => {
+      const g = styledMesh(box(0.4, 0.045, 0.022, 0, 0.0225, 0), { tone: 'tool', edges: 30 });
+      for (const x of [-0.12, 0]) {
+        const w = decalMark(new THREE.PlaneGeometry(0.034, 0.014).translate(x, 0.024, 0.0112)); g.add(w);
+        g.add(styledMesh(cyl(0.004, 0.0112, 0.0122, 12).rotateX(Math.PI / 2).translate(x, 0.024, 0), { tone: 'body', outline: false, edges: false }));
+      }
+      return g;
+    },
+  }),
+  define({
+    id: 'lib:pencil', category: 'tool', ikeaCode: null,
+    description: 'Lápiz (no incluido): cuerpo hexagonal con punta afilada. Origen en la punta, cuerpo hacia +Y',
+    build: () => {
+      const g = styledMesh(lathe([[0, 0], [0.0008, 0.002], [0.0036, 0.016], [0, 0.016]], 6), { tone: 'body', edges: 30 });
+      g.add(styledMesh(new THREE.CylinderGeometry(0.0038, 0.0038, 0.15, 6).translate(0, 0.091, 0), { tone: 'tool', edges: 30 }));
+      return g;
+    },
+  }),
+  define({
     id: 'lib:wall-screw', category: 'hardware', ikeaCode: null,
     description: 'Tornillo de pared genérico de cabeza alomada ranurada (no incluido: depende de la pared), 40 mm. Origen bajo la cabeza, vástago hacia −Y',
     build: () => {

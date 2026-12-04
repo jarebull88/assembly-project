@@ -144,6 +144,8 @@ model = [
     node("unit", "group", children=[frame, kq]),
     *wall_items,
     *[node(i, u, p, rot=rt, scale=s, visible=False) for i, u, p, rt, s in SHOW],
+    node("pen-tool", "group", visible=False, children=[node("pen", "lib:pencil")]),
+    node("lvl-tool", "group", visible=False, children=[node("lvl", "lib:level")]),
 ]
 
 # ---------------- utilidades ----------------
@@ -222,8 +224,21 @@ def bracket_seq(p, names, t0, per=2.6):
     acts.append({"do": "hide", "part": sd, "t": [t0 + len(names) * per, t0 + len(names) * per + 0.3]})
     return st, acts
 
-def wall_mark(keys_, t0):
-    return [{"do": "click", "at": [WALL[k][0], WALL[k][1], ZB - 0.001], "t": [t0 + i * 0.9, t0 + i * 0.9 + 0.8]} for i, k in enumerate(keys_)]
+def wall_mark(keys_, t0, level=None):
+    """marcar en la pared el centro del agujero de cada escuadra: el nivel encima del mueble y el lápiz en cada agujero"""
+    acts = []
+    if level:
+        acts += [{"do": "lay", "part": "lvl-tool", "to": {"pos": [r(v) for v in level], "rot": [0, 0, 0]}, "t": [max(0, t0 - 0.4), max(0, t0 - 0.39)]},
+                 {"do": "show", "part": "lvl-tool", "t": [max(0, t0 - 0.4), max(0, t0 - 0.3)]},
+                 {"do": "highlight", "part": "lvl-tool", "t": [max(0, t0 - 0.3), t0 + 0.5]}]
+    for i, k in enumerate(keys_):
+        x, y = WALL[k][0], WALL[k][1]; a = t0 + i * 0.9
+        acts += [{"do": "lay", "part": "pen-tool", "to": {"pos": [x, y, r(ZB + 0.08)], "rot": [90, 0, 0]}, "t": [a, a + 0.01]},
+                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB - 0.0005)], "t": [a + 0.05, a + 0.35]},
+                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB + 0.08)], "t": [a + 0.55, a + 0.8]},
+                 {"do": "click", "at": [x, y, ZB - 0.001], "t": [a + 0.3, a + 0.9]}]
+    acts += [{"do": "show", "part": "pen-tool", "t": [t0, t0 + 0.05]}, {"do": "hide", "part": "pen-tool", "t": [t0 + len(keys_) * 0.9, t0 + len(keys_) * 0.9 + 0.1]}]
+    return acts
 
 def wall_screws(keys_, t0):
     """se aparta el conjunto, se atornillan los tornillos de pared (la cabeza fuera) y vuelve"""
@@ -350,7 +365,7 @@ st = merge({"kq": {"visible": True}}, vis(Q_COV, False)); s_, a_ = bracket_seq("
 steps.append({"id": "paso-7q", "duration": r(0.8 + 2 * 2.6), "camera": "brackets-q", "use": ["wall"], "state": st, "actions": a_,
     "parts": [{"part": "q-br-rt", "qty": 2}, {"part": "q-bs-rt1", "qty": 4}], "notes": [{"type": "warning", "text": "notes.wall-fix"}]})
 Q_WALLED = merge({"kq": {"visible": True}}, vis(Q_COV, False))
-steps.append({"id": "paso-8q", "duration": 3.4, "camera": "brackets-q", "use": ["wall"], "state": dict(Q_WALLED), "actions": wall_mark(["q1", "q2"], 0.5),
+steps.append({"id": "paso-8q", "duration": 3.4, "camera": "brackets-q", "use": ["wall"], "state": dict(Q_WALLED), "actions": wall_mark(["q1", "q2"], 0.5, level=[0, CB_Q + KQ.H, 0]),
     "notes": [{"type": "info", "text": "notes.mark"}]})
 st = merge(Q_WALLED); s_, a_ = wall_screws(["q1", "q2"], 0.3); st = merge(st, s_)
 steps.append({"id": "paso-9q", "duration": 5.4, "camera": "wall-q", "use": ["wall"], "state": st, "actions": a_,

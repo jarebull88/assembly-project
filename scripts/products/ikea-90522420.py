@@ -82,6 +82,7 @@ kallax_children = [
     *[board(f"s{k+1}", [0, SY[k], 0], W - 2 * T, t, D) for k in range(2)],
     *[board(f"d{k+1}", [0, DY[k], 0], t, C, D) for k in range(3)],
     *sum(DW.values(), []), *sum(SC.values(), []), key,
+    node("hm-tool", "group", visible=False, children=[node("hm", "lib:hammer")]),
     *sum(BR.values(), []), sd, *FV, *FH,
 ]
 
@@ -120,6 +121,8 @@ model = [
     node("kallax", "group", children=kallax_children),
     *wall_items,
     *[node(i, u, p, rot=rt, scale=s, visible=False, params={"count": 4} if i == "show-felt" else None) for i, u, p, rt, s in SHOW],
+    node("pen-tool", "group", visible=False, children=[node("pen", "lib:pencil")]),
+    node("lvl-tool", "group", visible=False, children=[node("lvl", "lib:level")]),
 ]
 
 # ---------------- visibilidad ----------------
@@ -164,6 +167,16 @@ def dowel_in(ids_, axis, sign, t0, dur=0.7):
         st[i] = {"visible": True, "pos": q}
         acts.append({"do": "insert", "part": i, "to": p, "t": [t0, t0 + dur]})
     acts.append({"do": "highlight", "part": list(ids_), "t": [max(0, t0 - 0.2), t0 + dur + 0.3]})
+    # el martillo empuja la primera espiga: la cara de golpe sigue su extremo (la espiga mide 50 mm)
+    n = next(x for x in model[2]["children"] if x["id"] == ids_[0]); p = list(n["pos"]); ax = "xyz".index(axis)
+    d = -sign                                    # sentido en que entra la espiga
+    rot = {("y", 1): [180, 0, 0], ("y", -1): [0, 0, 0], ("x", 1): [0, 0, 90], ("x", -1): [0, 0, -90]}[(axis, d)]
+    end = lambda c: [r(v - (d * 0.025 if k == ax else 0)) for k, v in enumerate(c)]
+    q = list(p); q[ax] = r(q[ax] + sign * 0.05)
+    acts += [{"do": "lay", "part": "hm-tool", "to": {"pos": end(q), "rot": rot}, "t": [t0, t0 + 0.01]},
+             {"do": "show", "part": "hm-tool", "t": [t0, t0 + 0.05]},
+             {"do": "move", "part": "hm-tool", "to": end(p), "t": [t0, t0 + dur]},
+             {"do": "hide", "part": "hm-tool", "t": [t0 + dur + 0.1, t0 + dur + 0.2]}]
     return st, acts
 
 def board_in(b, axis, dist, t0, dur=1.6):
@@ -309,9 +322,21 @@ def bracket_seq(names, t0, per=2.6):
     acts.append({"do": "hide", "part": "sd-tool", "t": [t0 + len(names) * per, t0 + len(names) * per + 0.3]})
     return st, acts
 
-def wall_mark(keys_, t0):
-    """marcar en la pared el centro del agujero de cada escuadra (con el nivel)"""
-    return [{"do": "click", "at": [WALL[k][0], WALL[k][1], ZB - 0.001], "t": [t0 + i * 0.9, t0 + i * 0.9 + 0.8]} for i, k in enumerate(keys_)]
+def wall_mark(keys_, t0, level=None):
+    """marcar en la pared el centro del agujero de cada escuadra: el nivel encima del mueble y el lápiz en cada agujero"""
+    acts = []
+    if level:
+        acts += [{"do": "lay", "part": "lvl-tool", "to": {"pos": [r(v) for v in level], "rot": [0, 0, 0]}, "t": [max(0, t0 - 0.4), max(0, t0 - 0.39)]},
+                 {"do": "show", "part": "lvl-tool", "t": [max(0, t0 - 0.4), max(0, t0 - 0.3)]},
+                 {"do": "highlight", "part": "lvl-tool", "t": [max(0, t0 - 0.3), t0 + 0.5]}]
+    for i, k in enumerate(keys_):
+        x, y = WALL[k][0], WALL[k][1]; a = t0 + i * 0.9
+        acts += [{"do": "lay", "part": "pen-tool", "to": {"pos": [x, y, r(ZB + 0.08)], "rot": [90, 0, 0]}, "t": [a, a + 0.01]},
+                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB - 0.0005)], "t": [a + 0.05, a + 0.35]},
+                 {"do": "move", "part": "pen-tool", "to": [x, y, r(ZB + 0.08)], "t": [a + 0.55, a + 0.8]},
+                 {"do": "click", "at": [x, y, ZB - 0.001], "t": [a + 0.3, a + 0.9]}]
+    acts += [{"do": "show", "part": "pen-tool", "t": [t0, t0 + 0.05]}, {"do": "hide", "part": "pen-tool", "t": [t0 + len(keys_) * 0.9, t0 + len(keys_) * 0.9 + 0.1]}]
+    return acts
 
 def wall_screws(keys_, away, t0):
     """se aparta el mueble, se atornillan los tornillos de pared (la cabeza fuera) y vuelve"""
@@ -350,7 +375,7 @@ steps.append({"id": "paso-14", "duration": r(0.8 + 2 * 2.6), "camera": "brackets
     "parts": [{"part": "br-rt", "qty": 2}, {"part": "bs-rt1", "qty": 4}], "notes": [{"type": "warning", "text": "notes.wall-fix"}]})
 FRAME_V_BR = dict(FRAME_V); FRAME_V_BR.update(vis([f"br-{n}" for n in V_BR] + [f"bs-{n}{j}" for n in V_BR for j in (1, 2)]))
 # --- 17 marcar
-steps.append({"id": "paso-15", "duration": 3.4, "camera": "brackets", "use": ["bare", "wall"], "state": dict(FRAME_V_BR), "actions": wall_mark(V_KEYS, 0.5),
+steps.append({"id": "paso-15", "duration": 3.4, "camera": "brackets", "use": ["bare", "wall"], "state": dict(FRAME_V_BR), "actions": wall_mark(V_KEYS, 0.5, level=[0, H, 0]),
     "notes": [{"type": "info", "text": "notes.mark"}]})
 # --- 18 tornillos de pared
 st = dict(FRAME_V_BR); s_, a_ = wall_screws(V_KEYS, [0, 0, 0.6], 0.3); st.update(s_)
@@ -381,7 +406,7 @@ st = dict(FRAME_H); s_, a_ = bracket_seq(H_BR, 0.5); st.update(s_)
 steps.append({"id": "paso-14h", "duration": r(0.8 + 2 * 2.6), "camera": "brackets-h", "use": ["bare", "horiz", "wall"], "state": st, "actions": a_,
     "parts": [{"part": "br-rt", "qty": 2}, {"part": "bs-rt1", "qty": 4}], "notes": [{"type": "warning", "text": "notes.wall-fix"}]})
 FRAME_H_BR = dict(FRAME_H); FRAME_H_BR.update(vis([f"br-{n}" for n in H_BR] + [f"bs-{n}{j}" for n in H_BR for j in (1, 2)]))
-steps.append({"id": "paso-15h", "duration": 3.4, "camera": "brackets-h", "use": ["bare", "horiz", "wall"], "state": dict(FRAME_H_BR), "actions": wall_mark(H_KEYS, 0.5),
+steps.append({"id": "paso-15h", "duration": 3.4, "camera": "brackets-h", "use": ["bare", "horiz", "wall"], "state": dict(FRAME_H_BR), "actions": wall_mark(H_KEYS, 0.5, level=[0, W + FELT, 0]),
     "notes": [{"type": "info", "text": "notes.mark"}]})
 st = dict(FRAME_H_BR); s_, a_ = wall_screws(H_KEYS, [HPOS[0], HPOS[1], 0.6], 0.3); st.update(s_)
 a_.append({"do": "move", "part": "kallax", "to": HPOS, "t": [4.0, 5.0]})
