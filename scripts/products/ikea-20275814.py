@@ -64,7 +64,7 @@ def bracket(name, side):
 BR, HOLE = {}, {}
 for name, side in (("rt", "r"), ("lt", "l")):
     BR[name], HOLE[name] = bracket(name, side)
-sd = node("sd-tool", "group", [XI - 0.002, BRY + 0.018, ZB + 0.023], rot=[0, 0, 90], visible=False, children=[node("sd", "lib:screwdriver-cross", rot=[0, 0, 180])])
+sd = node("sd-tool", "group", [XI - 0.002, BRY + 0.018, ZB + 0.023], rot=[0, 0, 90], visible=False, children=[node("sd", "lib:screwdriver-cross")])
 FV = [node(f"fv{i+1}", "lib:ikea-10002300", [x, FELT, z]) for i, (x, z) in enumerate([(-0.3, 0.16), (0.3, 0.16), (-0.3, -0.16), (0.3, -0.16)])]
 
 kallax_children = [
@@ -275,7 +275,7 @@ def wall_screws(keys_, away, t0):
     acts = [{"do": "move", "part": "kallax", "to": away, "t": [t0, t0 + 1.0]}]
     for i, k in enumerate(keys_):
         a = t0 + 1.2 + i * 1.1
-        acts += [{"do": "screw", "part": f"ws-{k}", "axis": "z", "turns": 5, "advance": -0.037, "t": [a, a + 1.0]}, {"do": "highlight", "part": f"ws-{k}", "t": [a, a + 1.2]}]
+        acts += [{"do": "screw", "part": f"ws-{k}", "axis": "y", "turns": 5, "t": [a, a + 1.0]}, {"do": "move", "part": f"ws-{k}", "to": [*screw_xy(k), r(ZB + 0.003)], "t": [a, a + 1.0]}, {"do": "highlight", "part": f"ws-{k}", "t": [a, a + 1.2]}]
     return st, acts
 
 def plates_covers(keys_, covers, t0):
@@ -286,7 +286,6 @@ def plates_covers(keys_, covers, t0):
         st[f"pl-{k}"] = {"visible": True, "pos": [sx_, sy_, r(ZB + 0.06)]}
         acts += [{"do": "insert", "part": f"pl-{k}", "to": [sx_, sy_, r(ZB + 0.002)], "t": [a, a + 0.6]},
                  {"do": "move", "part": f"pl-{k}", "to": [x, y, r(ZB + 0.002)], "t": [a + 0.7, a + 1.1]},
-                 {"do": "screw", "part": f"ws-{k}", "axis": "z", "turns": 1, "t": [a + 1.2, a + 1.8]},
                  {"do": "highlight", "part": [f"pl-{k}", f"ws-{k}"], "t": [a, a + 2.0]}]
     c0 = t0 + len(keys_) * 2.2
     for i, nm in enumerate(covers):
@@ -352,7 +351,7 @@ st["kallax"] = {"pos": [0, 0, 0.7]}
 acts = []
 for i, k in enumerate(("p1", "p2")):
     a = 0.5 + i * 1.2
-    acts += [{"do": "screw", "part": f"ws-{k}", "axis": "z", "turns": 5, "advance": -0.037, "t": [a, a + 1.0]}, {"do": "highlight", "part": f"ws-{k}", "t": [a, a + 1.2]}]
+    acts += [{"do": "screw", "part": f"ws-{k}", "axis": "y", "turns": 5, "t": [a, a + 1.0]}, {"do": "move", "part": f"ws-{k}", "to": [*screw_xy(k), r(ZB + 0.003)], "t": [a, a + 1.0]}, {"do": "highlight", "part": f"ws-{k}", "t": [a, a + 1.2]}]
 steps.append({"id": "paso-11p", "duration": 3.4, "camera": "wall-p", "use": ["bare", "wall"], "state": st, "actions": acts,
     "notes": [{"type": "warning", "text": "notes.wall-screws"}]})
 # 12p colgarla: placas, apretar y tapas

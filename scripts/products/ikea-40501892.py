@@ -114,7 +114,7 @@ Q_BR, Q_HOLE = {}, {}
 for name, side in (("rt", "r"), ("lt", "l")):
     Q_BR[name], Q_HOLE[name] = KQ.bracket(name, side, "top")
 q_key = node("q-key-tool", "group", [-KQ.XS, 0, SZ[0]], visible=False, children=[node("q-key", "lib:ikea-100001", rot=[0, 0, 90])])
-q_sd = node("q-sd-tool", "group", [0, 1, 0], visible=False, children=[node("q-sd", "lib:screwdriver-cross", rot=[0, 0, 180])])
+q_sd = node("q-sd-tool", "group", [0, 1, 0], visible=False, children=[node("q-sd", "lib:screwdriver-cross")])
 kq = node("kq", "group", [0, CB_Q, 0], visible=False, children=[*KQ.boards(), *sum(q_sc.values(), []), *q_disc, q_key, *sum(Q_BR.values(), []), q_sd])
 
 # --- 4x2 en horizontal: la estantería de pie (2 columnas, 4 filas) girada 90° en Z; el lateral izquierdo queda abajo
@@ -135,7 +135,7 @@ H_BR, H_HOLE = {}, {}
 for name, end in (("rt", "top"), ("rb", "bot")):
     H_BR[name], H_HOLE[name] = KH.bracket(name, "r", end)
 h_key = node("h-key-tool", "group", [-KH.XS, 0, SZ[0]], visible=False, children=[node("h-key", "lib:ikea-100001", rot=[0, 0, 90])])
-h_sd = node("h-sd-tool", "group", [0, 1, 0], visible=False, children=[node("h-sd", "lib:screwdriver-cross", rot=[0, 0, 180])])
+h_sd = node("h-sd-tool", "group", [0, 1, 0], visible=False, children=[node("h-sd", "lib:screwdriver-cross")])
 HPOS, HROT = [r(KH.H / 2), r(CB_H + KH.W / 2), 0], [0, 0, 90]
 kh = node("kh", "group", HPOS, rot=HROT, visible=False, children=[*KH.boards(), *sum(h_sc.values(), []), *h_zb, h_key, *sum(H_BR.values(), []), h_sd])
 
@@ -271,7 +271,7 @@ def wall_screws(keys_, t0):
     acts = [{"do": "move", "part": "unit", "to": [0, 0, 0.6], "t": [t0, t0 + 1.0]}]
     for i, k in enumerate(keys_):
         a = t0 + 1.2 + i * 1.1
-        acts += [{"do": "screw", "part": f"ws-{k}", "axis": "z", "turns": 5, "advance": -0.037, "t": [a, a + 1.0]}, {"do": "highlight", "part": f"ws-{k}", "t": [a, a + 1.2]}]
+        acts += [{"do": "screw", "part": f"ws-{k}", "axis": "y", "turns": 5, "t": [a, a + 1.0]}, {"do": "move", "part": f"ws-{k}", "to": [*screw_xy(k), r(ZB + 0.003)], "t": [a, a + 1.0]}, {"do": "highlight", "part": f"ws-{k}", "t": [a, a + 1.2]}]
     acts.append({"do": "move", "part": "unit", "to": [0, 0, 0], "t": [t0 + 3.7, t0 + 4.7]})
     return st, acts
 
@@ -282,7 +282,6 @@ def plates(keys_, t0):
         st[f"pl-{k}"] = {"visible": True, "pos": [sx_, sy_, r(ZB + 0.06)]}
         acts += [{"do": "insert", "part": f"pl-{k}", "to": [sx_, sy_, r(ZB + 0.002)], "t": [a, a + 0.6]},
                  {"do": "move", "part": f"pl-{k}", "to": [x, y, r(ZB + 0.002)], "t": [a + 0.7, a + 1.1]},
-                 {"do": "screw", "part": f"ws-{k}", "axis": "z", "turns": 1, "t": [a + 1.2, a + 1.8]},
                  {"do": "highlight", "part": [f"pl-{k}", f"ws-{k}"], "t": [a, a + 2.0]}]
     return st, acts
 

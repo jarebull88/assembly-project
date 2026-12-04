@@ -756,8 +756,7 @@
               "children": [
                 {
                   "id": "q-sd",
-                  "use": "lib:screwdriver-cross",
-                  "rot": [0, 0, 180]
+                  "use": "lib:screwdriver-cross"
                 }
               ]
             }
@@ -1147,8 +1146,7 @@
               "children": [
                 {
                   "id": "h-sd",
-                  "use": "lib:screwdriver-cross",
-                  "rot": [0, 0, 180]
+                  "use": "lib:screwdriver-cross"
                 }
               ]
             }
@@ -3026,9 +3024,14 @@
         {
           "do": "screw",
           "part": "ws-h1",
-          "axis": "z",
+          "axis": "y",
           "turns": 5,
-          "advance": -0.037,
+          "t": [1.5, 2.5]
+        },
+        {
+          "do": "move",
+          "part": "ws-h1",
+          "to": [-0.665, 0.896, -0.192],
           "t": [1.5, 2.5]
         },
         {
@@ -3039,9 +3042,14 @@
         {
           "do": "screw",
           "part": "ws-h2",
-          "axis": "z",
+          "axis": "y",
           "turns": 5,
-          "advance": -0.037,
+          "t": [2.6, 3.6]
+        },
+        {
+          "do": "move",
+          "part": "ws-h2",
+          "to": [0.655, 0.896, -0.192],
           "t": [2.6, 3.6]
         },
         {
@@ -3111,13 +3119,6 @@
           "t": [1.1, 1.5]
         },
         {
-          "do": "screw",
-          "part": "ws-h1",
-          "axis": "z",
-          "turns": 1,
-          "t": [1.6, 2.2]
-        },
-        {
           "do": "highlight",
           "part": [
             "pl-h1",
@@ -3136,13 +3137,6 @@
           "part": "pl-h2",
           "to": [0.66, 0.896, -0.193],
           "t": [3.3, 3.7]
-        },
-        {
-          "do": "screw",
-          "part": "ws-h2",
-          "axis": "z",
-          "turns": 1,
-          "t": [3.8, 4.4]
         },
         {
           "do": "highlight",
@@ -4085,9 +4079,14 @@
         {
           "do": "screw",
           "part": "ws-q1",
-          "axis": "z",
+          "axis": "y",
           "turns": 5,
-          "advance": -0.037,
+          "t": [1.5, 2.5]
+        },
+        {
+          "do": "move",
+          "part": "ws-q1",
+          "to": [0.6695, 1.5835, -0.192],
           "t": [1.5, 2.5]
         },
         {
@@ -4098,9 +4097,14 @@
         {
           "do": "screw",
           "part": "ws-q2",
-          "axis": "z",
+          "axis": "y",
           "turns": 5,
-          "advance": -0.037,
+          "t": [2.6, 3.6]
+        },
+        {
+          "do": "move",
+          "part": "ws-q2",
+          "to": [-0.6695, 1.5835, -0.192],
           "t": [2.6, 3.6]
         },
         {
@@ -4168,13 +4172,6 @@
           "t": [1.1, 1.5]
         },
         {
-          "do": "screw",
-          "part": "ws-q1",
-          "axis": "z",
-          "turns": 1,
-          "t": [1.6, 2.2]
-        },
-        {
           "do": "highlight",
           "part": [
             "pl-q1",
@@ -4193,13 +4190,6 @@
           "part": "pl-q2",
           "to": [-0.6695, 1.5785, -0.193],
           "t": [3.3, 3.7]
-        },
-        {
-          "do": "screw",
-          "part": "ws-q2",
-          "axis": "z",
-          "turns": 1,
-          "t": [3.8, 4.4]
         },
         {
           "do": "highlight",
