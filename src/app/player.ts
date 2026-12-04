@@ -55,9 +55,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
         <div class="bar">
           <button class="step-btn prev" data-i18n-label="player.prev"><span class="lbl">${t('player.prevShort')}</span>${ICON.stepPrev}</button>
           <div class="instr" aria-live="polite">
-            <p class="instr-txt"></p>
-            <p class="instr-detail" hidden></p>
-            <ul class="instr-notes" hidden></ul>
+            <div class="instr-body"></div>
           </div>
           <button class="step-btn next" data-i18n-label="player.next"><span class="lbl">${t('player.nextShort')}</span>${ICON.stepNext}</button>
         </div>
@@ -160,13 +158,13 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     const i = stage.step, s = P.steps[i];
     $('.counter').innerHTML = `<span class="w">${t('player.stepWord')}</span> <b>${pad(i + 1)}</b><span> / ${pad(total)}</span>`;
     $('.counter').setAttribute('aria-label', t('player.step', { n: i + 1, total }));
-    // la instrucción completa siempre a la vista (título, detalle y avisos): quien monta no tiene que tocar para leerla
-    $('.instr-txt').textContent = pt(texts, `steps.${s.id}.title`);
-    const detail = pt(texts, `steps.${s.id}.detail`), det = $('.instr-detail'), notes = $('.instr-notes');
-    det.hidden = !detail;
-    det.innerHTML = detail || '';
-    notes.hidden = !s.notes.length;
-    notes.innerHTML = s.notes.map(n => `<li class="${n.type}">${n.type === 'warning' ? ICON.warning : ICON.info}<span>${pt(texts, n.text)}</span></li>`).join('');
+    // la instrucción completa siempre a la vista: una línea si es una sola; si son varias (detalle y notas), en viñetas.
+    // Los avisos de cuidado van aparte, con el mismo texto sobre fondo rojo, sin icono.
+    const lines = [pt(texts, `steps.${s.id}.title`), pt(texts, `steps.${s.id}.detail`), ...s.notes.filter(n => n.type !== 'warning').map(n => pt(texts, n.text))].filter(Boolean);
+    const warns = s.notes.filter(n => n.type === 'warning').map(n => pt(texts, n.text)).filter(Boolean);
+    const esc = (x: string) => x.replace(/&/g, '&amp;').replace(/</g, '&lt;');
+    $('.instr-body').innerHTML = (lines.length > 1 ? `<ul>${lines.map(l => `<li>${esc(l)}</li>`).join('')}</ul>` : `<p>${esc(lines[0] ?? '')}</p>`)
+      + warns.map(w => `<p class="instr-warn">${esc(w)}</p>`).join('');
     // tira de miniaturas siempre visible: las piezas que se usan en este paso (o el contenido de la caja)
     strip.hidden = !s.parts.length;
     strip.innerHTML = s.parts.map((p, i) => partButton(p, i, true)).join('');

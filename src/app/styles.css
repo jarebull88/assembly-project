@@ -15,6 +15,7 @@
   --link: #b03b0b;
   --accent: #e8590c;         /* «ahora»: paso actual, pieza resaltada, acabado elegido */
   --accent-soft: #fdeee4;
+  --alert: #c92a2a;
   --accent-ink: #b03b0b;
   --ok: #2f9e44;
   --ok-ink: #26713a;
@@ -313,22 +314,21 @@ body.player-open { overflow: hidden; }
   min-width: 0; min-height: 64px; display: flex; flex-direction: column; justify-content: center; gap: 6px;
   padding: 12px 20px; background: var(--shell); color: var(--shell-text); max-height: 42dvh; overflow: auto;
 }
-.instr p, .instr ul { margin: 0; }
-.instr-txt { font-size: 17px; font-weight: 600; line-height: 1.35; }
-.instr-detail { font-size: 15px; line-height: 1.45; color: #d9d4ca; }
-/* avisos del manual: siempre visibles, con su icono; los de cuidado, en amarillo */
-.instr-notes { list-style: none; padding: 0; display: flex; flex-direction: column; gap: 6px; }
-.instr-notes li { display: flex; gap: 8px; align-items: flex-start; font-size: 15px; line-height: 1.4; color: #d9d4ca; }
-.instr-notes svg { width: 18px; height: 18px; flex: none; margin-top: 1px; fill: currentColor; }
-.instr-notes li.warning { color: #fff; font-weight: 500; }
-.instr-notes li.warning svg { fill: var(--warn); }
+/* un solo estilo de texto: una línea, o viñetas si el paso tiene varias; los avisos, el mismo texto sobre rojo */
+.instr-body { display: flex; flex-direction: column; gap: 8px; font-size: 16px; font-weight: 500; line-height: 1.4; }
+.instr-body p, .instr-body ul { margin: 0; }
+.instr-body ul { padding: 0; list-style: none; display: flex; flex-direction: column; gap: 4px; }
+.instr-body li { position: relative; padding-left: 16px; }
+.instr-body li::before { content: ''; position: absolute; left: 0; top: 0.6em; width: 6px; height: 6px; background: currentColor; }
+.instr-body .instr-warn { margin: 0 -20px; padding: 8px 20px; background: var(--alert); color: #fff; }
+.instr-body .instr-warn:last-child { margin-bottom: -12px; }
 .parts { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 6px; }
 @media (max-width: 600px) {
   .hud-bottom { padding: 0 0 env(safe-area-inset-bottom); }
   .bar { grid-template-columns: 1fr 1fr; grid-template-areas: 'instr instr' 'prev next'; }
   .instr { grid-area: instr; padding: 12px 16px; }
-  .instr-txt { font-size: 16px; }
-  .instr-detail, .instr-notes li { font-size: 14px; }
+  .instr-body { font-size: 15px; }
+  .instr-body .instr-warn { margin: 0 -16px; padding: 8px 16px; }
   .step-btn.prev { grid-area: prev; }
   .step-btn.next { grid-area: next; }
   .step-btn { min-height: 56px; }
@@ -382,6 +382,8 @@ body.player-open { overflow: hidden; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
   .instr { min-height: var(--tap); padding: 6px 12px; max-height: 50dvh; }
+  .instr-body .instr-warn { margin: 0 -12px; padding: 6px 12px; }
+  .instr-body .instr-warn:last-child { margin-bottom: -6px; }
 }
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }

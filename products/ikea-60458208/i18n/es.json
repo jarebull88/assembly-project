@@ -18,99 +18,78 @@
   "notes": {
     "two-people": "Hacen falta dos personas: los paneles miden más de 2 m.",
     "tools": "No incluidos: destornillador plano, nivel, escalera, y tornillos y tacos para la pared adecuados a tu pared.",
-    "tape": "Despega la cinta tirando hacia arriba. No la cortes con tijeras ni cúter: puedes dañar los paneles.",
+    "tape": "No la cortes con tijeras ni cúter: puedes dañar los paneles.",
     "feet-lowest": "Antes de colocarlas, gira la base de cada pata hasta dejarla lo más baja posible.",
     "plinth-side": "Fíjate en que el zócalo quede con la cara buena hacia fuera.",
     "top-panel": "Sujeta el tablero con las dos manos mientras lo encajas: que no caiga dentro del armario.",
-    "level": "Comprueba con el nivel que el armario está recto, por arriba y de lado.",
-    "spacer": "Separación máxima entre el armario y la pared: 22 mm (por el rodapié).",
+    "level": "Comprueba con el nivel que queda recto, por arriba y de lado.",
+    "spacer": "Sin pasar de 22 mm entre el armario y la pared (por el rodapié).",
     "wall-fix": "Fija el armario a la pared para que no pueda volcar. Los tornillos y tacos no vienen incluidos: elige los adecuados para tu pared y, si dudas, pide consejo.",
     "join-frames": "Si unes dos estructuras PAX: taladra un agujero de Ø 5 mm en el agujero 5 y únelas con los tornillos 100402 y los casquillos 100644 (incluidos)."
   },
   "steps": {
     "piezas": {
-      "title": "Comprueba que tienes todas las piezas",
-      "detail": "Toca una pieza para verla en 3D y saber cuántas vienen."
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
     },
     "paso-1": {
-      "title": "Levanta entre dos el paquete plegado",
-      "detail": "Ponlo de pie con cuidado, sin quitar todavía la cinta."
+      "title": "Levanta entre dos el paquete plegado y ponlo de pie con cuidado, sin quitar todavía la cinta."
     },
     "paso-2": {
-      "title": "Despega las dos cintas tirando hacia arriba",
-      "detail": "Sin tijeras ni cúter."
+      "title": "Despega las dos cintas tirando hacia arriba."
     },
     "paso-3": {
-      "title": "Abre los dos laterales",
-      "detail": "Primero el de fuera y después el otro, hasta que queden en ángulo recto con la trasera."
+      "title": "Abre los dos laterales, primero el de fuera y después el otro, hasta que queden en ángulo recto con la trasera."
     },
     "paso-4": {
-      "title": "Engancha las 4 patas en los laterales",
-      "detail": "Encájalas en las ranuras de abajo y empújalas hacia abajo."
+      "title": "Engancha las 4 patas en las ranuras de abajo de los laterales y empújalas hacia abajo."
     },
     "paso-5": {
-      "title": "Pon los clips en las patas de atrás",
-      "detail": "Uno en cada pata trasera, presionando."
+      "title": "Pon un clip en cada pata trasera, presionando."
     },
     "paso-6": {
-      "title": "Baja el zócalo trasero sobre las patas",
-      "detail": "Encaja entre las dos patas traseras."
+      "title": "Baja el zócalo trasero entre las dos patas traseras."
     },
     "paso-7": {
-      "title": "Coloca el zócalo delantero",
-      "detail": "Mételo por delante y bájalo hasta que encaje en las patas."
+      "title": "Mete el zócalo delantero por delante y bájalo hasta que encaje en las patas."
     },
     "paso-8": {
-      "title": "Pon los clips del zócalo delantero",
-      "detail": "Uno en cada extremo."
+      "title": "Pon los clips en los dos extremos del zócalo delantero."
     },
     "paso-9": {
-      "title": "Coloca los soportes del fondo",
-      "detail": "En los agujeros de abajo de la trasera."
+      "title": "Coloca los soportes del fondo en los agujeros de abajo de la trasera."
     },
     "paso-10": {
-      "title": "Pon los herrajes de esquina: R arriba a la derecha y L a la izquierda",
-      "detail": "Encájalos en los pivotes de cada lateral."
+      "title": "Encaja los herrajes de esquina en los pivotes de los laterales: R arriba a la derecha y L a la izquierda."
     },
     "paso-11": {
-      "title": "Encaja el tablero superior",
-      "detail": "Mételo inclinado, súbelo hasta los pivotes y empújalo hacia atrás."
+      "title": "Mete el tablero superior inclinado, súbelo hasta los pivotes y empújalo hacia atrás."
     },
     "paso-12": {
-      "title": "Sube los dos herrajes de esquina para bloquearlos",
-      "detail": "El tablero debe quedar enrasado con los laterales."
+      "title": "Sube los dos herrajes de esquina para bloquearlos, con el tablero enrasado con los laterales."
     },
     "paso-13": {
-      "title": "Gira las fijaciones delanteras del tablero",
-      "detail": "Hasta que encajen en los agujeros por debajo del tablero."
+      "title": "Gira las fijaciones delanteras hasta que encajen en los agujeros de debajo del tablero."
     },
     "paso-14": {
-      "title": "Nivela el armario con la llave Allen",
-      "detail": "Gira las patas desde arriba hasta que quede recto."
+      "title": "Nivela el armario girando las patas desde arriba con la llave Allen."
     },
     "paso-15": {
-      "title": "Pon las espigas en las patas delanteras",
-      "detail": "En el agujero de arriba de cada pata."
+      "title": "Pon una espiga en el agujero de arriba de cada pata delantera."
     },
     "paso-16": {
-      "title": "Enrosca los separadores de pared en los herrajes",
-      "detail": "Hasta que toquen la pared, sin pasar de 22 mm."
+      "title": "Enrosca los separadores de pared en los herrajes hasta que toquen la pared."
     },
     "paso-17": {
-      "title": "Fija el armario a la pared",
-      "detail": "Con una arandela y un tornillo adecuado en cada herraje de esquina."
+      "title": "Fija el armario a la pared con una arandela y un tornillo en cada herraje de esquina."
     },
     "paso-18": {
-      "title": "Pon las tapas de los herrajes de esquina",
-      "detail": "Encájalas hasta oír clic."
+      "title": "Pon las tapas de los herrajes de esquina: encajan con un clic."
     },
     "paso-19": {
-      "title": "Coloca el fondo",
-      "detail": "Bájalo hasta que apoye en los soportes y encaje."
+      "title": "Baja el fondo hasta que apoye en los soportes y encaje."
     },
     "fin": {
-      "title": "Estructura montada",
-      "detail": "Ya puedes añadir puertas, baldas o cajones PAX."
+      "title": "Estructura montada. Ya puedes añadir puertas, baldas o cajones PAX."
     }
   }
 }
