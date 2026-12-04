@@ -4,6 +4,9 @@
     "click": "¡Clic!"
   },
   "home": {
+    "eyebrow": "Muebles IKEA · paso a paso",
+    "guidesTitle": "Guías",
+    "countRefs": "{n} productos · {r} referencias",
     "tagline": "Montaje paso a paso en 3D",
     "search": "Buscar por nombre o referencia",
     "searchLabel": "Buscar producto",
@@ -16,6 +19,10 @@
     "furniture": "Muebles"
   },
   "player": {
+    "stepWord": "Paso",
+    "prevShort": "Anterior",
+    "nextShort": "Siguiente",
+    "recenterShort": "Centrar",
     "back": "Volver al inicio",
     "menu": "Opciones",
     "close": "Cerrar",
@@ -95,6 +102,15 @@
     "ikea-119250": "Excéntrica"
   },
   "seo": {
+    "factSteps": "Pasos",
+    "factPeople": "Personas",
+    "factWall": "A la pared",
+    "yes": "Sí",
+    "toolsTitle": "Herramientas necesarias",
+    "inBox": "En la caja",
+    "partsCount": "{types} tipos · {n} uds.",
+    "partsMore": "Ver las {n} piezas",
+    "partsLess": "Ver menos",
     "photoZoom": "Ampliar la foto del producto",
     "relatedTitle": "Artículos relacionados",
     "dimsTitle": "Medidas",

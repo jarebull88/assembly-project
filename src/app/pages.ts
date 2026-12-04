@@ -7,9 +7,9 @@ import { BASE_LANG, LANGS, SITE_NAME, type Lang } from '../config';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
 import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
-import { ICON } from './icons';
+import { ICON, TOOL_ICON } from './icons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
-import { extraTools, inventory, isTool, partCode, partName } from './parts';
+import { extraTools, inventory, isTool, partCode, partName, toolItems } from './parts';
 import { absolute, fullName, guidePath, homePath, href, playerHref, slugify } from './routes';
 import { stepHash, tutorials, type Tutorial } from './tutorials';
 
@@ -37,21 +37,23 @@ function langNav(alternates: Partial<Record<Lang, string>>, current: Lang) {
     ? `<a href="${href(alternates[l]!)}" hreflang="${l}" lang="${l}"${l === current ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`
     : '').join('')}</nav>`;
 }
-const siteHead = (lang: Lang, alternates: Partial<Record<Lang, string>>) => `
-  <header class="site-head">
+const siteHead = (lang: Lang, alternates: Partial<Record<Lang, string>>, back?: string) => `
+  <header class="site-head"><div class="wrap head-in">
+    ${back ? `<a class="head-back" href="${back}" aria-label="${esc(t('player.back'))}">${ICON.back}</a>` : ''}
     <a class="site-name" href="${href(homePath(lang))}">${esc(SITE_NAME)}</a>
     ${langNav(alternates, lang)}
-  </header>`;
+  </div></header>`;
 const siteFoot = () => `
-  <footer class="site-foot">
-    <p><b>${esc(SITE_NAME)}</b> · ${esc(t('home.tagline'))}</p>
-  </footer>`;
+  <footer class="site-foot"><div class="wrap">
+    <p class="legal">${esc(t('seo.disclaimer'))}</p>
+  </div></footer>`;
+const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 
-/** indicador de dificultad: un círculo del color del nivel (verde → rojo; con la cifra en la ficha) y el nombre del nivel */
+/** indicador de dificultad: un cuadrado del color del nivel (verde → rojo) y el nombre del nivel */
 function meter(d: Difficulty, compact = false) {
   const level = t(`difficulty.levels.${d.level}`);
   return `<span class="difficulty${compact ? ' compact' : ''}" role="img" aria-label="${esc(`${t('difficulty.label')}: ${level} (${d.level}/5)`)}">
-    <i class="diff-dot l${d.level}" aria-hidden="true">${compact ? '' : d.level}</i>
+    <i class="diff-dot l${d.level}" aria-hidden="true"></i>
     <span class="diff-label" aria-hidden="true">${esc(level)}</span>
   </span>`;
 }
@@ -78,12 +80,12 @@ function card(e: Entry, lang: Lang, ref: string = e.product.reference) {
   const sub = vsub && vsub !== `variants.${ref}.subtitle` ? vsub : pt(e.texts, 'subtitle');
   const photo = mediaUrl(e.product.id, variantData(e, ref).photo);
   return `<a class="card" href="${href(guidePath(e, lang, ref))}">
-        <div class="card-img">${photo ? `<img src="${photo}" alt="${esc(t('seo.photoAlt', { name: fullName(e), subtitle: sub }))}" width="72" height="72" loading="lazy">` : ICON.cube}</div>
-        <div class="card-txt">
+        <span class="card-img">${photo ? `<img src="${photo}" alt="${esc(t('seo.photoAlt', { name: fullName(e), subtitle: sub }))}" width="190" height="190" loading="lazy">` : ICON.cube}</span>
+        <span class="card-txt">
           <b>${esc(e.product.name)}</b>
-          <span>${esc(sub)}</span>
-          <small><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${formatRef(ref)}">${formatRef(ref)}</span>${meter(difficulty(e), true)}</small>
-        </div>
+          <span class="card-sub">${esc(sub)}</span>
+          <span class="card-meta"><span class="mono" aria-label="${esc(t('player.reference'))} ${formatRef(ref)}">${formatRef(ref)}</span>${meter(difficulty(e), true)}</span>
+        </span>
       </a>`;
 }
 
@@ -107,7 +109,8 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
     image: entries.map(e => mediaUrl(e.product.id, e.product.media.photo)).find(Boolean),
     jsonld: [{ '@context': 'https://schema.org', '@type': 'WebSite', name: SITE_NAME, url: absolute(path), inLanguage: lang }],
     body: `${siteHead(lang, alternates)}
-      <main class="home">
+      <section class="home-hero"><div class="wrap">
+        <p class="eyebrow mono">${esc(t('home.eyebrow'))}</p>
         <h1>${esc(t('seo.homeTitle'))}</h1>
         <p class="lead">${esc(t('seo.homeIntro'))}</p>
         <label class="search">
@@ -115,7 +118,9 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
           ${ICON.search}
           <input type="search" placeholder="${esc(t('home.search'))}" autocomplete="off" enterkeyhint="search">
         </label>
-        <p class="home-count mono">${esc(t('home.count', { n: entries.length }))}</p>
+      </div></section>
+      <main class="wrap home">
+        <div class="block-head"><h2>${esc(t('home.guidesTitle'))}</h2><span class="count mono">${esc(t('home.countRefs', { n: entries.length, r: entries.reduce((n, e) => n + refsOf(e).length, 0) }))}</span></div>
         <ul class="cards">${cards}</ul>
         <p class="empty" hidden>${esc(t('home.empty'))}</p>
       </main>
@@ -222,58 +227,75 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
     }] : []),
   ];
 
-  const body = `${siteHead(lang, alternates)}
-    <main class="guide">
-      <section class="hero${multi ? ' multi' : ''}">
-        ${multi ? '' : heroFigure(tuts[0], name)}
-        <div class="hero-txt">
-          <div class="hero-id">
-            ${photo ? `<a class="hero-photo" href="${photo}" data-zoom aria-label="${esc(t('seo.photoZoom'))}"><img src="${photo}" alt="${esc(t('seo.photoAlt', { name, subtitle: subLc }))}" width="96" height="96"></a>` : ''}
-            <div><h1>${esc(P.name)}</h1><p class="sub">${esc(sub)}</p></div>
-          </div>
-          <div class="meta"><span class="ref-badge" aria-label="${esc(t('player.reference'))} ${refFmt}">${refFmt}</span>${meter(diff)}</div>
-          ${variantsBlock}
-          ${multi ? '' : ctaButtons(e, lang, tuts[0], ref)}
-        </div>
-      </section>
-      ${multi ? `<section class="tutorials" aria-label="${esc(t('seo.tutorials'))}">${tuts.map(tu => `
-        <article class="tut">
-          ${heroFigure(tu, `${name} · ${tutName(tu)}`, tutName(tu))}
-          ${ctaButtons(e, lang, tu, ref)}
-        </article>`).join('')}
-      </section>` : ''}
+  const idBlock = `<div class="g-id">
+            <div>
+              <p class="g-ref mono"><span class="sr">${esc(t('player.reference'))} </span>${refFmt}</p>
+              <h1>${esc(P.name)}</h1>
+              <p class="sub">${esc(sub)}</p>
+            </div>
+            ${photo ? `<a class="hero-photo" href="${photo}" data-zoom aria-label="${esc(t('seo.photoZoom'))}"><img src="${photo}" alt="${esc(t('seo.photoAlt', { name, subtitle: subLc }))}" width="80" height="80"></a>` : ''}
+          </div>`;
+  const facts = `<dl class="facts">
+            <div><dt>${esc(t('difficulty.label'))}</dt><dd><i class="diff-dot l${diff.level}" aria-hidden="true"></i>${esc(t(`difficulty.levels.${diff.level}`))}</dd></div>
+            <div><dt>${esc(t('seo.factSteps'))}</dt><dd>${numbered}</dd></div>
+            <div><dt>${esc(t('seo.factPeople'))}</dt><dd>${diff.people}</dd></div>
+            ${P.assembly.wallFix ? `<div><dt>${esc(t('seo.factWall'))}</dt><dd>${esc(t('seo.yes'))}</dd></div>` : ''}
+          </dl>`;
+  const toolList = toolItems(e);
+  const toolsBlock = toolList.length ? `<div class="tools-block">
+            <p class="g-label">${esc(t('seo.toolsTitle'))}</p>
+            <ul class="tools">${toolList.map(tl => `<li class="tool"><span class="tool-ic">${tl.inBox ? `<img data-part="${tl.part}" alt="" width="36" height="36">` : TOOL_ICON[tl.icon ?? ''] ?? TOOL_ICON.wrench}</span><span class="tool-name">${esc(cap(tl.name))}${tl.inBox ? `<small class="in-box">${ICON.check}${esc(t('seo.inBox'))}</small>` : ''}</span></li>`).join('')}</ul>
+          </div>` : '';
+  const official = vdata.officialUrl ? `<a class="official" href="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))}${ICON.external}</a>` : '';
 
+  const body = `${siteHead(lang, alternates, href(homePath(lang)))}
+    <section class="g-hero${multi ? ' multi' : ''}"><div class="wrap g-hero-in">
+      ${multi ? `<div class="g-main">${idBlock}${variantsBlock}</div>
+        <div class="g-side">${facts}${toolsBlock}${official}</div>`
+      : `<div class="g-media">${heroFigure(tuts[0], name)}</div>
+        <div class="g-info">${idBlock}${facts}${variantsBlock}${toolsBlock}${official}${ctaButtons(e, lang, tuts[0], ref)}</div>`}
+    </div></section>
+    ${multi ? `<section class="wrap tutorials" aria-label="${esc(t('seo.tutorials'))}">${tuts.map(tu => `
+      <article class="tut">
+        ${heroFigure(tu, `${name} · ${tutName(tu)}`, tutName(tu))}
+        ${ctaButtons(e, lang, tu, ref)}
+      </article>`).join('')}
+    </section>` : ''}
+
+    <main class="wrap guide">
       ${dims.length || dimsImg ? `<section class="block media">
         <div class="block-head">
           <h2>${esc(t('seo.dimsTitle'))}</h2>
-          ${dimsImg ? `<a class="plan-thumb" href="${dimsImg}" data-zoom><img src="${dimsImg}" alt="${esc(t('seo.dimensionsAlt', { name }))}" width="48" height="36" loading="lazy"><span>${esc(t('seo.dimensionsOpen'))}</span></a>` : ''}
+          ${dimsImg ? `<a class="plan-link" href="${dimsImg}" data-zoom data-alt="${esc(t('seo.dimensionsAlt', { name }))}">${ICON.plan}<span>${esc(t('seo.dimensionsOpen'))}</span></a>` : ''}
         </div>
         ${dims.length ? `<dl class="dims-row">${dims.map(([k, v]) => `<div><dt>${esc(t(`seo.dims.${k}`))}</dt><dd class="mono">${dimValue(k, v)}</dd></div>`).join('')}</dl>` : ''}
       </section>` : ''}
 
-      ${box.length ? `<section class="block">
-        <h2>${esc(t('seo.partsTitle'))}</h2>
-        <ul class="parts-grid">${box.map((p, i) => {
-          const code = partCode(e, p.part);
-          return `<li><button type="button" class="pbtn" data-pi="${i}" aria-label="${esc(t('player.openPart', { name: partName(e, p.part) }))} · ×${p.qty}"><img class="pt" data-part="${p.part}" alt="" width="44" height="44"><span class="pn">${esc(partName(e, p.part))}</span><span class="pm mono"><b>×${p.qty}</b>${code ? ` · ${code}` : ''}</span></button></li>`;
-        }).join('')}</ul>
-      </section>` : ''}
+      <div class="g-cols">
+        ${box.length ? `<section class="block parts-block">
+          <div class="block-head"><h2>${esc(t('seo.partsTitle'))}</h2><span class="count mono">${esc(t('seo.partsCount', { types: box.length, n: total }))}</span></div>
+          <ul class="parts-grid">${box.map((p, i) => {
+            const code = partCode(e, p.part);
+            return `<li${i >= 4 ? ' class="more" hidden' : ''}><button type="button" class="pbtn" data-pi="${i}" aria-label="${esc(t('player.openPart', { name: partName(e, p.part) }))} · ×${p.qty}"><img class="pt" data-part="${p.part}" alt="" width="48" height="48"><span class="pn">${esc(partName(e, p.part))}${code ? `<small class="mono">${code}</small>` : ''}</span><span class="pq mono">×${p.qty}</span></button></li>`;
+          }).join('')}</ul>
+          ${box.length > 4 ? `<button type="button" class="more-btn" data-more aria-expanded="false" data-less="${esc(t('seo.partsLess'))}"><span>${esc(t('seo.partsMore', { n: box.length }))}</span>${ICON.down}</button>` : ''}
+        </section>` : ''}
+
+        ${faq.length ? `<section class="block faq-block">
+          <h2>${esc(t('seo.faqTitle'))}</h2>
+          ${faq.map(f => `<details class="faq"><summary>${esc(f.qs)}${ICON.down}</summary><p>${esc(f.a)}</p></details>`).join('')}
+        </section>` : ''}
+      </div>
 
       ${related.length ? `<section class="block related">
         <h2>${esc(t('seo.relatedTitle'))}</h2>
         <ul class="cards">${related.map(r => `<li>${card(r.entry, lang, r.ref)}</li>`).join('')}</ul>
       </section>` : ''}
-
-      ${faq.length ? `<section class="block">
-        <h2>${esc(t('seo.faqTitle'))}</h2>
-        ${faq.map(f => `<details class="faq"><summary>${esc(f.qs)}</summary><p>${esc(f.a)}</p></details>`).join('')}
-      </section>` : ''}
-
     </main>
-    <footer class="site-foot guide-foot">
+    <footer class="site-foot guide-foot"><div class="wrap">
       <p class="about">${esc(t('seo.guideIntro', { name, subtitle: subLc }))}</p>
-      <p class="legal">${vdata.officialUrl ? `<a class="official" href="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))} ${ICON.external}</a> · ` : ''}${esc(t('seo.disclaimer'))}</p>
-    </footer>
+      <p class="legal">${esc(t('seo.disclaimer'))}</p>
+    </div></footer>
     <div class="player-root" hidden></div>`;
 
   return {
@@ -308,7 +330,7 @@ export function notFoundPage(lang: Lang): Page {
     key: `404:${lang}`, title: `${t('seo.notFoundTitle')} | ${SITE_NAME}`, description: t('seo.notFoundText'),
     path: '/404.html', alternates: {}, jsonld: [], noindex: true,
     body: `${siteHead(lang, alternates)}
-      <main class="home"><h1>${esc(t('seo.notFoundTitle'))}</h1><p class="lead">${esc(t('seo.notFoundText'))}</p>
+      <main class="wrap home notfound"><h1>${esc(t('seo.notFoundTitle'))}</h1><p class="lead">${esc(t('seo.notFoundText'))}</p>
       <p><a class="btn primary" href="${href(homePath(lang))}">${esc(t('player.back'))}</a></p></main>
       ${siteFoot()}`,
   };

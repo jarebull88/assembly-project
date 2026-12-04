@@ -4,6 +4,9 @@
     "click": "Click!"
   },
   "home": {
+    "eyebrow": "IKEA furniture · step by step",
+    "guidesTitle": "Guides",
+    "countRefs": "{n} products · {r} article numbers",
     "tagline": "Step-by-step 3D assembly",
     "search": "Search by name or reference",
     "searchLabel": "Search product",
@@ -16,6 +19,10 @@
     "furniture": "Furniture"
   },
   "player": {
+    "stepWord": "Step",
+    "prevShort": "Previous",
+    "nextShort": "Next",
+    "recenterShort": "Centre",
     "back": "Back to home",
     "menu": "Options",
     "close": "Close",
@@ -95,6 +102,15 @@
     "ikea-119250": "Cam lock"
   },
   "seo": {
+    "factSteps": "Steps",
+    "factPeople": "People",
+    "factWall": "Wall fixing",
+    "yes": "Yes",
+    "toolsTitle": "Tools you need",
+    "inBox": "In the box",
+    "partsCount": "{types} types · {n} pcs",
+    "partsMore": "Show all {n} parts",
+    "partsLess": "Show less",
     "photoZoom": "Enlarge the product photo",
     "relatedTitle": "Related products",
     "dimsTitle": "Dimensions",

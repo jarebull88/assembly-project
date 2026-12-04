@@ -37,5 +37,26 @@ export function extraTools(e: Entry): string[] {
   return [...out.values(), ...e.product.assembly.tools.map(k => pt(e.texts, k))];
 }
 
+/**
+ * Herramientas para la ficha: primero las que vienen en la caja (con su miniatura del modelo),
+ * después las que hay que tener (con un icono de TOOL_ICON). Sin repetir nombres.
+ */
+export interface ToolItem { name: string; inBox: boolean; part?: string; icon?: string }
+export function toolItems(e: Entry): ToolItem[] {
+  const out: ToolItem[] = [];
+  const seen = new Set<string>();
+  const add = (t: ToolItem) => { const k = t.name.toLowerCase(); if (!seen.has(k)) { seen.add(k); out.push(t); } };
+  for (const p of inventory(e)) if (isTool(e, p.part)) add({ name: partName(e, p.part), inBox: true, part: p.part });
+  const inBox = new Set(inventory(e).map(p => libOf(e, p.part)?.id));
+  const walk = (ns: ModelNode[]) => ns.forEach(n => {
+    const lib = LIBRARY.get(n.use);
+    if (lib?.category === 'tool' && !inBox.has(lib.id)) add({ name: partName(e, n.id), inBox: false, icon: lib.id.replace(/^lib:/, '') });
+    if (n.children) walk(n.children);
+  });
+  walk(e.product.model);
+  for (const k of e.product.assembly.tools) add({ name: pt(e.texts, k), inBox: false, icon: k.replace(/^tools\./, '') });
+  return out;
+}
+
 /** contenido de la caja: piezas del paso de inventario */
 export const inventory = (e: Entry) => e.product.steps.find(s => s.inventory)?.parts ?? [];

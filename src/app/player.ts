@@ -38,27 +38,27 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
     <div class="player">
       <div class="stage"><canvas></canvas><div class="labels" aria-hidden="true"></div></div>
       <header class="hud-top">
-        <div class="progress">${P.steps.map(() => '<i><b></b></i>').join('')}</div>
         <div class="top-row">
           <button class="ibtn back-btn" data-i18n-label="player.backGuide">${ICON.back}</button>
-          <div class="ident"><b></b><span class="ref-badge"></span></div>
+          <div class="ident"><b></b><span class="mono"></span></div>
           <div class="counter mono" aria-live="polite"></div>
           <div class="ctrls">
-            <button class="ibtn ctrl-center" data-i18n-label="player.recenter">${ICON.center}</button>
+            <button class="ibtn ctrl-center" data-i18n-label="player.recenter">${ICON.center}<span class="lbl">${t('player.recenterShort')}</span></button>
             <button class="ibtn ctrl-play"></button>
-            <button class="ctrl-all"></button>
+            <button class="ibtn ctrl-all"></button>
           </div>
         </div>
+        <div class="progress">${P.steps.map(() => '<i><b></b></i>').join('')}</div>
       </header>
       <footer class="hud-bottom">
         <section class="sheet" hidden></section>
         <div class="strip" hidden></div>
         <div class="bar">
-          <button class="ibtn step-btn prev" data-i18n-label="player.prev">${ICON.stepPrev}</button>
+          <button class="step-btn prev" data-i18n-label="player.prev"><span class="lbl">${t('player.prevShort')}</span>${ICON.stepPrev}</button>
           <button class="instr" aria-expanded="false">
             <span class="instr-ic"></span><span class="instr-txt" aria-live="polite"></span>
           </button>
-          <button class="ibtn step-btn next" data-i18n-label="player.next">${ICON.stepNext}</button>
+          <button class="step-btn next" data-i18n-label="player.next"><span class="lbl">${t('player.nextShort')}</span>${ICON.stepNext}</button>
         </div>
       </footer>
       <div class="pv" role="dialog" aria-modal="true" aria-labelledby="pv-name" hidden>
@@ -157,7 +157,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   };
   const paintStep = () => {
     const i = stage.step, s = P.steps[i];
-    $('.counter').innerHTML = `${pad(i + 1)}<span>/${pad(total)}</span>`;
+    $('.counter').innerHTML = `<span class="w">${t('player.stepWord')}</span> <b>${pad(i + 1)}</b><span> / ${pad(total)}</span>`;
     $('.counter').setAttribute('aria-label', t('player.step', { n: i + 1, total }));
     $('.instr-txt').textContent = pt(texts, `steps.${s.id}.title`);
     const warn = s.notes.some(n => n.type === 'warning');
@@ -181,11 +181,11 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   /* ---------- controles de la vista: centrar, pausa y reproducir todo (arriba a la derecha) ---------- */
   const paintControls = () => {
     const playing = stage.isPlaying, play = $('.ctrl-play'), all = $('.ctrl-all');
-    play.innerHTML = playing ? ICON.pause : ICON.play;
+    play.innerHTML = `${playing ? ICON.pause : ICON.play}<span class="lbl">${t(playing ? 'player.pause' : 'player.play')}</span>`;
     play.setAttribute('aria-label', t(playing ? 'player.pause' : 'player.play'));
     play.setAttribute('aria-pressed', String(!playing));
     all.classList.toggle('on', playAll);
-    all.innerHTML = `${playAll ? ICON.stop : ICON.playAll}<span>${t(playAll ? 'player.playingAll' : 'player.playAll')}</span>`;
+    all.innerHTML = `${playAll ? ICON.stop : ICON.playAll}<span class="lbl">${t(playAll ? 'player.playingAll' : 'player.playAll')}</span>`;
     all.setAttribute('aria-label', t(playAll ? 'player.stopAll' : 'player.playAll'));
   };
 

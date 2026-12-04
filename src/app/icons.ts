@@ -1,5 +1,18 @@
 /** iconos de trazo, 24×24, color heredado */
 const s = (d: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${d}</svg>`;
+/** iconos de herramientas que no vienen en la caja: parte maciza + contorno, en el gris de las herramientas del 3D */
+const tool = (fill: string, stroke: string) => `<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"><path d="${fill}" fill="currentColor" stroke="none"/><path d="${stroke}"/></svg>`;
+export const TOOL_ICON: Record<string, string> = {
+  hammer: tool('M4 4h11v5H4zM11 9h2v11.5a1 1 0 0 1-2 0z', 'M15 5.5c2.5 0 4.5 1 5.5 3l-5.5.5'),
+  'screwdriver-flat': tool('M9.5 2.5h5v6.5l-1.2 2h-2.6l-1.2-2z', 'M12 11v8M11 19h2v2.5h-2z'),
+  'screwdriver-cross': tool('M9.5 2.5h5v6.5l-1.2 2h-2.6l-1.2-2z', 'M12 11v8M10.5 19.5h3M12 18v4'),
+  screwdriver: tool('M9.5 2.5h5v6.5l-1.2 2h-2.6l-1.2-2z', 'M12 11v8M10.5 19.5h3M12 18v4'),
+  pencil: tool('M3 21l1.5-5.5 4 4z', 'M3 21l1.5-5.5L16 4l4 4L8.5 19.5zM14 6l4 4'),
+  level: tool('M10 10.5h4a1.5 1.5 0 0 1 0 3h-4a1.5 1.5 0 0 1 0-3z', 'M3 8h18a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM6 8v3M18 8v3'),
+  ladder: tool('M7 3h1.6v18H7zM15.4 3H17v18h-1.6z', 'M8 7h8M8 11.5h8M8 16h8'),
+  wrench: tool('M14.5 3.5a5 5 0 0 0-4.8 6.6L3.5 16.3a1.8 1.8 0 0 0 2.6 2.6l6.2-6.2a5 5 0 0 0 6.6-4.8l-3 3-2.8-.4-.4-2.8z', ''),
+};
+
 export const ICON = {
   back: s('<path d="M15 5l-7 7 7 7"/>'),
   prev: s('<path d="M15 5l-7 7 7 7"/>'),
@@ -21,4 +34,7 @@ export const ICON = {
   external: s('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>'),
   cube: s('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>'),
   expand: s('<path d="M6 15l6-6 6 6"/>'),
+  down: s('<path d="M6 9l6 6 6-6"/>'),
+  plan: s('<rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M8 9v11M12 13h5M12 16h3"/>'),
+  check: s('<path d="M4.5 12.5l4.5 4.5 10-10"/>'),
 };

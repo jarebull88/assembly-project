@@ -64,6 +64,14 @@ function bind() {
   app.querySelectorAll<HTMLElement>('[data-play-all]').forEach(a => a.addEventListener('click', () => { playAllNext = true; }));
   void mountHeroModel();
   partThumbs();
+  // «Ver las N piezas»: muestra u oculta las que pasan de las cuatro primeras
+  app.querySelectorAll<HTMLButtonElement>('[data-more]').forEach(btn => btn.addEventListener('click', () => {
+    const open = btn.getAttribute('aria-expanded') !== 'true';
+    btn.closest('section')?.querySelectorAll<HTMLElement>('li.more').forEach(li => { li.hidden = !open; });
+    btn.setAttribute('aria-expanded', String(open));
+    const label = btn.querySelector('span')!;
+    [label.textContent, btn.dataset.less] = [btn.dataset.less ?? '', label.textContent ?? ''];
+  }));
   app.querySelectorAll<HTMLAnchorElement>('a[data-zoom]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); openLightbox(a); }));
   app.querySelector('.parts-grid')?.addEventListener('click', async e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pi]');
@@ -81,7 +89,7 @@ async function openLightbox(opener: HTMLAnchorElement) {
   box.className = 'lightbox';
   box.setAttribute('role', 'dialog');
   box.setAttribute('aria-modal', 'true');
-  const alt = opener.querySelector('img')?.alt ?? '';
+  const alt = opener.dataset.alt ?? opener.querySelector('img')?.alt ?? '';
   box.innerHTML = `<img src="${opener.href}" alt=""><button class="ibtn lb-close" aria-label="${t('player.close')}">${ICON.close}</button>`;
   box.querySelector('img')!.alt = alt;
   box.setAttribute('aria-label', alt);
@@ -94,26 +102,33 @@ async function openLightbox(opener: HTMLAnchorElement) {
   box.querySelector<HTMLButtonElement>('.lb-close')!.focus();
 }
 
-/* ---------- miniaturas de la lista de piezas (se generan del modelo al acercarse) ---------- */
+/* ---------- miniaturas de piezas y herramientas de la caja (se generan del modelo al acercarse) ---------- */
 function partThumbs() {
-  const grid = app.querySelector<HTMLElement>('.parts-grid');
-  if (!grid || route.kind !== 'guide') return;
-  const io = new IntersectionObserver(async ([e]) => {
-    if (!e.isIntersecting) return;
-    io.disconnect();
+  const imgs = [...app.querySelectorAll<HTMLImageElement>('img[data-part]')];
+  if (!imgs.length || route.kind !== 'guide') return;
+  let loading: Promise<((img: HTMLImageElement) => void) | undefined> | undefined;
+  const loader = () => (loading ??= (async () => {
     const [{ PartViewer, buildPartPreview }, { CATALOG }, { findByRef }] = await Promise.all([import('../engine/partview'), import('./products'), import('./routes')]);
     const entry = findByRef(CATALOG, route.ref);
-    if (!entry || !grid.isConnected) return;
+    if (!entry) return undefined;
     const viewer = new PartViewer();
-    for (const img of grid.querySelectorAll<HTMLImageElement>('img[data-part]')) {
-      await new Promise(r => setTimeout(r, 0)); // una a una, sin bloquear la página
+    return (img: HTMLImageElement) => {
       const obj = buildPartPreview(entry.product.model, img.dataset.part!);
       if (obj) img.src = viewer.thumbnail(obj, 112);
       img.removeAttribute('data-part');
+    };
+  })());
+  let queue = Promise.resolve();
+  const io = new IntersectionObserver(entries => {
+    for (const en of entries) {
+      if (!en.isIntersecting) continue;
+      const img = en.target as HTMLImageElement;
+      io.unobserve(img);
+      // una a una, sin bloquear la página
+      queue = queue.then(async () => { const draw = await loader(); await new Promise(r => setTimeout(r, 0)); if (draw && img.isConnected && img.dataset.part) draw(img); });
     }
-    viewer.dispose();
   }, { rootMargin: '300px' });
-  io.observe(grid);
+  imgs.forEach(img => io.observe(img));
 }
 
 /* ---------- modelo 3D de la cabecera de la ficha ---------- */
