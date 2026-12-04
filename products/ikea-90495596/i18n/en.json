@@ -1,0 +1,81 @@
+{
+  "subtitle": "Underframe, white, 76x39x18 cm",
+  "parts": {
+    "side-f": "Long side with legs",
+    "side-b": "Long side with legs",
+    "rail-l": "Short rail",
+    "rail-r": "Short rail",
+    "q-disc-l1": "Block"
+  },
+  "labels": {},
+  "notes": {
+    "hooks": "The hooks at the ends of the rail fit into the corner brackets: put it in from the inside and lower it.",
+    "level": "If the floor is uneven, turn the bolts to level the frame.",
+    "lying": "Lay the KALLAX on a rug or blanket, front facing up. Use the Allen key that comes with the underframe.",
+    "carry": "Lift it level and lower it carefully onto the frame, with the blocks over the bolts on the legs.",
+    "wall-fix": "Fix the KALLAX to the wall so it cannot tip over. Wall screws and plugs are not included.",
+    "mark": "Check with the level that the KALLAX is straight before marking.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
+    "which-kallax": "Fits the 77 cm wide KALLAX units: the 2x4 or 2x2 standing, or the 1x2 lying horizontally. You need a Phillips screwdriver, a pencil and a spirit level (not included).",
+    "two-people": "Best done by two people: the KALLAX 2x4 is 1.47 m tall and heavy."
+  },
+  "tools": {
+    "screwdriver": "Phillips screwdriver",
+    "pencil": "pencil",
+    "level": "spirit level"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts",
+      "detail": "Tap a part to see it in 3D and how many come in the box. The two long sides come with the legs fitted."
+    },
+    "paso-1": {
+      "title": "Fit the two short rails between the long sides",
+      "detail": "Put each rail in from the inside and lower it until the hooks engage in the brackets."
+    },
+    "paso-2": {
+      "title": "Put a screw in each corner",
+      "detail": "It goes diagonally through the bracket into the leg. Use a Phillips screwdriver."
+    },
+    "paso-3": {
+      "title": "Screw a bolt into the top of each leg",
+      "detail": "By hand. The KALLAX rests on the bolt heads."
+    },
+    "paso-4": {
+      "title": "Remove the 4 screws from the bottom panel",
+      "detail": "With the Allen key, with the KALLAX lying on a blanket."
+    },
+    "paso-5": {
+      "title": "Fit a block at each corner with the same screws",
+      "detail": "The block's recess faces out: the bolt head goes in there."
+    },
+    "paso-6": {
+      "title": "Place the KALLAX on the underframe",
+      "detail": "Two people. The blocks sit on the bolts of the legs."
+    },
+    "paso-7": {
+      "title": "Screw on the 2 wall brackets",
+      "detail": "In the two top compartments, against the back."
+    },
+    "paso-8": {
+      "title": "Mark the centre of the holes on the wall",
+      "detail": "Check with the level first that the KALLAX is straight."
+    },
+    "paso-9": {
+      "title": "Fit the 2 wall screws",
+      "detail": "Move the unit away, screw in at the marks and leave the head a few millimetres out."
+    },
+    "paso-10": {
+      "title": "Hang the plates and tighten them",
+      "detail": "Each plate goes onto the bracket through the large opening and slides down until the slot holds the screw."
+    },
+    "paso-11": {
+      "title": "Fit the bracket covers",
+      "detail": "They click into place."
+    },
+    "fin": {
+      "title": "Done!",
+      "detail": "The KALLAX rests on the underframe and is fixed to the wall."
+    }
+  }
+}
