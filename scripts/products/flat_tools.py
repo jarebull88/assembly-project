@@ -22,11 +22,22 @@ def people(x0, x1, z, hand, t0, t1=None, reach=0.42, pose=None):
             tool("person", [x1 + reach, 0, z], [t0, t1], hand=R4(h), pose=pose, flip=True)]
 
 def fit_tools(steps):
-    """las ilustraciones sin final duran hasta el final de su paso"""
+    """las ilustraciones sin final duran hasta el final de su paso; si la misma herramienta se solapa consigo
+    misma (varias espigas seguidas, un martillo por grupo), queda una sola que dura todo el tramo"""
     for s in steps:
-        for a in s.get("actions", []):
+        acts = s.get("actions", [])
+        for a in acts:
             if a.get("do") == "tool" and a["t"][1] is None:
                 a["t"][1] = s["duration"]
+        keep, last = [], {}
+        for a in acts:
+            if a.get("do") == "tool" and a["icon"] != "person":
+                prev = last.get(a["icon"])
+                if prev and a["t"][0] <= prev["t"][1]:
+                    prev["t"][1] = max(prev["t"][1], a["t"][1]); continue
+                last[a["icon"]] = a
+            keep.append(a)
+        if "actions" in s: s["actions"] = keep
 
 def widen(cameras, names, k=1.25):
     """aleja la cámara de los pasos con personas para que se vean enteras"""
