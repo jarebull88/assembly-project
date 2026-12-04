@@ -181,7 +181,8 @@ svg { width: 22px; height: 22px; flex: none; }
 .tut .hero-3d { border: 1px solid var(--line); background: var(--card); }
 .tut .cta .btn { min-height: 56px; font-size: min(15px, calc(5.1cqw - 5px)); padding-top: 13px; }
 @container (max-width: 329px) { .tut .cta { grid-template-columns: 1fr; } .tut .cta .btn { font-size: 15px; } }
-.hero-note { position: absolute; left: 10px; bottom: 10px; z-index: 2; padding: 4px 10px; background: var(--hud); border: 1px solid var(--ink); font-size: 13px; font-weight: 600; line-height: 1.2; pointer-events: none; }
+/* nota del tutorial: etiqueta grafito pegada a la esquina inferior izquierda del cuadro 3D */
+.hero-note { position: absolute; left: 0; bottom: 0; z-index: 2; height: 24px; padding: 0 8px; display: flex; align-items: center; background: var(--shell); color: var(--shell-text); font-family: var(--mono); font-size: 12px; font-weight: 400; letter-spacing: 0.02em; text-transform: uppercase; pointer-events: none; }
 /* modelo 3D */
 .hero-3d { position: relative; margin: 0; background: var(--paper); aspect-ratio: 4 / 3; overflow: hidden; }
 .g-media .hero-3d { height: 100%; min-height: 420px; aspect-ratio: auto; }
