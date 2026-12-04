@@ -101,6 +101,8 @@ SHOW = [
     ("show-cov", "lib:ikea-115754", [0.75, 0.07, 1.25], None, 2.5),
     ("show-felt", "lib:ikea-10002300", [0.25, 0.009, 1.48], None, 2.5),
 ]
+# a escala real (proporcionales al mueble): la altura de apoyo se divide por la escala con la que se diseñó
+SHOW = [(i, u, [p[0], round(p[1] / s, 4), p[2]], rt, None) for i, u, p, rt, s in SHOW]
 model = [
     node("blanket", "gen:box", [0, 0.001, 0.2], params={"w": 2.4, "h": 0.002, "d": 2.4, "outline": False}, material="soft", visible=False),
     node("wall", "gen:box", [0, 1.2, ZB - 0.0105], params={"w": 3.2, "h": 2.4, "d": 0.02, "outline": False}, material="soft", visible=False),
@@ -445,6 +447,9 @@ product = {
     ],
 }
 product["cameras"]["hold-p"] = dict(product["cameras"]["wall-p"]); widen(product["cameras"], ["hold-p"], 1.6)
+# piezas a escala real: la cámara baja un poco para que la fila de herrajes no quede bajo la tira de miniaturas
+for _k in ("pos", "target"): product["cameras"]["parts"][_k][2] = round(product["cameras"]["parts"][_k][2] + 0.35, 4)
+widen(product["cameras"], ["parts"], 1.12)
 fit_tools(product["steps"] if "steps" in product else steps)
 out = json.dumps(product, ensure_ascii=False, indent=2)
 out = re.sub(r'\[\s+([-\d.,\s]+?)\s+\]', lambda m: '[' + ', '.join(x.strip() for x in m.group(1).split(',')) + ']', out)

@@ -633,62 +633,54 @@
     {
       "id": "show-sc",
       "use": "lib:ikea-104321",
-      "pos": [-0.5, 0.012, 1.0],
+      "pos": [-0.5, 0.0048, 1.0],
       "rot": [0, 0, 90],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-bolt",
       "use": "lib:ikea-118331",
-      "pos": [-0.3, 0.014, 1.0],
+      "pos": [-0.3, 0.0056, 1.0],
       "rot": [0, 0, 90],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-cam",
       "use": "lib:ikea-119250",
-      "pos": [-0.12, 0.03, 1.0],
-      "scale": 2.5,
+      "pos": [-0.12, 0.012, 1.0],
       "visible": false
     },
     {
       "id": "show-key",
       "use": "lib:ikea-100001",
-      "pos": [0.02, 0.006, 1.05],
+      "pos": [0.02, 0.0024, 1.05],
       "rot": [-90, 0, 0],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-bs",
       "use": "lib:ikea-100372",
-      "pos": [0.18, 0.01, 1.0],
+      "pos": [0.18, 0.004, 1.0],
       "rot": [0, 0, 90],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-pl",
       "use": "lib:ikea-103693",
-      "pos": [0.32, 0.004, 1.0],
+      "pos": [0.32, 0.0016, 1.0],
       "rot": [-90, 0, 0],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-br",
       "use": "lib:ikea-115753",
-      "pos": [0.5, 0.07, 1.0],
-      "scale": 2.5,
+      "pos": [0.5, 0.028, 1.0],
       "visible": false
     },
     {
       "id": "show-cov",
       "use": "lib:ikea-115754",
-      "pos": [0.72, 0.07, 1.0],
-      "scale": 2.5,
+      "pos": [0.72, 0.028, 1.0],
       "visible": false
     },
     {
@@ -697,8 +689,7 @@
       "params": {
         "count": 4
       },
-      "pos": [0.25, 0.009, 1.25],
-      "scale": 2.5,
+      "pos": [0.25, 0.0036, 1.25],
       "visible": false
     },
     {
@@ -754,8 +745,8 @@
   ],
   "cameras": {
     "parts": {
-      "pos": [0, 2.4, 2.2],
-      "target": [0, 0, 0.35]
+      "pos": [0.0, 2.688, 2.722],
+      "target": [0, 0, 0.65]
     },
     "lying": {
       "pos": [0.9, 1.5, 1.6],

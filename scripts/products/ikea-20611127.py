@@ -58,13 +58,13 @@ model = [
         board("apron", [0, 0.412, -0.166], 0.04, 0.01, -0.02, 'a'),
         node("top", "group", [0, 0.441, 0], children=[node("top-board", "gen:box", params={"w": 0.564, "h": 0.018, "d": 0.35})] + [
             node(f"top-d{k+1}", "lib:ikea-101345", [x, 0, z], rot=[0, 0, 90]) for k, (x, z) in enumerate([(0.282, 0.1), (0.282, -0.1), (-0.282, 0.1), (-0.282, -0.1)])]),
-        node("show-bolt", "lib:ikea-118331", [-0.45, 0.009, 0.32], rot=[0, 0, 90], scale=2.5, visible=False),
-        node("show-dowel", "lib:ikea-101345", [-0.58, 0.01, 0.32], rot=[0, 0, 90], scale=2.5, visible=False),
-        node("show-cam", "lib:ikea-106720", [-0.7, 0.03, 0.32], scale=2.5, visible=False),
-        node("show-screw", "lib:ikea-100214", [0.4, 0.0125, 0.32], rot=[0, 0, 90], scale=2.5, visible=False),
-        node("show-glide", "lib:ikea-153548", [0.62, 0.015, 0.32], scale=2.5, visible=False),
-        node("show-key", "lib:ikea-100092", [0.42, 0.006, 0.5], rot=[-90, 0, 0], scale=2.5, visible=False),
-        node("show-handle", "lib:ikea-121030", [0.64, 0.015, 0.47], rot=[-90, 0, 0], scale=2.5, visible=False),
+        node("show-bolt", "lib:ikea-118331", [-0.45, 0.0036, 0.32], rot=[0, 0, 90], visible=False),
+        node("show-dowel", "lib:ikea-101345", [-0.58, 0.004, 0.32], rot=[0, 0, 90], visible=False),
+        node("show-cam", "lib:ikea-106720", [-0.7, 0.012, 0.32], visible=False),
+        node("show-screw", "lib:ikea-100214", [0.4, 0.005, 0.32], rot=[0, 0, 90], visible=False),
+        node("show-glide", "lib:ikea-153548", [0.62, 0.006, 0.32], visible=False),
+        node("show-key", "lib:ikea-100092", [0.42, 0.0024, 0.5], rot=[-90, 0, 0], visible=False),
+        node("show-handle", "lib:ikea-121030", [0.64, 0.006, 0.47], rot=[-90, 0, 0], visible=False),
     ]),
 ]
 

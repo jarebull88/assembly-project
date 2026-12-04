@@ -653,55 +653,48 @@
     {
       "id": "show-sc",
       "use": "lib:ikea-104321",
-      "pos": [-0.55, 0.012, 1.45],
+      "pos": [-0.55, 0.0048, 1.45],
       "rot": [0, 0, 90],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-dw",
       "use": "lib:ikea-101339",
-      "pos": [-0.3, 0.008, 1.45],
+      "pos": [-0.3, 0.0032, 1.45],
       "rot": [0, 0, 90],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-key",
       "use": "lib:ikea-100001",
-      "pos": [-0.05, 0.006, 1.5],
+      "pos": [-0.05, 0.0024, 1.5],
       "rot": [-90, 0, 0],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-bs",
       "use": "lib:ikea-100372",
-      "pos": [0.15, 0.01, 1.45],
+      "pos": [0.15, 0.004, 1.45],
       "rot": [0, 0, 90],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-pl",
       "use": "lib:ikea-103693",
-      "pos": [0.3, 0.004, 1.45],
+      "pos": [0.3, 0.0016, 1.45],
       "rot": [-90, 0, 0],
-      "scale": 2.5,
       "visible": false
     },
     {
       "id": "show-br",
       "use": "lib:ikea-115753",
-      "pos": [0.5, 0.07, 1.45],
-      "scale": 2.5,
+      "pos": [0.5, 0.028, 1.45],
       "visible": false
     },
     {
       "id": "show-cov",
       "use": "lib:ikea-115754",
-      "pos": [0.75, 0.07, 1.45],
-      "scale": 2.5,
+      "pos": [0.75, 0.028, 1.45],
       "visible": false
     },
     {
@@ -710,8 +703,7 @@
       "params": {
         "count": 4
       },
-      "pos": [0.25, 0.009, 1.68],
-      "scale": 2.5,
+      "pos": [0.25, 0.0036, 1.68],
       "visible": false
     },
     {
@@ -767,8 +759,8 @@
   ],
   "cameras": {
     "parts": {
-      "pos": [0, 3.6, 3.5],
-      "target": [0, 0, 0.62]
+      "pos": [0.0, 4.032, 4.2456],
+      "target": [0, 0, 1.02]
     },
     "corner-top": {
       "pos": [1.05, 1.15, 0.6],

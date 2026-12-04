@@ -528,55 +528,48 @@
         {
           "id": "show-bolt",
           "use": "lib:ikea-118331",
-          "pos": [-0.45, 0.009, 0.32],
+          "pos": [-0.45, 0.0036, 0.32],
           "rot": [0, 0, 90],
-          "scale": 2.5,
           "visible": false
         },
         {
           "id": "show-dowel",
           "use": "lib:ikea-101345",
-          "pos": [-0.58, 0.01, 0.32],
+          "pos": [-0.58, 0.004, 0.32],
           "rot": [0, 0, 90],
-          "scale": 2.5,
           "visible": false
         },
         {
           "id": "show-cam",
           "use": "lib:ikea-106720",
-          "pos": [-0.7, 0.03, 0.32],
-          "scale": 2.5,
+          "pos": [-0.7, 0.012, 0.32],
           "visible": false
         },
         {
           "id": "show-screw",
           "use": "lib:ikea-100214",
-          "pos": [0.4, 0.0125, 0.32],
+          "pos": [0.4, 0.005, 0.32],
           "rot": [0, 0, 90],
-          "scale": 2.5,
           "visible": false
         },
         {
           "id": "show-glide",
           "use": "lib:ikea-153548",
-          "pos": [0.62, 0.015, 0.32],
-          "scale": 2.5,
+          "pos": [0.62, 0.006, 0.32],
           "visible": false
         },
         {
           "id": "show-key",
           "use": "lib:ikea-100092",
-          "pos": [0.42, 0.006, 0.5],
+          "pos": [0.42, 0.0024, 0.5],
           "rot": [-90, 0, 0],
-          "scale": 2.5,
           "visible": false
         },
         {
           "id": "show-handle",
           "use": "lib:ikea-121030",
-          "pos": [0.64, 0.015, 0.47],
+          "pos": [0.64, 0.006, 0.47],
           "rot": [-90, 0, 0],
-          "scale": 2.5,
           "visible": false
         }
       ]
