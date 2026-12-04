@@ -5,10 +5,10 @@ export type FlatIcon = (typeof FLAT_ICONS)[number];
 export const PERSON_POSES = ['lift', 'carry', 'tilt', 'wall'] as const;
 export type PersonPose = (typeof PERSON_POSES)[number];
 
-/** archivo de cada ilustración (public/flat/<archivo>.webp); el lápiz aún se dibuja en código */
-export const FLAT_FILE: Partial<Record<FlatIcon, string>> = {
+/** archivo de cada ilustración (public/flat/<archivo>.webp); las personas, uno por postura */
+export const FLAT_FILE: Record<Exclude<FlatIcon, 'person'>, string> = {
   hammer: 'tool-hammer', 'screwdriver-cross': 'tool-screwdriver-cross', 'screwdriver-flat': 'tool-screwdriver-flat',
-  allen: 'tool-allen', 'allen-z': 'tool-allen-z', level: 'tool-level',
+  allen: 'tool-allen', 'allen-z': 'tool-allen-z', level: 'tool-level', pencil: 'tool-pencil',
 };
 export const personFile = (pose: PersonPose) => `person-${pose}`;
 

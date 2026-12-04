@@ -8,16 +8,16 @@ import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
 import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
 import { ICON, TOOL_ICON } from './icons';
-import { FLAT_FILE, flatUrl, type FlatIcon } from '../engine/flaticons';
+import { FLAT_FILE, flatUrl } from '../engine/flaticons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
 import { extraTools, inventory, isTool, partCode, partName, toolItems } from './parts';
 import { absolute, fullName, guidePath, homePath, href, playerHref, slugify } from './routes';
 import { stepHash, tutorials, type Tutorial } from './tutorials';
 
 /** icono de herramienta de la ficha: la misma ilustración que flota en la animación, o el icono de trazo si no la hay */
-const FLAT_ALIAS: Record<string, FlatIcon> = { screwdriver: 'screwdriver-cross', 'allen-key': 'allen' };
+const FLAT_ALIAS: Record<string, string> = { screwdriver: 'screwdriver-cross', 'allen-key': 'allen' };
 function toolIcon(icon?: string): string {
-  const file = FLAT_FILE[(FLAT_ALIAS[icon ?? ''] ?? icon) as FlatIcon];
+  const file = (FLAT_FILE as Record<string, string>)[FLAT_ALIAS[icon ?? ''] ?? icon ?? ''];
   return file ? `<img src="${flatUrl(file)}" alt="" width="36" height="36" loading="lazy">` : TOOL_ICON[icon ?? ''] ?? TOOL_ICON.wrench;
 }
 

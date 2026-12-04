@@ -120,8 +120,8 @@ Kneeling on one knee on the floor, both hands forward at knee height, holding a 
 
 ## Estado
 
-Hechas (en `public/flat/`): destornilladores de estrella y plano, martillo, nivel, llaves L y Z, y las personas
-`lift`, `carry`, `tilt` y `wall`. Falta el **lápiz** (prompt 5); el metro y la persona de rodillas, solo si hacen falta.
+Hechas (en `public/flat/`): destornilladores de estrella y plano, martillo, nivel, lápiz, llaves L y Z, y las personas
+`lift`, `carry`, `tilt` y `wall`. El metro y la persona de rodillas, solo si hacen falta.
 
 Para añadir o rehacer una: guardar los PNG con su nombre en una carpeta y ejecutar
 `python3 scripts/flat-images.py <carpeta>` (quita el fondo, recorta y guarda el WebP).
