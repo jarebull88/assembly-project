@@ -30,6 +30,37 @@ export function allenKey(long = 0.07, short = 0.022, r = 0.0023) {
   ], r);
 }
 
+/** excéntrica Ø15 × 12 mm (106720 y 119250): tapa con huella, pared con abertura lateral y labio en C; origen en la tapa, cuerpo hacia −Y */
+export function camLock() {
+  const R = 0.0075;
+  const cArc = (rOut: number, rIn: number, open: number) => {      // anillo en C con la abertura centrada en +X
+    const s = new THREE.Shape();
+    s.moveTo(Math.cos(open) * rOut, Math.sin(open) * rOut);
+    s.absarc(0, 0, rOut, open, Math.PI * 2 - open, false);
+    s.lineTo(Math.cos(open) * rIn, -Math.sin(open) * rIn);
+    s.absarc(0, 0, rIn, -open, open, true);
+    s.lineTo(Math.cos(open) * rOut, Math.sin(open) * rOut);
+    return s;
+  };
+  const ext = (shape: THREE.Shape, y0: number, y1: number) => new THREE.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false, curveSegments: 28 }).rotateX(Math.PI / 2).translate(0, y1, 0);
+  const g = styledMesh(lathe([[0, -0.0046], [R, -0.0046], [R, -0.0004], [R - 0.0004, 0], [0, 0]], 40), { tone: 'metal', edges: 40 });   // tapa maciza
+  g.add(styledMesh(ext(cArc(R, R - 0.0011, 0.95), -0.0102, -0.0046), { tone: 'metal', edges: 35 }));                                    // pared con la abertura
+  g.add(styledMesh(ext(cArc(R, 0.0033, 0.62), -0.012, -0.0102), { tone: 'metal', edges: 35 }));                                         // labio inferior en C
+  g.add(styledMesh(cyl(0.0024, -0.0102, -0.0046, 20), { tone: 'dark', outline: false }));                                                 // rampa interior (se ve por la abertura)
+  // huella: cruz + brazo curvo hasta el borde, y flecha en el borde
+  const bar = (w: number, h: number, x: number, z: number) => { const m = topMark(new THREE.PlaneGeometry(w, h), 0.0002); m.position.x = x; m.position.z = z; g.add(m); };
+  bar(0.0072, 0.0018, -0.0006, 0); bar(0.0018, 0.0072, -0.0006, 0);
+  const hook = new THREE.Shape(); hook.absarc(0.0016, 0.0016, 0.0042, -Math.PI / 2, 0.25, false); hook.absarc(0.0016, 0.0016, 0.0026, 0.25, -Math.PI / 2, true);
+  g.add(topMark(new THREE.ShapeGeometry(hook, 16), 0.0002));
+  const arrow = new THREE.Shape([new THREE.Vector2(-0.0066, 0.0016), new THREE.Vector2(-0.0058, 0.0025), new THREE.Vector2(-0.0058, 0.0007)]);
+  g.add(topMark(new THREE.ShapeGeometry(arrow), 0.0002));
+  // ventanita con remache en la tapa, del lado opuesto a la abertura
+  const win = styledMesh(new THREE.PlaneGeometry(0.0024, 0.0026), { tone: 'dark', outline: false, edges: false, shadow: false, decal: true });
+  win.position.set(-R - 0.0001, -0.0024, 0); win.rotation.y = -Math.PI / 2; g.add(win);
+  return g;
+}
+export const camLockHoles = () => [{ at: [0, -0.0125, 0] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len: 0.0128, r: 0.0075 }];
+
 export const ikeaHardware = [
   define({
     id: 'lib:ikea-101345', category: 'hardware', ikeaCode: '101345',
@@ -57,35 +88,8 @@ export const ikeaHardware = [
   define({
     id: 'lib:ikea-106720', category: 'hardware', ikeaCode: '106720',
     description: 'Excéntrica Ø15 × 12 mm: tapa maciza con cruz, brazo curvo hasta el borde y flecha; debajo, pared fina con gran abertura lateral por donde entra la cabeza del perno y labio inferior en C. Origen en la cara de la tapa (enrasada), cuerpo hacia −Y',
-    build: () => {
-      const R = 0.0075;
-      const cArc = (rOut: number, rIn: number, open: number) => {      // anillo en C con la abertura centrada en +X
-        const s = new THREE.Shape();
-        s.moveTo(Math.cos(open) * rOut, Math.sin(open) * rOut);
-        s.absarc(0, 0, rOut, open, Math.PI * 2 - open, false);
-        s.lineTo(Math.cos(open) * rIn, -Math.sin(open) * rIn);
-        s.absarc(0, 0, rIn, -open, open, true);
-        s.lineTo(Math.cos(open) * rOut, Math.sin(open) * rOut);
-        return s;
-      };
-      const ext = (shape: THREE.Shape, y0: number, y1: number) => new THREE.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false, curveSegments: 28 }).rotateX(Math.PI / 2).translate(0, y1, 0);
-      const g = styledMesh(lathe([[0, -0.0046], [R, -0.0046], [R, -0.0004], [R - 0.0004, 0], [0, 0]], 40), { tone: 'metal', edges: 40 });   // tapa maciza
-      g.add(styledMesh(ext(cArc(R, R - 0.0011, 0.95), -0.0102, -0.0046), { tone: 'metal', edges: 35 }));                                    // pared con la abertura
-      g.add(styledMesh(ext(cArc(R, 0.0033, 0.62), -0.012, -0.0102), { tone: 'metal', edges: 35 }));                                         // labio inferior en C
-      g.add(styledMesh(cyl(0.0024, -0.0102, -0.0046, 20), { tone: 'dark', outline: false }));                                                 // rampa interior (se ve por la abertura)
-      // huella: cruz + brazo curvo hasta el borde, y flecha en el borde
-      const bar = (w: number, h: number, x: number, z: number) => { const m = topMark(new THREE.PlaneGeometry(w, h), 0.0002); m.position.x = x; m.position.z = z; g.add(m); };
-      bar(0.0072, 0.0018, -0.0006, 0); bar(0.0018, 0.0072, -0.0006, 0);
-      const hook = new THREE.Shape(); hook.absarc(0.0016, 0.0016, 0.0042, -Math.PI / 2, 0.25, false); hook.absarc(0.0016, 0.0016, 0.0026, 0.25, -Math.PI / 2, true);
-      g.add(topMark(new THREE.ShapeGeometry(hook, 16), 0.0002));
-      const arrow = new THREE.Shape([new THREE.Vector2(-0.0066, 0.0016), new THREE.Vector2(-0.0058, 0.0025), new THREE.Vector2(-0.0058, 0.0007)]);
-      g.add(topMark(new THREE.ShapeGeometry(arrow), 0.0002));
-      // ventanita con remache en la tapa, del lado opuesto a la abertura
-      const win = styledMesh(new THREE.PlaneGeometry(0.0024, 0.0026), { tone: 'dark', outline: false, edges: false, shadow: false, decal: true });
-      win.position.set(-R - 0.0001, -0.0024, 0); win.rotation.y = -Math.PI / 2; g.add(win);
-      return g;
-    },
-    holes: () => [{ at: [0, -0.0125, 0], dir: [0, 1, 0], len: 0.0128, r: 0.0075 }],
+    build: () => camLock(),
+    holes: () => camLockHoles(),
   }),
   define({
     id: 'lib:ikea-100214', category: 'hardware', ikeaCode: '100214',

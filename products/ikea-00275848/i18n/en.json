@@ -1,0 +1,112 @@
+{
+  "subtitle": "Shelving unit, white, 42x147 cm",
+  "parts": {
+    "side-l": "Side panel",
+    "side-r": "Side panel",
+    "top": "Top and bottom panel",
+    "bottom": "Bottom panel",
+    "s1": "Shelf",
+    "s2": "Shelf",
+    "s3": "Shelf"
+  },
+  "labels": {},
+  "notes": {
+    "holes-out": "Mind the holes: the screw holes must face outwards and the dowel holes inwards.",
+    "felts-v": "The felt pads go on the four corners of the underside: they protect the floor.",
+    "felts-h": "When horizontal, the 8 felt pads go on the side panel that rests on the floor.",
+    "wall-fix": "Fix the unit to the wall so it cannot tip over. Wall screws and plugs are not included.",
+    "mark": "Check with the level that the unit is straight before marking.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
+    "soft-surface": "Assemble the unit lying down on a rug or blanket to avoid scratches. You need a Phillips screwdriver (not included).",
+    "bolts": "The bolts screw into the inner face of both side panels: 6 in each.",
+    "cams": "Turn each cam lock until it grips the bolt head: the arrow points towards it.",
+    "other-way": "The KALLAX 1x4 can stand upright or lie horizontally: both tutorials are on the guide page."
+  },
+  "tools": {
+    "screwdriver": "Phillips screwdriver",
+    "pencil": "pencil",
+    "level": "spirit level"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts",
+      "detail": "Tap a part to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "Screw the bolts into the side panels",
+      "detail": "6 in each side, on the inner face. Assemble with one side lying on the blanket."
+    },
+    "paso-2": {
+      "title": "Place the 3 shelves on the bolts",
+      "detail": "Standing on the lower side panel."
+    },
+    "paso-3": {
+      "title": "Put the other side panel on top",
+      "detail": "Its bolts go into the shelves."
+    },
+    "paso-4": {
+      "title": "Insert the 12 cam locks and turn them",
+      "detail": "In the holes in the face of the shelves. Turn them with the screwdriver until tight."
+    },
+    "paso-5": {
+      "title": "Fit the top and bottom panels",
+      "detail": "With the screw holes facing out."
+    },
+    "paso-6": {
+      "title": "Fit the 8 connector screws",
+      "detail": "With the Allen key, two at each corner."
+    },
+    "paso-7": {
+      "title": "Stick on the 4 felt pads and stand it up",
+      "detail": "On the corners of the underside."
+    },
+    "paso-8": {
+      "title": "Screw on the 2 wall brackets",
+      "detail": "In the top compartment, one on each side, against the back."
+    },
+    "paso-9": {
+      "title": "Mark the centre of the holes on the wall",
+      "detail": "Check with the level first that the unit is straight."
+    },
+    "paso-10": {
+      "title": "Fit the 2 wall screws",
+      "detail": "Move the unit away, screw in at the marks and leave the head a few millimetres out."
+    },
+    "paso-11": {
+      "title": "Hang the plates, tighten them and fit the covers",
+      "detail": "Each plate goes onto the bracket through the large opening and slides down until the slot holds the screw. Tighten and close with the cover."
+    },
+    "fin": {
+      "title": "Done!",
+      "detail": "The unit stands upright and is fixed to the wall."
+    },
+    "paso-7h": {
+      "title": "Stick the 8 felt pads on the lower side panel",
+      "detail": "Lift it slightly to stick them on."
+    },
+    "paso-8h": {
+      "title": "Screw on the 3 wall brackets",
+      "detail": "Under the top panel, in three of the compartments, against the back."
+    },
+    "paso-9h": {
+      "title": "Mark the centre of the holes on the wall",
+      "detail": "Check with the level first that the unit is straight."
+    },
+    "paso-10h": {
+      "title": "Fit the 3 wall screws",
+      "detail": "Move the unit away, screw in at the marks and leave the head a few millimetres out."
+    },
+    "paso-11h": {
+      "title": "Hang the plates, tighten them and fit the covers",
+      "detail": "Each plate goes onto the bracket through the large opening and slides down until the slot holds the screw. Tighten and close with the cover."
+    },
+    "fin-h": {
+      "title": "Done!",
+      "detail": "The unit lies horizontally and is fixed to the wall."
+    }
+  },
+  "tutorials": {
+    "de-pie": "Upright",
+    "horizontal": "Horizontal"
+  }
+}

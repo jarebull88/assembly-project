@@ -8,7 +8,7 @@ import * as THREE from 'three';
 import { styledMesh, type Tone } from '../../src/engine/style';
 import { define } from '../types';
 import { box, crossSlot, cyl, decalMark, domeHead, hexHole, hexRod, lathe, screwThread, topMark, V2 } from '../shapes';
-import { dowel, dowelHoles } from './ikea-hardware';
+import { camLock, camLockHoles, dowel, dowelHoles } from './ikea-hardware';
 
 /** placa extruida en Z a partir de un contorno 2D (x, y) */
 const plate = (s: THREE.Shape, z0: number, z1: number, curve = 24) =>
@@ -152,6 +152,12 @@ export const kallax = [
       const outer = new THREE.Group(); outer.add(g);
       return outer;
     },
+  }),
+  define({
+    id: 'lib:ikea-119250', category: 'hardware', ikeaCode: '119250',
+    description: 'Excéntrica Ø15 × 12 mm de la KALLAX 1x4 (variantes 131381, 119252, 10234744): mismo dibujo que la 106720. Origen en la cara de la tapa (enrasada), cuerpo hacia −Y',
+    build: () => camLock(),
+    holes: () => camLockHoles(),
   }),
   define({
     id: 'lib:screwdriver-cross', category: 'tool', ikeaCode: null,
