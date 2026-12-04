@@ -191,6 +191,19 @@ def screw_seq(ids_, t0, per=1.6):
     return st, acts
 
 arrow = lambda at, rot, t, length=0.12: {"do": "arrow", "type": "straight", "in": "kallax", "at": at, "rot": rot, "length": length, "t": t}
+# personas (pasos que el manual dibuja con dos): una a cada lado, mirando al mueble
+PEOPLE = []
+def pair(name, x0, x1, z, hand, reach=0.22, spread=0.14):
+    """dos personas en los costados x0 (izquierda) y x1 (derecha) del mueble, con las manos a `hand` de altura"""
+    pa = node(f"pp-{name}-a", "lib:person", [x0 - reach, 0, z], rot=[0, 90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
+    pb = node(f"pp-{name}-b", "lib:person", [x1 + reach, 0, z], rot=[0, -90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
+    PEOPLE.extend([pa, pb])
+    return [pa["id"], pb["id"]]
+def show_people(ids_, t0, t1=None):
+    acts = [{"do": "show", "part": i, "t": [t0, t0 + 0.3]} for i in ids_]
+    if t1 is not None: acts += [{"do": "hide", "part": i, "t": [t1, t1 + 0.3]} for i in ids_]
+    return acts
+
 steps = []
 LY = ["bare", "lying"]
 
@@ -367,7 +380,7 @@ steps.append({"id": "paso-9p", "duration": r(3.1 + 2 * 2.6), "camera": "brackets
 P_BR = dict(FRAME); P_BR.update(vis([f"br-{n}" for n in BRN] + [f"bs-{n}{j}" for n in BRN for j in (1, 2)]))
 # 10p entre dos, a la altura elegida contra la pared: marcar
 st = dict(P_BR)
-acts = [{"do": "move", "part": "kallax", "to": HUNG, "t": [0.3, 2.0], "ease": "inOut"}] + wall_mark(["p1", "p2"], 2.3, level=[0, H + HANG, 0])
+acts = [{"do": "move", "part": "kallax", "to": HUNG, "t": [0.3, 2.0], "ease": "inOut"}] + show_people(pair("hold", -W / 2, W / 2, 0, HANG + 0.4), 1.9) + wall_mark(["p1", "p2"], 2.3, level=[0, H + HANG, 0])
 steps.append({"id": "paso-10p", "duration": 4.4, "camera": "wall-p", "use": ["bare", "wall"], "state": st, "actions": acts,
     "notes": [{"type": "warning", "text": "notes.two-people-hold"}, {"type": "info", "text": "notes.mark"}]})
 # 11p tornillos de pared (la estantería apartada en el suelo)
@@ -382,6 +395,7 @@ steps.append({"id": "paso-11p", "duration": 3.4, "camera": "wall-p", "use": ["ba
 # 12p colgarla: placas, apretar y tapas
 st = dict(P_BR); st.update(vis(["ws-p1", "ws-p2"])); st["kallax"] = {"pos": HUNG}
 s_, a_ = plates_covers(["p1", "p2"], BRN, 0.4); st.update(s_)
+st.update(vis(pair("hang", -W / 2, W / 2, 0, HANG + 0.4)))
 steps.append({"id": "paso-12p", "duration": r(0.4 + 2 * 2.2 + 2 * 0.9 + 0.6), "camera": "plate-p", "use": ["bare", "wall"], "state": st, "actions": a_,
     "parts": [{"part": "pl-p1", "qty": 2}, {"part": "cov-rt", "qty": 2}]})
 steps.append({"id": "fin-p", "duration": 14, "camera": "done-p", "use": ["bare", "hung", "wall", "p-hw"], "state": {}, "actions": [],
@@ -401,6 +415,7 @@ for st_ in steps:
     if st_["id"] in ZOOM: st_["zoom"] = ZOOM[st_["id"]]
 
 COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 9)]
+model.extend(PEOPLE)
 product = {
     "id": "ikea-20275814", "brand": "IKEA", "name": "KALLAX", "reference": "20275814", "category": "storage",
     "media": {"photo": "photo.png"},

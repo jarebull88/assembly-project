@@ -739,6 +739,54 @@
           "use": "lib:level"
         }
       ]
+    },
+    {
+      "id": "pp-up-a",
+      "use": "lib:person",
+      "params": {
+        "hand": 0.9083,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [-0.6025, 0, 0],
+      "rot": [0, 90, 0],
+      "visible": false
+    },
+    {
+      "id": "pp-up-b",
+      "use": "lib:person",
+      "params": {
+        "hand": 0.9083,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [0.6025, 0, 0],
+      "rot": [0, -90, 0],
+      "visible": false
+    },
+    {
+      "id": "pp-hz-a",
+      "use": "lib:person",
+      "params": {
+        "hand": 0.709,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [-0.9525, 0, 0],
+      "rot": [0, 90, 0],
+      "visible": false
+    },
+    {
+      "id": "pp-hz-b",
+      "use": "lib:person",
+      "params": {
+        "hand": 0.709,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [0.9525, 0, 0],
+      "rot": [0, -90, 0],
+      "visible": false
     }
   ],
   "cameras": {
@@ -771,8 +819,8 @@
       "target": [0, 0.15, 0.1]
     },
     "felts": {
-      "pos": [1.6, 1.3, 2.6],
-      "target": [0, 0.45, 0.3]
+      "pos": [2.3, 1.6, 3.4],
+      "target": [0, 0.7, 0.3]
     },
     "brackets": {
       "pos": [0.05, 1.2, 1.25],
@@ -792,8 +840,8 @@
       "autoRotate": 12
     },
     "felts-h": {
-      "pos": [-1.8, 1.0, 1.4],
-      "target": [-0.2, 0.3, 0.2]
+      "pos": [-2.8, 1.8, 3.2],
+      "target": [0, 0.45, 0.2]
     },
     "brackets-h": {
       "pos": [0, 0.5, 1.75],
@@ -3605,7 +3653,7 @@
     },
     {
       "id": "paso-15",
-      "duration": 6,
+      "duration": 6.6,
       "camera": "felts",
       "use": [
         "bare",
@@ -3734,6 +3782,16 @@
           "do": "hide",
           "part": "blanket",
           "t": [4.8, 5.0]
+        },
+        {
+          "do": "show",
+          "part": "pp-up-a",
+          "t": [4.7, 5.0]
+        },
+        {
+          "do": "show",
+          "part": "pp-up-b",
+          "t": [4.7, 5.0]
         }
       ],
       "parts": [
@@ -4672,7 +4730,7 @@
     },
     {
       "id": "paso-15h",
-      "duration": 6.2,
+      "duration": 6.8,
       "camera": "felts-h",
       "use": [
         "bare",
@@ -4845,6 +4903,16 @@
           "do": "hide",
           "part": "blanket",
           "t": [5.0, 5.2]
+        },
+        {
+          "do": "show",
+          "part": "pp-hz-a",
+          "t": [4.9, 5.2]
+        },
+        {
+          "do": "show",
+          "part": "pp-hz-b",
+          "t": [4.9, 5.2]
         }
       ],
       "parts": [

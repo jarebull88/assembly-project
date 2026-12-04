@@ -277,6 +277,19 @@ def merge(*ds):
             out[k] = {**out.get(k, {}), **v}
     return out
 
+# personas (pasos que el manual dibuja con dos): una a cada lado, mirando al mueble
+PEOPLE = []
+def pair(name, x0, x1, z, hand, reach=0.22, spread=0.14):
+    """dos personas en los costados x0 (izquierda) y x1 (derecha) del mueble, con las manos a `hand` de altura"""
+    pa = node(f"pp-{name}-a", "lib:person", [x0 - reach, 0, z], rot=[0, 90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
+    pb = node(f"pp-{name}-b", "lib:person", [x1 + reach, 0, z], rot=[0, -90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
+    PEOPLE.extend([pa, pb])
+    return [pa["id"], pb["id"]]
+def show_people(ids_, t0, t1=None):
+    acts = [{"do": "show", "part": i, "t": [t0, t0 + 0.3]} for i in ids_]
+    if t1 is not None: acts += [{"do": "hide", "part": i, "t": [t1, t1 + 0.3]} for i in ids_]
+    return acts
+
 steps = []
 
 # --- comprobar piezas: los dos laterales largos (con sus patas), los travesaños cortos y los herrajes
@@ -355,8 +368,9 @@ steps.append({"id": "paso-5q", "duration": r(2.6 + 4 * 1.6), "camera": "lying-q"
     "parts": [{"part": "q-disc-l1", "qty": 4}, {"part": "show-key", "qty": 1}]})
 # --- 6q encima de la estructura
 st = merge(LYING_Q, vis(Q_WB, False))
-acts = [{"do": "lay", "part": "kq", "to": {"pos": [0, r(CB_Q + 0.25), 0.3], "rot": [0, 0, 0]}, "t": [0.4, 2.8]},
+acts = [{"do": "lay", "part": "kq", "to": {"pos": [0, r(CB_Q + 0.05), 0], "rot": [0, 0, 0]}, "t": [0.4, 2.8]},
         {"do": "move", "part": "kq", "to": [0, CB_Q, 0], "t": [3.0, 4.0]}, {"do": "hide", "part": "blanket", "t": [4.0, 4.2]},
+        *show_people(pair("q", -KQ.W / 2, KQ.W / 2, 0, CB_Q + 0.95), 2.7),
         {"do": "highlight", "part": BOLT_IDS, "t": [3.0, 4.4]}]
 steps.append({"id": "paso-6q", "duration": 4.8, "camera": "lift-q", "use": [], "state": st, "actions": acts,
     "notes": [{"type": "warning", "text": "notes.two-people"}, {"type": "info", "text": "notes.carry"}]})
@@ -393,6 +407,7 @@ ZOOM = {
 for st_ in steps:
     if st_["id"] in ZOOM: st_["zoom"] = ZOOM[st_["id"]]
 
+model.extend(PEOPLE)
 product = {
     "id": "ikea-90495596", "brand": "IKEA", "name": "KALLAX", "reference": "90495596", "category": "storage",
     "media": {"photo": "photo.png"},
@@ -410,7 +425,7 @@ product = {
         "frame": {"pos": [0.85, 0.8, 1.15], "target": [0, 0.06, 0]},
         "frame-in": {"pos": [0.05, 0.8, 0.85], "target": [-0.2, 0.08, 0]},
         "lying-q": {"pos": [1.0, 1.4, 2.7], "target": [0, 0.2, 1.3]},
-        "lift-q": {"pos": [2.1, 1.6, 3.3], "target": [0, 0.8, 0.2]},
+        "lift-q": {"pos": [2.6, 1.8, 3.8], "target": [0, 0.9, 0.2]},
         "brackets-q": {"pos": [0, 1.4, 1.5], "target": [0, 1.5, -0.15]},
         "wall-q": {"pos": [1.7, 1.7, 3.4], "target": [0, 0.95, 0.2]},
         "plate-q": {"pos": [0.02, 1.45, 0.42], "target": [0.31, 1.56, -0.18]},

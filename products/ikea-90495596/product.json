@@ -744,6 +744,30 @@
           "use": "lib:level"
         }
       ]
+    },
+    {
+      "id": "pp-q-a",
+      "use": "lib:person",
+      "params": {
+        "hand": 1.138,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [-0.6005, 0, 0],
+      "rot": [0, 90, 0],
+      "visible": false
+    },
+    {
+      "id": "pp-q-b",
+      "use": "lib:person",
+      "params": {
+        "hand": 1.138,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [0.6005, 0, 0],
+      "rot": [0, -90, 0],
+      "visible": false
     }
   ],
   "cameras": {
@@ -764,8 +788,8 @@
       "target": [0, 0.2, 1.3]
     },
     "lift-q": {
-      "pos": [2.1, 1.6, 3.3],
-      "target": [0, 0.8, 0.2]
+      "pos": [2.6, 1.8, 3.8],
+      "target": [0, 0.9, 0.2]
     },
     "brackets-q": {
       "pos": [0, 1.4, 1.5],
@@ -1947,7 +1971,7 @@
           "do": "lay",
           "part": "kq",
           "to": {
-            "pos": [0, 0.438, 0.3],
+            "pos": [0, 0.238, 0],
             "rot": [0, 0, 0]
           },
           "t": [0.4, 2.8]
@@ -1962,6 +1986,16 @@
           "do": "hide",
           "part": "blanket",
           "t": [4.0, 4.2]
+        },
+        {
+          "do": "show",
+          "part": "pp-q-a",
+          "t": [2.7, 3.0]
+        },
+        {
+          "do": "show",
+          "part": "pp-q-b",
+          "t": [2.7, 3.0]
         },
         {
           "do": "highlight",

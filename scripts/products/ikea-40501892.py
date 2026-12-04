@@ -317,6 +317,19 @@ def merge(*ds):
             out[k] = {**out.get(k, {}), **v}
     return out
 
+# personas (pasos que el manual dibuja con dos): una a cada lado, mirando al mueble
+PEOPLE = []
+def pair(name, x0, x1, z, hand, reach=0.22, spread=0.14):
+    """dos personas en los costados x0 (izquierda) y x1 (derecha) del mueble, con las manos a `hand` de altura"""
+    pa = node(f"pp-{name}-a", "lib:person", [x0 - reach, 0, z], rot=[0, 90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
+    pb = node(f"pp-{name}-b", "lib:person", [x1 + reach, 0, z], rot=[0, -90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
+    PEOPLE.extend([pa, pb])
+    return [pa["id"], pb["id"]]
+def show_people(ids_, t0, t1=None):
+    acts = [{"do": "show", "part": i, "t": [t0, t0 + 0.3]} for i in ids_]
+    if t1 is not None: acts += [{"do": "hide", "part": i, "t": [t1, t1 + 0.3]} for i in ids_]
+    return acts
+
 steps = []
 
 # --- comprobar piezas: los dos laterales largos (con sus patas), los travesaños cortos y los herrajes
@@ -404,8 +417,9 @@ steps.append({"id": "paso-6h", "duration": r(2.6 + 4 * 1.6), "camera": "lying-h"
     "parts": [{"part": "h-zb-r1", "qty": 4}, {"part": "show-key", "qty": 1}]})
 # --- 7h ponerla encima de la estructura (entre dos)
 st = merge(LYING_H, vis(H_WB, False))
-acts = [{"do": "lay", "part": "kh", "to": {"pos": [HPOS[0], r(HPOS[1] + 0.25), 0.25], "rot": HROT}, "t": [0.4, 2.6]},
+acts = [{"do": "lay", "part": "kh", "to": {"pos": [HPOS[0], r(HPOS[1] + 0.05), 0], "rot": HROT}, "t": [0.4, 2.6]},
         {"do": "move", "part": "kh", "to": HPOS, "t": [2.8, 3.8]}, {"do": "hide", "part": "blanket", "t": [3.8, 4.0]},
+        *show_people(pair("h", -KH.H / 2, KH.H / 2, 0, CB_H + KH.W - 0.06), 2.5),
         {"do": "highlight", "part": BOLT_IDS, "t": [2.8, 4.2]}]
 steps.append({"id": "paso-7h", "duration": 4.6, "camera": "lift-h", "use": [], "state": st, "actions": acts,
     "notes": [{"type": "warning", "text": "notes.two-people"}, {"type": "info", "text": "notes.carry"}]})
@@ -447,8 +461,9 @@ steps.append({"id": "paso-5q", "duration": r(2.6 + 4 * 1.6), "camera": "lying-q"
     "parts": [{"part": "q-disc-l1", "qty": 4}, {"part": "show-key", "qty": 1}]})
 # --- 6q encima de la estructura
 st = merge(LYING_Q, vis(Q_WB, False))
-acts = [{"do": "lay", "part": "kq", "to": {"pos": [0, r(CB_Q + 0.25), 0.3], "rot": [0, 0, 0]}, "t": [0.4, 2.8]},
+acts = [{"do": "lay", "part": "kq", "to": {"pos": [0, r(CB_Q + 0.05), 0], "rot": [0, 0, 0]}, "t": [0.4, 2.8]},
         {"do": "move", "part": "kq", "to": [0, CB_Q, 0], "t": [3.0, 4.0]}, {"do": "hide", "part": "blanket", "t": [4.0, 4.2]},
+        *show_people(pair("q", -KQ.W / 2, KQ.W / 2, 0, CB_Q + 0.95), 2.7),
         {"do": "highlight", "part": BOLT_IDS, "t": [3.0, 4.4]}]
 steps.append({"id": "paso-6q", "duration": 4.8, "camera": "lift-q", "use": [], "state": st, "actions": acts,
     "notes": [{"type": "warning", "text": "notes.two-people"}, {"type": "info", "text": "notes.carry"}]})
@@ -491,6 +506,7 @@ for st_ in steps:
     if st_["id"] in ZOOM: st_["zoom"] = ZOOM[st_["id"]]
 
 COMMON = ["piezas", "paso-1", "paso-2", "paso-3"]
+model.extend(PEOPLE)
 product = {
     "id": "ikea-40501892", "brand": "IKEA", "name": "KALLAX", "reference": "40501892", "category": "storage",
     "media": {"photo": "photo.png"},
@@ -509,13 +525,13 @@ product = {
         "frame-in": {"pos": [0.1, 0.95, 1.05], "target": [-0.45, 0.08, 0]},
         "asm": {"pos": [0.25, 0.38, 1.05], "target": [-0.03, 0.12, 0.55]},
         "lying-h": {"pos": [1.2, 1.5, 2.1], "target": [0, 0.2, 0.7]},
-        "lift-h": {"pos": [1.7, 1.3, 2.4], "target": [0, 0.45, 0.2]},
+        "lift-h": {"pos": [2.4, 1.6, 3.4], "target": [0, 0.6, 0.2]},
         "brackets-h": {"pos": [0, 0.69, 1.75], "target": [0, 0.81, -0.15]},
         "wall-h": {"pos": [1.6, 1.7, 2.6], "target": [0, 0.69, 0.1]},
         "plate-h": {"pos": [0.3, 0.74, 0.45], "target": [0.62, 0.88, -0.18]},
         "done-h": {"pos": [2.0, 1.3, 2.8], "target": [0, 0.5, 0], "autoRotate": 12},
         "lying-q": {"pos": [1.4, 1.6, 2.9], "target": [0, 0.2, 1.3]},
-        "lift-q": {"pos": [2.0, 1.6, 3.0], "target": [0, 0.75, 0.3]},
+        "lift-q": {"pos": [2.8, 1.9, 3.8], "target": [0, 0.9, 0.2]},
         "brackets-q": {"pos": [0, 1.38, 2.9], "target": [0, 1.5, -0.15]},
         "wall-q": {"pos": [1.4, 1.7, 2.6], "target": [0, 1.2, 0.1]},
         "plate-q": {"pos": [0.35, 1.45, 0.42], "target": [0.66, 1.56, -0.18]},

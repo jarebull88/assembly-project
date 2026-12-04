@@ -206,6 +206,19 @@ def screw_seq(ids_, t0, per=1.6):
     return st, acts
 
 arrow = lambda at, rot, t, length=0.12: {"do": "arrow", "type": "straight", "in": "kallax", "at": at, "rot": rot, "length": length, "t": t}
+# personas (pasos que el manual dibuja con dos): una a cada lado, mirando al mueble
+PEOPLE = []
+def pair(name, x0, x1, z, hand, reach=0.22, spread=0.14):
+    """dos personas en los costados x0 (izquierda) y x1 (derecha) del mueble, con las manos a `hand` de altura"""
+    pa = node(f"pp-{name}-a", "lib:person", [x0 - reach, 0, z], rot=[0, 90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
+    pb = node(f"pp-{name}-b", "lib:person", [x1 + reach, 0, z], rot=[0, -90, 0], params={"hand": r(hand), "reach": reach, "spread": spread}, visible=False)
+    PEOPLE.extend([pa, pb])
+    return [pa["id"], pb["id"]]
+def show_people(ids_, t0, t1=None):
+    acts = [{"do": "show", "part": i, "t": [t0, t0 + 0.3]} for i in ids_]
+    if t1 is not None: acts += [{"do": "hide", "part": i, "t": [t1, t1 + 0.3]} for i in ids_]
+    return acts
+
 steps = []
 LY = ["bare", "lying"]
 
@@ -294,8 +307,8 @@ for k, f in enumerate(FV):
     acts.append({"do": "insert", "part": f["id"], "to": p, "t": [0.4 + k * 0.35, 0.9 + k * 0.35]})
 acts += [{"do": "highlight", "part": [f["id"] for f in FV], "t": [0.3, 2.3]},
          {"do": "lay", "part": "kallax", "to": {"pos": [0, 0, 0], "rot": [0, 0, 0]}, "t": [2.8, 4.8]},
-         {"do": "hide", "part": "blanket", "t": [4.8, 5.0]}]
-steps.append({"id": "paso-13", "duration": 6, "camera": "felts", "use": LY, "state": st, "actions": acts,
+         {"do": "hide", "part": "blanket", "t": [4.8, 5.0]}, *show_people(pair("up", -W / 2, W / 2, 0, H * 0.62), 4.7)]
+steps.append({"id": "paso-13", "duration": 6.6, "camera": "felts", "use": LY, "state": st, "actions": acts,
     "parts": [{"part": "show-felt", "qty": 1}], "notes": [{"type": "info", "text": "notes.felts-v"}]})
 FRAME_V = dict(FRAME); FRAME_V.update(vis([f["id"] for f in FV]))
 
@@ -397,8 +410,8 @@ for k, f in enumerate(FH):
     acts.append({"do": "insert", "part": f["id"], "to": p, "t": [0.4 + k * 0.25, 0.9 + k * 0.25]})
 acts += [{"do": "highlight", "part": [f["id"] for f in FH], "t": [0.3, 2.6]},
          {"do": "lay", "part": "kallax", "to": {"pos": HPOS, "rot": HROT}, "t": [3.0, 5.0]},
-         {"do": "hide", "part": "blanket", "t": [5.0, 5.2]}]
-steps.append({"id": "paso-13h", "duration": 6.2, "camera": "felts-h", "use": LY, "state": st, "actions": acts,
+         {"do": "hide", "part": "blanket", "t": [5.0, 5.2]}, *show_people(pair("hz", -H / 2, H / 2, 0, W + FELT - 0.06), 4.9)]
+steps.append({"id": "paso-13h", "duration": 6.8, "camera": "felts-h", "use": LY, "state": st, "actions": acts,
     "parts": [{"part": "show-felt", "qty": 2}], "notes": [{"type": "info", "text": "notes.felts-h"}]})
 FRAME_H = dict(FRAME); FRAME_H.update(vis([f["id"] for f in FH]))
 H_BR = ["rt", "rb"]; H_KEYS = ["h1", "h2"]
@@ -434,6 +447,7 @@ for st_ in steps:
     if st_["id"] in ZOOM: st_["zoom"] = ZOOM[st_["id"]]
 
 COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 13)]
+model.extend(PEOPLE)
 product = {
     "id": "ikea-90522420", "brand": "IKEA", "name": "KALLAX", "reference": "90522420", "category": "storage",
     "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
@@ -457,12 +471,12 @@ product = {
         "build-low": {"pos": [1.4, 1.6, 1.55], "target": [0, 0.15, 0.2]},
         "build-right": {"pos": [1.8, 1.6, 1.4], "target": [0.05, 0.15, 0.05]},
         "build-all": {"pos": [1.5, 1.7, 2.0], "target": [0, 0.15, 0.1]},
-        "felts": {"pos": [1.9, 1.5, 3.0], "target": [0, 0.4, 0.25]},
+        "felts": {"pos": [2.3, 1.6, 3.4], "target": [0, 0.6, 0.25]},
         "brackets": {"pos": [0.05, 0.85, 1.25], "target": [0, 0.98, -0.15]},
         "wall": {"pos": [1.2, 1.45, 2.3], "target": [0, 0.9, 0.1]},
         "plate": {"pos": [0.02, 0.92, 0.42], "target": [0.3, 1.03, -0.18]},
         "done": {"pos": [2.0, 1.4, 3.0], "target": [0, 0.56, 0], "autoRotate": 12},
-        "felts-h": {"pos": [-2.0, 1.3, 2.1], "target": [-0.1, 0.3, 0.2]},
+        "felts-h": {"pos": [-2.8, 1.8, 3.2], "target": [0, 0.45, 0.2]},
         "brackets-h": {"pos": [0, 0.5, 1.6], "target": [0, 0.62, -0.15]},
         "wall-h": {"pos": [1.4, 1.4, 2.4], "target": [0, 0.5, 0.1]},
         "plate-h": {"pos": [0.2, 0.55, 0.45], "target": [0.45, 0.69, -0.18]},

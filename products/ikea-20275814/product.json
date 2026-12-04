@@ -545,6 +545,54 @@
           "use": "lib:level"
         }
       ]
+    },
+    {
+      "id": "pp-hold-a",
+      "use": "lib:person",
+      "params": {
+        "hand": 1.3,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [-0.6025, 0, 0],
+      "rot": [0, 90, 0],
+      "visible": false
+    },
+    {
+      "id": "pp-hold-b",
+      "use": "lib:person",
+      "params": {
+        "hand": 1.3,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [0.6025, 0, 0],
+      "rot": [0, -90, 0],
+      "visible": false
+    },
+    {
+      "id": "pp-hang-a",
+      "use": "lib:person",
+      "params": {
+        "hand": 1.3,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [-0.6025, 0, 0],
+      "rot": [0, 90, 0],
+      "visible": false
+    },
+    {
+      "id": "pp-hang-b",
+      "use": "lib:person",
+      "params": {
+        "hand": 1.3,
+        "reach": 0.22,
+        "spread": 0.14
+      },
+      "pos": [0.6025, 0, 0],
+      "rot": [0, -90, 0],
+      "visible": false
     }
   ],
   "cameras": {
@@ -3649,6 +3697,16 @@
           "ease": "inOut"
         },
         {
+          "do": "show",
+          "part": "pp-hold-a",
+          "t": [1.9, 2.1999999999999997]
+        },
+        {
+          "do": "show",
+          "part": "pp-hold-b",
+          "t": [1.9, 2.1999999999999997]
+        },
+        {
           "do": "lay",
           "part": "lvl-tool",
           "to": {
@@ -3966,6 +4024,12 @@
         "cov-lt": {
           "visible": true,
           "pos": [-0.3425, 0.6945, -0.075]
+        },
+        "pp-hang-a": {
+          "visible": true
+        },
+        "pp-hang-b": {
+          "visible": true
         }
       },
       "actions": [
