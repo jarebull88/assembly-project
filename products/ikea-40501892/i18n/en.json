@@ -119,5 +119,14 @@
   "tutorials": {
     "horizontal": "Horizontal KALLAX",
     "4x4": "KALLAX 4x4"
+  },
+  "variants": {
+    "40501892": {
+      "label": "white"
+    },
+    "00501889": {
+      "label": "black",
+      "subtitle": "Underframe, black, 146x39x18 cm"
+    }
   }
 }

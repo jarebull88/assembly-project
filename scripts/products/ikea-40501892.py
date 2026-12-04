@@ -481,6 +481,8 @@ product = {
     "id": "ikea-40501892", "brand": "IKEA", "name": "KALLAX", "reference": "40501892", "category": "storage",
     "media": {"photo": "photo.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estructura-inferior-blanco-40501892/",
+    # otra referencia con el mismo manual (solo cambia el acabado); el 3D sigue blanco
+    "variants": [{"reference": "00501889", "photo": "photo-negro.png", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estructura-inferior-negro-00501889/"}],
     "manual": "AA-2703663-1",
     "dimensions": {"width_cm": 146, "depth_cm": 39, "height_cm": 18},
     "assembly": {"people": 2, "wallFix": True, "tools": ["tools.screwdriver", "tools.pencil", "tools.level"], "difficulty": 2},
