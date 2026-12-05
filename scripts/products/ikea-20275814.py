@@ -164,15 +164,17 @@ def board_in(b, axis, dist, t0, dur=1.6):
     return {b: {"visible": True, "pos": q}}, [{"do": "insert", "part": b, "to": p, "t": [t0, t0 + dur]}, {"do": "highlight", "part": b, "t": [t0, t0 + dur + 0.4]}]
 
 def screw_seq(ids_, t0, per=1.6):
-    """tornillos de unión: la llave en Z aparece dibujada junto al primero y los tornillos entran girando solos"""
+    """tornillos de unión, cuando la tabla ya está en su sitio: cada uno aparece en su turno y entra girando solo; la llave en Z dibujada junto al primero"""
     st, acts = {}, []
     for k, i in enumerate(ids_):
         n = next(x for x in model[2]["children"] if x["id"] == i)
         p = n["pos"]; down = n.get("rot") is None            # los del techo entran hacia −Y; los del fondo, hacia +Y
         adv = -0.04 if down else 0.04
-        st[i] = {"visible": True, "pos": [p[0], r(p[1] - adv), p[2]]}
+        # el tornillo aparece cuando le toca (con la tabla ya puesta), no antes: se presenta y se aprieta
+        st[i] = {"visible": False, "pos": [p[0], r(p[1] - adv), p[2]]}
         a = t0 + k * per
         acts += [
+            {"do": "show", "part": i, "t": [a, a + 0.25]},
             {"do": "screw", "part": i, "axis": "y", "turns": 5, "advance": adv, "t": [a + 0.25, a + per - 0.15]},
             {"do": "highlight", "part": i, "t": [a, a + per]},
         ]
@@ -377,7 +379,8 @@ steps.append({"id": "fin-p", "duration": 14, "camera": "done-p", "use": ["bare",
     "notes": [{"type": "info", "text": "notes.other-way"}]})
 
 ZOOM = {
-    "paso-1": [{"in": "sc-tl1", "at": [0, -0.004, 0], "radius": 0.05}],
+    # el tornillo entra por la cara de fuera del tablero (detrás, con la estantería tumbada): el detalle se mira desde ahí
+    "paso-1": [{"in": "sc-tl1", "at": [0, -0.004, 0], "radius": 0.05, "view": [0.3, -0.5, 1]}],
     "paso-2": [{"in": "dw-t1", "at": [0, 0, 0], "radius": 0.06}],
     "paso-4": [{"in": "dw-s11", "at": [0, -0.015, 0], "radius": 0.06}],
     "paso-8": [{"in": "sc-bl1", "at": [0, -0.004, 0], "radius": 0.05, "t": [1.9, 4.5]}],

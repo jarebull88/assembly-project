@@ -1841,11 +1841,11 @@
           "visible": false
         },
         "sc-tl1": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.3635, 1.155, 0.12]
         },
         "sc-tl2": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.3635, 1.155, -0.12]
         }
       },
@@ -1862,6 +1862,11 @@
           "t": [0.3, 1.9]
         },
         {
+          "do": "show",
+          "part": "sc-tl1",
+          "t": [1.9, 2.15]
+        },
+        {
           "do": "screw",
           "part": "sc-tl1",
           "axis": "y",
@@ -1873,6 +1878,11 @@
           "do": "highlight",
           "part": "sc-tl1",
           "t": [1.9, 3.5]
+        },
+        {
+          "do": "show",
+          "part": "sc-tl2",
+          "t": [3.5, 3.75]
         },
         {
           "do": "screw",
@@ -1915,7 +1925,8 @@
         {
           "in": "sc-tl1",
           "at": [0, -0.004, 0],
-          "radius": 0.05
+          "radius": 0.05,
+          "view": [0.3, -0.5, 1]
         }
       ]
     },
@@ -3619,31 +3630,36 @@
           "visible": true
         },
         "sc-bl1": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.3635, -0.036, 0.12]
         },
         "sc-bl2": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.3635, -0.036, -0.12]
         },
         "sc-br1": {
-          "visible": true,
+          "visible": false,
           "pos": [0.3635, -0.036, 0.12]
         },
         "sc-br2": {
-          "visible": true,
+          "visible": false,
           "pos": [0.3635, -0.036, -0.12]
         },
         "sc-tr1": {
-          "visible": true,
+          "visible": false,
           "pos": [0.3635, 1.155, 0.12]
         },
         "sc-tr2": {
-          "visible": true,
+          "visible": false,
           "pos": [0.3635, 1.155, -0.12]
         }
       },
       "actions": [
+        {
+          "do": "show",
+          "part": "sc-bl1",
+          "t": [0.4, 0.65]
+        },
         {
           "do": "screw",
           "part": "sc-bl1",
@@ -3656,6 +3672,11 @@
           "do": "highlight",
           "part": "sc-bl1",
           "t": [0.4, 1.7000000000000002]
+        },
+        {
+          "do": "show",
+          "part": "sc-bl2",
+          "t": [1.7000000000000002, 1.9500000000000002]
         },
         {
           "do": "screw",
@@ -3671,6 +3692,11 @@
           "t": [1.7000000000000002, 3.0]
         },
         {
+          "do": "show",
+          "part": "sc-br1",
+          "t": [3.0, 3.25]
+        },
+        {
           "do": "screw",
           "part": "sc-br1",
           "axis": "y",
@@ -3682,6 +3708,11 @@
           "do": "highlight",
           "part": "sc-br1",
           "t": [3.0, 4.3]
+        },
+        {
+          "do": "show",
+          "part": "sc-br2",
+          "t": [4.300000000000001, 4.550000000000001]
         },
         {
           "do": "screw",
@@ -3697,6 +3728,11 @@
           "t": [4.300000000000001, 5.6000000000000005]
         },
         {
+          "do": "show",
+          "part": "sc-tr1",
+          "t": [5.6000000000000005, 5.8500000000000005]
+        },
+        {
           "do": "screw",
           "part": "sc-tr1",
           "axis": "y",
@@ -3708,6 +3744,11 @@
           "do": "highlight",
           "part": "sc-tr1",
           "t": [5.6000000000000005, 6.9]
+        },
+        {
+          "do": "show",
+          "part": "sc-tr2",
+          "t": [6.9, 7.15]
         },
         {
           "do": "screw",
