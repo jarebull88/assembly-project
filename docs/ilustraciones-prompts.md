@@ -78,90 +78,66 @@ A compact tape measure with the tape slightly pulled out and a small hook at the
 shadow side, tape grey.
 ```
 
-## Personas
+## Personas y avisos: siluetas naranjas (dic. 2026)
 
-Mismo bloque de estilo y además (pegarlo detrás del bloque). Son pictogramas de persona, como los del manual,
-no dibujos realistas:
+Las personas son **siluetas de maniquí sin cara, rellenas de un solo naranja** (#E8590C, el «ahora» de la
+interfaz) con el contorno negro. Referencia de estilo para todas: `warn-wall-no` (la silueta que eligió
+Jorge); adjuntarla siempre ("Match the style of the attached image exactly"). `scripts/flat-images.py`
+lleva cualquier relleno plano al naranja exacto.
 
-```
-People in this set: pictogram figures like the people in a furniture instruction booklet,
-simplified but with natural human proportions (not a stick figure). Adults of neutral build and neutral gender, simple faceless heads (no eyes, no mouth,
-short neat hair shape only), casual clothes drawn as simple shapes (t-shirt, trousers, shoes), white fill
-with the grey tone for the far-side arm and leg, so the figure reads as one continuous silhouette with depth.
-Side view (profile) facing right, full body, feet on an invisible floor at the bottom of the canvas.
-Natural, believable pose and weight. Draw only the person: the object they hold is NOT drawn, their hands
-are placed exactly where it would be.
-```
-
-1. `person-lift.png`
-```
-Bending the knees with a straight back, lifting a large box with both hands at waist height in front of the
-body, body leaning slightly forward.
-```
-2. `person-carry.png`
-```
-Standing upright and walking one step forward, carrying a wide heavy object at chest height with both hands,
-elbows bent, arms close to the body.
-```
-3. `person-tilt.png`
-```
-Tilting a tall bookcase upright: standing with one foot forward, both arms raised and extended forward,
-hands at head height pushing the top edge of the (invisible) bookcase.
-```
-4. `person-wall.png`
-```
-Standing close to a wall on the right, holding a shelf unit against it with both arms raised above the
-shoulders, palms forward, looking up slightly.
-```
-5. `person-kneel.png`
-```
-Kneeling on one knee on the floor, both hands forward at knee height, holding a board steady.
-```
-
-## Avisos «sí / no» (pantalla de avisos al empezar)
-
-Tres parejas: lo correcto y lo incorrecto. **Sin aspa ni tick**: la marca la pone la web, igual que en los
-círculos de detalle. Mismo bloque de estilo + bloque de personas + este bloque, y adjuntar `person-lift`
-como referencia ("Match the style of the attached image exactly").
+### Base de personas (posturas de la animación)
 
 ```
-Warning scene for the same assembly guide: a small square vignette, like the do / don't pictograms of a
-furniture instruction booklet. Same line style, same two fills, same faceless people as the attached image.
-Show only what the scene needs: the furniture, the people, a simple floor line or wall corner. No tick, no
-cross, no warning sign, no text: the "do" or "don't" mark is added later. Furniture drawn as simple white
-boxes with the outline, shelves visible. Each pair of scenes ("ok" and "no") must share the same framing,
-camera angle and scale, so they read side by side.
+Flat vector pictogram for a furniture assembly guide, NOT a photo, NOT a 3D render. Match the style of
+the attached image exactly.
+- One smooth faceless mannequin silhouette: the whole body is ONE solid flat fill of exactly this orange:
+  #E8590C (bright warm orange, the same in every image). No clothes, no hair, no face, no ears, no shoes,
+  no second tone, no gradient, no shading.
+- Thick black outline (#1D1B18) of uniform weight around the body; inner outline only where a limb passes
+  in front of the body. Rounded head, simple hands with the fingers suggested, natural human proportions.
+- Side view (profile) facing right, full body, feet at the bottom of the canvas.
+- Plain pure white background, no floor line, no shadow, no text, no logos.
+- Draw only the person: the object they hold is NOT drawn, their hands are placed exactly where it would be.
+- Square canvas, the figure centred and filling about 85% of the height.
 ```
 
-1. `warn-wall-ok.png`
+- `person-lift.png`: Pose: bending the knees with a straight back, lifting a large box with both hands at
+  waist height in front of the body, body leaning slightly forward.
+- `person-carry.png`: Pose: walking one step forward upright, carrying a wide heavy object at chest height
+  with both hands, elbows bent, forearms forward, palms up.
+- `person-tilt.png`: Pose: one foot forward and the back leg stretched, both arms raised and extended
+  forward, palms pushing at head height against the top edge of an (invisible) tall bookcase.
+- `person-wall.png`: Pose: standing close to a wall on the right, holding a shelf unit against it with both
+  arms raised above the shoulders, palms forward, looking up slightly.
+
+### Base de avisos «sí / no» (pantalla de avisos al empezar)
+
 ```
-A tall narrow bookcase standing against a wall corner, upright and stable, attached to the wall at the top
-with a small bracket clearly visible at its top edge.
+Flat vector pictogram for a furniture assembly guide, like the do / don't vignettes of an instruction
+booklet. NOT a photo, NOT a 3D render. Match the style of the attached image exactly.
+- Furniture: simple white boxes (#FFFFFF) with a thick black outline (#1D1B18), shelves visible, light warm
+  grey (#D9D4CA) only for inner and shadow faces.
+- People: smooth faceless mannequin silhouettes, ONE solid flat fill of exactly #E8590C (bright warm
+  orange), no clothes, no hair, no face, no second tone, same black outline.
+- Only what the scene needs: the furniture, the people and a simple floor line or wall corner drawn with
+  thin black lines. Plain pure white background, no shadow.
+- No tick, no cross, no warning sign, no text, no logos: the do / don't mark is added later.
+- Square canvas. Each pair (ok / no) shares the same framing, camera angle and scale.
 ```
-2. `warn-wall-no.png`
-```
-The same tall bookcase not attached to the wall, tipping forward away from the wall, leaning at about 20
-degrees, with two short curved motion lines showing it falling.
-```
-3. `warn-two-ok.png`
-```
-Two people standing on each side of a few long flat boards lying on the floor, ready to assemble together,
-one holding a screwdriver, relaxed and confident.
-```
-4. `warn-two-no.png`
-```
-One person alone next to the same boards on the floor, scratching their head, unsure and overwhelmed.
-```
-5. `warn-floor-ok.png`
-```
-A person kneeling on a soft rug or blanket (draw the rug as a grey rectangle with a fringe), assembling a
-furniture frame that lies on its back on the rug.
-```
-6. `warn-floor-no.png`
-```
-The same person and frame on a bare hard floor, no rug: the corner of the frame that touches the floor is
-chipped, with two or three tiny fragments next to it.
-```
+
+- `warn-wall-ok.png`: Scene: a tall narrow bookcase standing upright against a wall corner, attached to the
+  wall at the top with a small bracket clearly visible at its top edge. A mannequin stands next to it, relaxed.
+- `warn-wall-no.png`: Scene: the same tall bookcase not attached to the wall, tipping forward away from the
+  wall at about 20 degrees, two short curved motion lines showing it falling. A mannequin next to it raises
+  both hands in alarm.
+- `warn-two-ok.png`: Scene: two mannequins on each side of a few long flat boards lying on the floor, ready
+  to assemble together, relaxed and confident.
+- `warn-two-no.png`: Scene: one mannequin alone next to the same boards on the floor, one hand on the head,
+  unsure and overwhelmed.
+- `warn-floor-ok.png`: Scene: a mannequin kneeling on a soft rug (a grey rectangle with a fringe),
+  assembling a furniture frame that lies on its back on the rug.
+- `warn-floor-no.png`: Scene: the same mannequin and frame on a bare hard floor, no rug: the corner of the
+  frame touching the floor is chipped, with two or three tiny fragments next to it.
 
 ## Estado
 
