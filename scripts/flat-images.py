@@ -1,10 +1,12 @@
 """
 Prepara las ilustraciones planas (generadas con Gemini, ver docs/ilustraciones-prompts.md) para la web:
 quita el fondo blanco (solo el que toca el borde: el relleno blanco de la pieza se queda), borra manchas
-sueltas (marca de agua), iguala el gris de las personas al de las herramientas, recorta, escala y guarda en WebP con transparencia en public/flat/.
+sueltas (marca de agua), lleva el naranja de las personas al exacto de la interfaz (#E8590C), recorta, escala y
+guarda en WebP con transparencia en public/flat/. Los avisos (warn-*) son escenas: conservan el fondo blanco
+y el cuadrado, solo se ajusta el naranja y se escalan.
 
 Uso: python3 scripts/flat-images.py <carpeta con los PNG originales>
-Los originales se llaman como el archivo de salida (tool-hammer.png, person-lift.png…).
+Los originales se llaman como el archivo de salida (tool-hammer.png, person-lift.png, warn-wall-ok.png…).
 Requiere numpy, scipy y Pillow.
 """
 import json, sys
@@ -14,25 +16,27 @@ from PIL import Image
 from scipy import ndimage
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "flat"
-SIZE = {"tool": 512, "person": 768}   # lado mayor (herramientas) o alto (personas), en px
-INK, GREY, WHITE = (29, 27, 24), (205, 199, 187), (255, 255, 255)   # tinta, gris cálido de las herramientas, blanco
+SIZE = {"tool": 512, "person": 768, "warn": 640}   # lado mayor (herramientas, avisos) o alto (personas), en px
+ORANGE = np.array((232, 89, 12), np.float32)   # #E8590C, el naranja de «ahora» de la interfaz
 
-def retone(rgb):
-    """lleva el gris de la imagen (el más frecuente entre los medios tonos) al gris cálido de las herramientas,
-    y el negro a la tinta, interpolando por luminancia para conservar el suavizado de los bordes"""
-    L = rgb.mean(axis=2)
-    mid = L[(L > 80) & (L < 235)]
-    if mid.size == 0: return rgb
-    g = float(np.bincount(mid.astype(int)).argmax())
-    xs, out = [0, 35, g, 245, 256], np.empty_like(rgb)
-    for c in range(3):
-        out[..., c] = np.interp(L, xs, [INK[c], INK[c], GREY[c], WHITE[c], WHITE[c]])
-    return out
+def orange(rgb):
+    """las siluetas salen de Gemini en naranjas parecidos pero no iguales: lleva al naranja exacto los píxeles
+    naranjas (R − B alto), mezclando en proporción en los bordes con el negro o el blanco para conservar el suavizado"""
+    c = rgb[..., 0] - rgb[..., 2]
+    ref = np.median(c[c > 120]) if (c > 120).any() else 200.0
+    w = np.clip((c / ref - 0.25) / 0.6, 0, 1)[..., None]
+    return rgb * (1 - w) + ORANGE * w
 
 
 def process(src: Path):
     name = src.stem
     rgb = np.asarray(Image.open(src).convert("RGB")).astype(np.float32)
+    if name.startswith("warn-"):   # escena completa sobre blanco: solo naranja exacto, blancos limpios y escala
+        rgb = orange(np.where(rgb.min(axis=2)[..., None] > 240, 255, rgb))
+        im = Image.fromarray(np.clip(rgb, 0, 255).astype(np.uint8), "RGB")
+        if im.size[0] > SIZE["warn"]: im = im.resize((SIZE["warn"], round(im.size[1] * SIZE["warn"] / im.size[0])), Image.LANCZOS)
+        im.save(OUT / f"{name}.webp", "WEBP", quality=88, method=6)
+        return name, {"w": im.size[0], "h": im.size[1]}
     lo = rgb.min(axis=2)
     white = lo > 228
     lab, _ = ndimage.label(white)
@@ -50,12 +54,12 @@ def process(src: Path):
     alpha = np.clip(alpha * 1.6, 0, 1) * (ndimage.binary_dilation(fg, iterations=1))
     # blancos limpios y grises tal cual
     rgb = np.where(lo[..., None] > 240, 255, rgb)
-    if name.startswith("person-"): rgb = retone(rgb)   # mismo gris que las herramientas
+    if name.startswith("person-"): rgb = orange(rgb)   # naranja exacto de la interfaz
     ys, xs = np.nonzero(fg)
     pad = 6
     y0, y1 = max(0, ys.min() - pad), min(fg.shape[0], ys.max() + pad + 1)
     x0, x1 = max(0, xs.min() - pad), min(fg.shape[1], xs.max() + pad + 1)
-    rgba = np.dstack([rgb, alpha[..., None] * 255]).astype(np.uint8)[y0:y1, x0:x1]
+    rgba = np.dstack([np.clip(rgb, 0, 255), alpha[..., None] * 255]).astype(np.uint8)[y0:y1, x0:x1]
     im = Image.fromarray(rgba, "RGBA")
     kind = name.split("-")[0]
     w, h = im.size

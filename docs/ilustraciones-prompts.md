@@ -141,11 +141,13 @@ booklet. NOT a photo, NOT a 3D render. Match the style of the attached image exa
 
 ## Estado
 
-Hechas (en `public/flat/`): destornilladores de estrella y plano, martillo, nivel, lápiz, llaves L y Z, y las personas
-`lift`, `carry`, `tilt` y `wall`. El metro y la persona de rodillas, solo si hacen falta.
+Hechas (en `public/flat/`): destornilladores de estrella y plano, martillo, nivel, lápiz, llaves L y Z; las personas
+`lift`, `carry`, `tilt` y `wall` (siluetas naranjas, dic. 2026) y los avisos `warn-two`, `warn-floor` y `warn-wall`
+(`-ok` / `-no`). `warn-floor-no` salió como «apoyado en una esquina, canto roto» en vez de «suelo sin alfombra»: se usa
+así y el texto cubre las dos cosas. El metro y la persona de rodillas, solo si hacen falta.
 
 Para añadir o rehacer una: guardar los PNG con su nombre en una carpeta y ejecutar
-`python3 scripts/flat-images.py <carpeta>` (quita el fondo, recorta y guarda el WebP).
+`python3 scripts/flat-images.py <carpeta>` (quita el fondo, recorta y guarda el WebP; las personas y los avisos se llevan al naranja exacto).
 
 ## Entrega a Claude
 

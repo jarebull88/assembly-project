@@ -13,6 +13,7 @@ import { partCode as codeOf, partName as nameOf } from './parts';
 import { parseLocation, playerHref } from './routes';
 import { ICON } from './icons';
 import { stepHash, type Tutorial } from './tutorials';
+import { warningsHtml, warningsOf } from './warnings';
 import type { Lang } from '../config';
 
 const pad = (n: number) => String(n).padStart(2, '0');
@@ -73,6 +74,9 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
             <button class="ibtn pv-next" data-i18n-label="player.nextPart">${ICON.next}</button>
           </div>
         </div>
+      </div>
+      <div class="wn" role="dialog" aria-modal="true" aria-labelledby="wn-title" hidden>
+        <div class="wn-card"><div class="wn-body"></div><div class="wn-foot"><button class="btn primary wn-go"></button></div></div>
       </div>
     </div>`;
 
@@ -251,6 +255,7 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
   const onKey = (e: KeyboardEvent) => {
     const tag = (e.target as HTMLElement).tagName;
     if (/INPUT|SELECT|TEXTAREA/.test(tag)) return;
+    if (!wn.hidden) { if (e.key === 'Escape' || e.key === 'Enter') { e.preventDefault(); closeWarnings(); } return; }
     if (!pv.hidden) {
       if (e.key === 'Escape') closePart();
       else if (e.key === 'ArrowRight') ($('.pv-next') as HTMLButtonElement).click();
@@ -297,12 +302,27 @@ export function renderPlayer(root: HTMLElement, entry: Entry, lang: Lang, stepId
 
   $('.back-btn').onclick = () => opts.onClose();
 
+  /* ---------- antes de empezar: avisos sí / no al abrir en el primer paso ---------- */
+  const wn = $('.wn');
+  const closeWarnings = () => { if (wn.hidden) return; wn.hidden = true; stage.play(); paintControls(); };
+  const openWarnings = () => {
+    $('.wn-body').innerHTML = warningsHtml(warningsOf(P));
+    $('.wn-body h2').id = 'wn-title';
+    $('.wn-go').textContent = t('warn.start');
+    wn.hidden = false;
+    stage.pause();
+    ($('.wn-go') as HTMLElement).focus();
+  };
+  $('.wn-go').onclick = closeWarnings;
+  wn.addEventListener('click', e => { if (e.target === wn) closeWarnings(); });
+
   paintStatic();
   stage.load(P, stepIndex(stepId));
   go(stage.step, true);
   paintControls();
   measure();
   if (opts.playAll) startAll();
+  else if (stage.step === 0 && warningsOf(P).length) openWarnings();
 
   return () => {
     ro.disconnect();
