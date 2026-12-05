@@ -118,6 +118,51 @@ shoulders, palms forward, looking up slightly.
 Kneeling on one knee on the floor, both hands forward at knee height, holding a board steady.
 ```
 
+## Avisos «sí / no» (pantalla de avisos al empezar)
+
+Tres parejas: lo correcto y lo incorrecto. **Sin aspa ni tick**: la marca la pone la web, igual que en los
+círculos de detalle. Mismo bloque de estilo + bloque de personas + este bloque, y adjuntar `person-lift`
+como referencia ("Match the style of the attached image exactly").
+
+```
+Warning scene for the same assembly guide: a small square vignette, like the do / don't pictograms of a
+furniture instruction booklet. Same line style, same two fills, same faceless people as the attached image.
+Show only what the scene needs: the furniture, the people, a simple floor line or wall corner. No tick, no
+cross, no warning sign, no text: the "do" or "don't" mark is added later. Furniture drawn as simple white
+boxes with the outline, shelves visible. Each pair of scenes ("ok" and "no") must share the same framing,
+camera angle and scale, so they read side by side.
+```
+
+1. `warn-wall-ok.png`
+```
+A tall narrow bookcase standing against a wall corner, upright and stable, attached to the wall at the top
+with a small bracket clearly visible at its top edge.
+```
+2. `warn-wall-no.png`
+```
+The same tall bookcase not attached to the wall, tipping forward away from the wall, leaning at about 20
+degrees, with two short curved motion lines showing it falling.
+```
+3. `warn-two-ok.png`
+```
+Two people standing on each side of a few long flat boards lying on the floor, ready to assemble together,
+one holding a screwdriver, relaxed and confident.
+```
+4. `warn-two-no.png`
+```
+One person alone next to the same boards on the floor, scratching their head, unsure and overwhelmed.
+```
+5. `warn-floor-ok.png`
+```
+A person kneeling on a soft rug or blanket (draw the rug as a grey rectangle with a fringe), assembling a
+furniture frame that lies on its back on the rug.
+```
+6. `warn-floor-no.png`
+```
+The same person and frame on a bare hard floor, no rug: the corner of the frame that touches the floor is
+chipped, with two or three tiny fragments next to it.
+```
+
 ## Estado
 
 Hechas (en `public/flat/`): destornilladores de estrella y plano, martillo, nivel, lápiz, llaves L y Z, y las personas
