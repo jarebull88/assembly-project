@@ -17,8 +17,8 @@
     "wall-fix": "Fix the unit to the wall so it cannot tip over. Wall screws and plugs are not included.",
     "mark": "Check with the level that the unit is straight before marking.",
     "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
-    "soft-surface": "Assemble the unit lying down on a rug or blanket to avoid scratches. You need a Phillips screwdriver (not included).",
-    "bolts": "Assemble it with one side panel lying on the blanket.",
+    "need-tools": "You need a Phillips screwdriver (not included).",
+    "bolts": "Assemble it with one side panel lying down.",
     "cams": "The arrow on each cam lock points towards the bolt head.",
     "other-way": "The KALLAX 1x4 can stand upright or lie horizontally: both tutorials are on the guide page."
   },

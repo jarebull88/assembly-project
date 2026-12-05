@@ -17,8 +17,8 @@
     "wall-fix": "Fija la estantería a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
     "mark": "Comprueba con el nivel que la estantería está recta antes de marcar.",
     "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
-    "soft-surface": "Monta la estantería tumbada sobre una alfombra o una manta para no rayarla. Necesitas destornillador de estrella (no incluido).",
-    "bolts": "Se monta con un lateral tumbado sobre la manta.",
+    "need-tools": "Necesitas destornillador de estrella (no incluido).",
+    "bolts": "Se monta con un lateral tumbado.",
     "cams": "La flecha de cada excéntrica apunta hacia la cabeza del perno.",
     "other-way": "La KALLAX 1x4 se puede usar de pie o en horizontal: en la ficha tienes los dos tutoriales."
   },

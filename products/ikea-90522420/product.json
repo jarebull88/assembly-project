@@ -1798,12 +1798,8 @@
       ],
       "notes": [
         {
-          "type": "warning",
-          "text": "notes.two-people"
-        },
-        {
           "type": "info",
-          "text": "notes.soft-surface"
+          "text": "notes.need-tools"
         }
       ]
     },

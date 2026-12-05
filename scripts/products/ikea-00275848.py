@@ -208,7 +208,7 @@ steps.append({"id": "piezas", "duration": 9, "camera": "parts", "inventory": Tru
     ],
     "parts": [{"part": p, "qty": q} for p, q in [("side-l", 2), ("top", 2), ("s1", 3), ("show-sc", 8), ("show-bolt", 12), ("show-cam", 12),
               ("show-key", 1), ("show-bs", 6), ("show-pl", 3), ("show-br", 3), ("show-cov", 3), ("show-felt", 2)]],
-    "notes": [{"type": "info", "text": "notes.soft-surface"}]})
+    "notes": [{"type": "info", "text": "notes.need-tools"}]})
 
 
 # Todo el montaje en la postura tumbada sobre el lateral izquierdo (LYING). El lateral derecho, en el

@@ -210,7 +210,7 @@ steps.append({"id": "piezas", "duration": 9, "camera": "parts", "inventory": Tru
     ],
     "parts": [{"part": p, "qty": q} for p, q in [("side-l", 2), ("top", 2), ("s1", 1), ("d1", 2),
               ("show-sc", 8), ("show-dw", 14), ("show-key", 1), ("show-bs", 4), ("show-pl", 2), ("show-br", 2), ("show-cov", 2), ("show-felt", 1)]],
-    "notes": [{"type": "warning", "text": "notes.two-people"}, {"type": "info", "text": "notes.soft-surface"}]})
+    "notes": [{"type": "warning", "text": "notes.two-people"}, {"type": "info", "text": "notes.need-tools"}]})
 
 # --- 1 techo y lateral izquierdo, 2 tornillos
 st = build("side-l"); s1_, a1 = board_in("top", "y", 0.12, 0.3, 1.2); st.update(s1_)

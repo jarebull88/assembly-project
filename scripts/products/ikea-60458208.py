@@ -116,7 +116,7 @@ steps.append({"id": "piezas", "duration": 10, "camera": "parts", "inventory": Tr
     "parts": [{"part": p, "qty": q} for p, q in [("frame", 1), ("top", 1), ("bottom", 1), ("plinth-front", 2), ("show-foot", 4), ("show-clip", 2), ("show-fclip", 2),
               ("show-brk", 2), ("show-cf-l", 1), ("show-cf-r", 1), ("show-cov", 2), ("show-tf", 2), ("show-ws", 2), ("show-wa", 2), ("show-dw", 2),
               ("show-screw", 2), ("show-sleeve", 2), ("show-allen", 1)]],
-    "notes": [{"type": "warning", "text": "notes.two-people"}, {"type": "info", "text": "notes.tools"}]})
+    "notes": [{"type": "info", "text": "notes.tools"}]})
 # 1 levantar el paquete
 steps.append({"id": "paso-1", "duration": 5, "camera": "lift", "use": ["bare", "folded"],
     "state": {"frame": {"rot": [90, 0, 0]}, "strap-1": {"visible": True}, "strap-2": {"visible": True}},

@@ -141,7 +141,7 @@ steps.append({
     ],
     "parts": [{"part": p, "qty": q} for p, q in [("side-a", 2), ("top", 1), ("slats", 1), ("shelf-front", 2), ("apron", 1),
               ("show-bolt", 6), ("show-dowel", 10), ("show-cam", 6), ("show-screw", 4), ("show-glide", 4), ("show-key", 1), ("show-handle", 1)]],
-    "notes": [{"type": "info", "text": "notes.soft-surface"}],
+    "notes": [{"type": "info", "text": "notes.need-tools"}],
 })
 # --- 1 pernos
 st = {f"bolt-{s}{k}": {"visible": True, "pos": [r((-0.034) * (1 if s == 'a' else -1)), y, z]} for s in "ab" for k, (y, z) in enumerate([(0.166, 0.166), (0.166, -0.166), (0.398, -0.166)], 1)}

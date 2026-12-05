@@ -9,7 +9,7 @@
   },
   "labels": {},
   "notes": {
-    "soft-surface": "Monta el banco sobre una alfombra o una manta para no rayarlo. Necesitas un destornillador plano (no incluido).",
+    "need-tools": "Necesitas un destornillador plano (no incluido).",
     "rods-flush": "Empuja hasta que las varillas queden dentro, sin asomar.",
     "no-stack": "No apiles un banco encima de otro."
   },

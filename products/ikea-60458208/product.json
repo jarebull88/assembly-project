@@ -1073,10 +1073,6 @@
       ],
       "notes": [
         {
-          "type": "warning",
-          "text": "notes.two-people"
-        },
-        {
           "type": "info",
           "text": "notes.tools"
         }
