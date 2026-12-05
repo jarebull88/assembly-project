@@ -10,6 +10,7 @@ Sale del generador de la 2x4 (ikea-80275887.py): mismas tablas y herrajes, 2 fil
 Coordenadas: la estantería de pie, x a lo ancho, y arriba, z hacia delante (trasera en z = −0,195).
 """
 import json, re, sys
+from sino import EX_Y, sino, wall_screw_sino, first_divider_sino
 from flat_tools import tool, people, fit_tools, widen, POSES
 r = lambda v: round(v, 4)
 
@@ -235,7 +236,7 @@ def dstep(sid, upto_prev, dowels, piece, cam, dur=None, parts_q=None):
     steps.append({"id": sid, "duration": dur or r(1.2 + len(dowels) * 0.5 + (2.2 if piece else 0.6)), "camera": cam, "use": LY, "state": st, "actions": acts,
         "parts": ([{"part": ids(dowels[0][0])[0], "qty": n_dw}] if dowels else []) + ([{"part": piece[0], "qty": 1}] if piece else [])})
 
-dstep("paso-2", "side-l", [("t", "y", -1)], ("d2", "y", -0.12), "build-top")
+dstep("paso-2", "side-l", [("t", "y", -1)], ("d2", "y", -0.12), "build-top", dur=5.4)
 dstep("paso-3", "d2", [("l1", "x", 1), ("du", "y", -1)], ("s1", "x", 0.14), "build-top")
 dstep("paso-4", "s1", [("s1", "y", -1)], None, "build-mid")
 dstep("paso-5", "s1", [], ("d1", "y", -0.12), "build-mid")
@@ -381,12 +382,13 @@ steps.append({"id": "fin-p", "duration": 14, "camera": "done-p", "use": ["bare",
 ZOOM = {
     # el tornillo entra por la cara de fuera del tablero (detrás, con la estantería tumbada): el detalle se mira desde ahí
     "paso-1": [{"in": "sc-tl1", "at": [0, -0.004, 0], "radius": 0.05, "view": [0.3, -0.5, 1]}],
-    "paso-2": [{"in": "dw-t1", "at": [0, 0, 0], "radius": 0.06}],
+    "paso-2": [{"in": "dw-t1", "at": [0, 0, 0], "radius": 0.06, "t": [0, 1.1]}],
     "paso-4": [{"in": "dw-s11", "at": [0, -0.015, 0], "radius": 0.06}],
     "paso-8": [{"in": "sc-bl1", "at": [0, -0.004, 0], "radius": 0.05, "t": [1.9, 4.5]}],
     "paso-10": [{"in": "br-rt", "at": [-0.01, 0, 0.02], "radius": 0.06}],
     "paso-13": [{"in": "br-rt", "at": [-0.021, 0, 0.004], "radius": 0.05, "t": [0, 2.4]}],
-    "paso-9p": [{"in": "br-rt", "at": [-0.01, 0, 0.02], "radius": 0.06, "t": [2.8, 8.0]}],
+    # la cámara del paso mira desde arriba: el detalle de la escuadra se mira de frente, como en el suelo (paso-10)
+    "paso-9p": [{"in": "br-rt", "at": [-0.01, 0, 0.02], "radius": 0.06, "t": [2.8, 8.0], "view": [-0.05, -0.07, -1.2]}],
     "paso-12p": [{"in": "br-rt", "at": [-0.021, 0, 0.004], "radius": 0.05, "t": [0, 2.4]}],
 }
 for st_ in steps:
@@ -394,20 +396,11 @@ for st_ in steps:
 
 COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 9)]
 # --- vistas de detalle «sí / no» del manual (ejemplos sueltos, lejos de la escena, que solo se ven en el círculo)
-EX_Y = -50.0
-def example(name, x, screw, out):
-    """trozo de pared con un tornillo: `out` = cuánto sobresale la cabeza"""
-    return node(name, "group", [x, EX_Y, 0], visible=False, children=[
-        node(f"{name}-wall", "gen:box", [0, 0, -0.01], params={"w": 0.07, "h": 0.07, "d": 0.02}, material="soft"),
-        node(f"{name}-screw", screw, [0, 0, out], rot=[90, 0, 0])])
-EXAMPLES = [example("ex-ws-ok", -0.3, "lib:wall-screw", 0.004), example("ex-ws-no", 0.3, "lib:wall-screw-countersunk", 0.0)]
-EX_VIEW = [-1, -0.3, -0.45]
-for st_ in steps:
-    if any(n.get("text") == "notes.wall-screws" for n in st_.get("notes", [])):
-        st_["state"] = {**st_.get("state", {}), "ex-ws-ok": {"visible": True}, "ex-ws-no": {"visible": True}}
-        st_["zoom"] = [{"in": "ex-ws-ok", "at": [0, 0, 0.004], "radius": 0.028, "only": ["ex-ws-ok"], "view": EX_VIEW},
-                       {"in": "ex-ws-no", "at": [0, 0, 0.002], "radius": 0.028, "only": ["ex-ws-no"], "view": EX_VIEW, "mark": "no"}] + st_.get("zoom", [])
-model.extend(EXAMPLES)
+wall_screw_sino(steps, model, node)
+# la primera divisoria va en el tablero superior, no en el lateral (recuadro «i» de la pág. 12 del manual)
+P2 = next(s_ for s_ in steps if s_["id"] == "paso-2")
+first_divider_sino(P2, model, node, W, T, D, C, t, Y1 - Y0, when=[1.1, 5.4])
+P2["notes"] = P2.get("notes", []) + [{"type": "info", "text": "notes.d2-on-top"}]
 
 product = {
     "id": "ikea-20275814", "brand": "IKEA", "name": "KALLAX", "reference": "20275814", "category": "storage",

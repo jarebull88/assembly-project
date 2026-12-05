@@ -541,6 +541,82 @@
           "rot": [90, 0, 0]
         }
       ]
+    },
+    {
+      "id": "ex-div-ok",
+      "use": "group",
+      "pos": [-10.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-div-ok-top",
+          "use": "gen:box",
+          "params": {
+            "w": 0.765,
+            "h": 0.038,
+            "d": 0.39
+          },
+          "pos": [0, 0.704, 0]
+        },
+        {
+          "id": "ex-div-ok-side",
+          "use": "gen:box",
+          "params": {
+            "w": 0.038,
+            "h": 0.6849999999999999,
+            "d": 0.39
+          },
+          "pos": [-0.3635, 0.3425, 0]
+        },
+        {
+          "id": "ex-div-ok-div",
+          "use": "gen:box",
+          "params": {
+            "w": 0.015,
+            "h": 0.335,
+            "d": 0.39
+          },
+          "pos": [0, 0.5175, 0]
+        }
+      ]
+    },
+    {
+      "id": "ex-div-no",
+      "use": "group",
+      "pos": [-7.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-div-no-top",
+          "use": "gen:box",
+          "params": {
+            "w": 0.765,
+            "h": 0.038,
+            "d": 0.39
+          },
+          "pos": [0, 0.704, 0]
+        },
+        {
+          "id": "ex-div-no-side",
+          "use": "gen:box",
+          "params": {
+            "w": 0.038,
+            "h": 0.6849999999999999,
+            "d": 0.39
+          },
+          "pos": [-0.3635, 0.3425, 0]
+        },
+        {
+          "id": "ex-div-no-div",
+          "use": "gen:box",
+          "params": {
+            "w": 0.335,
+            "h": 0.015,
+            "d": 0.39
+          },
+          "pos": [-0.177, 0.3425, 0]
+        }
+      ]
     }
   ],
   "cameras": {
@@ -1160,7 +1236,7 @@
     },
     {
       "id": "paso-2",
-      "duration": 3.9,
+      "duration": 5.4,
       "camera": "build-top",
       "use": [
         "bare",
@@ -1202,6 +1278,12 @@
         "dw-t2": {
           "visible": true,
           "pos": [0, 0.677, -0.1]
+        },
+        "ex-div-ok": {
+          "visible": true
+        },
+        "ex-div-no": {
+          "visible": true
         }
       },
       "actions": [
@@ -1257,9 +1339,37 @@
       ],
       "zoom": [
         {
+          "in": "ex-div-ok",
+          "at": [0, 0.2877, 0],
+          "radius": 0.712,
+          "only": [
+            "ex-div-ok"
+          ],
+          "view": [0.25, -0.3, -1],
+          "t": [1.1, 5.4]
+        },
+        {
+          "in": "ex-div-no",
+          "at": [0, 0.2877, 0],
+          "radius": 0.712,
+          "only": [
+            "ex-div-no"
+          ],
+          "view": [0.25, -0.3, -1],
+          "mark": "no",
+          "t": [1.1, 5.4]
+        },
+        {
           "in": "dw-t1",
           "at": [0, 0, 0],
-          "radius": 0.06
+          "radius": 0.06,
+          "t": [0, 1.1]
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.d2-on-top"
         }
       ]
     },
@@ -3172,7 +3282,8 @@
           "in": "br-rt",
           "at": [-0.01, 0, 0.02],
           "radius": 0.06,
-          "t": [2.8, 8.0]
+          "t": [2.8, 8.0],
+          "view": [-0.05, -0.07, -1.2]
         }
       ]
     },

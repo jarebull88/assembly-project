@@ -9,6 +9,7 @@ tutoriales (`tutorials`): de pie (13–17) o en horizontal (13h–17h).
 Coordenadas: la estantería de pie, x a lo ancho, y arriba, z hacia delante (trasera en z = −0,195).
 """
 import json, re, sys
+from sino import EX_Y, sino, wall_screw_sino
 from flat_tools import tool, people, fit_tools, widen, POSES
 r = lambda v: round(v, 4)
 
@@ -426,19 +427,7 @@ for st_ in steps:
 
 COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 13)]
 # --- vistas de detalle «sí / no» del manual (ejemplos sueltos, lejos de la escena, que solo se ven en el círculo)
-EX_Y = -50.0
-def example(name, x, screw, out):
-    """trozo de pared con un tornillo: `out` = cuánto sobresale la cabeza"""
-    return node(name, "group", [x, EX_Y, 0], visible=False, children=[
-        node(f"{name}-wall", "gen:box", [0, 0, -0.01], params={"w": 0.07, "h": 0.07, "d": 0.02}, material="soft"),
-        node(f"{name}-screw", screw, [0, 0, out], rot=[90, 0, 0])])
-EXAMPLES = [example("ex-ws-ok", -0.3, "lib:wall-screw", 0.004), example("ex-ws-no", 0.3, "lib:wall-screw-countersunk", 0.0)]
-EX_VIEW = [-1, -0.3, -0.45]
-for st_ in steps:
-    if any(n.get("text") == "notes.wall-screws" for n in st_.get("notes", [])):
-        st_["state"] = {**st_.get("state", {}), "ex-ws-ok": {"visible": True}, "ex-ws-no": {"visible": True}}
-        st_["zoom"] = [{"in": "ex-ws-ok", "at": [0, 0, 0.004], "radius": 0.028, "only": ["ex-ws-ok"], "view": EX_VIEW},
-                       {"in": "ex-ws-no", "at": [0, 0, 0.002], "radius": 0.028, "only": ["ex-ws-no"], "view": EX_VIEW, "mark": "no"}] + st_.get("zoom", [])
+wall_screw_sino(steps, model, node)
 # «no la cuelgues» (págs. 23 y 28 del manual): de pie en el suelo (sí) / colgada sin tocar el suelo (no)
 def mini_room(name, x, cols, rows, lift):
     """estantería simplificada contra un trozo de pared y de suelo; `lift` = cuánto queda despegada del suelo"""
@@ -462,15 +451,13 @@ for st_ in steps:
     k = "" if st_["id"] == "paso-14" else "h"
     h_ = H if not k else W
     ok, no = f"ex-hang-ok{k}", f"ex-hang-no{k}"
-    st_["state"] = {**st_.get("state", {}), ok: {"visible": True}, no: {"visible": True}}
     # un solo aviso: va en el suelo (no colgada) y fijada a la pared
     st_["notes"] = [{"type": "warning", "text": "notes.no-hang"} if n["text"] == "notes.wall-fix" else n for n in st_.get("notes", [])]
     split = 2.6
     for z in st_.get("zoom", []): z["t"] = [split, st_["duration"]]
     cy, rad = r((h_ + HANG_LIFT) / 2), r((h_ + HANG_LIFT) / 2 + 0.22)   # mismo encuadre en los dos: se ve el suelo
-    st_["zoom"] = [{"in": ok, "at": [0, cy, 0], "radius": rad, "only": [ok], "view": HANG_VIEW, "t": [0, split]},
-                   {"in": no, "at": [0, cy, 0], "radius": rad, "only": [no], "view": HANG_VIEW, "mark": "no", "t": [0, split]}] + st_.get("zoom", [])
-model.extend(EXAMPLES + HANG)
+    sino(st_, ok, no, [0, cy, 0], rad, HANG_VIEW, t=[0, split])
+model.extend(HANG)
 
 product = {
     "id": "ikea-90522420", "brand": "IKEA", "name": "KALLAX", "reference": "90522420", "category": "storage",

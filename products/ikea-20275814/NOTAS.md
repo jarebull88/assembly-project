@@ -22,3 +22,11 @@ Pasos 1–8 comunes (se monta tumbada boca arriba) y, según el manual (págs. 1
 - Las 2 espigas techo→lateral derecho del paso 6 son una interpretación del detalle del manual (el canto de un tablero con dos espigas).
 - Generador `scripts/products/ikea-20275814.py`, sacado del de la 2x4 (`ikea-80275887.py`).
 - Dificultad forzada a 2 (Fácil).
+
+## Revisión del manual (dic. 2026)
+
+- **Personas:** la página de avisos del principio no trae el dibujo de dos personas; solo salen dos al colgarla (págs. 22 y 24). Se queda `people: 1`, así que «Antes de empezar» no saca el aviso de dos personas; el de colgarla entre dos va en el paso de la pared.
+- **Avisos del principio** (pág. 8: pared y alfombra): cubiertos por «Antes de empezar». El de los tornillos de pared de cabeza redonda, ya estaba en los dos tutoriales.
+- **Primera divisoria** (recuadro «i» de la pág. 12: divisoria en el lateral, tachada): sí / no en el paso 2 con `first_divider_sino` (`scripts/products/sino.py`) y la nota `notes.d2-on-top`.
+- **Herramientas:** el manual dibuja también un destornillador plano (lista genérica de las KALLAX); ningún paso lo usa, así que no se pide.
+- **Mejoras traídas de la 2x4:** los tornillos de unión aparecen cuando la tabla ya está puesta; el detalle del paso 1 se mira desde la cara de fuera; el detalle de la escuadra del tutorial de pared (`paso-9p`) se mira de frente (la cámara del paso mira desde arriba y la tabla lo tapaba).

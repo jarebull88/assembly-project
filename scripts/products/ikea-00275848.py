@@ -11,6 +11,7 @@ el lateral de abajo, 3 escuadras, marcar, tornillos, placas y tapas).
 Coordenadas: la estantería de pie, x a lo ancho, y arriba, z hacia delante (trasera en z = −0,195).
 """
 import json, re, sys
+from sino import EX_Y, sino, wall_screw_sino
 from flat_tools import tool, people, fit_tools, widen
 r = lambda v: round(v, 4)
 
@@ -428,20 +429,7 @@ for st_ in steps:
 
 COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 7)]
 # --- vistas de detalle «sí / no» del manual (ejemplos sueltos, lejos de la escena, que solo se ven en el círculo)
-EX_Y = -50.0
-def example(name, x, screw, out):
-    """trozo de pared con un tornillo: `out` = cuánto sobresale la cabeza"""
-    return node(name, "group", [x, EX_Y, 0], visible=False, children=[
-        node(f"{name}-wall", "gen:box", [0, 0, -0.01], params={"w": 0.07, "h": 0.07, "d": 0.02}, material="soft"),
-        node(f"{name}-screw", screw, [0, 0, out], rot=[90, 0, 0])])
-EXAMPLES = [example("ex-ws-ok", -0.3, "lib:wall-screw", 0.004), example("ex-ws-no", 0.3, "lib:wall-screw-countersunk", 0.0)]
-EX_VIEW = [-1, -0.3, -0.45]
-for st_ in steps:
-    if any(n.get("text") == "notes.wall-screws" for n in st_.get("notes", [])):
-        st_["state"] = {**st_.get("state", {}), "ex-ws-ok": {"visible": True}, "ex-ws-no": {"visible": True}}
-        st_["zoom"] = [{"in": "ex-ws-ok", "at": [0, 0, 0.004], "radius": 0.028, "only": ["ex-ws-ok"], "view": EX_VIEW},
-                       {"in": "ex-ws-no", "at": [0, 0, 0.002], "radius": 0.028, "only": ["ex-ws-no"], "view": EX_VIEW, "mark": "no"}] + st_.get("zoom", [])
-model.extend(EXAMPLES)
+wall_screw_sino(steps, model, node)
 
 product = {
     "id": "ikea-00275848", "brand": "IKEA", "name": "KALLAX", "reference": "00275848", "category": "storage",
