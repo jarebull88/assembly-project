@@ -436,7 +436,38 @@ for st_ in steps:
         st_["state"] = {**st_.get("state", {}), "ex-ws-ok": {"visible": True}, "ex-ws-no": {"visible": True}}
         st_["zoom"] = [{"in": "ex-ws-ok", "at": [0, 0, 0.004], "radius": 0.028, "only": ["ex-ws-ok"], "view": EX_VIEW},
                        {"in": "ex-ws-no", "at": [0, 0, 0.002], "radius": 0.028, "only": ["ex-ws-no"], "view": EX_VIEW, "mark": "no"}] + st_.get("zoom", [])
-model.extend(EXAMPLES)
+# «no la cuelgues» (págs. 23 y 28 del manual): de pie en el suelo (sí) / colgada sin tocar el suelo (no)
+def mini_room(name, x, cols, rows, lift):
+    """estantería simplificada contra un trozo de pared y de suelo; `lift` = cuánto queda despegada del suelo"""
+    w, h = (W, H) if cols == 2 else (H, W)
+    cw, ch = (w - 2 * T) / cols, (h - 2 * T) / rows
+    b = lambda i, px, py, bw, bh: node(f"{name}-{i}", "gen:box", [px, py, 0], params={"w": r(bw), "h": r(bh), "d": D})
+    parts = [b("l", -w / 2 + T / 2, h / 2, T, h), b("r", w / 2 - T / 2, h / 2, T, h),
+             b("t", 0, h - T / 2, w - 2 * T, T), b("b", 0, T / 2, w - 2 * T, T)]
+    parts += [b(f"s{k}", 0, T + (k + 1) * ch, w - 2 * T, t) for k in range(rows - 1)]
+    parts += [b(f"d{k}", -w / 2 + T + (k + 1) * cw, h / 2, t, h - 2 * T) for k in range(cols - 1)]
+    return node(name, "group", [x, EX_Y, 0], visible=False, children=[
+        node(f"{name}-floor", "gen:box", [0, -0.01, 0.25], params={"w": 2.0, "h": 0.02, "d": 1.3}, material="soft"),
+        node(f"{name}-wall", "gen:box", [0, 1.0, -D / 2 - 0.01], params={"w": 2.0, "h": 2.0, "d": 0.02}, material="soft"),
+        node(f"{name}-unit", "group", [0, lift, 0], children=parts)])
+HANG_LIFT = 0.45
+HANG = [mini_room("ex-hang-ok", 3.0, 2, 3, 0), mini_room("ex-hang-no", 6.0, 2, 3, HANG_LIFT),
+        mini_room("ex-hang-okh", 9.0, 3, 2, 0), mini_room("ex-hang-noh", 12.0, 3, 2, HANG_LIFT)]
+HANG_VIEW = [0.55, -0.25, -1]
+for st_ in steps:
+    if st_["id"] not in ("paso-14", "paso-14h"): continue
+    k = "" if st_["id"] == "paso-14" else "h"
+    h_ = H if not k else W
+    ok, no = f"ex-hang-ok{k}", f"ex-hang-no{k}"
+    st_["state"] = {**st_.get("state", {}), ok: {"visible": True}, no: {"visible": True}}
+    # un solo aviso: va en el suelo (no colgada) y fijada a la pared
+    st_["notes"] = [{"type": "warning", "text": "notes.no-hang"} if n["text"] == "notes.wall-fix" else n for n in st_.get("notes", [])]
+    split = 2.6
+    for z in st_.get("zoom", []): z["t"] = [split, st_["duration"]]
+    cy, rad = r((h_ + HANG_LIFT) / 2), r((h_ + HANG_LIFT) / 2 + 0.22)   # mismo encuadre en los dos: se ve el suelo
+    st_["zoom"] = [{"in": ok, "at": [0, cy, 0], "radius": rad, "only": [ok], "view": HANG_VIEW, "t": [0, split]},
+                   {"in": no, "at": [0, cy, 0], "radius": rad, "only": [no], "view": HANG_VIEW, "mark": "no", "t": [0, split]}] + st_.get("zoom", [])
+model.extend(EXAMPLES + HANG)
 
 product = {
     "id": "ikea-90522420", "brand": "IKEA", "name": "KALLAX", "reference": "90522420", "category": "storage",

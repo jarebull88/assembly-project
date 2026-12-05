@@ -21,7 +21,8 @@
     "wall-fix": "Fix the unit to the wall so it cannot tip over. Wall screws and plugs are not included.",
     "mark": "Check with the level that the unit is straight before marking.",
     "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
-    "other-way": "The KALLAX 2x3 can stand upright or lie horizontally: both tutorials are on the guide page."
+    "other-way": "The KALLAX 2x3 can stand upright or lie horizontally: both tutorials are on the guide page.",
+    "no-hang": "Don't hang it: it stands on the floor and is fixed to the wall so it can't tip over. Wall screws and plugs are not included."
   },
   "tools": {
     "hammer": "hammer",

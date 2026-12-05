@@ -755,6 +755,434 @@
           "rot": [90, 0, 0]
         }
       ]
+    },
+    {
+      "id": "ex-hang-ok",
+      "use": "group",
+      "pos": [3.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-hang-ok-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-hang-ok-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-hang-ok-unit",
+          "use": "group",
+          "pos": [0, 0, 0],
+          "children": [
+            {
+              "id": "ex-hang-ok-l",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.115,
+                "d": 0.39
+              },
+              "pos": [-0.3635, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-ok-r",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.115,
+                "d": 0.39
+              },
+              "pos": [0.3635, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-ok-t",
+              "use": "gen:box",
+              "params": {
+                "w": 0.689,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 1.096, 0]
+            },
+            {
+              "id": "ex-hang-ok-b",
+              "use": "gen:box",
+              "params": {
+                "w": 0.689,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.019, 0]
+            },
+            {
+              "id": "ex-hang-ok-s0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.689,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.3843, 0]
+            },
+            {
+              "id": "ex-hang-ok-s1",
+              "use": "gen:box",
+              "params": {
+                "w": 0.689,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.7307, 0]
+            },
+            {
+              "id": "ex-hang-ok-d0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.039,
+                "d": 0.39
+              },
+              "pos": [0.0, 0.5575, 0]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex-hang-no",
+      "use": "group",
+      "pos": [6.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-hang-no-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-hang-no-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-hang-no-unit",
+          "use": "group",
+          "pos": [0, 0.45, 0],
+          "children": [
+            {
+              "id": "ex-hang-no-l",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.115,
+                "d": 0.39
+              },
+              "pos": [-0.3635, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-no-r",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.115,
+                "d": 0.39
+              },
+              "pos": [0.3635, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-no-t",
+              "use": "gen:box",
+              "params": {
+                "w": 0.689,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 1.096, 0]
+            },
+            {
+              "id": "ex-hang-no-b",
+              "use": "gen:box",
+              "params": {
+                "w": 0.689,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.019, 0]
+            },
+            {
+              "id": "ex-hang-no-s0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.689,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.3843, 0]
+            },
+            {
+              "id": "ex-hang-no-s1",
+              "use": "gen:box",
+              "params": {
+                "w": 0.689,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.7307, 0]
+            },
+            {
+              "id": "ex-hang-no-d0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.039,
+                "d": 0.39
+              },
+              "pos": [0.0, 0.5575, 0]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex-hang-okh",
+      "use": "group",
+      "pos": [9.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-hang-okh-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-hang-okh-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-hang-okh-unit",
+          "use": "group",
+          "pos": [0, 0, 0],
+          "children": [
+            {
+              "id": "ex-hang-okh-l",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 0.765,
+                "d": 0.39
+              },
+              "pos": [-0.5385, 0.3825, 0]
+            },
+            {
+              "id": "ex-hang-okh-r",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 0.765,
+                "d": 0.39
+              },
+              "pos": [0.5385, 0.3825, 0]
+            },
+            {
+              "id": "ex-hang-okh-t",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.746, 0]
+            },
+            {
+              "id": "ex-hang-okh-b",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.019, 0]
+            },
+            {
+              "id": "ex-hang-okh-s0",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.3825, 0]
+            },
+            {
+              "id": "ex-hang-okh-d0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 0.689,
+                "d": 0.39
+              },
+              "pos": [-0.1732, 0.3825, 0]
+            },
+            {
+              "id": "ex-hang-okh-d1",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 0.689,
+                "d": 0.39
+              },
+              "pos": [0.1732, 0.3825, 0]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex-hang-noh",
+      "use": "group",
+      "pos": [12.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-hang-noh-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-hang-noh-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-hang-noh-unit",
+          "use": "group",
+          "pos": [0, 0.45, 0],
+          "children": [
+            {
+              "id": "ex-hang-noh-l",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 0.765,
+                "d": 0.39
+              },
+              "pos": [-0.5385, 0.3825, 0]
+            },
+            {
+              "id": "ex-hang-noh-r",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 0.765,
+                "d": 0.39
+              },
+              "pos": [0.5385, 0.3825, 0]
+            },
+            {
+              "id": "ex-hang-noh-t",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.746, 0]
+            },
+            {
+              "id": "ex-hang-noh-b",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.019, 0]
+            },
+            {
+              "id": "ex-hang-noh-s0",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.3825, 0]
+            },
+            {
+              "id": "ex-hang-noh-d0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 0.689,
+                "d": 0.39
+              },
+              "pos": [-0.1732, 0.3825, 0]
+            },
+            {
+              "id": "ex-hang-noh-d1",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 0.689,
+                "d": 0.39
+              },
+              "pos": [0.1732, 0.3825, 0]
+            }
+          ]
+        }
+      ]
     }
   ],
   "cameras": {
@@ -3573,6 +4001,12 @@
         "bs-lt2": {
           "visible": false,
           "pos": [-0.3305, 1.0265, -0.172]
+        },
+        "ex-hang-ok": {
+          "visible": true
+        },
+        "ex-hang-no": {
+          "visible": true
         }
       },
       "actions": [
@@ -3680,14 +4114,36 @@
       "notes": [
         {
           "type": "warning",
-          "text": "notes.wall-fix"
+          "text": "notes.no-hang"
         }
       ],
       "zoom": [
         {
+          "in": "ex-hang-ok",
+          "at": [0, 0.7825, 0],
+          "radius": 1.0025,
+          "only": [
+            "ex-hang-ok"
+          ],
+          "view": [0.55, -0.25, -1],
+          "t": [0, 2.6]
+        },
+        {
+          "in": "ex-hang-no",
+          "at": [0, 0.7825, 0],
+          "radius": 1.0025,
+          "only": [
+            "ex-hang-no"
+          ],
+          "view": [0.55, -0.25, -1],
+          "mark": "no",
+          "t": [0, 2.6]
+        },
+        {
           "in": "br-rt",
           "at": [-0.01, 0, 0.02],
-          "radius": 0.06
+          "radius": 0.06,
+          "t": [2.6, 6.0]
         }
       ]
     },
@@ -4593,6 +5049,12 @@
         "bs-rb2": {
           "visible": false,
           "pos": [0.3305, 0.0565, -0.172]
+        },
+        "ex-hang-okh": {
+          "visible": true
+        },
+        "ex-hang-noh": {
+          "visible": true
         }
       },
       "actions": [
@@ -4700,14 +5162,36 @@
       "notes": [
         {
           "type": "warning",
-          "text": "notes.wall-fix"
+          "text": "notes.no-hang"
         }
       ],
       "zoom": [
         {
+          "in": "ex-hang-okh",
+          "at": [0, 0.6075, 0],
+          "radius": 0.8275,
+          "only": [
+            "ex-hang-okh"
+          ],
+          "view": [0.55, -0.25, -1],
+          "t": [0, 2.6]
+        },
+        {
+          "in": "ex-hang-noh",
+          "at": [0, 0.6075, 0],
+          "radius": 0.8275,
+          "only": [
+            "ex-hang-noh"
+          ],
+          "view": [0.55, -0.25, -1],
+          "mark": "no",
+          "t": [0, 2.6]
+        },
+        {
           "in": "br-rt",
           "at": [-0.01, 0, 0.02],
-          "radius": 0.06
+          "radius": 0.06,
+          "t": [2.6, 6.0]
         }
       ]
     },

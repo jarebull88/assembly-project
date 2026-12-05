@@ -21,3 +21,9 @@ Igual que la 2x4 (`ikea-80275887`) con 3 filas: 2 baldas y 3 divisorias, y **4 e
 ## Simplificaciones
 
 - Dificultad forzada a 2 (Fácil).
+
+## Avisos del manual (revisado de nuevo, dic. 2026)
+
+- Págs. 23 y 28 (antes del paso 14): recuadro con la estantería colgada sin tocar el suelo, tachada. En el paso 14 de los dos tutoriales: dos círculos «sí / no» (apoyada en el suelo / colgada) con ejemplos sueltos (`ex-hang-*`) y el aviso `notes.no-hang`, que sustituye a `notes.wall-fix` en ese paso.
+- Pág. 8: fijada a la pared / volcada, dos personas / una, sobre alfombra / suelo duro. Están como texto; pendiente una pantalla de avisos con ilustraciones planas «sí / no» común a todos los productos (prompts en `docs/ilustraciones-prompts.md`).
+- Págs. 25 y 30: tornillo de pared de cabeza redonda / plana (ya estaba).
