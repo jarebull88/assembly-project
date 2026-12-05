@@ -195,5 +195,23 @@
     "wallFix": "hay que fijarlo a la pared",
     "modules": "lleva {n} módulos que se montan aparte",
     "size": "es grande (hasta {n} cm)"
+  },
+  "pages": {
+    "footLabel": "Información",
+    "updated": "Última actualización: {date}",
+    "about": {
+      "link": "Sobre el proyecto",
+      "title": "Sobre el proyecto",
+      "date": "5 de diciembre de 2026",
+      "description": "Qué son estas guías de montaje en 3D, cómo se hacen y qué tener en cuenta al usarlas.",
+      "body": "{site} convierte los manuales de montaje de muebles en animaciones 3D paso a paso que puedes girar, pausar y repetir. En cada paso ves qué pieza se coge, hacia dónde se mueve y cómo encaja, desde el ángulo que quieras.\n\n## Cómo se hacen las guías\nPartimos del manual del fabricante y de las medidas del producto. Con ellos modelamos cada pieza y cada herraje y reproducimos los pasos del manual, uno a uno.\n\n- Las piezas se dibujan en blanco, como en un plano técnico, y el naranja marca lo que está pasando en cada momento.\n- Los herrajes llevan el mismo código que aparece en el manual, para que los encuentres en la bolsa.\n- Las piezas de cada paso y el contenido de la caja se pueden ver solas, en grande y en 3D.\n\n## Lo que no es\nEsta web no está afiliada ni patrocinada por IKEA ni por ningún otro fabricante. No reproducimos ni distribuimos sus manuales: cada guía es una explicación propia del montaje.\n\n## Antes de montar\nLas guías son una ayuda para entender el montaje. Revisa siempre las advertencias de seguridad del fabricante y, si tienes dudas, sigue el manual oficial que viene en la caja.\n\n- Fija a la pared los muebles que lo indiquen, con tornillos y tacos adecuados para tu pared.\n- Si el manual pide dos personas, no lo montes solo."
+    },
+    "cookies": {
+      "link": "Cookies",
+      "title": "Política de cookies",
+      "date": "5 de diciembre de 2026",
+      "description": "Esta web no usa cookies ni guarda información en tu navegador.",
+      "body": "Esta web no usa cookies ni otras tecnologías parecidas para guardar o leer información en tu dispositivo. Por eso no te pide ningún consentimiento al entrar.\n\n## Qué son las cookies\nLas cookies son pequeños archivos que algunas webs guardan en tu navegador para recordarte, medir las visitas o mostrarte publicidad. Otras tecnologías, como el almacenamiento local del navegador, sirven para lo mismo y siguen las mismas reglas.\n\n## Qué usa esta web\n- Ninguna cookie, ni propia ni de terceros.\n- Ningún almacenamiento local, de sesión ni base de datos del navegador.\n- Ninguna herramienta de analítica, publicidad ni redes sociales.\n- Las fuentes, el visor 3D y el resto del código se sirven desde la propia web, sin llamadas a servicios externos.\n\n## Si esto cambia\nSi en el futuro añadimos algún servicio con cookies que no sean estrictamente necesarias, actualizaremos esta página y te pediremos permiso antes de usarlas, con la opción de rechazarlas igual de fácil que de aceptarlas.\n\n## Cómo gestionar las cookies\nPuedes ver y borrar las cookies de cualquier web desde la configuración de privacidad de tu navegador (Chrome, Safari, Firefox, Edge…)."
+    }
   }
 }

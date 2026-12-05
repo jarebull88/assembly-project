@@ -7,10 +7,10 @@
 import { execSync } from 'node:child_process';
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
-import { BASE_LANG, LANGS, SITE_URL, type Lang } from '../src/config';
+import { BASE_LANG, INFO_PAGES, LANGS, SITE_URL, type InfoPage, type Lang } from '../src/config';
 import { initI18n, setLang, type Dict } from '../src/i18n';
 import { buildCatalog, mediaUrl, refsOf, variantData } from '../src/app/catalog';
-import { guidePage, headTags, homePage, notFoundPage, type Page } from '../src/app/pages';
+import { guidePage, headTags, homePage, infoPage, notFoundPage, type Page } from '../src/app/pages';
 import { absolute } from '../src/app/routes';
 
 const root = join(import.meta.dirname, '..');
@@ -55,6 +55,11 @@ for (const lang of LANGS) {
   write(home.path, home, lang);
   urls.push({ loc: home.path, alternates: home.alternates, lastmod: lastmod('products'), images: [] });
   if (lang === BASE_LANG) write('/', home, lang); // la raíz muestra la portada en el idioma base (canonical → /es/)
+  for (const k of Object.keys(INFO_PAGES) as InfoPage[]) {
+    const page = infoPage(k, lang);
+    write(page.path, page, lang);
+    urls.push({ loc: page.path, alternates: page.alternates, lastmod: lastmod('src/i18n'), images: [] });
+  }
   for (const e of catalog.values()) {
     // una página por referencia (principal y variantes); solo la principal va al sitemap, las demás llevan canonical a ella
     for (const ref of refsOf(e)) {

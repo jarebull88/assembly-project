@@ -88,6 +88,21 @@ svg { width: 22px; height: 22px; flex: none; }
 .site-foot { margin-top: 48px; background: var(--shell); color: var(--shell-mute); padding: 20px 0 calc(28px + env(safe-area-inset-bottom)); font-size: 12px; line-height: 1.5; }
 .site-foot p { margin: 0; }
 .site-foot .about { color: var(--shell-text); font-size: 13px; max-width: 80ch; margin-bottom: 6px; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 4px 24px; margin-bottom: 14px; padding-bottom: 14px; border-bottom: 1px solid var(--shell-line); }
+.foot-links a { color: var(--shell-text); font-size: 13px; text-decoration: none; min-height: 24px; display: inline-flex; align-items: center; }
+.foot-links a:hover { text-decoration: underline; }
+/* páginas informativas: texto en una columna de lectura */
+.info { padding-top: 40px; }
+.info > * { max-width: 72ch; }
+.info h1 { margin: 0 0 24px; font-size: 40px; font-weight: 400; line-height: 1.15; }
+.prose { font-size: 16px; line-height: 1.6; }
+.prose h2 { margin: 32px 0 8px; font-size: 20px; font-weight: 500; }
+.prose p { margin: 0 0 12px; }
+.prose ul { margin: 0 0 12px; padding: 0; list-style: none; }
+.prose li { position: relative; padding-left: 18px; margin-bottom: 6px; }
+.prose li::before { content: ''; position: absolute; left: 0; top: 0.65em; width: 6px; height: 6px; background: var(--ink); }
+.info .updated { margin: 32px 0 0; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12px; color: var(--mute); }
+@media (max-width: 600px) { .info { padding-top: 24px; } .info h1 { font-size: 32px; } }
 
 /* ---------- portada ---------- */
 .home-hero { background: var(--shell); color: var(--shell-text); text-align: center; padding: 48px 0 0; }

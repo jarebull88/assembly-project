@@ -3,7 +3,7 @@
  * publicar (lo que leen Google y las redes sociales) y el navegador en desarrollo
  * y en la vista previa. El reproductor 3D se carga aparte, solo al abrirlo.
  */
-import { BASE_LANG, LANGS, SITE_NAME, type Lang } from '../config';
+import { BASE_LANG, INFO_PAGES, LANGS, SITE_NAME, type InfoPage, type Lang } from '../config';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
 import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
@@ -11,7 +11,7 @@ import { ICON, TOOL_ICON } from './icons';
 import { FLAT_FILE, flatUrl } from '../engine/flaticons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
 import { extraTools, inventory, isTool, partCode, partName, toolItems } from './parts';
-import { absolute, fullName, guidePath, homePath, href, playerHref, slugify } from './routes';
+import { absolute, fullName, guidePath, homePath, href, infoPath, playerHref, slugify } from './routes';
 import { stepHash, tutorials, type Tutorial } from './tutorials';
 
 /** icono de herramienta de la ficha: la misma ilustración que flota en la animación, o el icono de trazo si no la hay */
@@ -51,8 +51,12 @@ const siteHead = (lang: Lang, alternates: Partial<Record<Lang, string>>, back?: 
     <a class="site-name" href="${href(homePath(lang))}">${esc(SITE_NAME)}</a>
     ${langNav(alternates, lang)}
   </div></header>`;
-const siteFoot = () => `
+/** enlaces del pie a las páginas informativas */
+const footLinks = (lang: Lang) => `<nav class="foot-links" aria-label="${esc(t('pages.footLabel'))}">${(Object.keys(INFO_PAGES) as InfoPage[])
+  .map(k => `<a href="${href(infoPath(k, lang))}">${esc(t(`pages.${k}.link`))}</a>`).join('')}</nav>`;
+const siteFoot = (lang: Lang) => `
   <footer class="site-foot"><div class="wrap">
+    ${footLinks(lang)}
     <p class="legal">${esc(t('seo.disclaimer'))}</p>
   </div></footer>`;
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
@@ -132,7 +136,7 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
         <ul class="cards">${cards}</ul>
         <p class="empty" hidden>${esc(t('home.empty'))}</p>
       </main>
-      ${siteFoot()}`,
+      ${siteFoot(lang)}`,
   };
 }
 
@@ -301,6 +305,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
       </section>` : ''}
     </main>
     <footer class="site-foot guide-foot"><div class="wrap">
+      ${footLinks(lang)}
       <p class="about">${esc(t('seo.guideIntro', { name, subtitle: subLc }))}</p>
       <p class="legal">${esc(t('seo.disclaimer'))}</p>
     </div></footer>
@@ -340,7 +345,39 @@ export function notFoundPage(lang: Lang): Page {
     body: `${siteHead(lang, alternates)}
       <main class="wrap home notfound"><h1>${esc(t('seo.notFoundTitle'))}</h1><p class="lead">${esc(t('seo.notFoundText'))}</p>
       <p><a class="btn primary" href="${href(homePath(lang))}">${esc(t('player.back'))}</a></p></main>
-      ${siteFoot()}`,
+      ${siteFoot(lang)}`,
+  };
+}
+
+/* ---------- páginas informativas ---------- */
+
+/** texto con formato mínimo: «## » título, «- » viñeta, línea en blanco = párrafo nuevo */
+function prose(src: string): string {
+  return src.split(/\n{2,}/).map((block): string => {
+    const lines = block.split('\n');
+    if (lines[0].startsWith('## ')) return `<h2>${esc(lines[0].slice(3))}</h2>${lines.length > 1 ? prose(lines.slice(1).join('\n')) : ''}`;
+    if (lines.every(l => l.startsWith('- '))) return `<ul>${lines.map(l => `<li>${esc(l.slice(2))}</li>`).join('')}</ul>`;
+    return `<p>${esc(block)}</p>`;
+  }).join('');
+}
+
+export function infoPage(page: InfoPage, lang: Lang): Page {
+  const alternates = allLangs(l => infoPath(page, l));
+  const path = infoPath(page, lang);
+  const title = t(`pages.${page}.title`);
+  return {
+    key: `info:${page}:${lang}`,
+    title: `${title} | ${SITE_NAME}`,
+    description: t(`pages.${page}.description`),
+    path, alternates,
+    jsonld: [{ '@context': 'https://schema.org', '@type': page === 'about' ? 'AboutPage' : 'WebPage', name: title, url: absolute(path), inLanguage: lang, isPartOf: { '@type': 'WebSite', name: SITE_NAME } }],
+    body: `${siteHead(lang, alternates, href(homePath(lang)))}
+      <main class="wrap info">
+        <h1>${esc(title)}</h1>
+        <div class="prose">${prose(t(`pages.${page}.body`, { site: SITE_NAME }))}</div>
+        <p class="updated mono">${esc(t('pages.updated', { date: t(`pages.${page}.date`) }))}</p>
+      </main>
+      ${siteFoot(lang)}`,
   };
 }
 

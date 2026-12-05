@@ -3,9 +3,10 @@
  *   /es/                                   portada
  *   /es/montaje/<slug>-<referencia>/       guía (ficha con todos los pasos)
  *   /es/montaje/<slug>-<referencia>/#paso-3  abre el reproductor en ese paso (QR)
+ *   /es/cookies/, /es/sobre-el-proyecto/   páginas informativas (INFO_PAGES)
  * La vista previa de un solo archivo usa las mismas rutas detrás de "#".
  */
-import { BASE_LANG, GUIDE_PATH, LANGS, SITE_URL, type Lang } from '../config';
+import { BASE_LANG, GUIDE_PATH, INFO_PAGES, LANGS, SITE_URL, type InfoPage, type Lang } from '../config';
 import { lookup } from '../i18n';
 import type { Entry } from './catalog';
 
@@ -31,6 +32,7 @@ export function slug(e: Entry, lang: Lang, ref: string = e.product.reference): s
 }
 
 export const homePath = (lang: Lang) => `/${lang}/`;
+export const infoPath = (page: InfoPage, lang: Lang) => `/${lang}/${INFO_PAGES[page][lang]}/`;
 export const guidePath = (e: Entry, lang: Lang, ref?: string) => `/${lang}/${GUIDE_PATH[lang]}/${slug(e, lang, ref)}/`;
 
 /** enlace interno para un href */
@@ -41,7 +43,7 @@ export const playerHref = (e: Entry, lang: Lang, stepId: string, ref?: string) =
 /** URL absoluta (canonical, hreflang, sitemap) */
 export const absolute = (path: string) => `${SITE_URL}${path}`;
 
-export interface Route { lang: Lang; kind: 'home' | 'guide' | 'notfound'; ref?: string; stepId?: string }
+export interface Route { lang: Lang; kind: 'home' | 'guide' | 'info' | 'notfound'; ref?: string; stepId?: string; page?: InfoPage }
 
 /** interpreta la dirección actual */
 export function parseLocation(loc: { pathname: string; hash: string }): Route {
@@ -59,6 +61,8 @@ export function parseLocation(loc: { pathname: string; hash: string }): Route {
   const seg = path.split('/').filter(Boolean);
   const lang = (LANGS as readonly string[]).includes(seg[0]) ? (seg[0] as Lang) : (BASE_LANG as Lang);
   if (seg.length <= 1) return { lang, kind: 'home' };
+  const info = (Object.keys(INFO_PAGES) as InfoPage[]).find(k => INFO_PAGES[k][lang] === seg[1]);
+  if (seg.length === 2 && info) return { lang, kind: 'info', page: info };
   const ref = seg[2]?.match(/(\d{8})$/)?.[1];
   if (seg.length === 3 && seg[1] === GUIDE_PATH[lang] && ref) return { lang, kind: 'guide', ref, stepId };
   return { lang, kind: 'notfound' };

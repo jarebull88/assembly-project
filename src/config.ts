@@ -17,3 +17,13 @@ export const SITE_URL = 'https://guias-montaje.example';
 
 /** palabra de la ruta de las guías en cada idioma: /es/montaje/…, /en/assembly/… */
 export const GUIDE_PATH: Record<Lang, string> = { es: 'montaje', en: 'assembly' };
+
+/**
+ * Páginas informativas (texto en src/i18n/<lang>.json → pages.<clave>) y su ruta en cada idioma.
+ * Pendientes de los datos del titular: aviso legal y política de privacidad.
+ */
+export const INFO_PAGES = {
+  about: { es: 'sobre-el-proyecto', en: 'about' },
+  cookies: { es: 'cookies', en: 'cookies' },
+} as const satisfies Record<string, Record<Lang, string>>;
+export type InfoPage = keyof typeof INFO_PAGES;

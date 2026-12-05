@@ -195,5 +195,23 @@
     "wallFix": "it must be fixed to the wall",
     "modules": "it has {n} modules assembled separately",
     "size": "it is large (up to {n} cm)"
+  },
+  "pages": {
+    "footLabel": "Information",
+    "updated": "Last updated: {date}",
+    "about": {
+      "link": "About",
+      "title": "About the project",
+      "date": "5 December 2026",
+      "description": "What these 3D assembly guides are, how they are made and what to bear in mind when using them.",
+      "body": "{site} turns furniture assembly manuals into step-by-step 3D animations you can rotate, pause and replay. In each step you see which part to pick up, where it moves and how it fits, from any angle you like.\n\n## How the guides are made\nWe start from the manufacturer's manual and the product's dimensions. With them we model every part and fitting and recreate the manual's steps, one by one.\n\n- Parts are drawn in white, like a technical drawing, and orange marks what is happening at each moment.\n- Fittings carry the same code as in the manual, so you can find them in the bag.\n- The parts of each step and the contents of the box can be viewed on their own, large and in 3D.\n\n## What it is not\nThis website is not affiliated with or sponsored by IKEA or any other manufacturer. We do not reproduce or distribute their manuals: each guide is our own explanation of the assembly.\n\n## Before you start\nThe guides help you understand the assembly. Always check the manufacturer's safety warnings and, if in doubt, follow the official manual in the box.\n\n- Fix to the wall any furniture that says so, with screws and plugs suitable for your wall.\n- If the manual says two people, do not assemble it alone."
+    },
+    "cookies": {
+      "link": "Cookies",
+      "title": "Cookie policy",
+      "date": "5 December 2026",
+      "description": "This website does not use cookies or store information in your browser.",
+      "body": "This website does not use cookies or similar technologies to store or read information on your device. That is why it does not ask for your consent when you arrive.\n\n## What cookies are\nCookies are small files some websites store in your browser to remember you, count visits or show you ads. Other technologies, such as the browser's local storage, do the same job and follow the same rules.\n\n## What this website uses\n- No cookies, first-party or third-party.\n- No local storage, session storage or browser databases.\n- No analytics, advertising or social media tools.\n- Fonts, the 3D viewer and all other code are served from this website, with no calls to external services.\n\n## If this changes\nIf we ever add a service with cookies that are not strictly necessary, we will update this page and ask for your permission before using them, making it as easy to refuse as to accept.\n\n## Managing cookies\nYou can view and delete the cookies of any website in your browser's privacy settings (Chrome, Safari, Firefox, Edge…)."
+    }
   }
 }

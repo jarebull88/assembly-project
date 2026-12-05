@@ -30,6 +30,7 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
 2. **Producto = solo datos** (`/products/<tienda>-<referencia>/product.json` + textos en `i18n/<lang>.json` + imágenes en `media/`): nombre, referencia, medidas, enlace a la tienda, árbol de piezas (referencias a la biblioteca), cámaras, estados y pasos.
 3. **Motor de animación** (`/src/engine`): lee el producto y lo anima. Cada acción se programa una vez y sirve para todos: `move`/`insert`/`slide`, `rotate`, `screw`, `lay` (tumbar), `flip`, `scale`, `show`/`hide`, `highlight`, `click`, `glow`, `arrow`, `tool` (ilustración plana de herramienta o persona), `label`, `cable`, más cámara por paso.
 4. **Web** (`/src/app`): páginas estáticas generadas al publicar (`scripts/prerender.ts`), con todo el contenido en el HTML para SEO: portada con buscador y una **página de guía por producto e idioma** (`/es/montaje/<slug>-<referencia>/`): arriba el producto montado en 3D girando y el botón para empezar; debajo fotos y medidas (medidas en una fila), piezas en cuadrícula compacta (miniatura generada del modelo al acercarse, nombre, cantidad y código; al tocar una se abre el visor 3D de la pieza, `src/app/partdialog.ts`), preguntas frecuentes y «Sobre esta guía» (texto SEO y aviso de no afiliación, solo en las fichas). Sin listado de pasos: el objetivo es la animación (los pasos siguen en el JSON-LD HowTo). El reproductor 3D se abre encima (`…/#paso-3`, enlace propio por paso para QR) y solo entonces se descarga Three.js. Pendiente: PWA.
+   - **Páginas informativas** (`INFO_PAGES` en `src/config.ts`, texto en `src/i18n/<lang>.json → pages.<clave>` con formato mínimo: `## ` título, `- ` viñeta): «Sobre el proyecto» y «Política de cookies» (la web no usa cookies ni almacenamiento del navegador; si se añade analítica o publicidad, actualizarla). Enlazadas desde el pie de todas las páginas y en el sitemap. Para añadir una: clave y rutas en `INFO_PAGES` y textos en cada idioma.
    - **SEO:** ver `docs/seo.md` (lo implementado y las recomendaciones). Cada página lleva título, meta description, canonical, hreflang, Open Graph y JSON-LD (HowTo, FAQPage, BreadcrumbList). Dominio en `SITE_URL` (`src/config.ts`), provisional.
 
 ### Formato de producto
@@ -133,6 +134,7 @@ Pendientes concretos:
 - **Vista «manual»** (adaptación propia en dibujo de línea de cada viñeta; los dibujos de IKEA no se incrustan): falta que Jorge decida si la quiere.
 - **PAX:** confirmar colores de los plásticos que faltan (clips, tapas, fijaciones; la pata ya es negra y las esquinas blancas) y fotos de esos herrajes para afinarlos.
 - **Mango 121030:** el interior es del mismo negro; valorar aclararlo un poco para que se lea hueco.
+- **Páginas legales que esperan los datos del titular** (Jorge decide si particular, autónomo o empresa): aviso legal (LSSI) y política de privacidad (RGPD); también un correo de contacto para errores y peticiones de productos.
 - **Lanzamiento:** nombre y dominio (sin «ikea»), despliegue (recomendado Cloudflare Pages o Netlify), PWA, Search Console.
 - Lo de «Pendiente, sin fecha» en la hoja de ruta (MP4, SEO, piezas más realistas).
 

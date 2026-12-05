@@ -22,7 +22,7 @@ let playerTutorial: string | undefined;
 let playAllNext = false;
 let heroes: import('./hero3d').Hero[] = [];
 
-const pageKey = (r: Route) => (r.kind === 'guide' ? `guide:${r.ref}:${r.lang}` : `${r.kind === 'home' ? 'home' : '404'}:${r.lang}`);
+const pageKey = (r: Route) => (r.kind === 'guide' ? `guide:${r.ref}:${r.lang}` : r.kind === 'info' ? `info:${r.page}:${r.lang}` : `${r.kind === 'home' ? 'home' : '404'}:${r.lang}`);
 
 async function render() {
   route = parseLocation(location);
@@ -30,9 +30,9 @@ async function render() {
   const key = pageKey(route);
   if (app.dataset.page !== key) {
     closePlayerNow();
-    const [{ homePage, guidePage, notFoundPage }, { CATALOG }, { findByRef }] = await Promise.all([import('./pages'), import('./products'), import('./routes')]);
+    const [{ homePage, guidePage, infoPage, notFoundPage }, { CATALOG }, { findByRef }] = await Promise.all([import('./pages'), import('./products'), import('./routes')]);
     const entry = route.kind === 'guide' ? findByRef(CATALOG, route.ref) : undefined;
-    const page = route.kind === 'home' ? homePage(CATALOG, route.lang) : entry ? guidePage(entry, route.lang, route.ref, CATALOG) : notFoundPage(route.lang);
+    const page = route.kind === 'home' ? homePage(CATALOG, route.lang) : route.kind === 'info' && route.page ? infoPage(route.page, route.lang) : entry ? guidePage(entry, route.lang, route.ref, CATALOG) : notFoundPage(route.lang);
     app.innerHTML = page.body;
     app.dataset.page = key;
     document.title = page.title;
