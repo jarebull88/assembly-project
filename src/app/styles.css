@@ -397,7 +397,8 @@ body.player-open { overflow: hidden; }
 .wn-body { overflow-y: auto; padding: 20px 20px 4px; }
 .wn-body h2 { margin: 0 0 16px; font-size: 22px; font-weight: 600; }
 .wn-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); }
-.wn-list p { margin: 8px 0 0; font-size: 15px; line-height: 1.4; }
+.wn-list li { display: flex; flex-direction: column; }
+.wn-list p { flex: 1; margin: 0 0 8px; font-size: 15px; line-height: 1.4; }
 .wn-pair { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .wn-pair figure { position: relative; margin: 0; background: #fff; }
 .wn-pair img { display: block; width: 100%; height: auto; aspect-ratio: 1; }

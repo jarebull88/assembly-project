@@ -15,10 +15,17 @@ export type { FlatIcon };
 
 /** tamaño por defecto (metros): lado mayor de la ilustración; en las personas, el alto */
 export const FLAT_SIZE: Record<FlatIcon, number> = {
-  hammer: 0.22, 'screwdriver-cross': 0.22, 'screwdriver-flat': 0.22, allen: 0.14, 'allen-z': 0.16, level: 0.42, pencil: 0.18, person: 1.7,
+  hammer: 0.22, 'screwdriver-cross': 0.22, 'screwdriver-flat': 0.22, allen: 0.14, 'allen-z': 0.16, level: 0.42, pencil: 0.18, person: 1.75,
 };
-/** personas: distancia del centro (x = 0, donde se coloca) a la punta de las manos, en fracción del alto */
-const HAND_REACH = 0.24;
+/** personas: distancia del punto donde se colocan (x = 0) a la punta de las manos, en metros (igual en todas las posturas) */
+const HAND_X = 0.408;
+/**
+ * Alto de cada imagen de persona (metros) para una persona de 1,75 m (FLAT_SIZE.person). Se mide en la imagen la
+ * distancia de la coronilla a los pies y se le da la altura de la cabeza en esa postura: de pie 1,75; andando 1,73;
+ * empujando inclinada 1,62; en cuclillas levantando 1,31 (coincide con la medida de la espinilla). El alto de la
+ * imagen incluye lo que sobresale por encima de la cabeza (las manos en «pared»). Al rehacer una imagen, volver a medir.
+ */
+const PERSON_HEIGHT: Record<PersonPose, number> = { lift: 1.329, carry: 1.755, tilt: 1.644, wall: 1.814 };
 
 export interface FlatOpts { size?: number; flip?: boolean; tilt?: number; hand?: number; pose?: PersonPose }
 
@@ -39,7 +46,7 @@ function texture(file: string): THREE.Texture {
 }
 const PLANE = new THREE.PlaneGeometry(1, 1);
 
-/** imagen en un plano: las herramientas centradas; las personas con los pies en y = 0 y las manos en x = HAND_REACH */
+/** imagen en un plano: las herramientas centradas; las personas con los pies en y = 0 y las manos en x = HAND_X */
 function imagePlane(file: string, size: number, person: boolean): THREE.Mesh {
   const map = texture(file);
   const mat = new THREE.MeshBasicMaterial({
@@ -53,7 +60,7 @@ function imagePlane(file: string, size: number, person: boolean): THREE.Mesh {
     const img = map.image as { width: number; height: number } | undefined;
     if (!img?.width) return;
     const k = img.width / img.height;
-    if (person) { mesh.scale.set(size * k, size, 1); mesh.position.set(size * (HAND_REACH - k / 2), size / 2, 0); }
+    if (person) { mesh.scale.set(size * k, size, 1); mesh.position.set(HAND_X - (size * k) / 2, size / 2, 0); }
     else { const w = k >= 1 ? size : size * k, h = k >= 1 ? size / k : size; mesh.scale.set(w, h, 1); }
     mesh.visible = true;
   };
@@ -71,8 +78,9 @@ export function makeFlat(icon: FlatIcon, o: FlatOpts = {}): THREE.Group {
   const size = o.size ?? FLAT_SIZE[icon];
   const person = icon === 'person';
   const outer = new THREE.Group(), inner = new THREE.Group(), art = new THREE.Group();
-  const file = person ? personFile(o.pose ?? poseFor(o.hand)) : FLAT_FILE[icon];
-  art.add(imagePlane(file, size, person));
+  const pose = o.pose ?? poseFor(o.hand);
+  const file = person ? personFile(pose) : FLAT_FILE[icon];
+  art.add(imagePlane(file, person ? (PERSON_HEIGHT[pose] * size) / FLAT_SIZE.person : size, person));
   if (o.flip) art.scale.x = -1;
   if (o.tilt) art.rotation.z = (o.tilt * Math.PI) / 180;
   inner.add(art);

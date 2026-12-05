@@ -24,5 +24,5 @@ const fig = (id: WarningId, k: 'ok' | 'no') =>
 
 export function warningsHtml(ids: WarningId[]): string {
   return `<h2>${t('warn.title')}</h2>
-    <ul class="wn-list">${ids.map(id => `<li><div class="wn-pair">${fig(id, 'ok')}${fig(id, 'no')}</div><p>${t(`warn.${id}.text`)}</p></li>`).join('')}</ul>`;
+    <ul class="wn-list">${ids.map(id => `<li><p>${t(`warn.${id}.text`)}</p><div class="wn-pair">${fig(id, 'ok')}${fig(id, 'no')}</div></li>`).join('')}</ul>`;
 }
