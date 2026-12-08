@@ -41,6 +41,7 @@
     "wallFix": true,
     "tools": [
       "tools.screwdriver",
+      "tools.screwdriver-flat",
       "tools.pencil",
       "tools.level"
     ],
@@ -1942,7 +1943,7 @@
         },
         {
           "do": "tool",
-          "icon": "screwdriver-cross",
+          "icon": "screwdriver-flat",
           "at": [-0.1355, 0.277, 0.17],
           "t": [0.7, 3.1],
           "in": "kallax",
@@ -2032,7 +2033,7 @@
         },
         {
           "do": "tool",
-          "icon": "screwdriver-cross",
+          "icon": "screwdriver-flat",
           "at": [-0.1355, 0.627, 0.17],
           "t": [3.5, 5.9],
           "in": "kallax",
@@ -2122,7 +2123,7 @@
         },
         {
           "do": "tool",
-          "icon": "screwdriver-cross",
+          "icon": "screwdriver-flat",
           "at": [-0.1355, 0.977, 0.17],
           "t": [6.3, 8.7],
           "in": "kallax",

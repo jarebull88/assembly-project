@@ -259,7 +259,7 @@ done_bo += R_BO
 
 # --- 4 las 12 excéntricas: entran por debajo de cada balda y se giran con el destornillador
 def cams_seq(t0):
-    """las excéntricas entran y giran solas; el destornillador de estrella aparece dibujado junto a cada fila"""
+    """las excéntricas entran y giran solas; el destornillador plano aparece dibujado junto a cada fila"""
     st, acts = {}, []
     a = t0
     for k in range(3):
@@ -270,7 +270,7 @@ def cams_seq(t0):
             acts.append({"do": "insert", "part": n["id"], "to": p, "t": [a, a + 0.4]})
         acts.append({"do": "highlight", "part": [n["id"] for n in grp], "t": [a, a + 0.5 + 4 * 0.55]})
         p = grp[0]["pos"]
-        acts.append(tool("screwdriver-cross", [p[0], r(p[1] - 0.1), r(p[2] + 0.04)], [a + 0.3, a + 0.5 + 4 * 0.55], in_="kallax", tilt=180))
+        acts.append(tool("screwdriver-flat", [p[0], r(p[1] - 0.1), r(p[2] + 0.04)], [a + 0.3, a + 0.5 + 4 * 0.55], in_="kallax", tilt=180))
         for j, n in enumerate(grp):
             b = a + 0.5 + j * 0.55
             acts.append({"do": "screw", "part": n["id"], "axis": "y", "turns": 0.5, "t": [b + 0.1, b + 0.5]})
@@ -451,7 +451,7 @@ product = {
     ],
     "manual": "AA-2702863-1",
     "dimensions": {"width_cm": 41.5, "depth_cm": 39, "height_cm": 146.5, "compartment_cm": 33.5},
-    "assembly": {"people": 1, "wallFix": True, "tools": ["tools.screwdriver", "tools.pencil", "tools.level"], "difficulty": 2},
+    "assembly": {"people": 1, "wallFix": True, "tools": ["tools.screwdriver", "tools.screwdriver-flat", "tools.pencil", "tools.level"], "difficulty": 2},
     "model": model,
     "cameras": {
         "parts": {"pos": [0, 2.4, 2.2], "target": [0, 0, 0.35]},

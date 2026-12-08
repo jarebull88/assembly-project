@@ -29,6 +29,6 @@ La caja trae 3 escuadras, 3 placas, 3 tapas y 6 tornillos de escuadra: de pie so
 
 - **Avisos del principio** (pág. 9: pared y alfombra): cubiertos por «Antes de empezar»; el sí/no del tornillo de pared (págs. 21 y 26) ya estaba. Este manual no dibuja dos personas ni la divisoria (no tiene divisorias): no hay sí/no nuevos.
 - **Destornillador de estrella en el paso 1** (pág. 12): añadido junto a los pernos.
-- **Excéntricas (pág. 15):** el manual dibuja la cabeza con ranura y un destornillador plano; se mantiene el hueco en cruz del CAD de Jorge y el destornillador de estrella. Pendiente de confirmar con Jorge si prefiere el plano.
+- **Excéntricas (pág. 15):** el manual dibuja la tapa con ranura y un destornillador plano: la 119250 se modela con ranura (`camLock('slot')`, el cuerpo es el mismo que el del CAD de cruz) y en el paso 4 sale el destornillador plano; el plano entra en las herramientas necesarias.
 - **Nota de agujeros del paso 5:** sin la mención a las espigas (esta KALLAX no las lleva).
 - **Mejoras traídas de la 2x4:** los tornillos de unión (y las excéntricas) aparecen cuando les toca, no antes; el detalle del paso 6 se mira desde la cara de fuera (antes salía en blanco).
