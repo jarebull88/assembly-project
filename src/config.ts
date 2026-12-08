@@ -1,5 +1,5 @@
-/** Nombre provisional del sitio: se decide al comprar el dominio. Único lugar donde aparece. */
-export const SITE_NAME = 'Guías de montaje';
+/** Nombre del sitio (siempre en minúsculas). Único lugar donde aparece. */
+export const SITE_NAME = 'houssembly';
 
 /** idioma base y disponibles (cada uno necesita src/i18n/<lang>.json y los textos de cada producto) */
 export const BASE_LANG = 'es';

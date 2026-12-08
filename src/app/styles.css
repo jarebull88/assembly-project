@@ -80,7 +80,9 @@ svg { width: 22px; height: 22px; flex: none; }
 .head-in { display: flex; align-items: center; height: 48px; }
 .head-back { display: flex; align-items: center; width: 32px; height: 48px; color: inherit; }
 .head-back svg { width: 20px; height: 20px; }
-.site-name { flex: 1; font-size: 14px; font-weight: 600; letter-spacing: 0.01em; text-decoration: none; }
+.site-name { flex: 1; display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.site-name .logo svg { display: block; height: 28px; width: auto; }
+.site-word { font-size: 18px; font-weight: 600; letter-spacing: -0.01em; text-transform: none; }
 .lang-nav { display: flex; height: 48px; margin-right: calc(-1 * var(--gutter)); }
 .lang-nav a { display: grid; place-items: center; min-width: 52px; font: 400 13px var(--mono); text-decoration: none; color: var(--shell-mute); border-left: 1px solid var(--shell-line); }
 .lang-nav a[aria-current] { color: var(--shell-text); }

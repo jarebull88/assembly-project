@@ -13,6 +13,8 @@ export const TOOL_ICON: Record<string, string> = {
   wrench: tool('M14.5 3.5a5 5 0 0 0-4.8 6.6L3.5 16.3a1.8 1.8 0 0 0 2.6 2.6l6.2-6.2a5 5 0 0 0 6.6-4.8l-3 3-2.8-.4-.4-2.8z', ''),
 };
 
+/** logotipo: el cuerpo toma el color del texto; play y pausa, el naranja de la web */
+export const LOGO = `<svg viewBox="12 11 593 497" aria-hidden="true"><rect x="32.5" y="31.5" width="552" height="394" rx="70" fill="none" stroke="currentColor" stroke-width="41"/><rect x="40" y="213" width="537" height="37" fill="currentColor"/><path d="M107.5 443v40.5M508.5 443v40.5" fill="none" stroke="currentColor" stroke-width="49" stroke-linecap="round"/><path d="M269 91l86 44-86 45z" fill="#E8590C" stroke="#E8590C" stroke-width="20" stroke-linejoin="round"/><rect x="258" y="275" width="42" height="104" rx="21" fill="#E8590C"/><rect x="317" y="275" width="42" height="104" rx="21" fill="#E8590C"/></svg>`;
 export const ICON = {
   back: s('<path d="M15 5l-7 7 7 7"/>'),
   prev: s('<path d="M15 5l-7 7 7 7"/>'),

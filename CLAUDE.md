@@ -1,4 +1,4 @@
-# Guías de montaje 3D (nombre provisional)
+# houssembly: guías de montaje 3D
 
 Web de tutoriales interactivos para montar productos que requieren ensamblaje. Cada guía muestra el montaje paso a paso con una animación 3D en bucle, más clara que un manual en papel. Empezamos por IKEA (marca por defecto, la más estandarizada); más adelante, otros productos conocidos.
 
@@ -10,7 +10,7 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
 - **Sin logo de IKEA** en ninguna parte y **sin el manual para descargar**. Como mucho, un enlace a la ficha del producto en ikea.com.
 - **Multidioma desde el inicio.** Ningún texto de interfaz ni de pasos va escrito directamente en el código; todo sale de archivos de traducción. Idioma base: español.
 - **Repositorio en GitHub.** Se trabaja desde varios ordenadores.
-- **Nombre provisional.** Se decidirá al comprar el dominio; no fijarlo en el código (una sola constante o config).
+- **Nombre: «houssembly»** (siempre en minúsculas), con su logotipo (mueble con play y pausa, `public/logo.svg`; el cuerpo en grafito o en el color del texto sobre fondo oscuro, play y pausa en el naranja #E8590C; versión en línea `LOGO` en `src/app/icons.ts`; favicon y apple-touch-icon salen de él). El nombre vive en una sola constante (`SITE_NAME` en `src/config.ts`). **Dominio todavía por fijar** en `SITE_URL`.
 - **Prioridad actual: UX y sistema**, no la fidelidad del modelado.
 - **Sin colores de producto.** Las piezas son blancas, todo muy técnico. No hay selector de color. El color se usa **solo con intención**: un único acento (naranja) para resaltar la pieza que se mueve, la zona donde encaja una con otra o un clic (`highlight`, `click`). Excepción en la interfaz: el indicador de dificultad (cuadrado) va de verde a rojo, y la etiqueta verde «✓ En la caja» de las herramientas.
 - **Identidad de cada producto:** nombre, subtítulo y referencia, tal y como figuran en la ficha de la tienda (Jorge los aporta). Ej.: `RAGGBERG` · `Banco zapatero, pino, 60x35x45 cm` · `20611127` (se muestra `206.111.27`). El subtítulo va en los textos por idioma.
@@ -31,7 +31,7 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
 3. **Motor de animación** (`/src/engine`): lee el producto y lo anima. Cada acción se programa una vez y sirve para todos: `move`/`insert`/`slide`, `rotate`, `screw`, `lay` (tumbar), `flip`, `scale`, `show`/`hide`, `highlight`, `click`, `glow`, `arrow`, `tool` (ilustración plana de herramienta o persona), `label`, `cable`, más cámara por paso.
 4. **Web** (`/src/app`): páginas estáticas generadas al publicar (`scripts/prerender.ts`), con todo el contenido en el HTML para SEO: portada con buscador y una **página de guía por producto e idioma** (`/es/montaje/<slug>-<referencia>/`): arriba el producto montado en 3D girando y el botón para empezar; debajo fotos y medidas (medidas en una fila), piezas en cuadrícula compacta (miniatura generada del modelo al acercarse, nombre, cantidad y código; al tocar una se abre el visor 3D de la pieza, `src/app/partdialog.ts`), preguntas frecuentes y «Sobre esta guía» (texto SEO y aviso de no afiliación, solo en las fichas). Sin listado de pasos: el objetivo es la animación (los pasos siguen en el JSON-LD HowTo). El reproductor 3D se abre encima (`…/#paso-3`, enlace propio por paso para QR) y solo entonces se descarga Three.js. Pendiente: PWA.
    - **Páginas informativas** (`INFO_PAGES` en `src/config.ts`, texto en `src/i18n/<lang>.json → pages.<clave>` con formato mínimo: `## ` título, `- ` viñeta): «Sobre el proyecto» y «Política de cookies» (la web no usa cookies ni almacenamiento del navegador; si se añade analítica o publicidad, actualizarla). Enlazadas desde el pie de todas las páginas y en el sitemap. Para añadir una: clave y rutas en `INFO_PAGES` y textos en cada idioma.
-   - **SEO:** ver `docs/seo.md` (lo implementado y las recomendaciones). Cada página lleva título, meta description, canonical, hreflang, Open Graph y JSON-LD (HowTo, FAQPage, BreadcrumbList). Dominio en `SITE_URL` (`src/config.ts`), provisional.
+   - **SEO:** ver `docs/seo.md` (lo implementado y las recomendaciones). Cada página lleva título, meta description, canonical, hreflang, Open Graph y JSON-LD (HowTo, FAQPage, BreadcrumbList). Dominio en `SITE_URL` (`src/config.ts`), pendiente de fijar.
 
 ### Formato de producto
 
@@ -156,7 +156,7 @@ src/engine/         schema.ts (formato), timeline.ts (evaluación pura), stage.t
 src/app/            web: main.ts (arranque), routes.ts (URL), pages.ts (HTML de cada página + SEO), player.ts, catalog.ts, parts.ts, styles.css
 scripts/prerender.ts genera dist/<idioma>/…/index.html, sitemap.xml, robots.txt, 404.html
 src/i18n/           textos de interfaz por idioma
-src/config.ts       nombre provisional del sitio, idiomas, velocidades
+src/config.ts       nombre del sitio, dominio, idiomas, velocidades
 scripts/validate.ts validación de productos (se ejecuta en el build)
 scripts/products/   un generador por producto (<id>.py → products/<id>/product.json)
 tests/              pruebas de la línea de tiempo (vitest)

@@ -7,7 +7,7 @@ import { BASE_LANG, INFO_PAGES, LANGS, SITE_NAME, type InfoPage, type Lang } fro
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
 import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
-import { ICON, TOOL_ICON } from './icons';
+import { ICON, LOGO, TOOL_ICON } from './icons';
 import { FLAT_FILE, flatUrl } from '../engine/flaticons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
 import { extraTools, inventory, isTool, partCode, partName, toolItems } from './parts';
@@ -48,7 +48,7 @@ function langNav(alternates: Partial<Record<Lang, string>>, current: Lang) {
 const siteHead = (lang: Lang, alternates: Partial<Record<Lang, string>>, back?: string) => `
   <header class="site-head"><div class="wrap head-in">
     ${back ? `<a class="head-back" href="${back}" aria-label="${esc(t('player.back'))}">${ICON.back}</a>` : ''}
-    <a class="site-name" href="${href(homePath(lang))}">${esc(SITE_NAME)}</a>
+    <a class="site-name" href="${href(homePath(lang))}"><span class="logo">${LOGO}</span><span class="site-word">${esc(SITE_NAME)}</span></a>
     ${langNav(alternates, lang)}
   </div></header>`;
 /** enlaces del pie a las páginas informativas */
