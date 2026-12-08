@@ -1,0 +1,131 @@
+{
+  "subtitle": "Estantería, blanco, 42x112 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "top": "Tablero superior e inferior",
+    "bottom": "Tablero inferior",
+    "s1": "Balda",
+    "s2": "Balda"
+  },
+  "labels": {},
+  "notes": {
+    "holes-out": "Los agujeros de los tornillos quedan hacia fuera.",
+    "felts-v": "Van en las cuatro esquinas de la cara de abajo.",
+    "felts-h": "En horizontal van en el lateral que queda abajo.",
+    "wall-fix": "Fija la estantería a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
+    "mark": "Comprueba con el nivel que la estantería está recta antes de marcar.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
+    "need-tools": "Necesitas martillo, destornillador de estrella y destornillador plano (no incluidos).",
+    "bolts": "Se monta con un lateral tumbado.",
+    "cams": "La flecha de cada excéntrica apunta hacia la cabeza del perno.",
+    "other-way": "La KALLAX 1x3 se puede usar de pie, en horizontal en el suelo o colgada en la pared: en la ficha tienes los tres tutoriales.",
+    "wall-hang": "Colgada, la estantería solo se sujeta con las escuadras: usa tornillos y tacos adecuados para tu pared y el peso que vayas a poner."
+  },
+  "tools": {
+    "hammer": "martillo",
+    "screwdriver": "destornillador de estrella",
+    "screwdriver-flat": "destornillador plano",
+    "pencil": "lápiz",
+    "level": "nivel"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Enrosca 4 pernos en la cara de dentro de cada lateral.",
+      "detail": ""
+    },
+    "paso-2": {
+      "title": "Clava 2 espigas en cada extremo de las baldas con el martillo y coloca las baldas sobre los pernos del lateral de abajo.",
+      "detail": ""
+    },
+    "paso-3": {
+      "title": "Pon el otro lateral encima, con sus pernos y espigas dentro de las baldas.",
+      "detail": ""
+    },
+    "paso-4": {
+      "title": "Mete las 8 excéntricas en los agujeros de las baldas y gíralas con el destornillador plano hasta que aprieten.",
+      "detail": ""
+    },
+    "paso-5": {
+      "title": "Coloca el tablero superior y el inferior."
+    },
+    "paso-6": {
+      "title": "Atornilla los 8 tornillos de unión con la llave en Z, dos en cada esquina."
+    },
+    "paso-7": {
+      "title": "Pega los 4 fieltros y pon la estantería de pie."
+    },
+    "paso-8": {
+      "title": "Atornilla las 2 escuadras de pared en el hueco de arriba, una en cada lateral y pegadas a la trasera."
+    },
+    "paso-9": {
+      "title": "Marca en la pared el centro de los agujeros de las escuadras."
+    },
+    "paso-10": {
+      "title": "Aparta la estantería y atornilla los 2 tornillos de pared en las marcas."
+    },
+    "paso-11": {
+      "title": "Cuelga cada placa en su tornillo: entra por la boca grande y baja hasta que la ranura lo sujeta.",
+      "detail": "Aprieta los tornillos y cierra las escuadras con las tapas."
+    },
+    "fin": {
+      "title": "¡Lista! La estantería queda de pie y fijada a la pared."
+    },
+    "paso-7h": {
+      "title": "Pega los 8 fieltros en un lateral y pon la estantería en horizontal, con ese lateral abajo."
+    },
+    "paso-8h": {
+      "title": "Atornilla las 3 escuadras de pared debajo del tablero de arriba, en tres de los huecos y pegadas a la trasera."
+    },
+    "paso-9h": {
+      "title": "Marca en la pared el centro de los agujeros de las escuadras."
+    },
+    "paso-10h": {
+      "title": "Aparta la estantería y atornilla los 3 tornillos de pared en las marcas."
+    },
+    "paso-11h": {
+      "title": "Cuelga cada placa en su tornillo: entra por la boca grande y baja hasta que la ranura lo sujeta.",
+      "detail": "Aprieta los tornillos y cierra las escuadras con las tapas."
+    },
+    "fin-h": {
+      "title": "¡Lista! La estantería queda en horizontal sobre el suelo."
+    },
+    "paso-7c": {
+      "title": "Con la estantería en horizontal, atornilla las 2 escuadras de pared bajo el tablero de arriba, en los huecos de los extremos y pegadas a la trasera."
+    },
+    "paso-8c": {
+      "title": "Sujeta la estantería contra la pared a la altura que quieras y marca los agujeros."
+    },
+    "paso-9c": {
+      "title": "Aparta la estantería y atornilla los 2 tornillos de pared en las marcas."
+    },
+    "paso-10c": {
+      "title": "Cuelga la estantería: cada placa entra por la boca grande y baja hasta que la ranura sujeta el tornillo.",
+      "detail": "Aprieta los tornillos y cierra las escuadras con las tapas."
+    },
+    "fin-c": {
+      "title": "¡Lista! La estantería queda colgada en la pared, en horizontal."
+    }
+  },
+  "tutorials": {
+    "de-pie": "De pie",
+    "horizontal": "En horizontal",
+    "colgada": "Colgada en la pared"
+  },
+  "variants": {
+    "30372188": {
+      "label": "blanco"
+    },
+    "00508471": {
+      "label": "efecto roble tinte blanco",
+      "subtitle": "Estantería, efecto roble tinte blanco, 42x112 cm"
+    },
+    "00392847": {
+      "label": "negro-marrón",
+      "subtitle": "Estantería, negro-marrón, 42x112 cm"
+    }
+  }
+}

@@ -1,0 +1,131 @@
+{
+  "subtitle": "Shelving unit, white, 42x112 cm",
+  "parts": {
+    "side-l": "Side panel",
+    "side-r": "Side panel",
+    "top": "Top and bottom panel",
+    "bottom": "Bottom panel",
+    "s1": "Shelf",
+    "s2": "Shelf"
+  },
+  "labels": {},
+  "notes": {
+    "holes-out": "The screw holes face outward.",
+    "felts-v": "They go on the four corners of the underside.",
+    "felts-h": "When horizontal, they go on the side panel at the bottom.",
+    "wall-fix": "Fix the unit to the wall so it cannot tip over. Wall screws and plugs are not included.",
+    "mark": "Check with the level that the unit is straight before marking.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
+    "need-tools": "You need a hammer, a Phillips screwdriver and a flat screwdriver (not included).",
+    "bolts": "Assemble it with one side panel lying down.",
+    "cams": "The arrow on each cam lock points towards the bolt head.",
+    "other-way": "The KALLAX 1x3 can stand upright, lie horizontally on the floor or hang on the wall: all three tutorials are on the guide page.",
+    "wall-hang": "Hung on the wall, the unit is held only by the brackets: use screws and plugs suited to your wall and to the weight it will carry."
+  },
+  "tools": {
+    "hammer": "hammer",
+    "screwdriver": "Phillips screwdriver",
+    "screwdriver-flat": "flat screwdriver",
+    "pencil": "pencil",
+    "level": "spirit level"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "Screw 4 bolts into the inside face of each side panel.",
+      "detail": ""
+    },
+    "paso-2": {
+      "title": "Hammer 2 dowels into each end of the shelves and set the shelves on the bolts of the lower side panel.",
+      "detail": ""
+    },
+    "paso-3": {
+      "title": "Put the other side panel on top, with its bolts and dowels going into the shelves.",
+      "detail": ""
+    },
+    "paso-4": {
+      "title": "Insert the 8 cam locks into the holes in the shelves and turn them with the flat screwdriver until tight.",
+      "detail": ""
+    },
+    "paso-5": {
+      "title": "Fit the top and bottom panels."
+    },
+    "paso-6": {
+      "title": "Fit the 8 connector screws with the Allen key, two at each corner."
+    },
+    "paso-7": {
+      "title": "Stick on the 4 felt pads and stand the unit up."
+    },
+    "paso-8": {
+      "title": "Screw the 2 wall brackets into the top compartment, one on each side, against the back."
+    },
+    "paso-9": {
+      "title": "Mark the centre of the bracket holes on the wall."
+    },
+    "paso-10": {
+      "title": "Move the unit away and fit the 2 wall screws at the marks."
+    },
+    "paso-11": {
+      "title": "Hang each plate on its screw: it goes in through the large opening and slides down until the slot holds it.",
+      "detail": "Tighten the screws and close the brackets with the covers."
+    },
+    "fin": {
+      "title": "Done! The unit stands upright and is fixed to the wall."
+    },
+    "paso-7h": {
+      "title": "Stick the 8 felt pads on one side panel and lay the unit horizontally with that panel down."
+    },
+    "paso-8h": {
+      "title": "Screw the 3 wall brackets under the top panel, in three of the compartments, against the back."
+    },
+    "paso-9h": {
+      "title": "Mark the centre of the bracket holes on the wall."
+    },
+    "paso-10h": {
+      "title": "Move the unit away and fit the 3 wall screws at the marks."
+    },
+    "paso-11h": {
+      "title": "Hang each plate on its screw: it goes in through the large opening and slides down until the slot holds it.",
+      "detail": "Tighten the screws and close the brackets with the covers."
+    },
+    "fin-h": {
+      "title": "Done! The unit lies horizontally on the floor."
+    },
+    "paso-7c": {
+      "title": "With the unit lying horizontally, screw the 2 wall brackets under the top panel, in the end compartments and flush with the back."
+    },
+    "paso-8c": {
+      "title": "Hold the unit against the wall at the height you want and mark the holes."
+    },
+    "paso-9c": {
+      "title": "Move the unit aside and screw the 2 wall screws into the marks."
+    },
+    "paso-10c": {
+      "title": "Hang the unit: each plate goes in through the big opening and slides down until the slot holds the screw.",
+      "detail": "Tighten the screws and close the brackets with the covers."
+    },
+    "fin-c": {
+      "title": "Done! The unit hangs on the wall, horizontally."
+    }
+  },
+  "tutorials": {
+    "de-pie": "Upright",
+    "horizontal": "Horizontal",
+    "colgada": "Hung on the wall"
+  },
+  "variants": {
+    "30372188": {
+      "label": "white"
+    },
+    "00508471": {
+      "label": "white stained oak effect",
+      "subtitle": "Shelving unit, white stained oak effect, 42x112 cm"
+    },
+    "00392847": {
+      "label": "black-brown",
+      "subtitle": "Shelving unit, black-brown, 42x112 cm"
+    }
+  }
+}

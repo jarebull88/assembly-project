@@ -74,6 +74,12 @@ export const kallax = [
     holes: () => dowelHoles(0.003, 0.05),
   }),
   define({
+    id: 'lib:ikea-101372', category: 'hardware', ikeaCode: '101372',
+    description: 'Espiga de madera estriada de la KALLAX 1x3 (misma forma y proporciones que la 101339 en el dibujo del manual). Origen en el centro, eje Y',
+    build: () => dowel(0.003, 0.05),
+    holes: () => dowelHoles(0.003, 0.05),
+  }),
+  define({
     id: 'lib:ikea-100001', category: 'tool', ikeaCode: '100001',
     description: 'Llave Allen en Z (manivela) de varilla hexagonal: punta de abajo en el origen hacia −X, tramo largo hacia +Y y brazo de arriba hacia +X',
     build: () => {
