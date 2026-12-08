@@ -24,3 +24,11 @@ La caja trae 3 escuadras, 3 placas, 3 tapas y 6 tornillos de escuadra: de pie so
 - Las excéntricas van en la cara de abajo de las baldas (en el manual no se distingue la cara); de pie no se ven.
 - Generador `scripts/products/ikea-00275848.py`, sacado del de la 2x4 (`ikea-80275887.py`).
 - Dificultad forzada a 2 (Fácil).
+
+## Revisión del manual (dic. 2026)
+
+- **Avisos del principio** (pág. 9: pared y alfombra): cubiertos por «Antes de empezar»; el sí/no del tornillo de pared (págs. 21 y 26) ya estaba. Este manual no dibuja dos personas ni la divisoria (no tiene divisorias): no hay sí/no nuevos.
+- **Destornillador de estrella en el paso 1** (pág. 12): añadido junto a los pernos.
+- **Excéntricas (pág. 15):** el manual dibuja la cabeza con ranura y un destornillador plano; se mantiene el hueco en cruz del CAD de Jorge y el destornillador de estrella. Pendiente de confirmar con Jorge si prefiere el plano.
+- **Nota de agujeros del paso 5:** sin la mención a las espigas (esta KALLAX no las lleva).
+- **Mejoras traídas de la 2x4:** los tornillos de unión (y las excéntricas) aparecen cuando les toca, no antes; el detalle del paso 6 se mira desde la cara de fuera (antes salía en blanco).

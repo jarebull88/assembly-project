@@ -168,15 +168,17 @@ def board_in(b, axis, dist, t0, dur=1.6):
     return {b: {"visible": True, "pos": q}}, [{"do": "insert", "part": b, "to": p, "t": [t0, t0 + dur]}, {"do": "highlight", "part": b, "t": [t0, t0 + dur + 0.4]}]
 
 def screw_seq(ids_, t0, per=1.6):
-    """tornillos de unión: la llave en Z aparece dibujada junto al primero y los tornillos entran girando solos"""
+    """tornillos de unión, cuando la tabla ya está en su sitio: cada uno aparece en su turno y entra girando solo; la llave en Z dibujada junto al primero"""
     st, acts = {}, []
     for k, i in enumerate(ids_):
         n = next(x for x in model[2]["children"] if x["id"] == i)
         p = n["pos"]; down = n.get("rot") is None            # los del techo entran hacia −Y; los del fondo, hacia +Y
         adv = -0.04 if down else 0.04
-        st[i] = {"visible": True, "pos": [p[0], r(p[1] - adv), p[2]]}
+        # el tornillo aparece cuando le toca (con la tabla ya puesta), no antes: se presenta y se aprieta
+        st[i] = {"visible": False, "pos": [p[0], r(p[1] - adv), p[2]]}
         a = t0 + k * per
         acts += [
+            {"do": "show", "part": i, "t": [a, a + 0.25]},
             {"do": "screw", "part": i, "axis": "y", "turns": 5, "advance": adv, "t": [a + 0.25, a + per - 0.15]},
             {"do": "highlight", "part": i, "t": [a, a + per]},
         ]
@@ -224,6 +226,9 @@ def bolts_in(ids_, t0, per=0.25):
         acts += [{"do": "show", "part": i, "t": [a, a + 0.05]},
                  {"do": "screw", "part": i, "axis": "x", "turns": 4, "advance": r(sx * 0.012), "t": [a, a + 0.8]}]
     acts.append({"do": "highlight", "part": ids_, "t": [t0, t0 + len(ids_) * per + 0.8]})
+    # el destornillador de estrella (lo dibuja el manual en el paso 1) aparece junto a los pernos mientras entran
+    n = find(ids_[0]); p0 = n["pos"]; sx0 = 1 if p0[0] > 0 else -1
+    acts.append(tool("screwdriver-cross", [r(p0[0] - sx0 * 0.1), p0[1], r(p0[2] + 0.05)], [t0, t0 + len(ids_) * per + 0.8], in_="kallax"))
     for i in ids_: st[i]["visible"] = False
     return st, acts
 
@@ -260,7 +265,8 @@ def cams_seq(t0):
     for k in range(3):
         grp = CAMS[f"l{k+1}"] + CAMS[f"r{k+1}"]
         for n in grp:
-            p = n["pos"]; st[n["id"]] = {"visible": True, "pos": [p[0], r(p[1] - 0.03), p[2]]}
+            p = n["pos"]; st[n["id"]] = {"visible": False, "pos": [p[0], r(p[1] - 0.03), p[2]]}
+            acts.append({"do": "show", "part": n["id"], "t": [a, a + 0.1]})
             acts.append({"do": "insert", "part": n["id"], "to": p, "t": [a, a + 0.4]})
         acts.append({"do": "highlight", "part": [n["id"] for n in grp], "t": [a, a + 0.5 + 4 * 0.55]})
         p = grp[0]["pos"]
@@ -418,7 +424,7 @@ steps.append({"id": "fin-h", "duration": 14, "camera": "done-h", "use": ["bare",
 ZOOM = {
     "paso-1": [{"in": "bo-l11", "at": [0, 0.017, 0], "radius": 0.05}],
     "paso-4": [{"in": "cm-l11", "at": [0, -0.004, 0], "radius": 0.045, "t": [0.4, 3.2]}],
-    "paso-6": [{"in": "sc-tl1", "at": [0, -0.004, 0], "radius": 0.05, "t": [0.4, 2.8]}],
+    "paso-6": [{"in": "sc-tl1", "at": [0, -0.004, 0], "radius": 0.05, "t": [0.4, 2.8], "view": [0.3, -0.5, 1]}],  # desde la cara de fuera, por donde entra el tornillo
     "paso-8": [{"in": "br-rt", "at": [-0.01, 0, 0.02], "radius": 0.06}],
     "paso-11": [{"in": "br-rt", "at": [-0.021, 0, 0.004], "radius": 0.05, "t": [0, 2.4]}],
     "paso-8h": [{"in": "br-rt", "at": [-0.01, 0, 0.02], "radius": 0.06}],
