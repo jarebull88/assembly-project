@@ -22,6 +22,9 @@ let playerTutorial: string | undefined;
 let playAllNext = false;
 let heroes: import('./hero3d').Hero[] = [];
 
+/** la guía de una referencia, descargando solo ese producto */
+const entryOf = async (ref?: string) => (await import('./products')).loadEntry(ref);
+
 const pageKey = (r: Route) => (r.kind === 'guide' ? `guide:${r.ref}:${r.lang}` : r.kind === 'info' ? `info:${r.page}:${r.lang}` : `${r.kind === 'home' ? 'home' : '404'}:${r.lang}`);
 
 async function render() {
@@ -30,7 +33,8 @@ async function render() {
   const key = pageKey(route);
   if (app.dataset.page !== key) {
     closePlayerNow();
-    const [{ homePage, guidePage, infoPage, notFoundPage }, { CATALOG }, { findByRef }] = await Promise.all([import('./pages'), import('./products'), import('./routes')]);
+    const [{ homePage, guidePage, infoPage, notFoundPage }, { loadCatalog }, { findByRef }] = await Promise.all([import('./pages'), import('./products'), import('./routes')]);
+    const CATALOG = await loadCatalog();
     const entry = route.kind === 'guide' ? findByRef(CATALOG, route.ref) : undefined;
     const page = route.kind === 'home' ? homePage(CATALOG, route.lang) : route.kind === 'info' && route.page ? infoPage(route.page, route.lang) : entry ? guidePage(entry, route.lang, route.ref, CATALOG) : notFoundPage(route.lang);
     app.innerHTML = page.body;
@@ -76,8 +80,7 @@ function bind() {
   app.querySelector('.parts-grid')?.addEventListener('click', async e => {
     const b = (e.target as HTMLElement).closest<HTMLElement>('[data-pi]');
     if (!b || route.kind !== 'guide') return;
-    const [{ openPartDialog }, { CATALOG }, { findByRef }] = await Promise.all([import('./partdialog'), import('./products'), import('./routes')]);
-    const entry = findByRef(CATALOG, route.ref);
+    const [{ openPartDialog }, entry] = await Promise.all([import('./partdialog'), entryOf(route.ref)]);
     if (entry) void openPartDialog(entry, +b.dataset.pi!, b);
   });
 }
@@ -108,8 +111,7 @@ function partThumbs() {
   if (!imgs.length || route.kind !== 'guide') return;
   let loading: Promise<((img: HTMLImageElement) => void) | undefined> | undefined;
   const loader = () => (loading ??= (async () => {
-    const [{ PartViewer, buildPartPreview }, { CATALOG }, { findByRef }] = await Promise.all([import('../engine/partview'), import('./products'), import('./routes')]);
-    const entry = findByRef(CATALOG, route.ref);
+    const [{ PartViewer, buildPartPreview }, entry] = await Promise.all([import('../engine/partview'), entryOf(route.ref)]);
     if (!entry) return undefined;
     const viewer = new PartViewer();
     return (img: HTMLImageElement) => {
@@ -137,8 +139,7 @@ async function mountHeroModel() {
   heroes = [];
   const figs = [...app.querySelectorAll<HTMLElement>('[data-hero3d]')];
   if (!figs.length || route.kind !== 'guide') return;
-  const [{ mountHero }, { CATALOG }, { findByRef }, { tutorials }] = await Promise.all([import('./hero3d'), import('./products'), import('./routes'), import('./tutorials')]);
-  const entry = findByRef(CATALOG, route.ref);
+  const [{ mountHero }, entry, { tutorials }] = await Promise.all([import('./hero3d'), entryOf(route.ref), import('./tutorials')]);
   if (!entry) return;
   // un modelo por tutorial (data-hero3d="<id>"; vacío si hay uno solo), el principal primero
   const all = tutorials(entry);
@@ -155,9 +156,8 @@ async function syncPlayer() {
   const rootEl = app.querySelector<HTMLElement>('.player-root');
   const step = route.kind === 'guide' ? route.stepId : undefined;
   if (!rootEl || !step) { closePlayerNow(); return; }
-  const [{ renderPlayer }, { CATALOG }, { findByRef }] = await Promise.all([import('./player'), import('./products'), import('./routes')]);
+  const [{ renderPlayer }, entry] = await Promise.all([import('./player'), entryOf(route.ref)]);
   const { resolveStep } = await import('./tutorials');
-  const entry = findByRef(CATALOG, route.ref);
   const found = entry && resolveStep(entry, step);
   if (!entry || !found) return;
   if (closePlayer) {
