@@ -28,3 +28,10 @@ Dentro: **3 baldas de ancho completo** (s1–s3, de abajo arriba) y **4 trozos d
 - No se anima el martillo ni el lápiz; se citan en los avisos y en las herramientas.
 - En los pasos finales las espigas se ocultan (quedan dentro y sus aristas asomarían por las caras).
 - Dificultad forzada a 3 (Medio): el cálculo daba Difícil por las dos personas y las cuatro herramientas.
+
+## Revisión del manual (dic. 2026)
+
+- **Avisos del principio** (pág. 9: pared, dos personas sí / una persona no, alfombra): cubiertos por «Antes de empezar».
+- **«No la cuelgues»** (págs. 27 y 32: recuadro con la estantería colgada tachada, de pie y en horizontal): sí/no en los pasos 16 y 16h con `hang_sino` (`scripts/products/sino.py`, el mismo de la 2x3), y la nota `notes.no-hang` en lugar de `wall-fix`.
+- **Recuadro del paso 1** (pág. 13: dedo en el agujero, uno tachado): lo cubre la nota «Los agujeros de los tornillos quedan hacia fuera…»; no se hace sí/no.
+- **Sin cambios** en el resto: martillo, nivel, lápiz, personas a escala, tornillos que aparecen cuando toca y círculo del paso 1 desde fuera ya estaban.

@@ -47,3 +47,40 @@ def first_divider_sino(step, model, node, W, T, D, C, t, side_h, x=-10.0, when=N
     model.extend([example("ex-div-ok", x, True), example("ex-div-no", x + 3, False)])
     c = [0, round(side_h * 0.42, 4), 0]
     sino(step, "ex-div-ok", "ex-div-no", c, round(max(W, side_h + T) * 0.8 + 0.1, 4), DIVIDER_VIEW, t=when)
+
+
+# «No la cuelgues» (KALLAX 2x3 y 2x4): de pie en el suelo y fijada a la pared (sí) / colgada sin tocar el suelo (no).
+# Una miniatura de la estantería contra un trozo de pared y de suelo, en vertical y en horizontal.
+HANG_LIFT = 0.45
+HANG_VIEW = [0.55, -0.25, -1]
+
+def hang_sino(steps, model, node, dims, rows, step_ids=("paso-14", "paso-14h"), split=2.6):
+    """dims = (W, H, T, t, D): ancho, alto de pie, grosor de las tablas exteriores, de las interiores y fondo;
+    rows: filas de la estantería (la 2x3 tiene 3; la 2x4, 4); step_ids: paso de pie y paso en horizontal.
+    En cada paso los dos círculos van los primeros `split` segundos (después, el detalle de la escuadra) y la nota
+    notes.wall-fix pasa a ser notes.no-hang"""
+    W, H, T, t, D = dims
+    r = lambda v: round(v, 4)
+    def mini_room(name, x, cols, rws, lift):
+        """estantería simplificada contra un trozo de pared y de suelo; `lift` = cuánto queda despegada del suelo"""
+        w, h = (W, H) if cols == 2 else (H, W)
+        cw, ch = (w - 2 * T) / cols, (h - 2 * T) / rws
+        b = lambda i, px, py, bw, bh: node(f"{name}-{i}", "gen:box", [px, py, 0], params={"w": r(bw), "h": r(bh), "d": D})
+        parts = [b("l", -w / 2 + T / 2, h / 2, T, h), b("r", w / 2 - T / 2, h / 2, T, h),
+                 b("t", 0, h - T / 2, w - 2 * T, T), b("b", 0, T / 2, w - 2 * T, T)]
+        parts += [b(f"s{k}", 0, T + (k + 1) * ch, w - 2 * T, t) for k in range(rws - 1)]
+        parts += [b(f"d{k}", -w / 2 + T + (k + 1) * cw, h / 2, t, h - 2 * T) for k in range(cols - 1)]
+        return node(name, "group", [x, EX_Y, 0], visible=False, children=[
+            node(f"{name}-floor", "gen:box", [0, -0.01, 0.25], params={"w": 2.0, "h": 0.02, "d": 1.3}, material="soft"),
+            node(f"{name}-wall", "gen:box", [0, 1.0, -D / 2 - 0.01], params={"w": 2.0, "h": 2.0, "d": 0.02}, material="soft"),
+            node(f"{name}-unit", "group", [0, lift, 0], children=parts)])
+    model.extend([mini_room("ex-hang-ok", 3.0, 2, rows, 0), mini_room("ex-hang-no", 6.0, 2, rows, HANG_LIFT),
+                  mini_room("ex-hang-okh", 9.0, rows, 2, 0), mini_room("ex-hang-noh", 12.0, rows, 2, HANG_LIFT)])
+    for st_ in steps:
+        if st_["id"] not in step_ids: continue
+        k = "" if st_["id"] == step_ids[0] else "h"
+        h_ = H if not k else W
+        st_["notes"] = [{"type": "warning", "text": "notes.no-hang"} if n["text"] == "notes.wall-fix" else n for n in st_.get("notes", [])]
+        for z in st_.get("zoom", []): z["t"] = [split, st_["duration"]]
+        cy, rad = r((h_ + HANG_LIFT) / 2), r((h_ + HANG_LIFT) / 2 + 0.22)   # mismo encuadre en los dos: se ve el suelo
+        sino(st_, f"ex-hang-ok{k}", f"ex-hang-no{k}", [0, cy, 0], rad, HANG_VIEW, t=[0, split])

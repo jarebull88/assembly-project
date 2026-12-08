@@ -9,7 +9,7 @@ tutoriales (`tutorials`): de pie (13–17) o en horizontal (13h–17h).
 Coordenadas: la estantería de pie, x a lo ancho, y arriba, z hacia delante (trasera en z = −0,195).
 """
 import json, re, sys
-from sino import EX_Y, sino, wall_screw_sino
+from sino import wall_screw_sino, hang_sino
 from flat_tools import tool, people, fit_tools, widen, POSES
 r = lambda v: round(v, 4)
 
@@ -429,35 +429,7 @@ COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 13)]
 # --- vistas de detalle «sí / no» del manual (ejemplos sueltos, lejos de la escena, que solo se ven en el círculo)
 wall_screw_sino(steps, model, node)
 # «no la cuelgues» (págs. 23 y 28 del manual): de pie en el suelo (sí) / colgada sin tocar el suelo (no)
-def mini_room(name, x, cols, rows, lift):
-    """estantería simplificada contra un trozo de pared y de suelo; `lift` = cuánto queda despegada del suelo"""
-    w, h = (W, H) if cols == 2 else (H, W)
-    cw, ch = (w - 2 * T) / cols, (h - 2 * T) / rows
-    b = lambda i, px, py, bw, bh: node(f"{name}-{i}", "gen:box", [px, py, 0], params={"w": r(bw), "h": r(bh), "d": D})
-    parts = [b("l", -w / 2 + T / 2, h / 2, T, h), b("r", w / 2 - T / 2, h / 2, T, h),
-             b("t", 0, h - T / 2, w - 2 * T, T), b("b", 0, T / 2, w - 2 * T, T)]
-    parts += [b(f"s{k}", 0, T + (k + 1) * ch, w - 2 * T, t) for k in range(rows - 1)]
-    parts += [b(f"d{k}", -w / 2 + T + (k + 1) * cw, h / 2, t, h - 2 * T) for k in range(cols - 1)]
-    return node(name, "group", [x, EX_Y, 0], visible=False, children=[
-        node(f"{name}-floor", "gen:box", [0, -0.01, 0.25], params={"w": 2.0, "h": 0.02, "d": 1.3}, material="soft"),
-        node(f"{name}-wall", "gen:box", [0, 1.0, -D / 2 - 0.01], params={"w": 2.0, "h": 2.0, "d": 0.02}, material="soft"),
-        node(f"{name}-unit", "group", [0, lift, 0], children=parts)])
-HANG_LIFT = 0.45
-HANG = [mini_room("ex-hang-ok", 3.0, 2, 3, 0), mini_room("ex-hang-no", 6.0, 2, 3, HANG_LIFT),
-        mini_room("ex-hang-okh", 9.0, 3, 2, 0), mini_room("ex-hang-noh", 12.0, 3, 2, HANG_LIFT)]
-HANG_VIEW = [0.55, -0.25, -1]
-for st_ in steps:
-    if st_["id"] not in ("paso-14", "paso-14h"): continue
-    k = "" if st_["id"] == "paso-14" else "h"
-    h_ = H if not k else W
-    ok, no = f"ex-hang-ok{k}", f"ex-hang-no{k}"
-    # un solo aviso: va en el suelo (no colgada) y fijada a la pared
-    st_["notes"] = [{"type": "warning", "text": "notes.no-hang"} if n["text"] == "notes.wall-fix" else n for n in st_.get("notes", [])]
-    split = 2.6
-    for z in st_.get("zoom", []): z["t"] = [split, st_["duration"]]
-    cy, rad = r((h_ + HANG_LIFT) / 2), r((h_ + HANG_LIFT) / 2 + 0.22)   # mismo encuadre en los dos: se ve el suelo
-    sino(st_, ok, no, [0, cy, 0], rad, HANG_VIEW, t=[0, split])
-model.extend(HANG)
+hang_sino(steps, model, node, (W, H, T, t, D), rows=3)
 
 product = {
     "id": "ikea-90522420", "brand": "IKEA", "name": "KALLAX", "reference": "90522420", "category": "storage",

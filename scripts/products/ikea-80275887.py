@@ -10,7 +10,7 @@ queda en z = −0,195, contra la pared). Medidas: tablas exteriores de 38 mm, in
 de 15 mm, huecos de 33,5 cm y fieltros de 4 mm (alto total 146,5 cm).
 """
 import json, re, sys
-from sino import EX_Y, sino, wall_screw_sino
+from sino import wall_screw_sino, hang_sino
 from flat_tools import tool, people, fit_tools, widen, POSES
 r = lambda v: round(v, 4)
 
@@ -428,6 +428,8 @@ for st_ in steps:
 COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 15)]
 # --- vistas de detalle «sí / no» del manual (ejemplos sueltos, lejos de la escena, que solo se ven en el círculo)
 wall_screw_sino(steps, model, node)
+# «no la cuelgues» (págs. 27 y 32 del manual): de pie en el suelo (sí) / colgada sin tocar el suelo (no)
+hang_sino(steps, model, node, (W, H, T, t, D), rows=4, step_ids=("paso-16", "paso-16h"))
 
 product = {
     "id": "ikea-80275887", "brand": "IKEA", "name": "KALLAX", "reference": "80275887", "category": "storage",
