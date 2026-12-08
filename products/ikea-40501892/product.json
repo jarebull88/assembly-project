@@ -1342,49 +1342,49 @@
         {
           "id": "ex-tilt-ok-pivot",
           "use": "group",
-          "pos": [0, 0.18, 0],
+          "pos": [0, 0.3447, 0],
           "rot": [0, 0, -35],
           "children": [
             {
               "id": "ex-tilt-ok-unit",
               "use": "group",
-              "pos": [-0.3825, 0, 0],
+              "pos": [-0.7325, 0, 0],
               "children": [
                 {
                   "id": "ex-tilt-ok-l",
                   "use": "gen:box",
                   "params": {
                     "w": 0.038,
-                    "h": 0.765,
+                    "h": 1.465,
                     "d": 0.39
                   },
-                  "pos": [-0.3635, 0.3825, 0]
+                  "pos": [-0.7135, 0.7325, 0]
                 },
                 {
                   "id": "ex-tilt-ok-r",
                   "use": "gen:box",
                   "params": {
                     "w": 0.038,
-                    "h": 0.765,
+                    "h": 1.465,
                     "d": 0.39
                   },
-                  "pos": [0.3635, 0.3825, 0]
+                  "pos": [0.7135, 0.7325, 0]
                 },
                 {
                   "id": "ex-tilt-ok-t",
                   "use": "gen:box",
                   "params": {
-                    "w": 0.689,
+                    "w": 1.389,
                     "h": 0.038,
                     "d": 0.39
                   },
-                  "pos": [0, 0.746, 0]
+                  "pos": [0, 1.446, 0]
                 },
                 {
                   "id": "ex-tilt-ok-b",
                   "use": "gen:box",
                   "params": {
-                    "w": 0.689,
+                    "w": 1.389,
                     "h": 0.038,
                     "d": 0.39
                   },
@@ -1394,21 +1394,61 @@
                   "id": "ex-tilt-ok-s0",
                   "use": "gen:box",
                   "params": {
-                    "w": 0.689,
+                    "w": 1.389,
                     "h": 0.015,
                     "d": 0.39
                   },
-                  "pos": [0, 0.3825, 0]
+                  "pos": [0, 0.3852, 0]
+                },
+                {
+                  "id": "ex-tilt-ok-s1",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
+                    "h": 0.015,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.7325, 0]
+                },
+                {
+                  "id": "ex-tilt-ok-s2",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
+                    "h": 0.015,
+                    "d": 0.39
+                  },
+                  "pos": [0, 1.0797, 0]
                 },
                 {
                   "id": "ex-tilt-ok-d0",
                   "use": "gen:box",
                   "params": {
                     "w": 0.015,
-                    "h": 0.689,
+                    "h": 1.389,
                     "d": 0.39
                   },
-                  "pos": [0.0, 0.3825, 0]
+                  "pos": [-0.3473, 0.7325, 0]
+                },
+                {
+                  "id": "ex-tilt-ok-d1",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 1.389,
+                    "d": 0.39
+                  },
+                  "pos": [0.0, 0.7325, 0]
+                },
+                {
+                  "id": "ex-tilt-ok-d2",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 1.389,
+                    "d": 0.39
+                  },
+                  "pos": [0.3472, 0.7325, 0]
                 }
               ]
             }
@@ -1453,43 +1493,43 @@
             {
               "id": "ex-tilt-no-unit",
               "use": "group",
-              "pos": [-0.3825, 0, 0],
+              "pos": [-0.7325, 0, 0],
               "children": [
                 {
                   "id": "ex-tilt-no-l",
                   "use": "gen:box",
                   "params": {
                     "w": 0.038,
-                    "h": 0.765,
+                    "h": 1.465,
                     "d": 0.39
                   },
-                  "pos": [-0.3635, 0.3825, 0]
+                  "pos": [-0.7135, 0.7325, 0]
                 },
                 {
                   "id": "ex-tilt-no-r",
                   "use": "gen:box",
                   "params": {
                     "w": 0.038,
-                    "h": 0.765,
+                    "h": 1.465,
                     "d": 0.39
                   },
-                  "pos": [0.3635, 0.3825, 0]
+                  "pos": [0.7135, 0.7325, 0]
                 },
                 {
                   "id": "ex-tilt-no-t",
                   "use": "gen:box",
                   "params": {
-                    "w": 0.689,
+                    "w": 1.389,
                     "h": 0.038,
                     "d": 0.39
                   },
-                  "pos": [0, 0.746, 0]
+                  "pos": [0, 1.446, 0]
                 },
                 {
                   "id": "ex-tilt-no-b",
                   "use": "gen:box",
                   "params": {
-                    "w": 0.689,
+                    "w": 1.389,
                     "h": 0.038,
                     "d": 0.39
                   },
@@ -1499,14 +1539,169 @@
                   "id": "ex-tilt-no-s0",
                   "use": "gen:box",
                   "params": {
-                    "w": 0.689,
+                    "w": 1.389,
+                    "h": 0.015,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.3852, 0]
+                },
+                {
+                  "id": "ex-tilt-no-s1",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
+                    "h": 0.015,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.7325, 0]
+                },
+                {
+                  "id": "ex-tilt-no-s2",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
+                    "h": 0.015,
+                    "d": 0.39
+                  },
+                  "pos": [0, 1.0797, 0]
+                },
+                {
+                  "id": "ex-tilt-no-d0",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 1.389,
+                    "d": 0.39
+                  },
+                  "pos": [-0.3473, 0.7325, 0]
+                },
+                {
+                  "id": "ex-tilt-no-d1",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 1.389,
+                    "d": 0.39
+                  },
+                  "pos": [0.0, 0.7325, 0]
+                },
+                {
+                  "id": "ex-tilt-no-d2",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 1.389,
+                    "d": 0.39
+                  },
+                  "pos": [0.3472, 0.7325, 0]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex-tilth-ok",
+      "use": "group",
+      "pos": [21.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-tilth-ok-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-tilth-ok-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-tilth-ok-pivot",
+          "use": "group",
+          "pos": [0, 0.3447, 0],
+          "rot": [0, 0, -35],
+          "children": [
+            {
+              "id": "ex-tilth-ok-unit",
+              "use": "group",
+              "pos": [-0.7325, 0, 0],
+              "children": [
+                {
+                  "id": "ex-tilth-ok-l",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.038,
+                    "h": 0.765,
+                    "d": 0.39
+                  },
+                  "pos": [-0.7135, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilth-ok-r",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.038,
+                    "h": 0.765,
+                    "d": 0.39
+                  },
+                  "pos": [0.7135, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilth-ok-t",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
+                    "h": 0.038,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.746, 0]
+                },
+                {
+                  "id": "ex-tilth-ok-b",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
+                    "h": 0.038,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.019, 0]
+                },
+                {
+                  "id": "ex-tilth-ok-s0",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
                     "h": 0.015,
                     "d": 0.39
                   },
                   "pos": [0, 0.3825, 0]
                 },
                 {
-                  "id": "ex-tilt-no-d0",
+                  "id": "ex-tilth-ok-d0",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.689,
+                    "d": 0.39
+                  },
+                  "pos": [-0.3473, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilth-ok-d1",
                   "use": "gen:box",
                   "params": {
                     "w": 0.015,
@@ -1514,6 +1709,141 @@
                     "d": 0.39
                   },
                   "pos": [0.0, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilth-ok-d2",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.689,
+                    "d": 0.39
+                  },
+                  "pos": [0.3472, 0.3825, 0]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex-tilth-no",
+      "use": "group",
+      "pos": [24.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-tilth-no-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-tilth-no-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-tilth-no-pivot",
+          "use": "group",
+          "pos": [0, 0, 0],
+          "rot": [0, 0, -35],
+          "children": [
+            {
+              "id": "ex-tilth-no-unit",
+              "use": "group",
+              "pos": [-0.7325, 0, 0],
+              "children": [
+                {
+                  "id": "ex-tilth-no-l",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.038,
+                    "h": 0.765,
+                    "d": 0.39
+                  },
+                  "pos": [-0.7135, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilth-no-r",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.038,
+                    "h": 0.765,
+                    "d": 0.39
+                  },
+                  "pos": [0.7135, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilth-no-t",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
+                    "h": 0.038,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.746, 0]
+                },
+                {
+                  "id": "ex-tilth-no-b",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
+                    "h": 0.038,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.019, 0]
+                },
+                {
+                  "id": "ex-tilth-no-s0",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 1.389,
+                    "h": 0.015,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilth-no-d0",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.689,
+                    "d": 0.39
+                  },
+                  "pos": [-0.3473, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilth-no-d1",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.689,
+                    "d": 0.39
+                  },
+                  "pos": [0.0, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilth-no-d2",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.689,
+                    "d": 0.39
+                  },
+                  "pos": [0.3472, 0.3825, 0]
                 }
               ]
             }
@@ -2667,6 +2997,12 @@
         },
         "h-cov-rb": {
           "visible": false
+        },
+        "ex-tilth-ok": {
+          "visible": true
+        },
+        "ex-tilth-no": {
+          "visible": true
         }
       },
       "actions": [
@@ -2725,10 +3061,31 @@
         },
         {
           "type": "info",
-          "text": "notes.carry"
+          "text": "notes.tilt"
         }
       ],
       "zoom": [
+        {
+          "in": "ex-tilth-ok",
+          "at": [-0.2298, 0.9575, 0],
+          "radius": 1.6278,
+          "only": [
+            "ex-tilth-ok"
+          ],
+          "view": [0.3, -0.2, -1],
+          "t": [0, 2.8]
+        },
+        {
+          "in": "ex-tilth-no",
+          "at": [-0.2298, 0.9575, 0],
+          "radius": 1.6278,
+          "only": [
+            "ex-tilth-no"
+          ],
+          "view": [0.3, -0.2, -1],
+          "mark": "no",
+          "t": [0, 2.8]
+        },
         {
           "in": "bolt-br",
           "at": [0, 0.01, 0],
@@ -3673,8 +4030,8 @@
       "zoom": [
         {
           "in": "ex-tilt-ok",
-          "at": [-0.12, 0.5, 0],
-          "radius": 0.85,
+          "at": [-0.2298, 0.9575, 0],
+          "radius": 1.6278,
           "only": [
             "ex-tilt-ok"
           ],
@@ -3683,8 +4040,8 @@
         },
         {
           "in": "ex-tilt-no",
-          "at": [-0.12, 0.5, 0],
-          "radius": 0.85,
+          "at": [-0.2298, 0.9575, 0],
+          "radius": 1.6278,
           "only": [
             "ex-tilt-no"
           ],

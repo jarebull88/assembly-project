@@ -481,7 +481,10 @@ COMMON = ["piezas", "paso-1", "paso-2", "paso-3"]
 # --- vistas de detalle «sí / no» del manual (ejemplos sueltos, lejos de la escena, que solo se ven en el círculo)
 wall_screw_sino(steps, model, node)
 # al levantar la KALLAX para ponerla sobre la estructura (recuadro «i» de la pág. 19 del manual): sin apoyarla en una esquina
-tilt_sino(next(s_ for s_ in steps if s_["id"] == "paso-6q"), model, node, (T, t, D))
+def _step(i): return next(s_ for s_ in steps if s_["id"] == i)
+# 4x4 (pág. 27) y KALLAX horizontal 4x2 (pág. 20): el recuadro «i» de cada tutorial
+tilt_sino(_step("paso-6q"), model, node, (T, t, D), cols=4, rows=4, w=1.465, h=1.465, prefix="ex-tilt")
+tilt_sino(_step("paso-7h"), model, node, (T, t, D), cols=4, rows=2, w=1.465, h=0.765, prefix="ex-tilth")
 
 product = {
     "id": "ikea-40501892", "brand": "IKEA", "name": "KALLAX", "reference": "40501892", "category": "storage",

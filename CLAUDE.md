@@ -131,7 +131,7 @@ El proyecto se trabaja en conversaciones separadas por área: **biblioteca de pi
 
 Pendientes concretos:
 - **Prioridad: KALLAX** (Jorge, dic. 2026): PAX queda aparcado por ahora.
-- **Más avisos «sí / no»** en las KALLAX: los que traen los manuales además del tornillo de pared (el de la primera divisoria ya está en la 2x2 y el de no apoyar la KALLAX en una esquina al girarla, en las estructuras inferiores; falta ver el tutorial horizontal de la de 146); hace falta volver a ver los manuales (Jorge los reenvía).
+- **Más avisos «sí / no»** en las KALLAX: los que traen los manuales además del tornillo de pared (el de la primera divisoria ya está en la 2x2 y el de no apoyar la KALLAX en una esquina al girarla, en las dos estructuras inferiores); ya están revisados los seis manuales de las KALLAX.
 - **Vista «manual»** (adaptación propia en dibujo de línea de cada viñeta; los dibujos de IKEA no se incrustan): falta que Jorge decida si la quiere.
 - **PAX:** confirmar colores de los plásticos que faltan (clips, tapas, fijaciones; la pata ya es negra y las esquinas blancas) y fotos de esos herrajes para afinarlos.
 - **Mango 121030:** el interior es del mismo negro; valorar aclararlo un poco para que se lea hueco.

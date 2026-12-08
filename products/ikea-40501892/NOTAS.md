@@ -31,6 +31,9 @@ Nuevos en `library/parts/ikea-kallax-frame.ts` (solo desde el manual; si Jorge a
 
 ## Revisión del manual (dic. 2026)
 
-Revisada con el manual de la estructura de 76 (AA-2703667-1), que Jorge indicó que es el mismo; las págs. del tutorial horizontal de este (17–24) no se han vuelto a ver.
-- **Tutorial 4x4:** mismo sí/no «sin apoyarla en una esquina» que la de 76 (`tilt_sino`, paso 6q, nota `notes.tilt`). En el tutorial horizontal no se ha añadido: hay que ver sus páginas.
-- **Paso 2** (común): destornillador plano de estrella como ilustración, junto a cada esquina; los tornillos de unión aparecen cuando toca; la cámara de subir la KALLAX se aleja (4x4 y horizontal).
+Revisada con su manual AA-2703665-1 (32 págs.; Jorge lo aportó después de pasar por error el de la de 76) y con el de la de 76 (AA-2703667-1), que comparten pasos.
+- **Avisos del principio** (pág. 11: pared, dos personas sí / una no): cubiertos por «Antes de empezar». Este manual no dibuja la alfombra; la pantalla la sigue mostrando porque al tumbar la KALLAX conviene igualmente.
+- **«No la apoyes en una esquina»** (recuadros «i» de las págs. 20, horizontal con una 4x2, y 27, la 4x4): sí/no en `paso-7h` y `paso-6q` con `tilt_sino` (`scripts/products/sino.py`), cada uno con la forma de su manual; la nota `notes.tilt` sustituye a `notes.carry`.
+- **Sí/no del tornillo de pared** (págs. 23 y 30): ya estaba.
+- **Paso 2** (común): el destornillador de estrella es la ilustración plana, junto a cada esquina; los tornillos de unión aparecen cuando toca; la cámara de subir la KALLAX se aleja.
+- El resto de pasos de los dos tutoriales coincide con el manual (escuadras en Z con taco, tornillos de unión con la llave en Z, escuadras de pared 2 o 3, marcar, tornillos, placas y tapas).

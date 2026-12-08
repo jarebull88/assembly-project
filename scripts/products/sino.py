@@ -100,15 +100,19 @@ def hang_sino(steps, model, node, dims, rows, step_ids=("paso-14", "paso-14h"), 
 TILT_VIEW = [0.3, -0.2, -1]
 TILT_LIFT = 0.18
 
-def tilt_sino(step, model, node, dims, split=2.8, angle=35):
-    """dims = (T, t, D): grosor de las tablas exteriores e interiores y fondo (la estantería de ejemplo es una 2x2 de 76,5 cm)"""
+def tilt_sino(step, model, node, dims, split=2.8, angle=35, cols=2, rows=2, w=0.765, h=0.765, prefix="ex-tilt"):
+    """dims = (T, t, D): grosor de las tablas exteriores e interiores y fondo.
+    La estantería de ejemplo tiene cols × rows huecos y w × h de medida (por defecto una 2x2); `prefix` distingue los
+    ejemplos cuando un producto lo usa en dos pasos (4x4 y horizontal)"""
     T, t, D = dims
-    w = 0.765
+    k = max(w, h) / 0.765                       # el encuadre crece con la estantería
     def ex(name, x, lift):
         pivot = node(f"{name}-pivot", "group", [0, lift, 0], rot=[0, 0, -angle],
-                     children=[node(f"{name}-unit", "group", [-w / 2, 0, 0], children=shelf_parts(node, name, w, w, 2, 2, T, t, D))])
+                     children=[node(f"{name}-unit", "group", [-w / 2, 0, 0], children=shelf_parts(node, name, w, h, cols, rows, T, t, D))])
         return room(node, name, x, D, pivot)
-    model.extend([ex("ex-tilt-ok", 3.0, TILT_LIFT), ex("ex-tilt-no", 6.0, 0)])
-    sino(step, "ex-tilt-ok", "ex-tilt-no", [-0.12, 0.5, 0], 0.85, TILT_VIEW, t=[0, split])
+    ok, no = f"{prefix}-ok", f"{prefix}-no"
+    off = 0.0 if prefix == "ex-tilt" else 18.0
+    model.extend([ex(ok, 3.0 + off, TILT_LIFT * k), ex(no, 6.0 + off, 0)])
+    sino(step, ok, no, [round(-0.12 * k, 4), round(0.5 * k, 4), 0], round(0.85 * k, 4), TILT_VIEW, t=[0, split])
     # el consejo de levantar con cuidado (notes.carry) pasa a incluir lo de la esquina (notes.tilt)
     step["notes"] = [{"type": "info", "text": "notes.tilt"} if n["text"] == "notes.carry" else n for n in step.get("notes", [])]
