@@ -17,7 +17,8 @@
     "mark": "Comprueba con el nivel que la KALLAX está recta antes de marcar.",
     "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
     "which-kallax": "Sirve para las KALLAX de 77 cm de ancho: la 2x4 o la 2x2 de pie, o la 1x2 en horizontal. Necesitas destornillador de estrella, lápiz y nivel (no incluidos).",
-    "two-people": "Mejor entre dos personas: la KALLAX 2x4 mide 1,47 m de alto y pesa."
+    "two-people": "Mejor entre dos personas: la KALLAX 2x4 mide 1,47 m de alto y pesa.",
+    "tilt": "Levántala recta y bájala con cuidado. Si la giras, no la apoyes en una esquina: mantenla despegada del suelo."
   },
   "tools": {
     "screwdriver": "destornillador de estrella",

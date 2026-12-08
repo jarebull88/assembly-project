@@ -19,7 +19,8 @@
     "wall-fix": "Fija la KALLAX a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
     "mark": "Comprueba con el nivel que la KALLAX está recta antes de marcar.",
     "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
-    "other-kallax": "La estructura sirve para una KALLAX en horizontal o para la 4x4: en la ficha tienes los dos tutoriales."
+    "other-kallax": "La estructura sirve para una KALLAX en horizontal o para la 4x4: en la ficha tienes los dos tutoriales.",
+    "tilt": "Levántala recta y bájala con cuidado. Si la giras, no la apoyes en una esquina: mantenla despegada del suelo."
   },
   "tools": {
     "screwdriver": "destornillador de estrella",

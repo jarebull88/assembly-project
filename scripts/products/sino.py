@@ -54,6 +54,24 @@ def first_divider_sino(step, model, node, W, T, D, C, t, side_h, x=-10.0, when=N
 HANG_LIFT = 0.45
 HANG_VIEW = [0.55, -0.25, -1]
 
+def shelf_parts(node, name, w, h, cols, rows, T, t, D):
+    """cajas de una estantería simplificada de w × h (centrada en x, apoyada en y = 0)"""
+    r = lambda v: round(v, 4)
+    cw, ch = (w - 2 * T) / cols, (h - 2 * T) / rows
+    b = lambda i, px, py, bw, bh: node(f"{name}-{i}", "gen:box", [px, py, 0], params={"w": r(bw), "h": r(bh), "d": D})
+    parts = [b("l", -w / 2 + T / 2, h / 2, T, h), b("r", w / 2 - T / 2, h / 2, T, h),
+             b("t", 0, h - T / 2, w - 2 * T, T), b("b", 0, T / 2, w - 2 * T, T)]
+    parts += [b(f"s{k}", 0, T + (k + 1) * ch, w - 2 * T, t) for k in range(rows - 1)]
+    parts += [b(f"d{k}", -w / 2 + T + (k + 1) * cw, h / 2, t, h - 2 * T) for k in range(cols - 1)]
+    return parts
+
+def room(node, name, x, D, unit):
+    """un trozo de suelo y de pared con `unit` dentro"""
+    return node(name, "group", [x, EX_Y, 0], visible=False, children=[
+        node(f"{name}-floor", "gen:box", [0, -0.01, 0.25], params={"w": 2.0, "h": 0.02, "d": 1.3}, material="soft"),
+        node(f"{name}-wall", "gen:box", [0, 1.0, -D / 2 - 0.01], params={"w": 2.0, "h": 2.0, "d": 0.02}, material="soft"),
+        unit])
+
 def hang_sino(steps, model, node, dims, rows, step_ids=("paso-14", "paso-14h"), split=2.6):
     """dims = (W, H, T, t, D): ancho, alto de pie, grosor de las tablas exteriores, de las interiores y fondo;
     rows: filas de la estantería (la 2x3 tiene 3; la 2x4, 4); step_ids: paso de pie y paso en horizontal.
@@ -64,16 +82,7 @@ def hang_sino(steps, model, node, dims, rows, step_ids=("paso-14", "paso-14h"), 
     def mini_room(name, x, cols, rws, lift):
         """estantería simplificada contra un trozo de pared y de suelo; `lift` = cuánto queda despegada del suelo"""
         w, h = (W, H) if cols == 2 else (H, W)
-        cw, ch = (w - 2 * T) / cols, (h - 2 * T) / rws
-        b = lambda i, px, py, bw, bh: node(f"{name}-{i}", "gen:box", [px, py, 0], params={"w": r(bw), "h": r(bh), "d": D})
-        parts = [b("l", -w / 2 + T / 2, h / 2, T, h), b("r", w / 2 - T / 2, h / 2, T, h),
-                 b("t", 0, h - T / 2, w - 2 * T, T), b("b", 0, T / 2, w - 2 * T, T)]
-        parts += [b(f"s{k}", 0, T + (k + 1) * ch, w - 2 * T, t) for k in range(rws - 1)]
-        parts += [b(f"d{k}", -w / 2 + T + (k + 1) * cw, h / 2, t, h - 2 * T) for k in range(cols - 1)]
-        return node(name, "group", [x, EX_Y, 0], visible=False, children=[
-            node(f"{name}-floor", "gen:box", [0, -0.01, 0.25], params={"w": 2.0, "h": 0.02, "d": 1.3}, material="soft"),
-            node(f"{name}-wall", "gen:box", [0, 1.0, -D / 2 - 0.01], params={"w": 2.0, "h": 2.0, "d": 0.02}, material="soft"),
-            node(f"{name}-unit", "group", [0, lift, 0], children=parts)])
+        return room(node, name, x, D, node(f"{name}-unit", "group", [0, lift, 0], children=shelf_parts(node, name, w, h, cols, rws, T, t, D)))
     model.extend([mini_room("ex-hang-ok", 3.0, 2, rows, 0), mini_room("ex-hang-no", 6.0, 2, rows, HANG_LIFT),
                   mini_room("ex-hang-okh", 9.0, rows, 2, 0), mini_room("ex-hang-noh", 12.0, rows, 2, HANG_LIFT)])
     for st_ in steps:
@@ -84,3 +93,22 @@ def hang_sino(steps, model, node, dims, rows, step_ids=("paso-14", "paso-14h"), 
         for z in st_.get("zoom", []): z["t"] = [split, st_["duration"]]
         cy, rad = r((h_ + HANG_LIFT) / 2), r((h_ + HANG_LIFT) / 2 + 0.22)   # mismo encuadre en los dos: se ve el suelo
         sino(st_, f"ex-hang-ok{k}", f"ex-hang-no{k}", [0, cy, 0], rad, HANG_VIEW, t=[0, split])
+
+
+# «No la gires apoyada en una esquina» (estructuras inferiores): al levantar o girar la KALLAX, no apoyarla en una
+# esquina del suelo (no) sino mantenerla despegada (sí). Una KALLAX 2x2 girada 35° sobre su esquina inferior derecha.
+TILT_VIEW = [0.3, -0.2, -1]
+TILT_LIFT = 0.18
+
+def tilt_sino(step, model, node, dims, split=2.8, angle=35):
+    """dims = (T, t, D): grosor de las tablas exteriores e interiores y fondo (la estantería de ejemplo es una 2x2 de 76,5 cm)"""
+    T, t, D = dims
+    w = 0.765
+    def ex(name, x, lift):
+        pivot = node(f"{name}-pivot", "group", [0, lift, 0], rot=[0, 0, -angle],
+                     children=[node(f"{name}-unit", "group", [-w / 2, 0, 0], children=shelf_parts(node, name, w, w, 2, 2, T, t, D))])
+        return room(node, name, x, D, pivot)
+    model.extend([ex("ex-tilt-ok", 3.0, TILT_LIFT), ex("ex-tilt-no", 6.0, 0)])
+    sino(step, "ex-tilt-ok", "ex-tilt-no", [-0.12, 0.5, 0], 0.85, TILT_VIEW, t=[0, split])
+    # el consejo de levantar con cuidado (notes.carry) pasa a incluir lo de la esquina (notes.tilt)
+    step["notes"] = [{"type": "info", "text": "notes.tilt"} if n["text"] == "notes.carry" else n for n in step.get("notes", [])]

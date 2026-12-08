@@ -299,19 +299,6 @@
               "id": "bolt-br",
               "use": "lib:ikea-157732",
               "pos": [0.711, 0.168, -0.173]
-            },
-            {
-              "id": "sdf-tool",
-              "use": "group",
-              "pos": [-0.686, 0.148, 0.148],
-              "rot": [0, -135.0, 90],
-              "visible": false,
-              "children": [
-                {
-                  "id": "sdf",
-                  "use": "lib:screwdriver-cross"
-                }
-              ]
             }
           ]
         },
@@ -1323,6 +1310,216 @@
           "rot": [90, 0, 0]
         }
       ]
+    },
+    {
+      "id": "ex-tilt-ok",
+      "use": "group",
+      "pos": [3.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-tilt-ok-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-tilt-ok-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-tilt-ok-pivot",
+          "use": "group",
+          "pos": [0, 0.18, 0],
+          "rot": [0, 0, -35],
+          "children": [
+            {
+              "id": "ex-tilt-ok-unit",
+              "use": "group",
+              "pos": [-0.3825, 0, 0],
+              "children": [
+                {
+                  "id": "ex-tilt-ok-l",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.038,
+                    "h": 0.765,
+                    "d": 0.39
+                  },
+                  "pos": [-0.3635, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilt-ok-r",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.038,
+                    "h": 0.765,
+                    "d": 0.39
+                  },
+                  "pos": [0.3635, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilt-ok-t",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.689,
+                    "h": 0.038,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.746, 0]
+                },
+                {
+                  "id": "ex-tilt-ok-b",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.689,
+                    "h": 0.038,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.019, 0]
+                },
+                {
+                  "id": "ex-tilt-ok-s0",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.689,
+                    "h": 0.015,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilt-ok-d0",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.689,
+                    "d": 0.39
+                  },
+                  "pos": [0.0, 0.3825, 0]
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex-tilt-no",
+      "use": "group",
+      "pos": [6.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-tilt-no-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-tilt-no-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-tilt-no-pivot",
+          "use": "group",
+          "pos": [0, 0, 0],
+          "rot": [0, 0, -35],
+          "children": [
+            {
+              "id": "ex-tilt-no-unit",
+              "use": "group",
+              "pos": [-0.3825, 0, 0],
+              "children": [
+                {
+                  "id": "ex-tilt-no-l",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.038,
+                    "h": 0.765,
+                    "d": 0.39
+                  },
+                  "pos": [-0.3635, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilt-no-r",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.038,
+                    "h": 0.765,
+                    "d": 0.39
+                  },
+                  "pos": [0.3635, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilt-no-t",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.689,
+                    "h": 0.038,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.746, 0]
+                },
+                {
+                  "id": "ex-tilt-no-b",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.689,
+                    "h": 0.038,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.019, 0]
+                },
+                {
+                  "id": "ex-tilt-no-s0",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.689,
+                    "h": 0.015,
+                    "d": 0.39
+                  },
+                  "pos": [0, 0.3825, 0]
+                },
+                {
+                  "id": "ex-tilt-no-d0",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.689,
+                    "d": 0.39
+                  },
+                  "pos": [0.0, 0.3825, 0]
+                }
+              ]
+            }
+          ]
+        }
+      ]
     }
   ],
   "cameras": {
@@ -1347,7 +1544,7 @@
       "target": [0, 0.2, 0.7]
     },
     "lift-h": {
-      "pos": [3.0, 1.85, 4.2],
+      "pos": [3.72, 2.15, 5.16],
       "target": [0, 0.6, 0.2]
     },
     "brackets-h": {
@@ -1372,7 +1569,7 @@
       "target": [0, 0.2, 1.3]
     },
     "lift-q": {
-      "pos": [3.5, 2.15, 4.7],
+      "pos": [4.34, 2.45, 5.78],
       "target": [0, 0.9, 0.2]
     },
     "brackets-q": {
@@ -1761,13 +1958,8 @@
         "cs-fl-s": {
           "pos": [0, 0.014, 0]
         },
-        "sdf-tool": {
-          "visible": true,
-          "pos": [-0.686, 0.14800000000000002, 0.148],
-          "rot": [0, -135.0, 90]
-        },
         "cs-fl": {
-          "visible": true
+          "visible": false
         },
         "cs-fr-s": {
           "pos": [0, 0.014, 0]
@@ -1790,15 +1982,6 @@
       },
       "actions": [
         {
-          "do": "lay",
-          "part": "sdf-tool",
-          "to": {
-            "pos": [-0.6761, 0.14800000000000002, 0.1381],
-            "rot": [0, -135.0, 90]
-          },
-          "t": [0.4, 0.6000000000000001]
-        },
-        {
           "do": "show",
           "part": "cs-fl",
           "t": [0.4, 0.45]
@@ -1812,31 +1995,16 @@
           "t": [0.65, 1.75]
         },
         {
-          "do": "move",
-          "part": "sdf-tool",
-          "to": [-0.686, 0.14800000000000002, 0.148],
-          "t": [0.65, 1.75]
-        },
-        {
-          "do": "screw",
-          "part": "sdf",
-          "axis": "y",
-          "turns": 5,
-          "t": [0.65, 1.75]
+          "do": "tool",
+          "icon": "screwdriver-cross",
+          "at": [-0.616, 0.238, 0.078],
+          "t": [0.5, 1.8],
+          "in": "frame"
         },
         {
           "do": "highlight",
           "part": "cs-fl",
           "t": [0.4, 1.9]
-        },
-        {
-          "do": "lay",
-          "part": "sdf-tool",
-          "to": {
-            "pos": [0.6761, 0.14800000000000002, 0.1381],
-            "rot": [0, -45.0, 90]
-          },
-          "t": [1.9, 2.1]
         },
         {
           "do": "show",
@@ -1852,31 +2020,16 @@
           "t": [2.15, 3.25]
         },
         {
-          "do": "move",
-          "part": "sdf-tool",
-          "to": [0.686, 0.14800000000000002, 0.148],
-          "t": [2.15, 3.25]
-        },
-        {
-          "do": "screw",
-          "part": "sdf",
-          "axis": "y",
-          "turns": 5,
-          "t": [2.15, 3.25]
+          "do": "tool",
+          "icon": "screwdriver-cross",
+          "at": [0.616, 0.238, 0.078],
+          "t": [2.0, 3.3],
+          "in": "frame"
         },
         {
           "do": "highlight",
           "part": "cs-fr",
           "t": [1.9, 3.4]
-        },
-        {
-          "do": "lay",
-          "part": "sdf-tool",
-          "to": {
-            "pos": [-0.6761, 0.14800000000000002, -0.1381],
-            "rot": [0, 135.0, 90]
-          },
-          "t": [3.4, 3.6]
         },
         {
           "do": "show",
@@ -1892,31 +2045,16 @@
           "t": [3.65, 4.75]
         },
         {
-          "do": "move",
-          "part": "sdf-tool",
-          "to": [-0.686, 0.14800000000000002, -0.148],
-          "t": [3.65, 4.75]
-        },
-        {
-          "do": "screw",
-          "part": "sdf",
-          "axis": "y",
-          "turns": 5,
-          "t": [3.65, 4.75]
+          "do": "tool",
+          "icon": "screwdriver-cross",
+          "at": [-0.616, 0.238, -0.078],
+          "t": [3.5, 4.8],
+          "in": "frame"
         },
         {
           "do": "highlight",
           "part": "cs-bl",
           "t": [3.4, 4.9]
-        },
-        {
-          "do": "lay",
-          "part": "sdf-tool",
-          "to": {
-            "pos": [0.6761, 0.14800000000000002, -0.1381],
-            "rot": [0, 45.0, 90]
-          },
-          "t": [4.9, 5.1000000000000005]
         },
         {
           "do": "show",
@@ -1932,27 +2070,16 @@
           "t": [5.15, 6.25]
         },
         {
-          "do": "move",
-          "part": "sdf-tool",
-          "to": [0.686, 0.14800000000000002, -0.148],
-          "t": [5.15, 6.25]
-        },
-        {
-          "do": "screw",
-          "part": "sdf",
-          "axis": "y",
-          "turns": 5,
-          "t": [5.15, 6.25]
+          "do": "tool",
+          "icon": "screwdriver-cross",
+          "at": [0.616, 0.238, -0.078],
+          "t": [5.0, 6.3],
+          "in": "frame"
         },
         {
           "do": "highlight",
           "part": "cs-br",
           "t": [4.9, 6.4]
-        },
-        {
-          "do": "hide",
-          "part": "sdf-tool",
-          "t": [6.4, 6.7]
         }
       ],
       "parts": [
@@ -2337,19 +2464,19 @@
           "visible": false
         },
         "h-sc-bl1": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.3615, -0.042, 0.17]
         },
         "h-sc-bl2": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.3615, -0.042, -0.17]
         },
         "h-sc-tl1": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.3615, 1.503, 0.17]
         },
         "h-sc-tl2": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.3615, 1.503, -0.17]
         },
         "h-zb-r1": {
@@ -2405,6 +2532,11 @@
           "t": [0.3, 2.2]
         },
         {
+          "do": "show",
+          "part": "h-sc-bl1",
+          "t": [2.3, 2.55]
+        },
+        {
           "do": "screw",
           "part": "h-sc-bl1",
           "axis": "y",
@@ -2416,6 +2548,11 @@
           "do": "highlight",
           "part": "h-sc-bl1",
           "t": [2.3, 3.9]
+        },
+        {
+          "do": "show",
+          "part": "h-sc-bl2",
+          "t": [3.9, 4.15]
         },
         {
           "do": "screw",
@@ -2431,6 +2568,11 @@
           "t": [3.9, 5.5]
         },
         {
+          "do": "show",
+          "part": "h-sc-tl1",
+          "t": [5.5, 5.75]
+        },
+        {
           "do": "screw",
           "part": "h-sc-tl1",
           "axis": "y",
@@ -2442,6 +2584,11 @@
           "do": "highlight",
           "part": "h-sc-tl1",
           "t": [5.5, 7.1]
+        },
+        {
+          "do": "show",
+          "part": "h-sc-tl2",
+          "t": [7.1000000000000005, 7.3500000000000005]
         },
         {
           "do": "screw",
@@ -3253,19 +3400,19 @@
           "visible": false
         },
         "q-sc-bl1": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.7115, -0.048, 0.17]
         },
         "q-sc-bl2": {
-          "visible": true,
+          "visible": false,
           "pos": [-0.7115, -0.048, -0.17]
         },
         "q-sc-br1": {
-          "visible": true,
+          "visible": false,
           "pos": [0.7115, -0.048, 0.17]
         },
         "q-sc-br2": {
-          "visible": true,
+          "visible": false,
           "pos": [0.7115, -0.048, -0.17]
         },
         "q-disc-l1": {
@@ -3321,6 +3468,11 @@
           "t": [0.3, 2.2]
         },
         {
+          "do": "show",
+          "part": "q-sc-bl1",
+          "t": [2.3, 2.55]
+        },
+        {
           "do": "screw",
           "part": "q-sc-bl1",
           "axis": "y",
@@ -3332,6 +3484,11 @@
           "do": "highlight",
           "part": "q-sc-bl1",
           "t": [2.3, 3.9]
+        },
+        {
+          "do": "show",
+          "part": "q-sc-bl2",
+          "t": [3.9, 4.15]
         },
         {
           "do": "screw",
@@ -3347,6 +3504,11 @@
           "t": [3.9, 5.5]
         },
         {
+          "do": "show",
+          "part": "q-sc-br1",
+          "t": [5.5, 5.75]
+        },
+        {
           "do": "screw",
           "part": "q-sc-br1",
           "axis": "y",
@@ -3358,6 +3520,11 @@
           "do": "highlight",
           "part": "q-sc-br1",
           "t": [5.5, 7.1]
+        },
+        {
+          "do": "show",
+          "part": "q-sc-br2",
+          "t": [7.1000000000000005, 7.3500000000000005]
         },
         {
           "do": "screw",
@@ -3436,6 +3603,12 @@
         },
         "q-cov-lt": {
           "visible": false
+        },
+        "ex-tilt-ok": {
+          "visible": true
+        },
+        "ex-tilt-no": {
+          "visible": true
         }
       },
       "actions": [
@@ -3494,10 +3667,31 @@
         },
         {
           "type": "info",
-          "text": "notes.carry"
+          "text": "notes.tilt"
         }
       ],
       "zoom": [
+        {
+          "in": "ex-tilt-ok",
+          "at": [-0.12, 0.5, 0],
+          "radius": 0.85,
+          "only": [
+            "ex-tilt-ok"
+          ],
+          "view": [0.3, -0.2, -1],
+          "t": [0, 2.8]
+        },
+        {
+          "in": "ex-tilt-no",
+          "at": [-0.12, 0.5, 0],
+          "radius": 0.85,
+          "only": [
+            "ex-tilt-no"
+          ],
+          "view": [0.3, -0.2, -1],
+          "mark": "no",
+          "t": [0, 2.8]
+        },
         {
           "in": "bolt-br",
           "at": [0, 0.01, 0],

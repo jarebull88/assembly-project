@@ -28,3 +28,9 @@ Nuevos en `library/parts/ikea-kallax-frame.ts` (solo desde el manual; si Jorge a
 - El tornillo de esquina entra en diagonal: va dentro de un grupo orientado y gira en su eje.
 - Al atornillar a la pared se aparta el conjunto entero (estructura y KALLAX, grupo `unit`).
 - Dificultad forzada a 2 (Fácil): la estructura es sencilla; lo laborioso es subir la KALLAX entre dos.
+
+## Revisión del manual (dic. 2026)
+
+Revisada con el manual de la estructura de 76 (AA-2703667-1), que Jorge indicó que es el mismo; las págs. del tutorial horizontal de este (17–24) no se han vuelto a ver.
+- **Tutorial 4x4:** mismo sí/no «sin apoyarla en una esquina» que la de 76 (`tilt_sino`, paso 6q, nota `notes.tilt`). En el tutorial horizontal no se ha añadido: hay que ver sus páginas.
+- **Paso 2** (común): destornillador plano de estrella como ilustración, junto a cada esquina; los tornillos de unión aparecen cuando toca; la cámara de subir la KALLAX se aleja (4x4 y horizontal).

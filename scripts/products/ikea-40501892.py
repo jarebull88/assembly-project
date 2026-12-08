@@ -11,7 +11,7 @@ para poner encima una KALLAX ya montada:
 Coordenadas: x a lo ancho, y arriba, z hacia delante; la trasera (z = −0,195) contra la pared.
 """
 import json, math, re, sys
-from sino import EX_Y, sino, wall_screw_sino
+from sino import EX_Y, sino, wall_screw_sino, tilt_sino
 from flat_tools import tool, people, fit_tools, widen, POSES
 r = lambda v: round(v, 4)
 
@@ -53,13 +53,11 @@ for c, (sx, sz) in CORNERS.items():
     CS[c] = {"pos": [r(sx * (LX - BL / 2)), RY, r(sz * (LZ - BL / 2))], "rot": [0, ay, 90]}
 cs_nodes = [node(f"cs-{c}", "group", v["pos"], rot=v["rot"], children=[node(f"cs-{c}-s", "lib:ikea-116654")]) for c, v in CS.items()]
 bolts = [node(f"bolt-{c}", "lib:ikea-157732", [sx * LX, LH, sz * LZ]) for c, (sx, sz) in CORNERS.items()]
-# destornillador para los tornillos de esquina (oculto): toma la pose del grupo del tornillo
-sdf = node("sdf-tool", "group", CS["fl"]["pos"], rot=CS["fl"]["rot"], visible=False, children=[node("sdf", "lib:screwdriver-cross")])
 frame = node("frame", "group", children=[
     long_side("f", 1), long_side("b", -1),
     board("rail-l", [-(0.733 - RT / 2), RY, 0], RT, RH, 2 * (LZ - LEG / 2)),
     board("rail-r", [0.733 - RT / 2, RY, 0], RT, RH, 2 * (LZ - LEG / 2)),
-    *cs_nodes, *bolts, sdf])
+    *cs_nodes, *bolts])
 
 # ================= KALLAX (ya montada; solo tablas y herrajes que se tocan) =================
 T, t, D, C = 0.038, 0.015, 0.39, 0.335
@@ -221,7 +219,8 @@ def screw_seq(cab, ids_, t0, out=False, per=1.6):
         a = t0 + k * per
         if not out:
             adv = -0.04 if top else 0.04                     # los de arriba entran hacia −Y; los de abajo, hacia +Y
-            st[i] = {"visible": True, "pos": [pos[0], r(pos[1] - adv), pos[2]]}
+            st[i] = {"visible": False, "pos": [pos[0], r(pos[1] - adv), pos[2]]}   # aparece cuando le toca, no antes
+            acts.append({"do": "show", "part": i, "t": [a, a + 0.25]})
         else:
             adv = 0.04 if top else -0.04
             st[i] = {"visible": True}
@@ -340,17 +339,14 @@ st = vis(BOLT_IDS, False); acts = []; per = 1.5
 for k, c in enumerate(CORNERS):
     a = 0.4 + k * per; g = CS[c]
     st[f"cs-{c}-s"] = {"pos": [0, 0.014, 0]}
-    if k == 0: st["sdf-tool"] = {"visible": True, "pos": g["pos"], "rot": g["rot"]}
     gp = g["pos"]; d = (-CORNERS[c][0] * 0.014 / math.sqrt(2), -CORNERS[c][1] * 0.014 / math.sqrt(2))
     start = [r(gp[0] + d[0]), gp[1], r(gp[2] + d[1])]
-    acts += [{"do": "lay", "part": "sdf-tool", "to": {"pos": start, "rot": g["rot"]}, "t": [a, a + 0.2]},
-             {"do": "show", "part": f"cs-{c}", "t": [a, a + 0.05]},
+    acts += [{"do": "show", "part": f"cs-{c}", "t": [a, a + 0.05]},
              {"do": "screw", "part": f"cs-{c}-s", "axis": "y", "turns": 5, "advance": -0.014, "t": [a + 0.25, a + per - 0.15]},
-             {"do": "move", "part": "sdf-tool", "to": gp, "t": [a + 0.25, a + per - 0.15]},
-             {"do": "screw", "part": "sdf", "axis": "y", "turns": 5, "t": [a + 0.25, a + per - 0.15]},
+             # el destornillador de estrella, dibujado junto a cada esquina (como en el manual)
+             tool("screwdriver-cross", [r(gp[0] - CORNERS[c][0] * 0.07), r(gp[1] + 0.09), r(gp[2] - CORNERS[c][1] * 0.07)], [a + 0.1, a + per - 0.1], in_="frame"),
              {"do": "highlight", "part": f"cs-{c}", "t": [a, a + per]}]
-    st[f"cs-{c}"] = {"visible": k == 0}
-acts.append({"do": "hide", "part": "sdf-tool", "t": [0.4 + 4 * per, 0.4 + 4 * per + 0.3]})
+    st[f"cs-{c}"] = {"visible": False}
 steps.append({"id": "paso-2", "duration": r(0.8 + 4 * per), "camera": "frame-in", "use": [], "state": st, "actions": acts, "parts": [{"part": "cs-fl-s", "qty": 4}]})
 
 # --- 3 un perno nivelador en cada pata (a mano)
@@ -484,6 +480,8 @@ for st_ in steps:
 COMMON = ["piezas", "paso-1", "paso-2", "paso-3"]
 # --- vistas de detalle «sí / no» del manual (ejemplos sueltos, lejos de la escena, que solo se ven en el círculo)
 wall_screw_sino(steps, model, node)
+# al levantar la KALLAX para ponerla sobre la estructura (recuadro «i» de la pág. 19 del manual): sin apoyarla en una esquina
+tilt_sino(next(s_ for s_ in steps if s_["id"] == "paso-6q"), model, node, (T, t, D))
 
 product = {
     "id": "ikea-40501892", "brand": "IKEA", "name": "KALLAX", "reference": "40501892", "category": "storage",
@@ -522,7 +520,7 @@ product = {
         {"id": "4x4", "steps": COMMON + ["paso-4q", "paso-5q", "paso-6q", "paso-7q", "paso-8q", "paso-9q", "paso-10q", "paso-11q", "fin-q"]},
     ],
 }
-widen(product["cameras"], ['lift-h', 'lift-q'])
+widen(product["cameras"], ['lift-h', 'lift-q'], 1.55)
 # piezas a escala real: la cámara baja un poco para que la fila de herrajes no quede bajo la tira de miniaturas
 for _k in ("pos", "target"): product["cameras"]["parts"][_k][2] = round(product["cameras"]["parts"][_k][2] + 0.2, 4)
 widen(product["cameras"], ["parts"], 1.12)

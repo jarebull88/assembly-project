@@ -22,3 +22,11 @@ Herrajes, todos ya en la biblioteca: 157732 ×4 · 100372 ×4 · 116654 ×4 · 1
 - El manual dibuja la KALLAX 2x2; aquí se dibuja la 2x4 (la relacionada).
 - Medidas de patas y travesaños como en la de 146 (44 × 44 mm, travesaños de 40 × 22 mm); ancho 76,6 cm para que las patas queden bajo los tacos.
 - Dificultad forzada a 2 (Fácil).
+
+## Revisión del manual (dic. 2026)
+
+El manual AA-2703667-1 (24 págs.) es el de las dos estructuras inferiores (76 y 146): Jorge indicó que es el mismo.
+- **Avisos del principio** (pág. 11: pared, dos personas sí / una no): cubiertos por «Antes de empezar». Este manual no dibuja la alfombra; la pantalla la sigue mostrando porque al tumbar la KALLAX (pasos 4–5) también conviene.
+- **Recuadro «i» de la pág. 19** (girar o levantar la KALLAX apoyada en una esquina, tachado / despegada del suelo): sí/no en el paso 6 con `tilt_sino` (`scripts/products/sino.py`); la nota `notes.tilt` sustituye a `notes.carry` en ese paso. Es el aviso «no girar el mueble apoyado en una esquina» que estaba pendiente.
+- **Paso 2** (pág. 14): el destornillador de estrella ya no es un modelo 3D sino la ilustración plana, junto a cada esquina.
+- **Mejoras de las otras KALLAX:** los tornillos de unión aparecen cuando toca (no antes); la cámara de «subir la KALLAX» se aleja para que las dos personas se vean enteras.

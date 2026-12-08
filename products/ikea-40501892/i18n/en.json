@@ -19,7 +19,8 @@
     "wall-fix": "Fix the KALLAX to the wall so it cannot tip over. Wall screws and plugs are not included.",
     "mark": "Check with the level that the KALLAX is straight before marking.",
     "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
-    "other-kallax": "The underframe works for a horizontal KALLAX or for the 4x4: both tutorials are on the guide page."
+    "other-kallax": "The underframe works for a horizontal KALLAX or for the 4x4: both tutorials are on the guide page.",
+    "tilt": "Lift it straight and lower it carefully. If you turn it, don't rest it on a corner: keep it clear of the floor."
   },
   "tools": {
     "screwdriver": "Phillips screwdriver",
