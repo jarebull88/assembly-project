@@ -157,6 +157,9 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const sub = (isVariant && variantText(e, ref, 'subtitle')) || pt(e.texts, 'subtitle');
   const label = variantText(e, ref, 'label') ?? sub;
   const subLc = sub.charAt(0).toLowerCase() + sub.slice(1); // a mitad de frase
+  // medidas del subtítulo («42x112 cm»): distinguen en el título los muebles que se llaman igual (todas las KALLAX)
+  const sizeMatch = sub.match(/\d+(?:[.,]\d+)?(?:x\d+(?:[.,]\d+)?)+\s*cm/i);
+  const size = sizeMatch ? ` ${sizeMatch[0].replace(/\s+/g, ' ')}` : '';
   const refFmt = formatRef(ref);
   const numbered = manualSteps(e);
   const diff = difficulty(e);
@@ -213,9 +216,10 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
     ...tuts.map(tu => ({
       '@context': 'https://schema.org', '@type': 'HowTo',
       name: multi ? `${t('seo.guideH1', { name })} (${tutName(tu)})` : t('seo.guideH1', { name }),
-      description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, steps: numbered }),
+      // los pasos y la dirección son los de cada tutorial, no los del principal
+      description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, steps: tu.product.steps.filter((s, i) => !s.inventory && i < tu.product.steps.length - 1).length }),
       inLanguage: lang,
-      url: canonical,
+      url: tu.main ? canonical : `${canonical}#${stepHash(tu, tu.product.steps.find(s => !s.inventory)!.id)}`,
       ...(photo ? { image: [absoluteMedia(photo)] } : {}),
       about: { '@type': 'Thing', name: `${name}, ${sub}`, identifier: allRefs.length > 1 ? allRefs : P.reference },
       supply: box.filter(p => !isTool(e, p.part)).map(p => ({ '@type': 'HowToSupply', name: partName(e, p.part), requiredQuantity: p.qty })),
@@ -313,7 +317,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
 
   return {
     key: `guide:${ref}:${lang}`,
-    title: isVariant ? t('seo.guideTitleVariant', { name, label, ref: refFmt }) : t('seo.guideTitle', { name }),
+    title: isVariant ? t('seo.guideTitleVariant', { name, size, label, ref: refFmt }) : t('seo.guideTitle', { name, size }),
     description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, steps: numbered }),
     path, canonicalPath: isVariant ? mainPath : undefined, alternates, image: photo, jsonld, body,
   };
