@@ -262,7 +262,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
             <p class="g-label">${esc(t('seo.toolsTitle'))}</p>
             <ul class="tools">${toolList.map(tl => `<li class="tool"><span class="tool-ic">${tl.inBox ? `<img data-part="${tl.part}" alt="" width="36" height="36">` : toolIcon(tl.icon)}</span><span class="tool-name">${esc(cap(tl.name))}${tl.inBox ? `<small class="in-box">${ICON.check}${esc(t('seo.inBox'))}</small>` : ''}</span></li>`).join('')}</ul>
           </div>` : '';
-  const official = vdata.officialUrl ? `<a class="official" href="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${esc(t('seo.officialLink'))}${ICON.external}</a>` : '';
+  const official = vdata.officialUrl ? `<a class="official" href="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${ICON.store}<span>${esc(t('seo.officialLink'))}</span></a>` : '';
 
   const body = `${siteHead(lang, alternates, href(homePath(lang)))}
     <section class="g-hero${multi ? ' multi' : ''}"><div class="wrap g-hero-in">

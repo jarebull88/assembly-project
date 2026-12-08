@@ -33,6 +33,7 @@ export const ICON = {
   info: s('<circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.01"/>'),
   warning: s('<path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18v.01"/>'),
   search: s('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/>'),
+  store: s('<path d="M4 9l1.5-5h13L20 9M4 9h16M5 9v11h14V9M10 20v-5h4v5"/>'),
   external: s('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>'),
   cube: s('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>'),
   expand: s('<path d="M6 15l6-6 6 6"/>'),
