@@ -4,7 +4,7 @@
     "click": "¡Clic!"
   },
   "home": {
-    "eyebrow": "Muebles IKEA · paso a paso",
+    "eyebrow": "Guías de montaje · paso a paso",
     "guidesTitle": "Guías",
     "countRefs": "{n} productos · {r} referencias",
     "tagline": "Montaje paso a paso en 3D",
@@ -129,16 +129,17 @@
       "variants": "¿Sirve para otros colores?"
     },
     "homeTitle": "Montaje de muebles IKEA paso a paso en 3D",
-    "homeDescription": "Instrucciones de montaje de IKEA animadas en 3D. Busca tu producto por nombre o referencia y sigue cada paso, más claro que el manual en papel.",
-    "homeIntro": "Cada guía convierte el manual en animaciones 3D que puedes girar, pausar y repetir, con la lista de piezas y los herrajes identificados por su código.",
+    "homeH1": "Aprende a montar tus muebles, paso a paso y en 3D",
+    "homeDescription": "Te explicamos cómo montar tus muebles IKEA en 3D, paso a paso. Busca tu producto por nombre o referencia y míralo desde el ángulo que quieras.",
+    "homeIntro": "Te explicamos de forma dinámica cómo montar tus muebles: animaciones 3D que puedes girar, pausar y repetir, con las piezas y los herrajes identificados por su código.",
     "guideTitle": "Montaje {name}: instrucciones paso a paso en 3D",
     "guideTitleVariant": "Montaje {name} {label} (ref. {ref}): instrucciones paso a paso en 3D",
     "variantsTitle": "Acabados con esta misma guía",
     "faqVariantsQ": "¿Esta guía sirve para otros colores o referencias de {name}?",
     "faqVariantsA": "Sí. {name} se monta exactamente igual en todos sus acabados, solo cambia el color y la referencia: {list}.",
-    "guideDescription": "Cómo montar {name} ({subtitle}, ref. {ref}): {steps} pasos animados en 3D y las piezas y herrajes con su código. Más claro que el manual.",
+    "guideDescription": "Cómo montar {name} ({subtitle}, ref. {ref}): {steps} pasos animados en 3D y las piezas y herrajes con su código. Míralo desde el ángulo que quieras.",
     "guideH1": "Montaje {name}",
-    "guideIntro": "Guía visual para montar {name} ({subtitle}). Cada paso del manual es una animación 3D que puedes girar, pausar y repetir, con la lista de piezas y los herrajes por su código.",
+    "guideIntro": "Te explicamos paso a paso cómo montar {name} ({subtitle}), con animaciones 3D que puedes girar, pausar y repetir y la lista de piezas y herrajes por su código.",
     "start": "Ver el montaje en 3D",
     "playAll": "Reproducir todo",
     "stepsTitle": "Instrucciones de montaje paso a paso",
@@ -158,7 +159,7 @@
     "faqMissingQ": "¿Qué hago si me falta una pieza de {name}?",
     "faqMissingA": "IKEA ofrece piezas de repuesto. Busca en la lista de arriba el código de 6 cifras de la pieza (por ejemplo, {code} para {part}) y pídela en tu tienda o en el servicio de atención al cliente de IKEA.",
     "faqManualQ": "¿Dónde está el manual de instrucciones oficial de {name}?",
-    "faqManualA": "El manual oficial (código {manual}) está en la ficha del producto en la web de IKEA. Esta guía sigue sus pasos con animaciones en 3D.",
+    "faqManualA": "El manual oficial (código {manual}) está en la ficha del producto en la web de IKEA. Aquí lo tienes explicado en 3D, paso a paso.",
     "officialLink": "Ficha del producto en la web de IKEA",
     "breadcrumbHome": "Inicio",
     "langLabel": "Idioma",
@@ -205,7 +206,7 @@
       "title": "Sobre el proyecto",
       "date": "5 de diciembre de 2026",
       "description": "Qué son estas guías de montaje en 3D, cómo se hacen y qué tener en cuenta al usarlas.",
-      "body": "{site} convierte los manuales de montaje de muebles en animaciones 3D paso a paso que puedes girar, pausar y repetir. En cada paso ves qué pieza se coge, hacia dónde se mueve y cómo encaja, desde el ángulo que quieras.\n\n## Cómo se hacen las guías\nPartimos del manual del fabricante y de las medidas del producto. Con ellos modelamos cada pieza y cada herraje y reproducimos los pasos del manual, uno a uno.\n\n- Las piezas se dibujan en blanco, como en un plano técnico, y el naranja marca lo que está pasando en cada momento.\n- Los herrajes llevan el mismo código que aparece en el manual, para que los encuentres en la bolsa.\n- Las piezas de cada paso y el contenido de la caja se pueden ver solas, en grande y en 3D.\n\n## Lo que no es\nEsta web no está afiliada ni patrocinada por IKEA ni por ningún otro fabricante. No reproducimos ni distribuimos sus manuales: cada guía es una explicación propia del montaje.\n\n## Antes de montar\nLas guías son una ayuda para entender el montaje. Revisa siempre las advertencias de seguridad del fabricante y, si tienes dudas, sigue el manual oficial que viene en la caja.\n\n- Fija a la pared los muebles que lo indiquen, con tornillos y tacos adecuados para tu pared.\n- Si el manual pide dos personas, no lo montes solo."
+      "body": "{site} te explica de forma dinámica cómo montar tus muebles, paso a paso, con animaciones 3D que puedes girar, pausar y repetir. En cada paso ves qué pieza se coge, hacia dónde se mueve y cómo encaja, desde el ángulo que quieras.\n\n## Cómo se hacen las guías\nModelamos cada pieza y cada herraje a partir de las medidas del producto y animamos el montaje paso a paso.\n\n- Las piezas se dibujan en blanco, como en un plano técnico, y el naranja marca lo que está pasando en cada momento.\n- Los herrajes llevan el mismo código que aparece en el manual de cada producto, para que los encuentres en la bolsa.\n- Las piezas de cada paso y el contenido de la caja se pueden ver solas, en grande y en 3D.\n\n## Lo que no es\nEsta web no está afiliada ni patrocinada por IKEA ni por ningún otro fabricante. No reproducimos ni distribuimos sus manuales: cada guía es una explicación propia del montaje.\n\n## Antes de montar\nLas guías son una ayuda para entender el montaje. Revisa siempre las advertencias de seguridad del fabricante y, si tienes dudas, sigue el manual oficial que viene en la caja.\n\n- Fija a la pared los muebles que lo indiquen, con tornillos y tacos adecuados para tu pared.\n- Si el manual pide dos personas, no lo montes solo."
     },
     "cookies": {
       "link": "Cookies",

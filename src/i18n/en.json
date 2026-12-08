@@ -4,7 +4,7 @@
     "click": "Click!"
   },
   "home": {
-    "eyebrow": "IKEA furniture · step by step",
+    "eyebrow": "Assembly guides · step by step",
     "guidesTitle": "Guides",
     "countRefs": "{n} products · {r} article numbers",
     "tagline": "Step-by-step 3D assembly",
@@ -129,16 +129,17 @@
       "variants": "Does it work for other colours?"
     },
     "homeTitle": "IKEA furniture assembly, step by step in 3D",
-    "homeDescription": "IKEA assembly instructions animated in 3D. Find your product by name or article number and follow every step, clearer than the paper manual.",
-    "homeIntro": "Each guide turns the manual into 3D animations you can rotate, pause and replay, with the parts list and every fitting identified by its code.",
+    "homeH1": "Learn to assemble your furniture, step by step in 3D",
+    "homeDescription": "We show you how to assemble your IKEA furniture in 3D, step by step. Find your product by name or article number and watch it from any angle.",
+    "homeIntro": "We show you how to assemble your furniture in a dynamic way: 3D animations you can rotate, pause and replay, with every part and fitting identified by its code.",
     "guideTitle": "{name} assembly: step-by-step 3D instructions",
     "guideTitleVariant": "{name} {label} (ref. {ref}) assembly: step-by-step 3D instructions",
     "variantsTitle": "Finishes covered by this guide",
     "faqVariantsQ": "Does this guide work for other colours or article numbers of {name}?",
     "faqVariantsA": "Yes. {name} is assembled exactly the same in every finish, only the colour and the article number change: {list}.",
-    "guideDescription": "How to assemble {name} ({subtitle}, art. {ref}): {steps} animated 3D steps plus every part and fitting with its code. Clearer than the manual.",
+    "guideDescription": "How to assemble {name} ({subtitle}, art. {ref}): {steps} animated 3D steps plus every part and fitting with its code. Watch it from any angle.",
     "guideH1": "{name} assembly",
-    "guideIntro": "A visual guide to assembling {name} ({subtitle}). Every step of the manual is a 3D animation you can rotate, pause and replay, with the parts list and fittings by their code.",
+    "guideIntro": "We show you step by step how to assemble {name} ({subtitle}), with 3D animations you can rotate, pause and replay and the parts list with fittings by their code.",
     "start": "Watch the 3D assembly",
     "playAll": "Play everything",
     "stepsTitle": "Step-by-step assembly instructions",
@@ -158,7 +159,7 @@
     "faqMissingQ": "What if a part of {name} is missing?",
     "faqMissingA": "IKEA offers spare parts. Find the part's 6-digit code in the list above (for example, {code} for the {part}) and order it at your store or from IKEA customer service.",
     "faqManualQ": "Where is the official {name} instruction manual?",
-    "faqManualA": "The official manual (code {manual}) is on the product page of the IKEA website. This guide follows its steps with 3D animations.",
+    "faqManualA": "The official manual (code {manual}) is on the product page of the IKEA website. Here you have it explained in 3D, step by step.",
     "officialLink": "Product page on the IKEA website",
     "breadcrumbHome": "Home",
     "langLabel": "Language",
@@ -205,7 +206,7 @@
       "title": "About the project",
       "date": "5 December 2026",
       "description": "What these 3D assembly guides are, how they are made and what to bear in mind when using them.",
-      "body": "{site} turns furniture assembly manuals into step-by-step 3D animations you can rotate, pause and replay. In each step you see which part to pick up, where it moves and how it fits, from any angle you like.\n\n## How the guides are made\nWe start from the manufacturer's manual and the product's dimensions. With them we model every part and fitting and recreate the manual's steps, one by one.\n\n- Parts are drawn in white, like a technical drawing, and orange marks what is happening at each moment.\n- Fittings carry the same code as in the manual, so you can find them in the bag.\n- The parts of each step and the contents of the box can be viewed on their own, large and in 3D.\n\n## What it is not\nThis website is not affiliated with or sponsored by IKEA or any other manufacturer. We do not reproduce or distribute their manuals: each guide is our own explanation of the assembly.\n\n## Before you start\nThe guides help you understand the assembly. Always check the manufacturer's safety warnings and, if in doubt, follow the official manual in the box.\n\n- Fix to the wall any furniture that says so, with screws and plugs suitable for your wall.\n- If the manual says two people, do not assemble it alone."
+      "body": "{site} shows you in a dynamic way how to assemble your furniture, step by step, with 3D animations you can rotate, pause and replay. In each step you see which part to pick up, where it moves and how it fits, from any angle you like.\n\n## How the guides are made\nWe model every part and fitting from the product's dimensions and animate the assembly step by step.\n\n- Parts are drawn in white, like a technical drawing, and orange marks what is happening at each moment.\n- Fittings carry the same code as in each product's manual, so you can find them in the bag.\n- The parts of each step and the contents of the box can be viewed on their own, large and in 3D.\n\n## What it is not\nThis website is not affiliated with or sponsored by IKEA or any other manufacturer. We do not reproduce or distribute their manuals: each guide is our own explanation of the assembly.\n\n## Before you start\nThe guides help you understand the assembly. Always check the manufacturer's safety warnings and, if in doubt, follow the official manual in the box.\n\n- Fix to the wall any furniture that says so, with screws and plugs suitable for your wall.\n- If the manual says two people, do not assemble it alone."
     },
     "cookies": {
       "link": "Cookies",

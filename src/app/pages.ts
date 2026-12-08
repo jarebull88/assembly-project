@@ -123,7 +123,7 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
     body: `${siteHead(lang, alternates)}
       <section class="home-hero"><div class="wrap">
         <p class="eyebrow mono">${esc(t('home.eyebrow'))}</p>
-        <h1>${esc(t('seo.homeTitle'))}</h1>
+        <h1>${esc(t('seo.homeH1'))}</h1>
         <p class="lead">${esc(t('seo.homeIntro'))}</p>
         <label class="search">
           <span class="sr">${esc(t('home.searchLabel'))}</span>
