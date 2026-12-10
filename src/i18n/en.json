@@ -212,8 +212,8 @@
       "link": "Cookies",
       "title": "Cookie policy",
       "date": "5 December 2026",
-      "description": "This website does not use cookies or store information in your browser.",
-      "body": "This website does not use cookies or similar technologies to store or read information on your device. That is why it does not ask for your consent when you arrive.\n\n## What cookies are\nCookies are small files some websites store in your browser to remember you, count visits or show you ads. Other technologies, such as the browser's local storage, do the same job and follow the same rules.\n\n## What this website uses\n- No cookies, first-party or third-party.\n- No local storage, session storage or browser databases.\n- No analytics, advertising or social media tools.\n- Fonts, the 3D viewer and all other code are served from this website, with no calls to external services.\n\n## If this changes\nIf we ever add a service with cookies that are not strictly necessary, we will update this page and ask for your permission before using them, making it as easy to refuse as to accept.\n\n## Managing cookies\nYou can view and delete the cookies of any website in your browser's privacy settings (Chrome, Safari, Firefox, Edge…)."
+      "description": "This website does not use cookies; it only saves the store country, if you choose one.",
+      "body": "This website does not use cookies. The only thing it can save on your device is the store country you choose in the header, so that links to IKEA go to your country next time. It is a preference you ask for and it does not identify or track you, so it does not ask for consent when you arrive.\n\n## What cookies are\nCookies are small files some websites store in your browser to remember you, count visits or show you ads. Other technologies, such as the browser's local storage, do the same job and follow the same rules.\n\n## What this website uses\n- No cookies, first-party or third-party.\n- Only one preference is saved in your browser, and only if you choose it: the store country (see below).\n- No analytics, advertising or social media tools.\n- Fonts, the 3D viewer and all other code are served from this website, with no calls to external services.\n\n## The store country\nIf you choose a country, we save it in your browser's local storage (key “market”, just the country code). It never leaves your device: it is not sent to any server. If you choose nothing, we use your browser's region to suggest one, without saving it. You can delete it at any time from your browser settings.\n\n## If this changes\nIf we ever add a service with cookies that are not strictly necessary, we will update this page and ask for your permission before using them, making it as easy to refuse as to accept.\n\n## Managing cookies\nYou can view and delete the cookies of any website in your browser's privacy settings (Chrome, Safari, Firefox, Edge…)."
     }
   },
   "warn": {
@@ -234,5 +234,11 @@
       "ok": "Bookcase fixed to the wall with a bracket",
       "no": "Unfixed bookcase tipping over"
     }
+  },
+  "menus": {
+    "language": "Language",
+    "country": "Store country",
+    "searchCountry": "Search country",
+    "noCountry": "No country matches."
   }
 }

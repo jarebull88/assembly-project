@@ -6,6 +6,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import './styles.css';
 import '../i18n/load';
 import { setLang } from '../i18n';
+import { bindMenus } from './menus';
 import { HASH_MODE, guidePath, parseLocation, type Route } from './routes';
 
 /**
@@ -66,6 +67,7 @@ function bind() {
     });
   }
   app.querySelectorAll<HTMLElement>('[data-play-all]').forEach(a => a.addEventListener('click', () => { playAllNext = true; }));
+  bindMenus(app, route.lang);
   void mountHeroModel();
   partThumbs();
   // «Ver las N piezas»: muestra u oculta las que pasan de las cuatro primeras

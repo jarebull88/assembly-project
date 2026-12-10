@@ -4,6 +4,7 @@
  * y en la vista previa. El reproductor 3D se carga aparte, solo al abrirlo.
  */
 import { BASE_LANG, INFO_PAGES, LANGS, SITE_NAME, type InfoPage, type Lang } from '../config';
+import { defaultMarket, flagUrl, storeUrl } from '../markets';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
 import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
@@ -40,16 +41,25 @@ export interface Page {
 
 /* ---------- piezas comunes ---------- */
 
-function langNav(alternates: Partial<Record<Lang, string>>, current: Lang) {
-  return `<nav class="lang-nav" aria-label="${esc(t('seo.langLabel'))}">${LANGS.map(l => alternates[l]
-    ? `<a href="${href(alternates[l]!)}" hreflang="${l}" lang="${l}"${l === current ? ' aria-current="true"' : ''}>${l.toUpperCase()}</a>`
-    : '').join('')}</nav>`;
+function siteMenus(alternates: Partial<Record<Lang, string>>, current: Lang) {
+  const own = (l: Lang) => { const n = new Intl.DisplayNames([l], { type: 'language' }).of(l) ?? l; return n.charAt(0).toUpperCase() + n.slice(1); };
+  const mk = defaultMarket(current);
+  return `<div class="head-menus">
+    <details class="menu lang-menu">
+      <summary aria-label="${esc(t('menus.language'))}">${ICON.globe}<span class="mono">${current.toUpperCase()}</span>${ICON.down}</summary>
+      <ul class="menu-panel" role="list">${LANGS.filter(l => alternates[l]).map(l =>
+        `<li><a href="${href(alternates[l]!)}" hreflang="${l}" lang="${l}"${l === current ? ' aria-current="true"' : ''}><span class="mono">${l.toUpperCase()}</span>${esc(own(l))}${l === current ? ICON.check : ''}</a></li>`).join('')}</ul>
+    </details>
+    <details class="menu market-menu" data-market-menu>
+      <summary aria-label="${esc(t('menus.country'))}"><img class="flag" src="${flagUrl(mk.cc)}" alt="" width="20" height="14"><span class="mono">${mk.cc.toUpperCase()}</span>${ICON.down}</summary>
+    </details>
+  </div>`;
 }
 const siteHead = (lang: Lang, alternates: Partial<Record<Lang, string>>, back?: string) => `
   <header class="site-head"><div class="wrap head-in">
     ${back ? `<a class="head-back" href="${back}" aria-label="${esc(t('player.back'))}">${ICON.back}</a>` : ''}
     <a class="site-name" href="${href(homePath(lang))}"><span class="logo">${LOGO}</span><span class="site-word">${esc(SITE_NAME)}</span></a>
-    ${langNav(alternates, lang)}
+    ${siteMenus(alternates, lang)}
   </div></header>`;
 /** enlaces del pie a las páginas informativas */
 const footLinks = (lang: Lang) => `<nav class="foot-links" aria-label="${esc(t('pages.footLabel'))}">${(Object.keys(INFO_PAGES) as InfoPage[])
@@ -262,7 +272,11 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
             <p class="g-label">${esc(t('seo.toolsTitle'))}</p>
             <ul class="tools">${toolList.map(tl => `<li class="tool"><span class="tool-ic">${tl.inBox ? `<img data-part="${tl.part}" alt="" width="36" height="36">` : toolIcon(tl.icon)}</span><span class="tool-name">${esc(cap(tl.name))}${tl.inBox ? `<small class="in-box">${ICON.check}${esc(t('seo.inBox'))}</small>` : ''}</span></li>`).join('')}</ul>
           </div>` : '';
-  const official = vdata.officialUrl ? `<a class="official" href="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${ICON.store}<span>${esc(t('seo.officialLink'))}</span></a>` : '';
+  // enlace a la tienda: se genera para el mercado del visitante (menus.ts lo ajusta en el navegador; aquí, el del idioma de la página)
+  const mkt = defaultMarket(lang);
+  const official = vdata.officialUrl
+    ? `<a class="official" href="${esc(storeUrl(mkt, vdata.reference, vdata.officialUrl))}" data-store="${vdata.reference}" data-store-es="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${ICON.store}<span>${esc(t('seo.officialLink'))}</span><img class="flag" src="${flagUrl(mkt.cc)}" alt="" width="20" height="14"></a>`
+    : '';
 
   const body = `${siteHead(lang, alternates, href(homePath(lang)))}
     <section class="g-hero${multi ? ' multi' : ''}"><div class="wrap g-hero-in">

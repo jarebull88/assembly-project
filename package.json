@@ -10,7 +10,9 @@
     "validate": "tsx scripts/validate.ts",
     "typecheck": "tsc --noEmit",
     "test": "vitest run",
-    "build:single": "vite build --mode single && node scripts/build-single.mjs"
+    "build:single": "vite build --mode single && node scripts/build-single.mjs",
+    "flags": "tsx scripts/flags.ts",
+    "check:store": "tsx scripts/check-store-links.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.1.0",
@@ -21,6 +23,7 @@
   "devDependencies": {
     "@types/node": "22.10.1",
     "@types/three": "0.170.0",
+    "country-flag-icons": "1.6.20",
     "tsx": "4.19.2",
     "typescript": "5.6.3",
     "vite": "5.4.11",
