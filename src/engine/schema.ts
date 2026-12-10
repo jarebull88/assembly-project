@@ -159,7 +159,7 @@ export const step = z.object({
    * (en el marco del nodo `in`), de `radius` metros, unido con una línea al punto.
    * `t`: cuándo se muestra (por defecto, todo el paso).
    */
-  /** vistas de detalle: hasta dos a la vez (la segunda, a la derecha). `mark: "no"` = lo que NO hay que hacer (aspa);
+  /** vistas de detalle: hasta dos a la vez (la segunda, a la derecha). `mark: "no"` = lo que NO hay que hacer (borde rojo y ✗);
    *  `only`: dibujar solo esos nodos (ejemplos fuera de escena, sin línea guía); `view`: dirección de la mirada */
   zoom: z.array(z.object({
     at: vec3, in: id.optional(), radius: z.number().positive(), t: span.optional(),

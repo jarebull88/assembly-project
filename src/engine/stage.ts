@@ -261,7 +261,7 @@ export class Stage {
 
   /* ---------- vistas de detalle (círculo ampliado, como en el manual) ---------- */
   // hasta dos a la vez: lo que hay que hacer y, al lado, lo que no (con aspa)
-  private zoomSlots: { rt: THREE.WebGLRenderTarget; disc: THREE.Mesh; ring: THREE.Mesh; line: THREE.Mesh; cross: THREE.Group }[] = [];
+  private zoomSlots: { rt: THREE.WebGLRenderTarget; disc: THREE.Mesh; ring: THREE.Mesh; line: THREE.Mesh; cross: THREE.Group; ringMat: THREE.MeshBasicMaterial; badgeMat: THREE.MeshBasicMaterial; tick: THREE.Group; x: THREE.Group }[] = [];
   private zoomCam = new THREE.PerspectiveCamera(30, 1, 0.001, 40);
   private hud?: { scene: THREE.Scene; cam: THREE.OrthographicCamera };
 
@@ -271,15 +271,22 @@ export class Stage {
       const rt = new THREE.WebGLRenderTarget(512, 512, { samples: 4 });
       const ink = new THREE.MeshBasicMaterial({ color: THEME.ink });
       const disc = new THREE.Mesh(new THREE.CircleGeometry(1, 64), new THREE.MeshBasicMaterial({ map: rt.texture }));
-      const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.04, 64), ink);
+      const ringMat = new THREE.MeshBasicMaterial({ color: THEME.ink });
+      const ring = new THREE.Mesh(new THREE.RingGeometry(1, 1.06, 64), ringMat);
       // línea guía como tira de 2 px (las líneas WebGL solo tienen 1 px)
       const line = new THREE.Mesh(new THREE.PlaneGeometry(1, 1).translate(0.5, 0, 0), ink);
-      // aspa del «no»: dos barras cruzadas dentro del círculo
+      // marca en el borde (arriba a la derecha): insignia redonda con ✓ (sí) o ✗ (no), en blanco sobre el color del borde
+      const white = new THREE.MeshBasicMaterial({ color: '#ffffff' });
+      const badgeMat = new THREE.MeshBasicMaterial({ color: THEME.ink });
       const cross = new THREE.Group();
-      for (const a of [Math.PI / 4, -Math.PI / 4]) { const b = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 0.09), ink); b.rotation.z = a; b.renderOrder = 2; cross.add(b); }
+      const dot = new THREE.Mesh(new THREE.CircleGeometry(1, 32), badgeMat); dot.renderOrder = 2;
+      const bar = (cx: number, cy: number, w: number, a: number) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, 0.2), white); m.position.set(cx, cy, 0.01); m.rotation.z = a; m.renderOrder = 3; return m; };
+      const x = new THREE.Group(); x.add(bar(0, 0, 1.05, Math.PI / 4), bar(0, 0, 1.05, -Math.PI / 4));
+      const tick = new THREE.Group(); tick.add(bar(-0.27, -0.12, 0.5, -Math.PI / 4), bar(0.18, 0.04, 0.95, Math.PI / 4));
+      cross.add(dot, x, tick);
       ring.renderOrder = 1;
       this.hud.scene.add(line, disc, ring, cross);
-      this.zoomSlots.push({ rt, disc, ring, line, cross });
+      this.zoomSlots.push({ rt, disc, ring, line, cross, ringMat, badgeMat, tick, x });
     }
     return this.zoomSlots[k];
   }
@@ -333,9 +340,15 @@ export class Stage {
       const cx = 16 + R + k * (2 * R + 14), cy = h - this.insets.top - 12 - R;
       slot.disc.position.set(cx, cy, 0); slot.disc.scale.setScalar(R);
       slot.ring.position.set(cx, cy, 0.4); slot.ring.scale.setScalar(R);
-      slot.cross.position.set(cx, cy, 0.5); slot.cross.scale.setScalar(R);
+      // si hay un «no» a la vista, todos los círculos de ese momento se marcan: el del «no» en rojo con ✗ y los demás en verde con ✓
+      const pair = active.some(a => a.mark === 'no'), bad = z.mark === 'no';
+      const col = pair ? (bad ? SINO_NO : SINO_OK) : THEME.ink;
+      slot.ringMat.color.set(col); slot.badgeMat.color.set(col);
+      const B = Math.max(11, R * 0.22), off = R * 0.7071;
+      slot.cross.position.set(cx + off, cy + off, 0.5); slot.cross.scale.setScalar(B);
+      slot.x.visible = bad; slot.tick.visible = !bad;
       slot.disc.visible = slot.ring.visible = true;
-      slot.cross.visible = z.mark === 'no';
+      slot.cross.visible = pair;
       if (z.only) return;                          // ejemplo fuera de escena: sin línea guía
       const p = target.clone().project(this.cam);
       const px = ((p.x + 1) / 2) * w, py = ((p.y + 1) / 2) * h;
@@ -488,6 +501,8 @@ export class Stage {
 }
 
 /* ---------- flechas planas, como las del manual: ilustración negra dentro de la escena 3D ---------- */
+/** borde y marca de los círculos «sí / no» (los mismos colores que «Antes de empezar») */
+const SINO_OK = '#2f9e44', SINO_NO = '#c92a2a';
 const arrowMaterial = new THREE.MeshBasicMaterial({ color: THEME.ink, side: THREE.DoubleSide, polygonOffset: true, polygonOffsetFactor: -4, polygonOffsetUnits: -4 });
 function flatShape(pts: [number, number][]): THREE.Mesh {
   const s = new THREE.Shape(pts.map(([x, y]) => new THREE.Vector2(x, y)));
