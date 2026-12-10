@@ -357,6 +357,8 @@ product = {
         {"reference": "40395877", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-40395877/"},
         {"reference": "40311873", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-40311873/"},
     ],
+    # va con la estructura inferior de 76 (y sus acabados)
+    "related": ["90495596"],
     "manual": "AA-2731180-2",
     "dimensions": {"width_cm": 76.5, "depth_cm": 39, "height_cm": 41, "compartment_cm": 33.5},
     "assembly": {"people": 2, "wallFix": True, "tools": ["tools.screwdriver", "tools.screwdriver-flat", "tools.pencil", "tools.level"], "difficulty": 2},

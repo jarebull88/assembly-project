@@ -5,7 +5,7 @@
 - **Acabados con la misma guía (`variants`):** blanco 90301555 (principal), efecto roble tinte blanco 40395877 y negro-marrón 40311873 (fotos en `media/photo-*.jpg`). El 3D sigue blanco.
 - **Medidas** (plano `media/dimensions.png`): 76,5 × 41 × 39 cm, huecos de 33,5 cm. Es una KALLAX 2x1 (dos huecos) pensada **para colgar en la pared en horizontal**.
 - **Montaje:** dos personas (el manual dibuja dos al marcar y al colgarla), fijación a la pared siempre. No incluidos: destornillador de estrella, destornillador plano, lápiz, nivel, tornillos y tacos de pared. El manual **no dibuja martillo**: las espigas entran sin él.
-- **Relacionado (`related`):** ninguno por ahora (Jorge no indicó referencias con las que encaje).
+- **Relacionado (`related`):** 90495596, la estructura inferior de 76 (y con ella sus acabados).
 
 ## Un solo tutorial (9 viñetas + piezas + fin)
 
