@@ -11,5 +11,7 @@ Lo que se ha pensado y descartado por ahora, con su porqué, para no perderlo. L
 
 ## Idiomas de la web
 
-- Francés y alemán hechos (pendientes de revisión por un nativo); falta el portugués, de uno en uno y publicando un idioma solo cuando todos los productos estén traducidos. Decidir el portugués (Portugal o Brasil: IKEA no tiene web en Brasil, así que lo lógico es pt-PT).
-- Nombres de producto en cada idioma tal y como figuran en la tienda del país (hoy los subtítulos del francés los traducimos nosotros): Jorge puede copiarlos de ikea.fr, ikea.de…
+- Hechos: español, inglés, francés, alemán e italiano (los tres últimos pendientes de revisión por un nativo). Falta decidir el portugués (IKEA solo tiene web en Portugal, no en Brasil: alcance de compra pequeño aunque la audiencia lusófona sea grande).
+- Siguientes candidatos, por tamaño de mercado de IKEA: polaco y neerlandés; después turco; árabe (9 webs de IKEA, pero se escribe de derecha a izquierda y hay que adaptar el diseño); japonés, chino y coreano (otra escritura y mucha competencia local). Nórdicas (sueco, danés, noruego, finés): poco que ganar, allí se lee bien en inglés. Decidir con las visitas por país de Search Console, no a ojo.
+- Con muchos productos, cada idioma nuevo obliga a traducir todo el catálogo: ahí compensa montar la traducción automática (memoria de traducción + glosario + API, con lo nuevo marcado «sin revisar») y, más adelante, generar las frases de los pasos repetitivos a partir de datos.
+- Nombres de producto en cada idioma tal y como figuran en la tienda del país (hoy los subtítulos del francés, alemán e italiano los traducimos nosotros): Jorge puede copiarlos de ikea.fr, ikea.de, ikea.it…

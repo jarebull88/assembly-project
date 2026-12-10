@@ -1,0 +1,113 @@
+{
+  "subtitle": "Libreria, bianco, 42x147 cm",
+  "parts": {
+    "side-l": "Fianco",
+    "side-r": "Fianco",
+    "top": "Pannello superiore e inferiore",
+    "bottom": "Pannello inferiore",
+    "s1": "Ripiano",
+    "s2": "Ripiano",
+    "s3": "Ripiano"
+  },
+  "labels": {},
+  "notes": {
+    "holes-out": "I fori delle viti sono rivolti verso l'esterno.",
+    "felts-v": "Vanno nei quattro angoli della faccia inferiore.",
+    "felts-h": "In orizzontale vanno sul fianco che resta in basso.",
+    "wall-fix": "Fissa la libreria alla parete perché non possa ribaltarsi. Viti e tasselli da parete non sono inclusi.",
+    "mark": "Controlla con la livella che la libreria sia dritta prima di segnare.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio.",
+    "need-tools": "Ti servono un cacciavite a croce e uno a taglio (non inclusi).",
+    "bolts": "Si monta con un fianco disteso.",
+    "cams": "La freccia di ogni eccentrico punta verso la testa del perno.",
+    "other-way": "La KALLAX 1x4 si può usare in piedi o in orizzontale: nella scheda trovi i due tutorial."
+  },
+  "tools": {
+    "screwdriver": "cacciavite a croce",
+    "screwdriver-flat": "cacciavite a taglio",
+    "pencil": "matita",
+    "level": "livella"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Avvita 6 perni sul lato interno di ogni fianco."
+    },
+    "paso-2": {
+      "title": "Appoggia i 3 ripiani in piedi sui perni del fianco inferiore."
+    },
+    "paso-3": {
+      "title": "Appoggia sopra l'altro fianco, con i suoi perni dentro i ripiani."
+    },
+    "paso-4": {
+      "title": "Inserisci i 12 eccentrici nei fori dei ripiani e ruotali con il cacciavite finché stringono."
+    },
+    "paso-5": {
+      "title": "Metti il pannello superiore e quello inferiore."
+    },
+    "paso-6": {
+      "title": "Avvita le 8 viti di giunzione con la chiave a brugola a Z, due per ogni angolo."
+    },
+    "paso-7": {
+      "title": "Incolla i 4 feltrini e metti la libreria in piedi."
+    },
+    "paso-8": {
+      "title": "Avvita le 2 squadrette a parete nello scomparto in alto, una su ogni fianco e a filo con il retro."
+    },
+    "paso-9": {
+      "title": "Segna sulla parete il centro dei fori delle squadrette."
+    },
+    "paso-10": {
+      "title": "Sposta la libreria e avvita le 2 viti da parete sui segni."
+    },
+    "paso-11": {
+      "title": "Aggancia ogni piastra alla sua vite: entra dall'apertura grande e scende finché la fessura la trattiene.",
+      "detail": "Stringi le viti e chiudi le squadrette con i coperchi."
+    },
+    "fin": {
+      "title": "Fatto! La libreria è in piedi e fissata alla parete."
+    },
+    "paso-7h": {
+      "title": "Incolla gli 8 feltrini sul fianco inferiore, sollevando un po' la libreria."
+    },
+    "paso-8h": {
+      "title": "Avvita le 3 squadrette a parete sotto il pannello superiore, in tre degli scomparti e a filo con il retro."
+    },
+    "paso-9h": {
+      "title": "Segna sulla parete il centro dei fori delle squadrette."
+    },
+    "paso-10h": {
+      "title": "Sposta la libreria e avvita le 3 viti da parete sui segni."
+    },
+    "paso-11h": {
+      "title": "Aggancia ogni piastra alla sua vite: entra dall'apertura grande e scende finché la fessura la trattiene.",
+      "detail": "Stringi le viti e chiudi le squadrette con i coperchi."
+    },
+    "fin-h": {
+      "title": "Fatto! La libreria è in orizzontale e fissata alla parete."
+    }
+  },
+  "tutorials": {
+    "de-pie": "In piedi",
+    "horizontal": "In orizzontale"
+  },
+  "variants": {
+    "00275848": {
+      "label": "bianco"
+    },
+    "40324516": {
+      "label": "effetto rovere tinto bianco",
+      "subtitle": "Libreria, effetto rovere tinto bianco, 42x147 cm"
+    },
+    "80653322": {
+      "label": "marrone effetto noce",
+      "subtitle": "Libreria, marrone effetto noce, 42x147 cm"
+    },
+    "40275846": {
+      "label": "nero-marrone",
+      "subtitle": "Libreria, nero-marrone, 42x147 cm"
+    }
+  }
+}

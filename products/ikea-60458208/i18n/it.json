@@ -1,0 +1,95 @@
+{
+  "subtitle": "Struttura armadio, effetto rovere tinto bianco, 100x58x236 cm",
+  "parts": {
+    "frame": "Struttura ripiegata (fianchi e retro)",
+    "top": "Pannello superiore",
+    "bottom": "Fondo",
+    "plinth-front": "Zoccolo",
+    "plinth-back": "Zoccolo posteriore"
+  },
+  "labels": {
+    "max-22": "Max. 22 mm"
+  },
+  "tools": {
+    "screwdriver": "cacciavite a taglio",
+    "level": "livella",
+    "ladder": "scala"
+  },
+  "notes": {
+    "two-people": "Servono due persone: i pannelli sono alti più di 2 m.",
+    "tools": "Non inclusi: cacciavite a taglio, livella, scala, e viti e tasselli adatti alla tua parete.",
+    "tape": "Non tagliarli con forbici o cutter: potresti rovinare i pannelli.",
+    "feet-lowest": "Prima di montarli, ruota la base di ogni piedino fino alla posizione più bassa.",
+    "plinth-side": "Controlla che il lato bello dello zoccolo sia rivolto verso l'esterno.",
+    "top-panel": "Tieni il pannello con due mani mentre lo incastri: non deve cadere dentro l'armadio.",
+    "level": "Controlla con la livella che sia dritto, sopra e di lato.",
+    "spacer": "Non oltre 22 mm tra l'armadio e la parete (a causa del battiscopa).",
+    "wall-fix": "Fissa l'armadio alla parete perché non possa ribaltarsi. Viti e tasselli non sono inclusi: scegli quelli adatti alla tua parete e, nel dubbio, chiedi consiglio.",
+    "join-frames": "Se unisci due strutture PAX: pratica un foro da Ø 5 mm in corrispondenza del foro 5 e uniscile con le viti 100402 e le boccole 100644 (incluse)."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Solleva in due il pacco ripiegato e mettilo in piedi con attenzione, senza togliere ancora il nastro."
+    },
+    "paso-2": {
+      "title": "Stacca i due nastri adesivi tirando verso l'alto."
+    },
+    "paso-3": {
+      "title": "Apri i due fianchi, prima quello esterno e poi l'altro, fino a formare un angolo retto con il retro."
+    },
+    "paso-4": {
+      "title": "Aggancia i 4 piedini nelle scanalature in basso dei fianchi e spingili verso il basso."
+    },
+    "paso-5": {
+      "title": "Premi una clip su ogni piedino posteriore."
+    },
+    "paso-6": {
+      "title": "Abbassa lo zoccolo posteriore tra i due piedini posteriori."
+    },
+    "paso-7": {
+      "title": "Inserisci lo zoccolo anteriore da davanti e abbassalo finché si incastra nei piedini."
+    },
+    "paso-8": {
+      "title": "Metti le clip alle due estremità dello zoccolo anteriore."
+    },
+    "paso-9": {
+      "title": "Metti i supporti del fondo nei fori in basso del retro."
+    },
+    "paso-10": {
+      "title": "Incastra le ferramenta d'angolo sui perni dei fianchi: R in alto a destra e L in alto a sinistra."
+    },
+    "paso-11": {
+      "title": "Inserisci il pannello superiore inclinato, sollevalo fino ai perni e spingilo indietro."
+    },
+    "paso-12": {
+      "title": "Sposta in alto le due ferramenta d'angolo per bloccarle, con il pannello a filo dei fianchi."
+    },
+    "paso-13": {
+      "title": "Ruota i fissaggi anteriori finché si incastrano nei fori sotto il pannello."
+    },
+    "paso-14": {
+      "title": "Metti in bolla l'armadio ruotando i piedini dall'alto con la chiave a brugola."
+    },
+    "paso-15": {
+      "title": "Metti un tassello nel foro in alto di ogni piedino anteriore."
+    },
+    "paso-16": {
+      "title": "Avvita i distanziali a parete nelle ferramenta finché toccano la parete."
+    },
+    "paso-17": {
+      "title": "Fissa l'armadio alla parete con una rondella e una vite in ogni ferramenta d'angolo."
+    },
+    "paso-18": {
+      "title": "Metti i coperchi sulle ferramenta d'angolo: si incastrano con un clic."
+    },
+    "paso-19": {
+      "title": "Abbassa il fondo finché poggia sui supporti e si incastra."
+    },
+    "fin": {
+      "title": "Struttura montata. Ora puoi aggiungere ante, ripiani o cassetti PAX."
+    }
+  }
+}

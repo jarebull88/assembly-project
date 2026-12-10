@@ -1,0 +1,119 @@
+{
+  "subtitle": "Libreria, bianco, 77x77 cm",
+  "parts": {
+    "side-l": "Fianco",
+    "side-r": "Fianco",
+    "top": "Pannello superiore e inferiore",
+    "bottom": "Pannello inferiore",
+    "s1": "Ripiano",
+    "d1": "Divisorio",
+    "d2": "Divisorio"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un martello e un cacciavite a croce (non inclusi).",
+    "holes-out": "I fori delle viti sono rivolti verso l'esterno e quelli dei tasselli verso l'interno.",
+    "wall-fix": "Fissa la libreria alla parete perché non possa ribaltarsi. Viti e tasselli da parete non sono inclusi.",
+    "mark": "Controlla con la livella che la libreria sia dritta prima di segnare.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio.",
+    "two-people": "Per appenderla alla parete servono due persone; sul pavimento puoi montarla da solo.",
+    "felts": "Vanno nei quattro angoli della faccia inferiore.",
+    "wall-hang": "Appesa, la libreria è sostenuta solo dalle squadrette: usa viti e tasselli da parete adatti alla tua parete e al peso che vuoi metterci.",
+    "two-people-hold": "In due: una persona tiene la libreria all'altezza scelta e l'altra controlla con la livella e segna.",
+    "other-way": "La KALLAX 2x2 si può appoggiare sul pavimento o appendere alla parete: nella scheda trovi i due tutorial.",
+    "d2-on-top": "Il divisorio non va sul fianco."
+  },
+  "tools": {
+    "hammer": "martello",
+    "screwdriver": "cacciavite a croce",
+    "pencil": "matita",
+    "level": "livella"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Unisci il pannello superiore a un fianco con 2 viti e la chiave a brugola a Z.",
+      "detail": "La libreria si monta distesa, con il lato anteriore verso l'alto."
+    },
+    "paso-2": {
+      "title": "Metti 2 tasselli al centro del pannello superiore e incastra il primo divisorio.",
+      "detail": "Se fanno resistenza, batti piano con il martello."
+    },
+    "paso-3": {
+      "title": "Metti 4 tasselli, due nel fianco e due sul bordo del divisorio, e incastra il ripiano su tutti e quattro insieme."
+    },
+    "paso-4": {
+      "title": "Metti 2 tasselli sull'altro lato del ripiano, per il secondo divisorio."
+    },
+    "paso-5": {
+      "title": "Incastra il secondo divisorio."
+    },
+    "paso-6": {
+      "title": "Metti i 6 tasselli mancanti: due all'estremità del ripiano, due nel divisorio e due nel pannello superiore."
+    },
+    "paso-7": {
+      "title": "Incastra l'altro fianco."
+    },
+    "paso-8": {
+      "title": "Metti il pannello inferiore e avvita le altre 6 viti con la chiave a brugola a Z."
+    },
+    "paso-9": {
+      "title": "Incolla i 4 feltrini e metti la libreria in piedi."
+    },
+    "paso-10": {
+      "title": "Avvita le 2 squadrette a parete nei due scomparti in alto, a filo con il retro."
+    },
+    "paso-11": {
+      "title": "Segna sulla parete il centro dei fori delle squadrette."
+    },
+    "paso-12": {
+      "title": "Sposta la libreria e avvita le 2 viti da parete sui segni."
+    },
+    "paso-13": {
+      "title": "Aggancia ogni piastra alla sua vite: entra dall'apertura grande e scende finché la fessura la trattiene.",
+      "detail": "Stringi le viti e chiudi le squadrette con i coperchi."
+    },
+    "fin": {
+      "title": "Fatto! La libreria è sul pavimento e fissata alla parete."
+    },
+    "paso-9p": {
+      "title": "Metti la libreria in piedi e avvita le 2 squadrette a parete nei due scomparti in alto, a filo con il retro."
+    },
+    "paso-10p": {
+      "title": "Tieni la libreria contro la parete all'altezza che preferisci e segna i fori."
+    },
+    "paso-11p": {
+      "title": "Appoggia la libreria e avvita le 2 viti da parete sui segni."
+    },
+    "paso-12p": {
+      "title": "Appendi la libreria in due: ogni piastra entra dall'apertura grande e scende finché la fessura trattiene la vite.",
+      "detail": "Stringi le viti e chiudi le squadrette con i coperchi."
+    },
+    "fin-p": {
+      "title": "Fatto! La libreria è appesa alla parete."
+    }
+  },
+  "tutorials": {
+    "suelo": "Sul pavimento",
+    "pared": "Appesa alla parete"
+  },
+  "variants": {
+    "20275814": {
+      "label": "bianco"
+    },
+    "60324520": {
+      "label": "effetto rovere tinto bianco",
+      "subtitle": "Libreria, effetto rovere tinto bianco, 77x77 cm"
+    },
+    "20653320": {
+      "label": "marrone effetto noce",
+      "subtitle": "Libreria, marrone effetto noce, 77x77 cm"
+    },
+    "60275812": {
+      "label": "nero-marrone",
+      "subtitle": "Libreria, nero-marrone, 77x77 cm"
+    }
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "subtitle": "Panca portascarpe, pino, 60x35x45 cm",
+  "parts": {
+    "side-a": "Fianco",
+    "top": "Pannello superiore",
+    "slats": "Ripiano a listelli",
+    "shelf-front": "Longherone",
+    "apron": "Traversa"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti serve un cacciavite a taglio (non incluso).",
+    "rods-flush": "Spingi finché le barre restano dentro, senza sporgere.",
+    "no-stack": "Non impilare una panca sull'altra."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Avvita a mano i 6 perni nei fianchi, distesi con il lato dei fori verso l'alto."
+    },
+    "paso-2": {
+      "title": "Incastra le guide sul bordo inferiore dei fianchi, premendo finché i perni entrano."
+    },
+    "paso-3": {
+      "title": "Metti un tassello a ogni estremità dei longheroni e della traversa: 6 in tutto."
+    },
+    "paso-4": {
+      "title": "Spingi i due longheroni insieme finché toccano i listelli del ripiano."
+    },
+    "paso-5": {
+      "title": "Appoggia il ripiano su un fianco disteso, con i tasselli e i perni nei loro fori."
+    },
+    "paso-6": {
+      "title": "Inserisci i 2 eccentrici del ripiano e ruotali con il cacciavite a taglio finché afferrano il perno."
+    },
+    "paso-7": {
+      "title": "Appoggia la traversa sul fianco, dietro e vicino al pannello superiore."
+    },
+    "paso-8": {
+      "title": "Inserisci l'eccentrico della traversa e ruotalo come quelli del ripiano."
+    },
+    "paso-9": {
+      "title": "Metti 2 tasselli a ogni estremità del pannello superiore."
+    },
+    "paso-10": {
+      "title": "Appoggia il pannello superiore sul fianco."
+    },
+    "paso-11": {
+      "title": "Appoggia sopra l'altro fianco: tasselli e perni devono entrare insieme."
+    },
+    "paso-12": {
+      "title": "Inserisci e ruota i 3 eccentrici di questo fianco: due nel ripiano e uno nella traversa."
+    },
+    "paso-13": {
+      "title": "Inserisci la chiave a brugola nell'impugnatura dall'estremità contrassegnata e stringi le 2 viti del pannello."
+    },
+    "paso-14": {
+      "title": "Metti la panca in piedi e avvita l'altro fianco con altre 2 viti."
+    },
+    "fin": {
+      "title": "Panca montata. Trascina per vederla da qualsiasi angolazione."
+    }
+  }
+}
