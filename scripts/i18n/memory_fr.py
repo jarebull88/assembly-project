@@ -234,4 +234,13 @@ MEMORY = {
 "¡Lista! La estantería queda en el suelo y fijada a la pared.": "Terminé ! L'étagère est posée au sol et fixée au mur.",
 "¡Lista! La estantería queda en horizontal sobre el suelo.": "Terminé ! L'étagère est posée à l'horizontale sur le sol.",
 "¡Lista! La estantería queda en horizontal y fijada a la pared.": "Terminé ! L'étagère est à l'horizontale et fixée au mur.",
+"Encaja el otro lateral y únelo al tablero superior con 2 tornillos.": "Emboîtez l'autre panneau latéral et fixez-le au panneau supérieur avec 2 vis.",
+"Estantería, blanco, 77x41 cm": "Étagère, blanc, 77x41 cm",
+"Estantería, efecto roble tinte blanco, 77x41 cm": "Étagère, effet chêne teinté blanc, 77x41 cm",
+"Estantería, negro-marrón, 77x41 cm": "Étagère, noir-brun, 77x41 cm",
+"Necesitas destornillador de estrella, destornillador plano, lápiz y nivel (no incluidos).": "Il vous faut un tournevis cruciforme, un tournevis plat, un crayon et un niveau à bulle (non fournis).",
+"Para colgarla en la pared hacen falta dos personas.": "Pour l'accrocher au mur, il faut être deux.",
+"Pon 2 espigas en el centro del tablero superior y encaja la divisoria.": "Placez 2 tourillons au centre du panneau supérieur et emboîtez la cloison.",
+"Pon 2 espigas en el otro extremo de la divisoria.": "Placez 2 tourillons à l'autre extrémité de la cloison.",
+"Pon el tablero inferior y atornilla los 4 tornillos que faltan con la llave en Z.": "Posez le panneau inférieur et vissez les 4 vis restantes avec la clé en Z.",
 }

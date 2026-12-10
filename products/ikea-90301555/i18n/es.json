@@ -1,0 +1,76 @@
+{
+  "subtitle": "Estantería, blanco, 77x41 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "top": "Tablero superior e inferior",
+    "bottom": "Tablero inferior",
+    "d1": "Divisoria"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas destornillador de estrella, destornillador plano, lápiz y nivel (no incluidos).",
+    "two-people": "Para colgarla en la pared hacen falta dos personas.",
+    "holes-out": "Los agujeros de los tornillos quedan hacia fuera y los de las espigas, hacia dentro.",
+    "wall-hang": "Colgada, la estantería solo se sujeta con las escuadras: usa tornillos y tacos adecuados para tu pared y el peso que vayas a poner.",
+    "two-people-hold": "Entre dos: una persona sujeta la estantería a la altura elegida y la otra comprueba con el nivel y marca.",
+    "mark": "Comprueba con el nivel que la estantería está recta antes de marcar.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo."
+  },
+  "tools": {
+    "screwdriver": "destornillador de estrella",
+    "screwdriver-flat": "destornillador plano",
+    "pencil": "lápiz",
+    "level": "nivel"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Une el tablero superior a un lateral con 2 tornillos y la llave en Z.",
+      "detail": "La estantería se monta tumbada, con la parte de delante hacia arriba."
+    },
+    "paso-2": {
+      "title": "Pon 2 espigas en el centro del tablero superior y encaja la divisoria."
+    },
+    "paso-3": {
+      "title": "Encaja el otro lateral y únelo al tablero superior con 2 tornillos."
+    },
+    "paso-4": {
+      "title": "Pon 2 espigas en el otro extremo de la divisoria."
+    },
+    "paso-5": {
+      "title": "Pon el tablero inferior y atornilla los 4 tornillos que faltan con la llave en Z."
+    },
+    "paso-6": {
+      "title": "Pon la estantería de pie y atornilla las 2 escuadras de pared en los dos huecos de arriba, pegadas a la trasera."
+    },
+    "paso-7": {
+      "title": "Sujeta la estantería contra la pared a la altura que quieras y marca los agujeros."
+    },
+    "paso-8": {
+      "title": "Baja la estantería y atornilla los 2 tornillos de pared en las marcas."
+    },
+    "paso-9": {
+      "title": "Cuelga la estantería entre dos: cada placa entra por la boca grande y baja hasta que la ranura sujeta el tornillo.",
+      "detail": "Aprieta los tornillos y cierra las escuadras con las tapas."
+    },
+    "fin": {
+      "title": "¡Lista! La estantería queda colgada en la pared."
+    }
+  },
+  "variants": {
+    "90301555": {
+      "label": "blanco"
+    },
+    "40395877": {
+      "label": "efecto roble tinte blanco",
+      "subtitle": "Estantería, efecto roble tinte blanco, 77x41 cm"
+    },
+    "40311873": {
+      "label": "negro-marrón",
+      "subtitle": "Estantería, negro-marrón, 77x41 cm"
+    }
+  }
+}

@@ -1,0 +1,76 @@
+{
+  "subtitle": "Étagère, blanc, 77x41 cm",
+  "parts": {
+    "side-l": "Côté",
+    "side-r": "Côté",
+    "top": "Panneau supérieur et inférieur",
+    "bottom": "Panneau inférieur",
+    "d1": "Cloison"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Il vous faut un tournevis cruciforme, un tournevis plat, un crayon et un niveau à bulle (non fournis).",
+    "two-people": "Pour l'accrocher au mur, il faut être deux.",
+    "holes-out": "Les trous des vis sont tournés vers l'extérieur et ceux des tourillons vers l'intérieur.",
+    "wall-hang": "Accrochée, l'étagère n'est retenue que par les équerres : utilisez des vis et des chevilles adaptées à votre mur et au poids que vous allez y mettre.",
+    "two-people-hold": "À deux : une personne tient l'étagère à la hauteur choisie et l'autre vérifie avec le niveau à bulle et marque.",
+    "mark": "Vérifiez avec le niveau à bulle que l'étagère est droite avant de marquer.",
+    "wall-screws": "Utilisez des vis et des chevilles adaptées à votre mur et laissez la tête dépasser de quelques millimètres. En cas de doute, demandez conseil."
+  },
+  "tools": {
+    "screwdriver": "tournevis cruciforme",
+    "screwdriver-flat": "tournevis plat",
+    "pencil": "crayon",
+    "level": "niveau à bulle"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Assemblez le panneau supérieur à un côté avec 2 vis et la clé en Z.",
+      "detail": "L'étagère se monte couchée, face avant vers le haut."
+    },
+    "paso-2": {
+      "title": "Placez 2 tourillons au centre du panneau supérieur et emboîtez la cloison."
+    },
+    "paso-3": {
+      "title": "Emboîtez l'autre panneau latéral et fixez-le au panneau supérieur avec 2 vis."
+    },
+    "paso-4": {
+      "title": "Placez 2 tourillons à l'autre extrémité de la cloison."
+    },
+    "paso-5": {
+      "title": "Posez le panneau inférieur et vissez les 4 vis restantes avec la clé en Z."
+    },
+    "paso-6": {
+      "title": "Remettez l'étagère debout et vissez les 2 équerres murales dans les deux cases du haut, contre le dos."
+    },
+    "paso-7": {
+      "title": "Maintenez l'étagère contre le mur à la hauteur souhaitée et marquez les trous."
+    },
+    "paso-8": {
+      "title": "Posez l'étagère et vissez les 2 vis murales sur les repères."
+    },
+    "paso-9": {
+      "title": "Accrochez l'étagère à deux : chaque plaque entre par la grande ouverture et descend jusqu'à ce que la fente retienne la vis.",
+      "detail": "Serrez les vis et fermez les équerres avec les caches."
+    },
+    "fin": {
+      "title": "Terminé ! L'étagère est accrochée au mur."
+    }
+  },
+  "variants": {
+    "90301555": {
+      "label": "blanc"
+    },
+    "40395877": {
+      "label": "effet chêne teinté blanc",
+      "subtitle": "Étagère, effet chêne teinté blanc, 77x41 cm"
+    },
+    "40311873": {
+      "label": "noir-brun",
+      "subtitle": "Étagère, noir-brun, 77x41 cm"
+    }
+  }
+}
