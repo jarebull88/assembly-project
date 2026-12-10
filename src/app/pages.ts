@@ -3,7 +3,7 @@
  * publicar (lo que leen Google y las redes sociales) y el navegador en desarrollo
  * y en la vista previa. El reproductor 3D se carga aparte, solo al abrirlo.
  */
-import { BASE_LANG, INFO_PAGES, LANGS, SITE_NAME, type InfoPage, type Lang } from '../config';
+import { BASE_LANG, INFO_PAGES, LANGS, LOCALE, SITE_NAME, type InfoPage, type Lang } from '../config';
 import { defaultMarket, flagUrl, storeSearchUrl } from '../markets';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
@@ -220,7 +220,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
           </div>` : '';
 
   const dims = Object.entries(P.dimensions).filter(([k]) => t(`seo.dims.${k}`) !== `seo.dims.${k}`);
-  const dimValue = (k: string, v: number) => `${String(v).replace('.', lang === 'es' ? ',' : '.')} ${k.endsWith('_m') ? 'm' : 'cm'}`;
+  const dimValue = (k: string, v: number) => `${new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(v)} ${k.endsWith('_m') ? 'm' : 'cm'}`;
 
   const jsonld: object[] = [
     ...tuts.map(tu => ({
@@ -413,7 +413,7 @@ export function headTags(p: Page, lang: Lang): string {
     `<meta property="og:title" content="${esc(p.title)}">`,
     `<meta property="og:description" content="${esc(p.description)}">`,
     p.noindex ? '' : `<meta property="og:url" content="${absolute(p.canonicalPath ?? p.path)}">`,
-    `<meta property="og:locale" content="${lang === 'es' ? 'es_ES' : 'en_GB'}">`,
+    `<meta property="og:locale" content="${LOCALE[lang]}">`,
     img ? `<meta property="og:image" content="${img}">` : '',
     `<meta name="twitter:card" content="${img ? 'summary_large_image' : 'summary'}">`,
     ...p.jsonld.map(j => `<script type="application/ld+json">${JSON.stringify(j).replace(/</g, '\\u003c')}</script>`),

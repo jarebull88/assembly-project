@@ -3,8 +3,10 @@ export const SITE_NAME = 'houssembly';
 
 /** idioma base y disponibles (cada uno necesita src/i18n/<lang>.json y los textos de cada producto) */
 export const BASE_LANG = 'es';
-export const LANGS = ['es', 'en'] as const;
+export const LANGS = ['es', 'en', 'fr'] as const;
 export type Lang = (typeof LANGS)[number];
+/** `og:locale` de cada idioma */
+export const LOCALE: Record<Lang, string> = { es: 'es_ES', en: 'en_GB', fr: 'fr_FR' };
 
 /** velocidad de las animaciones (fija, no se muestra al usuario) */
 export const DEFAULT_SPEED = 1.5;
@@ -16,14 +18,14 @@ export const DEFAULT_SPEED = 1.5;
 export const SITE_URL = 'https://guias-montaje.example';
 
 /** palabra de la ruta de las guías en cada idioma: /es/montaje/…, /en/assembly/… */
-export const GUIDE_PATH: Record<Lang, string> = { es: 'montaje', en: 'assembly' };
+export const GUIDE_PATH: Record<Lang, string> = { es: 'montaje', en: 'assembly', fr: 'montage' };
 
 /**
  * Páginas informativas (texto en src/i18n/<lang>.json → pages.<clave>) y su ruta en cada idioma.
  * Pendientes de los datos del titular: aviso legal y política de privacidad.
  */
 export const INFO_PAGES = {
-  about: { es: 'sobre-el-proyecto', en: 'about' },
-  cookies: { es: 'cookies', en: 'cookies' },
+  about: { es: 'sobre-el-proyecto', en: 'about', fr: 'a-propos' },
+  cookies: { es: 'cookies', en: 'cookies', fr: 'cookies' },
 } as const satisfies Record<string, Record<Lang, string>>;
 export type InfoPage = keyof typeof INFO_PAGES;

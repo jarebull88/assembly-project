@@ -1,0 +1,80 @@
+{
+  "subtitle": "Piètement, blanc, 76x39x18 cm",
+  "parts": {
+    "side-f": "Côté long avec pieds",
+    "side-b": "Côté long avec pieds",
+    "rail-l": "Traverse courte",
+    "rail-r": "Traverse courte",
+    "q-disc-l1": "Cale"
+  },
+  "labels": {},
+  "notes": {
+    "hooks": "Les crochets aux extrémités de chaque traverse s'emboîtent dans les équerres des angles.",
+    "level": "Si le sol n'est pas plat, tournez les boulons pour mettre le piètement de niveau.",
+    "lying": "Couchez la KALLAX sur un tapis ou une couverture, face avant vers le haut, et utilisez la clé en Z fournie avec le piètement.",
+    "carry": "Soulevez-la bien à plat et posez-la avec précaution.",
+    "wall-fix": "Fixez la KALLAX au mur pour qu'elle ne puisse pas basculer. Les vis et les chevilles murales ne sont pas fournies.",
+    "mark": "Vérifiez avec le niveau à bulle que la KALLAX est droite avant de marquer.",
+    "wall-screws": "Utilisez des vis et des chevilles adaptées à votre mur et laissez la tête dépasser de quelques millimètres. En cas de doute, demandez conseil.",
+    "which-kallax": "Convient aux KALLAX de 77 cm de large : la 2x4 ou la 2x2 debout, ou la 1x2 à l'horizontale. Il vous faut un tournevis cruciforme, un crayon et un niveau à bulle (non fournis).",
+    "two-people": "Mieux vaut être deux : la KALLAX 2x4 mesure 1,47 m de haut et elle est lourde.",
+    "tilt": "Soulevez-la bien à plat et posez-la avec précaution. Si vous la retournez, ne l'appuyez pas sur un angle : gardez-la décollée du sol."
+  },
+  "tools": {
+    "screwdriver": "tournevis cruciforme",
+    "pencil": "crayon",
+    "level": "niveau à bulle"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a.",
+      "detail": "Les deux côtés longs ont déjà leurs pieds montés."
+    },
+    "paso-1": {
+      "title": "Emboîtez les deux traverses courtes entre les côtés : placez-les par l'intérieur et descendez-les jusqu'à ce que les crochets entrent dans les équerres."
+    },
+    "paso-2": {
+      "title": "Mettez une vis à chaque angle avec le tournevis cruciforme : elle traverse l'équerre en diagonale et entre dans le pied."
+    },
+    "paso-3": {
+      "title": "Vissez à la main un boulon en haut de chaque pied. La KALLAX repose sur leurs têtes."
+    },
+    "paso-4": {
+      "title": "Retirez avec la clé en Z les 4 vis du panneau du bas."
+    },
+    "paso-5": {
+      "title": "Fixez une cale à chaque angle avec les mêmes vis, l'évidement vers l'extérieur : c'est là qu'entre la tête du boulon."
+    },
+    "paso-6": {
+      "title": "Posez la KALLAX sur le piètement, avec les cales sur les boulons des pieds."
+    },
+    "paso-7": {
+      "title": "Vissez les 2 équerres murales dans les deux cases du haut, contre le dos."
+    },
+    "paso-8": {
+      "title": "Marquez sur le mur le centre des trous des équerres."
+    },
+    "paso-9": {
+      "title": "Écartez le meuble et vissez les 2 vis murales sur les repères."
+    },
+    "paso-10": {
+      "title": "Accrochez chaque plaque à sa vis : elle entre par la grande ouverture et descend jusqu'à ce que la fente la retienne.",
+      "detail": "Serrez les vis."
+    },
+    "paso-11": {
+      "title": "Mettez les caches des équerres : ils s'emboîtent avec un clic."
+    },
+    "fin": {
+      "title": "Terminé ! La KALLAX repose sur le piètement et est fixée au mur."
+    }
+  },
+  "variants": {
+    "90495596": {
+      "label": "blanc"
+    },
+    "30495599": {
+      "label": "noir",
+      "subtitle": "Piètement, noir, 76x39x18 cm"
+    }
+  }
+}

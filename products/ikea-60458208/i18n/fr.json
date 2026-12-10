@@ -1,0 +1,95 @@
+{
+  "subtitle": "Caisson, effet chêne teinté blanc, 100x58x236 cm",
+  "parts": {
+    "frame": "Caisson plié (côtés et dos)",
+    "top": "Panneau supérieur",
+    "bottom": "Fond",
+    "plinth-front": "Plinthe",
+    "plinth-back": "Plinthe arrière"
+  },
+  "labels": {
+    "max-22": "Max. 22 mm"
+  },
+  "tools": {
+    "screwdriver": "tournevis plat",
+    "level": "niveau à bulle",
+    "ladder": "escabeau"
+  },
+  "notes": {
+    "two-people": "Il faut être deux : les panneaux mesurent plus de 2 m.",
+    "tools": "Non fournis : tournevis plat, niveau à bulle, escabeau, ainsi que des vis et des chevilles adaptées à votre mur.",
+    "tape": "Ne les coupez pas avec des ciseaux ni un cutter : vous pourriez abîmer les panneaux.",
+    "feet-lowest": "Avant de les poser, tournez la base de chaque pied jusqu'à la position la plus basse.",
+    "plinth-side": "Veillez à ce que la face visible de la plinthe soit tournée vers l'extérieur.",
+    "top-panel": "Tenez le panneau à deux mains pendant que vous l'emboîtez : il ne doit pas tomber à l'intérieur de l'armoire.",
+    "level": "Vérifiez avec le niveau à bulle qu'il est droit, sur le dessus et sur le côté.",
+    "spacer": "Pas plus de 22 mm entre l'armoire et le mur (à cause de la plinthe murale).",
+    "wall-fix": "Fixez l'armoire au mur pour qu'elle ne puisse pas basculer. Les vis et les chevilles ne sont pas fournies : choisissez celles qui conviennent à votre mur et, en cas de doute, demandez conseil.",
+    "join-frames": "Si vous assemblez deux caissons PAX : percez un trou de Ø 5 mm au niveau du trou 5 et assemblez-les avec les vis 100402 et les manchons 100644 (fournis)."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Soulevez à deux le paquet plié et posez-le debout avec précaution, sans retirer encore la bande adhésive."
+    },
+    "paso-2": {
+      "title": "Décollez les deux bandes adhésives en tirant vers le haut."
+    },
+    "paso-3": {
+      "title": "Ouvrez les deux côtés, d'abord l'extérieur puis l'autre, jusqu'à ce qu'ils forment un angle droit avec le dos."
+    },
+    "paso-4": {
+      "title": "Accrochez les 4 pieds dans les rainures du bas des côtés et poussez-les vers le bas."
+    },
+    "paso-5": {
+      "title": "Pressez un clip sur chaque pied arrière."
+    },
+    "paso-6": {
+      "title": "Descendez la plinthe arrière entre les deux pieds arrière."
+    },
+    "paso-7": {
+      "title": "Glissez la plinthe avant par l'avant et descendez-la jusqu'à ce qu'elle s'emboîte dans les pieds."
+    },
+    "paso-8": {
+      "title": "Mettez les clips aux deux extrémités de la plinthe avant."
+    },
+    "paso-9": {
+      "title": "Placez les supports du fond dans les trous du bas du dos."
+    },
+    "paso-10": {
+      "title": "Emboîtez les ferrures d'angle sur les pivots des côtés : R en haut à droite et L à gauche."
+    },
+    "paso-11": {
+      "title": "Insérez le panneau supérieur en biais, remontez-le jusqu'aux pivots et poussez-le vers l'arrière."
+    },
+    "paso-12": {
+      "title": "Remontez les deux ferrures d'angle pour les verrouiller, le panneau affleurant les côtés."
+    },
+    "paso-13": {
+      "title": "Tournez les fixations avant jusqu'à ce qu'elles s'emboîtent dans les trous sous le panneau."
+    },
+    "paso-14": {
+      "title": "Mettez l'armoire de niveau en tournant les pieds par le haut avec la clé Allen."
+    },
+    "paso-15": {
+      "title": "Mettez un tourillon dans le trou du haut de chaque pied avant."
+    },
+    "paso-16": {
+      "title": "Vissez les entretoises murales dans les ferrures jusqu'à ce qu'elles touchent le mur."
+    },
+    "paso-17": {
+      "title": "Fixez l'armoire au mur avec une rondelle et une vis dans chaque ferrure d'angle."
+    },
+    "paso-18": {
+      "title": "Mettez les caches des ferrures d'angle : ils s'emboîtent avec un clic."
+    },
+    "paso-19": {
+      "title": "Baissez le fond jusqu'à ce qu'il repose sur les supports et s'emboîte."
+    },
+    "fin": {
+      "title": "Caisson monté. Vous pouvez maintenant ajouter des portes, des étagères ou des tiroirs PAX."
+    }
+  }
+}

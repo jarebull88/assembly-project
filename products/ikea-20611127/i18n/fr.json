@@ -1,0 +1,66 @@
+{
+  "subtitle": "Banc à chaussures, pin, 60x35x45 cm",
+  "parts": {
+    "side-a": "Côté",
+    "top": "Panneau supérieur",
+    "slats": "Étagère à lattes",
+    "shelf-front": "Longeron",
+    "apron": "Traverse"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Il vous faut un tournevis plat (non fourni).",
+    "rods-flush": "Poussez jusqu'à ce que les tiges soient à l'intérieur, sans dépasser.",
+    "no-stack": "N'empilez pas un banc sur un autre."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Vissez à la main les 6 boulons dans les côtés, couchés avec la face des trous vers le haut."
+    },
+    "paso-2": {
+      "title": "Emboîtez les réglettes sur la tranche inférieure des côtés, en appuyant jusqu'à ce que les pivots entrent."
+    },
+    "paso-3": {
+      "title": "Mettez un tourillon à chaque extrémité des longerons et de la traverse : 6 au total."
+    },
+    "paso-4": {
+      "title": "Poussez les deux longerons en même temps jusqu'à ce qu'ils touchent les lattes de l'étagère."
+    },
+    "paso-5": {
+      "title": "Posez l'étagère sur un côté couché, avec les tourillons et les boulons dans leurs trous."
+    },
+    "paso-6": {
+      "title": "Insérez les 2 excentriques de l'étagère et tournez-les avec le tournevis plat jusqu'à ce qu'ils accrochent le boulon."
+    },
+    "paso-7": {
+      "title": "Posez la traverse sur le côté, à l'arrière et contre le panneau supérieur."
+    },
+    "paso-8": {
+      "title": "Insérez l'excentrique de la traverse et tournez-le comme ceux de l'étagère."
+    },
+    "paso-9": {
+      "title": "Mettez 2 tourillons à chaque extrémité du panneau supérieur."
+    },
+    "paso-10": {
+      "title": "Posez le panneau supérieur sur le côté."
+    },
+    "paso-11": {
+      "title": "Posez l'autre côté dessus : les tourillons et les boulons doivent entrer en même temps."
+    },
+    "paso-12": {
+      "title": "Insérez et tournez les 3 excentriques de ce côté : deux dans l'étagère et un dans la traverse."
+    },
+    "paso-13": {
+      "title": "Insérez la clé Allen dans la poignée par l'extrémité marquée et serrez les 2 vis du panneau."
+    },
+    "paso-14": {
+      "title": "Remettez le banc debout et vissez l'autre côté avec 2 autres vis."
+    },
+    "fin": {
+      "title": "Banc monté. Faites glisser pour le voir sous tous les angles."
+    }
+  }
+}

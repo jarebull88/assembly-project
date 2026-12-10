@@ -11,4 +11,5 @@ Lo que se ha pensado y descartado por ahora, con su porqué, para no perderlo. L
 
 ## Idiomas de la web
 
-- Francés, alemán y portugués, de uno en uno y publicando un idioma solo cuando todos los productos estén traducidos. Decidir el portugués (Portugal o Brasil: IKEA no tiene web en Brasil, así que lo lógico es pt-PT).
+- Francés hecho (pendiente de revisión por un nativo); faltan alemán y portugués, de uno en uno y publicando un idioma solo cuando todos los productos estén traducidos. Decidir el portugués (Portugal o Brasil: IKEA no tiene web en Brasil, así que lo lógico es pt-PT).
+- Nombres de producto en cada idioma tal y como figuran en la tienda del país (hoy los subtítulos del francés los traducimos nosotros): Jorge puede copiarlos de ikea.fr, ikea.de…
