@@ -4,10 +4,10 @@
  * y en la vista previa. El reproductor 3D se carga aparte, solo al abrirlo.
  */
 import { BASE_LANG, INFO_PAGES, LANGS, SITE_NAME, type InfoPage, type Lang } from '../config';
-import { defaultMarket, flagUrl, storeUrl } from '../markets';
+import { defaultMarket, flagUrl, storeLink } from '../markets';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
-import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
+import { mediaUrl, refsOf, relatedOf, storeRefsOf, variantData } from './catalog';
 import { ICON, LOGO, TOOL_ICON } from './icons';
 import { FLAT_FILE, flatUrl } from '../engine/flaticons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
@@ -46,7 +46,7 @@ function siteMenus(alternates: Partial<Record<Lang, string>>, current: Lang) {
   const mk = defaultMarket(current);
   return `<div class="head-menus">
     <details class="menu lang-menu">
-      <summary aria-label="${esc(t('menus.language'))}">${ICON.globe}<span class="mono">${current.toUpperCase()}</span>${ICON.down}</summary>
+      <summary aria-label="${esc(t('menus.language'))}">${ICON.language}<span class="mono">${current.toUpperCase()}</span>${ICON.down}</summary>
       <ul class="menu-panel" role="list">${LANGS.filter(l => alternates[l]).map(l =>
         `<li><a href="${href(alternates[l]!)}" hreflang="${l}" lang="${l}"${l === current ? ' aria-current="true"' : ''}><span class="mono">${l.toUpperCase()}</span>${esc(own(l))}${l === current ? ICON.check : ''}</a></li>`).join('')}</ul>
     </details>
@@ -119,8 +119,9 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
   const cards = entries.map(e => {
     const refs = refsOf(e);
     const vtexts = e.product.variants.map(v => `${pt(e.texts, `variants.${v.reference}.subtitle`)} ${pt(e.texts, `variants.${v.reference}.label`)}`);
-    const q = [fullName(e), pt(e.texts, 'subtitle'), ...vtexts, ...refs, ...refs.map(formatRef), t(`categories.${e.product.category}`)].join(' ');
-    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${refs.join(' ')}">${card(e, lang)}</li>`;
+    const alt = storeRefsOf(e); // códigos que el mismo artículo lleva en la caja de otros países
+    const q = [fullName(e), pt(e.texts, 'subtitle'), ...vtexts, ...refs, ...refs.map(formatRef), ...alt, ...alt.map(formatRef), t(`categories.${e.product.category}`)].join(' ');
+    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${[...refs, ...alt].join(' ')}">${card(e, lang)}</li>`;
   }).join('');
   const path = homePath(lang);
   return {
@@ -272,10 +273,11 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
             <p class="g-label">${esc(t('seo.toolsTitle'))}</p>
             <ul class="tools">${toolList.map(tl => `<li class="tool"><span class="tool-ic">${tl.inBox ? `<img data-part="${tl.part}" alt="" width="36" height="36">` : toolIcon(tl.icon)}</span><span class="tool-name">${esc(cap(tl.name))}${tl.inBox ? `<small class="in-box">${ICON.check}${esc(t('seo.inBox'))}</small>` : ''}</span></li>`).join('')}</ul>
           </div>` : '';
-  // enlace a la tienda: se genera para el mercado del visitante (menus.ts lo ajusta en el navegador; aquí, el del idioma de la página)
+  // enlace a la tienda: el de la web de IKEA del país del visitante (menus.ts lo ajusta en el navegador; aquí, el del idioma de la página)
   const mkt = defaultMarket(lang);
-  const official = vdata.officialUrl
-    ? `<a class="official" href="${esc(storeUrl(mkt, vdata.reference, vdata.officialUrl))}" data-store="${vdata.reference}" data-store-es="${esc(vdata.officialUrl)}" rel="noopener nofollow" target="_blank">${ICON.store}<span>${esc(t('seo.officialLink'))}</span><img class="flag" src="${flagUrl(mkt.cc)}" alt="" width="20" height="14"></a>`
+  const link = vdata.storeUrls.length ? storeLink(mkt, vdata.storeUrls, e.product.name) : undefined;
+  const official = link
+    ? `<a class="official" href="${esc(link.url)}" data-stores="${esc(JSON.stringify(vdata.storeUrls))}" data-query="${esc(e.product.name)}" rel="noopener nofollow" target="_blank">${ICON.store}<span>${esc(t(link.exact ? 'seo.officialLink' : 'seo.officialSearch'))}</span><img class="flag" src="${flagUrl(mkt.cc)}" alt="" width="20" height="14"></a>`
     : '';
 
   const body = `${siteHead(lang, alternates, href(homePath(lang)))}

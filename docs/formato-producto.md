@@ -32,6 +32,7 @@ El nombre de la carpeta y el `id` coinciden y siguen la regla `<marca en minúsc
 | `category` | `lighting` | clave traducida en `src/i18n/<lang>.json → categories` |
 | `media` | `{ "photo": "photo.jpg" }` | rutas dentro de `media/` |
 | `officialUrl` | `https://www.ikea.com/…` | único enlace a la tienda permitido |
+| `storeUrls` | `["https://www.ikea.com/mx/es/p/…-50611159/"]` | la misma ficha en las webs de IKEA de otros países (la referencia y el nombre cambian por país). De cada enlace salen el país y el idioma; sin enlace de un país, la ficha ofrece la búsqueda del nombre en esa web. También en cada variante |
 | `manual` | `AA-2550268-2` | código del manual (referencia interna, no se enlaza) |
 
 ### Variantes: mismo manual, otra referencia (`variants`)

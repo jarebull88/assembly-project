@@ -176,7 +176,8 @@
       "cord_m": "Longitud del cable"
     },
     "model3d": "Modelo 3D de {name} montado: arrastra para girarlo",
-    "tutorials": "Tutoriales de montaje"
+    "tutorials": "Tutoriales de montaje",
+    "officialSearch": "Buscar el producto en la web de IKEA"
   },
   "difficulty": {
     "label": "Dificultad",

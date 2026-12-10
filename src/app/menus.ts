@@ -6,7 +6,7 @@
  */
 import type { Lang } from '../config';
 import { t } from '../i18n';
-import { MARKETS, detectMarket, flagUrl, marketById, marketLabel, storeUrl, type Market } from '../markets';
+import { MARKETS, detectMarket, flagUrl, marketById, marketLabel, storeLink, type Market } from '../markets';
 import { ICON } from './icons';
 
 const KEY = 'market';
@@ -25,8 +25,10 @@ function apply(root: HTMLElement, lang: Lang) {
     btn.querySelector('span')!.textContent = mk.cc.toUpperCase();
     btn.setAttribute('aria-label', `${t('menus.country')}: ${marketLabel(mk, lang)}`);
   }
-  root.querySelectorAll<HTMLAnchorElement>('a[data-store]').forEach(a => {
-    a.href = storeUrl(mk, a.dataset.store!, a.dataset.storeEs);
+  root.querySelectorAll<HTMLAnchorElement>('a[data-stores]').forEach(a => {
+    const link = storeLink(mk, JSON.parse(a.dataset.stores!) as string[], a.dataset.query!);
+    a.href = link.url;
+    a.querySelector('span')!.textContent = t(link.exact ? 'seo.officialLink' : 'seo.officialSearch');
     a.querySelector('img')?.setAttribute('src', flagUrl(mk.cc));
   });
   root.querySelectorAll<HTMLElement>('[data-market]').forEach(b => b.toggleAttribute('aria-current', b.dataset.market === mk.id));

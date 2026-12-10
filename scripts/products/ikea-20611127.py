@@ -282,6 +282,7 @@ product = {
     "id": "ikea-20611127", "brand": "IKEA", "name": "RAGGBERG", "reference": "20611127", "category": "furniture",
     "media": {"photo": "photo.jpg", "dimensions": "dimensions.jpg"},
     "officialUrl": "https://www.ikea.com/es/es/p/raggberg-banco-zapatero-pino-20611127/",
+    "storeUrls": ["https://www.ikea.com/mx/es/p/raggberg-banca-con-zapatero-pino-50611159/"],
     "manual": "AA-2550268-2",
     "dimensions": {"width_cm": 60, "depth_cm": 35, "height_cm": 45, "shelf_height_cm": 16},
     "model": model,

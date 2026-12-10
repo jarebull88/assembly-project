@@ -176,7 +176,8 @@
       "cord_m": "Cord length"
     },
     "model3d": "3D model of {name} assembled: drag to rotate it",
-    "tutorials": "Assembly tutorials"
+    "tutorials": "Assembly tutorials",
+    "officialSearch": "Search for the product on the IKEA website"
   },
   "difficulty": {
     "label": "Difficulty",

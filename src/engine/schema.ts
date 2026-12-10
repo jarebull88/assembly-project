@@ -172,6 +172,9 @@ export const step = z.object({
   poster: z.number().optional(),
 }).strict();
 
+/** enlace a una ficha de la web de IKEA de un país: https://www.ikea.com/<país>/<idioma>/p/<nombre>-<referencia>/ */
+const storeUrl = z.string().regex(/^https:\/\/www\.ikea\.com\/[a-z]{2}\/[a-z]{2}\/p\/[^?#]*\d{8}\/?$/, 'enlace de ficha de IKEA: https://www.ikea.com/<país>/<idioma>/p/…-<referencia>/');
+
 export const product = z.object({
   id,
   brand: z.string(),
@@ -191,6 +194,13 @@ export const product = z.object({
   }).strict().default({}),
   officialUrl: z.string().url().optional(),
   /**
+   * Fichas de la misma referencia en las webs de IKEA de otros países. La referencia y el nombre cambian
+   * de un país a otro (RAGGBERG: 20611127 en España, 50611159 en México), así que no se pueden deducir:
+   * se pega el enlace tal cual y de él salen el país y el idioma. Sin enlace de un país, el botón de la
+   * ficha busca el nombre del producto en la web de ese país.
+   */
+  storeUrls: z.array(storeUrl).default([]),
+  /**
    * Otras referencias de la misma guía (mismo manual, solo cambia el acabado o el color).
    * La principal es `reference`; aquí van las demás. Cada una tiene su propia dirección
    * (con canonical a la principal), foto y enlace a la tienda. El 3D no cambia: sigue blanco.
@@ -208,6 +218,7 @@ export const product = z.object({
     /** foto de esta referencia (media/), sobre fondo blanco */
     photo: z.string().optional(),
     officialUrl: z.string().url().optional(),
+    storeUrls: z.array(storeUrl).default([]),
   }).strict()).default([]),
   manual: z.string().optional(),
   dimensions: z.record(z.number()).default({}),

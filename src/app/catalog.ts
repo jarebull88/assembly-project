@@ -9,10 +9,18 @@ export interface Entry { product: Product; texts: Record<string, ProductText> }
 /** todas las referencias de una guía: la principal primero y después las variantes */
 export const refsOf = (e: Entry): string[] => [e.product.reference, ...e.product.variants.map(v => v.reference)];
 /** datos de una referencia (la principal o una variante) */
-export function variantData(e: Entry, ref: string): { reference: string; photo?: string; officialUrl?: string } {
+export function variantData(e: Entry, ref: string): { reference: string; photo?: string; officialUrl?: string; storeUrls: string[] } {
   const v = e.product.variants.find(x => x.reference === ref);
-  return v ? { reference: v.reference, photo: v.photo ?? e.product.media.photo, officialUrl: v.officialUrl ?? e.product.officialUrl }
-    : { reference: e.product.reference, photo: e.product.media.photo, officialUrl: e.product.officialUrl };
+  const own = v?.officialUrl ? v : undefined; // una variante sin enlace propio enseña el de la principal
+  const src = own ?? e.product;
+  return { reference: v?.reference ?? e.product.reference, photo: (v?.photo) ?? e.product.media.photo, officialUrl: src.officialUrl,
+    storeUrls: [...(src.officialUrl ? [src.officialUrl] : []), ...src.storeUrls] };
+}
+/** referencias que el mismo artículo tiene en otras webs de IKEA (para encontrarlo con el código de la caja) */
+export function storeRefsOf(e: Entry): string[] {
+  const urls = [e.product, ...e.product.variants].flatMap(x => [x.officialUrl, ...x.storeUrls].filter((u): u is string => !!u));
+  const mine = new Set(refsOf(e));
+  return [...new Set(urls.map(u => /(\d{8})\/?$/.exec(u)?.[1]).filter((r): r is string => !!r && !mine.has(r)))];
 }
 
 /**
