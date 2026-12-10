@@ -1,0 +1,95 @@
+{
+  "subtitle": "Estrutura de roupeiro, efeito carvalho pigmentado branco, 100x58x236 cm",
+  "parts": {
+    "frame": "Estrutura dobrada (laterais e traseira)",
+    "top": "Painel superior",
+    "bottom": "Fundo",
+    "plinth-front": "Soco",
+    "plinth-back": "Soco traseiro"
+  },
+  "labels": {
+    "max-22": "Máx. 22 mm"
+  },
+  "tools": {
+    "screwdriver": "chave de fendas",
+    "level": "nível de bolha",
+    "ladder": "escadote"
+  },
+  "notes": {
+    "two-people": "São precisas duas pessoas: os painéis têm mais de 2 m.",
+    "tools": "Não incluídos: chave de fendas, nível de bolha, escadote, e parafusos e buchas adequados à tua parede.",
+    "tape": "Não as cortes com tesoura nem x-ato: podes danificar os painéis.",
+    "feet-lowest": "Antes de os colocares, roda a base de cada pé até à posição mais baixa.",
+    "plinth-side": "Garante que a face bonita do soco fica virada para fora.",
+    "top-panel": "Segura o painel com as duas mãos enquanto o encaixas: não o deixes cair dentro do roupeiro.",
+    "level": "Verifica com o nível de bolha se fica direito, em cima e de lado.",
+    "spacer": "Sem passar de 22 mm entre o roupeiro e a parede (por causa do rodapé).",
+    "wall-fix": "Fixa o roupeiro à parede para que não possa tombar. Os parafusos e as buchas não estão incluídos: escolhe os adequados à tua parede e, em caso de dúvida, pede conselho.",
+    "join-frames": "Se unires duas estruturas PAX: faz um furo de Ø 5 mm no furo 5 e une-as com os parafusos 100402 e os casquilhos 100644 (incluídos)."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Levanta a dois o pacote dobrado e coloca-o em pé com cuidado, sem retirar ainda a fita adesiva."
+    },
+    "paso-2": {
+      "title": "Descola as duas fitas adesivas puxando para cima."
+    },
+    "paso-3": {
+      "title": "Abre as duas laterais, primeiro a de fora e depois a outra, até ficarem em ângulo reto com a traseira."
+    },
+    "paso-4": {
+      "title": "Engata os 4 pés nas ranhuras de baixo das laterais e empurra-os para baixo."
+    },
+    "paso-5": {
+      "title": "Pressiona um clip em cada pé traseiro."
+    },
+    "paso-6": {
+      "title": "Baixa o soco traseiro entre os dois pés traseiros."
+    },
+    "paso-7": {
+      "title": "Mete o soco da frente por diante e baixa-o até encaixar nos pés."
+    },
+    "paso-8": {
+      "title": "Põe os clips nas duas extremidades do soco da frente."
+    },
+    "paso-9": {
+      "title": "Coloca os suportes do fundo nos furos de baixo da traseira."
+    },
+    "paso-10": {
+      "title": "Encaixa as ferragens de canto nos pivôs das laterais: R em cima à direita e L à esquerda."
+    },
+    "paso-11": {
+      "title": "Mete o painel superior inclinado, sobe-o até aos pivôs e empurra-o para trás."
+    },
+    "paso-12": {
+      "title": "Sobe as duas ferragens de canto para as bloquear, com o painel rente às laterais."
+    },
+    "paso-13": {
+      "title": "Roda as fixações da frente até encaixarem nos furos por baixo do painel."
+    },
+    "paso-14": {
+      "title": "Nivela o roupeiro rodando os pés por cima com a chave Allen."
+    },
+    "paso-15": {
+      "title": "Põe uma cavilha no furo de cima de cada pé da frente."
+    },
+    "paso-16": {
+      "title": "Enrosca os espaçadores de parede nas ferragens até tocarem na parede."
+    },
+    "paso-17": {
+      "title": "Fixa o roupeiro à parede com uma anilha e um parafuso em cada ferragem de canto."
+    },
+    "paso-18": {
+      "title": "Põe as tampas das ferragens de canto: encaixam com um clique."
+    },
+    "paso-19": {
+      "title": "Baixa o fundo até assentar nos suportes e encaixar."
+    },
+    "fin": {
+      "title": "Estrutura montada. Já podes acrescentar portas, prateleiras ou gavetas PAX."
+    }
+  }
+}

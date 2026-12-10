@@ -1,0 +1,131 @@
+{
+  "subtitle": "Estante, branco, 42x112 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "top": "Painel superior e inferior",
+    "bottom": "Painel inferior",
+    "s1": "Prateleira",
+    "s2": "Prateleira"
+  },
+  "labels": {},
+  "notes": {
+    "holes-out": "Os furos dos parafusos ficam virados para fora.",
+    "felts-v": "Vão nos quatro cantos da face de baixo.",
+    "felts-h": "Na horizontal, vão na lateral que fica em baixo.",
+    "wall-fix": "Fixa a estante à parede para que não possa tombar. Os parafusos e as buchas de parede não estão incluídos.",
+    "mark": "Verifica com o nível de bolha se a estante está direita antes de marcar.",
+    "wall-screws": "Usa parafusos e buchas adequados à tua parede e deixa a cabeça uns milímetros de fora. Em caso de dúvida, pede conselho.",
+    "need-tools": "Precisas de um martelo, de uma chave de fendas em cruz e de uma chave de fendas (não incluídos).",
+    "bolts": "Monta-se com uma lateral deitada.",
+    "cams": "A seta de cada excêntrico aponta para a cabeça do perno.",
+    "other-way": "A KALLAX 1x3 pode usar-se em pé, na horizontal no chão ou pendurada na parede: na ficha tens os três tutoriais.",
+    "wall-hang": "Pendurada, a estante só é sustentada pelas cantoneiras: usa parafusos e buchas adequados à tua parede e ao peso que vais pôr."
+  },
+  "tools": {
+    "hammer": "martelo",
+    "screwdriver": "chave de fendas em cruz",
+    "screwdriver-flat": "chave de fendas",
+    "pencil": "lápis",
+    "level": "nível de bolha"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Enrosca 4 pernos na face de dentro de cada lateral.",
+      "detail": ""
+    },
+    "paso-2": {
+      "title": "Crava com o martelo 2 cavilhas em cada extremidade das prateleiras e coloca as prateleiras sobre os pernos da lateral de baixo.",
+      "detail": ""
+    },
+    "paso-3": {
+      "title": "Põe a outra lateral por cima, com os pernos e as cavilhas dentro das prateleiras.",
+      "detail": ""
+    },
+    "paso-4": {
+      "title": "Mete os 8 excêntricos nos furos das prateleiras e roda-os com a chave de fendas até apertarem.",
+      "detail": ""
+    },
+    "paso-5": {
+      "title": "Coloca o painel superior e o inferior."
+    },
+    "paso-6": {
+      "title": "Aparafusa os 8 parafusos de união com a chave Allen em Z, dois em cada canto."
+    },
+    "paso-7": {
+      "title": "Cola os 4 feltros e põe a estante em pé."
+    },
+    "paso-8": {
+      "title": "Aparafusa as 2 cantoneiras de parede no compartimento de cima, uma em cada lateral e encostadas à traseira."
+    },
+    "paso-9": {
+      "title": "Marca na parede o centro dos furos das cantoneiras."
+    },
+    "paso-10": {
+      "title": "Afasta a estante e aparafusa os 2 parafusos de parede nas marcas."
+    },
+    "paso-11": {
+      "title": "Pendura cada placa no seu parafuso: entra pela abertura grande e desce até a ranhura o prender.",
+      "detail": "Aperta os parafusos e fecha as cantoneiras com as tampas."
+    },
+    "fin": {
+      "title": "Pronto! A estante fica em pé e fixada à parede."
+    },
+    "paso-7h": {
+      "title": "Cola os 8 feltros numa lateral e põe a estante na horizontal, com essa lateral em baixo."
+    },
+    "paso-8h": {
+      "title": "Aparafusa as 3 cantoneiras de parede por baixo do painel superior, em três dos compartimentos e encostadas à traseira."
+    },
+    "paso-9h": {
+      "title": "Marca na parede o centro dos furos das cantoneiras."
+    },
+    "paso-10h": {
+      "title": "Afasta a estante e aparafusa os 3 parafusos de parede nas marcas."
+    },
+    "paso-11h": {
+      "title": "Pendura cada placa no seu parafuso: entra pela abertura grande e desce até a ranhura o prender.",
+      "detail": "Aperta os parafusos e fecha as cantoneiras com as tampas."
+    },
+    "fin-h": {
+      "title": "Pronto! A estante fica na horizontal no chão."
+    },
+    "paso-7c": {
+      "title": "Com a estante na horizontal, aparafusa as 2 cantoneiras de parede por baixo do painel superior, nos compartimentos das extremidades e encostadas à traseira."
+    },
+    "paso-8c": {
+      "title": "Segura a estante contra a parede à altura que quiseres e marca os furos."
+    },
+    "paso-9c": {
+      "title": "Afasta a estante e aparafusa os 2 parafusos de parede nas marcas."
+    },
+    "paso-10c": {
+      "title": "Pendura a estante: cada placa entra pela abertura grande e desce até a ranhura prender o parafuso.",
+      "detail": "Aperta os parafusos e fecha as cantoneiras com as tampas."
+    },
+    "fin-c": {
+      "title": "Pronto! A estante fica pendurada na parede, na horizontal."
+    }
+  },
+  "tutorials": {
+    "de-pie": "Em pé",
+    "horizontal": "Na horizontal",
+    "colgada": "Pendurada na parede"
+  },
+  "variants": {
+    "30372188": {
+      "label": "branco"
+    },
+    "00508471": {
+      "label": "efeito carvalho pigmentado branco",
+      "subtitle": "Estante, efeito carvalho pigmentado branco, 42x112 cm"
+    },
+    "00392847": {
+      "label": "preto-castanho",
+      "subtitle": "Estante, preto-castanho, 42x112 cm"
+    }
+  }
+}

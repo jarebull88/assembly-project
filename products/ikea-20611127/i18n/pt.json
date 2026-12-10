@@ -1,0 +1,66 @@
+{
+  "subtitle": "Banco para sapatos, pinho, 60x35x45 cm",
+  "parts": {
+    "side-a": "Lateral",
+    "top": "Painel superior",
+    "slats": "Prateleira de ripas",
+    "shelf-front": "Travessa longitudinal",
+    "apron": "Travessa"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas (não incluída).",
+    "rods-flush": "Empurra até as varetas ficarem dentro, sem sobressair.",
+    "no-stack": "Não empilhes um banco em cima de outro."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Enrosca à mão os 6 pernos nas laterais, deitadas com a face dos furos virada para cima."
+    },
+    "paso-2": {
+      "title": "Encaixa as guias no rebordo inferior das laterais, pressionando até os pivôs entrarem."
+    },
+    "paso-3": {
+      "title": "Põe uma cavilha em cada extremidade das travessas longitudinais e da travessa: 6 no total."
+    },
+    "paso-4": {
+      "title": "Empurra as duas travessas longitudinais ao mesmo tempo até tocarem nas ripas da prateleira."
+    },
+    "paso-5": {
+      "title": "Coloca a prateleira sobre uma lateral deitada, com as cavilhas e os pernos nos respetivos furos."
+    },
+    "paso-6": {
+      "title": "Mete os 2 excêntricos da prateleira e roda-os com a chave de fendas até agarrarem o perno."
+    },
+    "paso-7": {
+      "title": "Coloca a travessa na lateral, atrás e junto ao painel superior."
+    },
+    "paso-8": {
+      "title": "Mete o excêntrico da travessa e roda-o como os da prateleira."
+    },
+    "paso-9": {
+      "title": "Põe 2 cavilhas em cada extremidade do painel superior."
+    },
+    "paso-10": {
+      "title": "Coloca o painel superior na lateral."
+    },
+    "paso-11": {
+      "title": "Põe a outra lateral por cima: as cavilhas e os pernos têm de entrar ao mesmo tempo."
+    },
+    "paso-12": {
+      "title": "Mete e roda os 3 excêntricos desta lateral: dois na prateleira e um na travessa."
+    },
+    "paso-13": {
+      "title": "Mete a chave Allen na pega pela extremidade marcada e aperta os 2 parafusos do painel."
+    },
+    "paso-14": {
+      "title": "Põe o banco em pé e aparafusa a outra lateral com mais 2 parafusos."
+    },
+    "fin": {
+      "title": "Banco montado. Arrasta para o veres de qualquer ângulo."
+    }
+  }
+}
