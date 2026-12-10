@@ -34,11 +34,11 @@ describe('mercados de la tienda', () => {
     expect(storeSearchUrl(marketById('my')!, 'KALLAX')).toBe('https://www.ikea.com/my/ms/search/?q=KALLAX');
   });
 
-  it('los países con web propia usan su dominio o, si su buscador no se conoce, su portada', () => {
+  it('los países con web propia buscan en su dominio', () => {
     expect(storeSearchUrl(marketById('cn')!, 'KALLAX')).toBe('https://www.ikea.cn/cn/zh/search/?q=KALLAX');
     expect(storeSearchUrl(marketById('pr')!, 'KALLAX')).toBe('https://www.ikea.pr/puertorico/es/search/?q=KALLAX');
-    expect(storeSearchUrl(marketById('gr')!, 'KALLAX')).toBe('https://www.ikea.gr/');
-    expect(storeSearchUrl(marketById('tr')!, 'KALLAX')).toBe('https://www.ikea.com.tr/');
+    expect(storeSearchUrl(marketById('gr')!, 'KALLAX')).toBe('https://www.ikea.gr/search/?q=KALLAX');
+    expect(storeSearchUrl(marketById('tr')!, 'KALLAX')).toBe('https://www.ikea.com.tr/search/?q=KALLAX');
   });
 
   it('la lista es la oficial: sin Brasil, Vietnam, Hong Kong, Malta ni Perú; con Marruecos, Omán y Puerto Rico', () => {
