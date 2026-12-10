@@ -14,12 +14,38 @@ describe('mercados de la tienda', () => {
     expect(detectMarket(['es'], 'es').id).toBe('es');
     expect(detectMarket(['en'], 'en').id).toBe('gb');
     expect(detectMarket(['xx-ZZ'], 'en')).toEqual(defaultMarket('en'));
+    expect(detectMarket(['pt-BR'], 'es')).toEqual(defaultMarket('es')); // IKEA no tiene web en Brasil
+  });
+
+  it('en un país con varios idiomas elige el del navegador', () => {
+    expect(detectMarket(['fr-BE'], 'fr').id).toBe('be-fr');
+    expect(detectMarket(['nl-BE'], 'es').id).toBe('be');
+    expect(detectMarket(['fr-CA'], 'es').id).toBe('ca-fr');
+    expect(detectMarket(['it-CH'], 'es').id).toBe('ch-it');
+    expect(detectMarket(['en-CA'], 'es').id).toBe('ca');
+    expect(detectMarket(['zh-Hant-TW'], 'es').id).toBe('tw');
   });
 
   it('el enlace busca el nombre en la web del país y en su idioma original, aunque la nuestra esté en otro', () => {
     expect(storeSearchUrl(marketById('mx')!, 'RAGGBERG')).toBe('https://www.ikea.com/mx/es/search/?q=RAGGBERG');
     expect(storeSearchUrl(marketById('us')!, 'RAGGBERG')).toBe('https://www.ikea.com/us/en/search/?q=RAGGBERG');
+    expect(storeSearchUrl(marketById('jp')!, 'RAGGBERG')).toBe('https://www.ikea.com/jp/ja/search/?q=RAGGBERG');
     expect(storeSearchUrl(marketById('be-fr')!, 'KALLAX TV')).toBe('https://www.ikea.com/be/fr/search/?q=KALLAX%20TV');
+    expect(storeSearchUrl(marketById('my')!, 'KALLAX')).toBe('https://www.ikea.com/my/ms/search/?q=KALLAX');
+  });
+
+  it('los países con web propia usan su dominio o, si su buscador no se conoce, su portada', () => {
+    expect(storeSearchUrl(marketById('cn')!, 'KALLAX')).toBe('https://www.ikea.cn/cn/zh/search/?q=KALLAX');
+    expect(storeSearchUrl(marketById('pr')!, 'KALLAX')).toBe('https://www.ikea.pr/puertorico/es/search/?q=KALLAX');
+    expect(storeSearchUrl(marketById('gr')!, 'KALLAX')).toBe('https://www.ikea.gr/');
+    expect(storeSearchUrl(marketById('tr')!, 'KALLAX')).toBe('https://www.ikea.com.tr/');
+  });
+
+  it('la lista es la oficial: sin Brasil, Vietnam, Hong Kong, Malta ni Perú; con Marruecos, Omán y Puerto Rico', () => {
+    const cc = new Set(MARKETS.map(x => x.cc));
+    for (const gone of ['br', 'vn', 'hk', 'mt', 'pe']) expect(cc.has(gone)).toBe(false);
+    for (const here of ['ma', 'om', 'pr', 'my', 'cy', 'is', 'tw']) expect(cc.has(here)).toBe(true);
+    expect(cc.size).toBe(61);
   });
 
   it('distingue las entradas de un país con varios idiomas', () => {

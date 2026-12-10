@@ -1,43 +1,49 @@
 /**
- * Mercados de la tienda: país de la web de IKEA al que enviamos el enlace «Ficha del producto».
+ * Mercados de la tienda: país de la web de IKEA al que enviamos el botón «Buscar este producto».
  * No tiene que ver con el idioma de esta web (se elige aparte): una persona que ve la guía en
  * inglés desde México sigue yendo a ikea.com/mx/es.
  *
- * `lang` es el idioma original del país (no el inglés de cortesía que tengan algunas webs).
- * Los países con varios idiomas oficiales tienen una entrada por idioma; la primera es la
- * principal. Los nombres de país salen de Intl.DisplayNames, no están escritos aquí.
+ * La lista es la del selector oficial de IKEA (https://www.ikea.com/global/en/international-sales/), que pegó Jorge.
+ * `lang` es el idioma original del país (no el inglés de cortesía que tengan algunas webs). Los países con varios
+ * idiomas tienen una entrada por idioma; la primera de cada país es la principal. Los nombres de país salen de
+ * Intl.DisplayNames, no están escritos aquí.
  *
- * ¡Cuidado! La lista se escribió de memoria y ya hubo un país inventado (Brasil: IKEA no tiene web allí): contrastarla con el
- * selector de país de ikea.com y con `npm run check:store`, que avisa de los mercados que no existen.
+ * La mayoría de webs cuelgan de ikea.com/<país>/<idioma>/. Algunos países tienen web propia:
+ *   · `site`: otro dominio con la misma plataforma (ikea.cn/cn/zh/): la búsqueda sigue en <site>search/?q=…
+ *   · `home`: web con otra plataforma (ikea.gr): no sabemos su buscador, el botón lleva a su portada.
+ * Comprobar con `npm run check:store` (necesita internet) y corregir lo que falle.
  */
 import type { Lang } from './config';
 
-export interface Market { id: string; cc: string; lang: string }
+export interface Market { id: string; cc: string; lang: string; site?: string; home?: string }
 
-const m = (cc: string, lang: string, id = cc): Market => ({ id, cc, lang });
+const m = (cc: string, lang: string, extra: Partial<Market> & { id?: string } = {}): Market => ({ id: cc, cc, lang, ...extra });
 
 export const MARKETS: Market[] = [
   m('ae', 'ar'), m('at', 'de'), m('au', 'en'),
-  m('be', 'nl'), m('be', 'fr', 'be-fr'), m('bg', 'bg'), m('bh', 'ar'),
-  m('ca', 'en'), m('ca', 'fr', 'ca-fr'),
-  m('ch', 'de'), m('ch', 'fr', 'ch-fr'), m('ch', 'it', 'ch-it'),
-  m('cl', 'es'), m('cn', 'zh'), m('co', 'es'), m('cy', 'en'), m('cz', 'cs'),
-  m('de', 'de'), m('dk', 'da'), m('do', 'es'),
+  m('be', 'nl'), m('be', 'fr', { id: 'be-fr' }), m('bg', 'bg', { home: 'https://www.ikea.bg/' }), m('bh', 'ar'),
+  m('ca', 'en'), m('ca', 'fr', { id: 'ca-fr' }),
+  m('ch', 'de'), m('ch', 'fr', { id: 'ch-fr' }), m('ch', 'it', { id: 'ch-it' }),
+  m('cl', 'es'), m('cn', 'zh', { site: 'https://www.ikea.cn/cn/zh/' }), m('co', 'es'),
+  m('cy', 'el', { home: 'https://www.ikea.com.cy/' }), m('cz', 'cs'),
+  m('de', 'de'), m('dk', 'da'), m('do', 'es', { site: 'https://www.ikea.com.do/es/' }),
   m('ee', 'et'), m('eg', 'ar'), m('es', 'es'),
-  m('fi', 'fi'), m('fi', 'sv', 'fi-sv'), m('fr', 'fr'),
-  m('gb', 'en'), m('gr', 'el'),
-  m('hk', 'zh'), m('hr', 'hr'), m('hu', 'hu'),
-  m('id', 'id'), m('ie', 'en'), m('il', 'he'), m('in', 'en'), m('is', 'is'), m('it', 'it'),
+  m('fi', 'fi'), m('fi', 'sv', { id: 'fi-sv' }), m('fr', 'fr'),
+  m('gb', 'en'), m('gr', 'el', { home: 'https://www.ikea.gr/' }),
+  m('hr', 'hr'), m('hu', 'hu'),
+  m('id', 'id', { site: 'https://www.ikea.co.id/in/' }), m('ie', 'en'), m('il', 'he'), m('in', 'en'),
+  m('is', 'is', { site: 'https://www.ikea.is/is/' }), m('it', 'it'),
   m('jo', 'ar'), m('jp', 'ja'),
   m('kr', 'ko'), m('kw', 'ar'),
   m('lt', 'lt'), m('lv', 'lv'),
-  m('mt', 'en'), m('mx', 'es'), m('my', 'en'),
+  m('ma', 'ar'), m('mx', 'es'), m('my', 'ms'),
   m('nl', 'nl'), m('no', 'no'), m('nz', 'en'),
-  m('pe', 'es'), m('ph', 'en'), m('pl', 'pl'), m('pt', 'pt'),
+  m('om', 'ar'),
+  m('ph', 'en'), m('pl', 'pl'), m('pr', 'es', { site: 'https://www.ikea.pr/puertorico/es/' }), m('pt', 'pt'),
   m('qa', 'ar'),
   m('ro', 'ro'), m('rs', 'sr'),
   m('sa', 'ar'), m('se', 'sv'), m('sg', 'en'), m('si', 'sl'), m('sk', 'sk'),
-  m('th', 'th'), m('tr', 'tr'), m('tw', 'zh'),
+  m('th', 'th'), m('tr', 'tr', { home: 'https://www.ikea.com.tr/' }), m('tw', 'zh', { site: 'https://www.ikea.com.tw/zh/' }),
   m('ua', 'uk'), m('us', 'en'),
 ];
 
@@ -48,13 +54,15 @@ const DEFAULT_MARKET: Record<Lang, string> = { es: 'es', en: 'gb', fr: 'fr' };
 export const defaultMarket = (lang: Lang): Market => marketById(DEFAULT_MARKET[lang])!;
 
 /**
- * Mercado que sugiere el navegador: la región del primer idioma que la lleve (es-MX → mx).
- * Sin llamadas externas ni geolocalización.
+ * Mercado que sugiere el navegador: la región del primer idioma que la lleve (es-MX → mx). Si el país tiene
+ * varios idiomas, el del navegador (fr-BE → be-fr; sin coincidencia, el principal). Sin llamadas externas.
  */
 export function detectMarket(languages: readonly string[], lang: Lang): Market {
   for (const tag of languages) {
-    const region = tag.split('-')[1]?.toLowerCase();
-    const found = region && MARKETS.find(x => x.cc === region);
+    const [language, ...rest] = tag.toLowerCase().split('-');
+    const region = rest.find(p => p.length === 2); // es-MX, zh-Hant-TW
+    const inCountry = region ? MARKETS.filter(x => x.cc === region) : [];
+    const found = inCountry.find(x => x.lang === language) ?? inCountry[0];
     if (found) return found;
   }
   return defaultMarket(lang);
@@ -63,10 +71,13 @@ export function detectMarket(languages: readonly string[], lang: Lang): Market {
 /**
  * Enlace de «Buscar este producto en tu web de IKEA»: la búsqueda del nombre en la web del país, en su idioma original.
  * No enlazamos la ficha: la referencia y el nombre del artículo cambian de un país a otro (RAGGBERG: 20611127 en España,
- * 50611159 en México), puede no haber stock y nada de eso depende de esta web. La búsqueda funciona igual en todas.
+ * 50611159 en México), puede no haber stock y nada de eso depende de esta web. Webs con otra plataforma (`home`): su portada.
  */
-export const storeSearchUrl = (market: Market, query: string): string =>
-  `https://www.ikea.com/${market.cc}/${market.lang}/search/?q=${encodeURIComponent(query)}`;
+export function storeSearchUrl(market: Market, query: string): string {
+  if (market.home) return market.home;
+  const base = market.site ?? `https://www.ikea.com/${market.cc}/${market.lang}/`;
+  return `${base}search/?q=${encodeURIComponent(query)}`;
+}
 
 /** URL de la bandera (public/flags/<cc>.svg; la vista previa de un solo archivo las lleva incrustadas) */
 const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
