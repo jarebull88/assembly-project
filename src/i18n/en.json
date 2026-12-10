@@ -160,7 +160,6 @@
     "faqMissingA": "IKEA offers spare parts. Find the part's 6-digit code in the list above (for example, {code} for the {part}) and order it at your store or from IKEA customer service.",
     "faqManualQ": "Where is the official {name} instruction manual?",
     "faqManualA": "The official manual (code {manual}) is on the product page of the IKEA website. Here you have it explained in 3D, step by step.",
-    "officialLink": "Product page on the IKEA website",
     "breadcrumbHome": "Home",
     "langLabel": "Language",
     "disclaimer": "Independent guide, not affiliated with or sponsored by IKEA. IKEA and its product names are trademarks of Inter IKEA Systems B.V.",
@@ -177,7 +176,7 @@
     },
     "model3d": "3D model of {name} assembled: drag to rotate it",
     "tutorials": "Assembly tutorials",
-    "officialSearch": "Search for the product on the IKEA website"
+    "storeSearch": "Search for this product on your IKEA website"
   },
   "difficulty": {
     "label": "Difficulty",

@@ -4,10 +4,10 @@
  * y en la vista previa. El reproductor 3D se carga aparte, solo al abrirlo.
  */
 import { BASE_LANG, INFO_PAGES, LANGS, SITE_NAME, type InfoPage, type Lang } from '../config';
-import { defaultMarket, flagUrl, storeLink } from '../markets';
+import { defaultMarket, flagUrl, storeSearchUrl } from '../markets';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
-import { mediaUrl, refsOf, relatedOf, storeRefsOf, variantData } from './catalog';
+import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
 import { ICON, LOGO, TOOL_ICON } from './icons';
 import { FLAT_FILE, flatUrl } from '../engine/flaticons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
@@ -119,9 +119,8 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
   const cards = entries.map(e => {
     const refs = refsOf(e);
     const vtexts = e.product.variants.map(v => `${pt(e.texts, `variants.${v.reference}.subtitle`)} ${pt(e.texts, `variants.${v.reference}.label`)}`);
-    const alt = storeRefsOf(e); // códigos que el mismo artículo lleva en la caja de otros países
-    const q = [fullName(e), pt(e.texts, 'subtitle'), ...vtexts, ...refs, ...refs.map(formatRef), ...alt, ...alt.map(formatRef), t(`categories.${e.product.category}`)].join(' ');
-    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${[...refs, ...alt].join(' ')}">${card(e, lang)}</li>`;
+    const q = [fullName(e), pt(e.texts, 'subtitle'), ...vtexts, ...refs, ...refs.map(formatRef), t(`categories.${e.product.category}`)].join(' ');
+    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${refs.join(' ')}">${card(e, lang)}</li>`;
   }).join('');
   const path = homePath(lang);
   return {
@@ -273,12 +272,9 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
             <p class="g-label">${esc(t('seo.toolsTitle'))}</p>
             <ul class="tools">${toolList.map(tl => `<li class="tool"><span class="tool-ic">${tl.inBox ? `<img data-part="${tl.part}" alt="" width="36" height="36">` : toolIcon(tl.icon)}</span><span class="tool-name">${esc(cap(tl.name))}${tl.inBox ? `<small class="in-box">${ICON.check}${esc(t('seo.inBox'))}</small>` : ''}</span></li>`).join('')}</ul>
           </div>` : '';
-  // enlace a la tienda: el de la web de IKEA del país del visitante (menus.ts lo ajusta en el navegador; aquí, el del idioma de la página)
+  // búsqueda del producto en la web de IKEA del país del visitante (menus.ts la ajusta en el navegador; aquí, la del idioma de la página)
   const mkt = defaultMarket(lang);
-  const link = vdata.storeUrls.length ? storeLink(mkt, vdata.storeUrls, e.product.name) : undefined;
-  const official = link
-    ? `<a class="official" href="${esc(link.url)}" data-stores="${esc(JSON.stringify(vdata.storeUrls))}" data-query="${esc(e.product.name)}" rel="noopener nofollow" target="_blank">${ICON.store}<span>${esc(t(link.exact ? 'seo.officialLink' : 'seo.officialSearch'))}</span><img class="flag" src="${flagUrl(mkt.cc)}" alt="" width="20" height="14"></a>`
-    : '';
+  const official = `<a class="official" href="${esc(storeSearchUrl(mkt, e.product.name))}" data-query="${esc(e.product.name)}" rel="noopener nofollow" target="_blank">${ICON.store}<span>${esc(t('seo.storeSearch'))}</span><img class="flag" src="${flagUrl(mkt.cc)}" alt="" width="20" height="14"></a>`;
 
   const body = `${siteHead(lang, alternates, href(homePath(lang)))}
     <section class="g-hero${multi ? ' multi' : ''}"><div class="wrap g-hero-in">

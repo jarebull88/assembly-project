@@ -60,26 +60,13 @@ export function detectMarket(languages: readonly string[], lang: Lang): Market {
   return defaultMarket(lang);
 }
 
-/** país, idioma y referencia de un enlace de ficha de IKEA (https://www.ikea.com/mx/es/p/…-50611159/) */
-export function parseStoreUrl(url: string): { cc: string; lang: string; ref: string } | undefined {
-  const m = /^https:\/\/www\.ikea\.com\/([a-z]{2})\/([a-z]{2})\/p\/[^?#]*?(\d{8})\/?$/.exec(url);
-  return m ? { cc: m[1], lang: m[2], ref: m[3] } : undefined;
-}
-
-export interface StoreLink { url: string; /** true: ficha del producto; false: búsqueda del nombre en esa web */ exact: boolean }
-
 /**
- * Enlace de «Ficha del producto» para un mercado. La referencia y el nombre del artículo cambian de un país
- * a otro (RAGGBERG: 20611127 en España, 50611159 en México), así que el enlace exacto es un dato del producto:
- *   1. ficha en el mismo país e idioma; 2. ficha en el mismo país (otro idioma; IKEA deja cambiarlo);
- *   3. sin ficha conocida: búsqueda del nombre del producto en la web de ese país, en su idioma original.
+ * Enlace de «Buscar este producto en tu web de IKEA»: la búsqueda del nombre en la web del país, en su idioma original.
+ * No enlazamos la ficha: la referencia y el nombre del artículo cambian de un país a otro (RAGGBERG: 20611127 en España,
+ * 50611159 en México), puede no haber stock y nada de eso depende de esta web. La búsqueda funciona igual en todas.
  */
-export function storeLink(market: Market, urls: readonly string[], query: string): StoreLink {
-  const known = urls.map(url => ({ url, p: parseStoreUrl(url) })).filter(x => x.p);
-  const hit = known.find(x => x.p!.cc === market.cc && x.p!.lang === market.lang) ?? known.find(x => x.p!.cc === market.cc);
-  return hit ? { url: hit.url, exact: true }
-    : { url: `https://www.ikea.com/${market.cc}/${market.lang}/search/?q=${encodeURIComponent(query)}`, exact: false };
-}
+export const storeSearchUrl = (market: Market, query: string): string =>
+  `https://www.ikea.com/${market.cc}/${market.lang}/search/?q=${encodeURIComponent(query)}`;
 
 /** URL de la bandera (public/flags/<cc>.svg; la vista previa de un solo archivo las lleva incrustadas) */
 const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';

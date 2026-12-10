@@ -160,7 +160,6 @@
     "faqMissingA": "IKEA ofrece piezas de repuesto. Busca en la lista de arriba el código de 6 cifras de la pieza (por ejemplo, {code} para {part}) y pídela en tu tienda o en el servicio de atención al cliente de IKEA.",
     "faqManualQ": "¿Dónde está el manual de instrucciones oficial de {name}?",
     "faqManualA": "El manual oficial (código {manual}) está en la ficha del producto en la web de IKEA. Aquí lo tienes explicado en 3D, paso a paso.",
-    "officialLink": "Ficha del producto en la web de IKEA",
     "breadcrumbHome": "Inicio",
     "langLabel": "Idioma",
     "disclaimer": "Guía independiente, no afiliada ni patrocinada por IKEA. IKEA y los nombres de sus productos son marcas de Inter IKEA Systems B.V.",
@@ -177,7 +176,7 @@
     },
     "model3d": "Modelo 3D de {name} montado: arrastra para girarlo",
     "tutorials": "Tutoriales de montaje",
-    "officialSearch": "Buscar el producto en la web de IKEA"
+    "storeSearch": "Buscar este producto en tu web de IKEA"
   },
   "difficulty": {
     "label": "Dificultad",
