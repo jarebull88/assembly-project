@@ -34,6 +34,7 @@ export const ICON = {
   external: s('<path d="M14 4h6v6M20 4l-9 9M18 14v6H4V6h6"/>'),
   cube: s('<path d="M12 3l8 4.5v9L12 21l-8-4.5v-9z"/><path d="M4 7.5l8 4.5 8-4.5M12 12v9"/>'),
   expand: s('<path d="M6 15l6-6 6 6"/>'),
+  globe: s('<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.6 2.6 3.9 5.6 3.9 9s-1.3 6.4-3.9 9c-2.6-2.6-3.9-5.6-3.9-9S9.4 5.6 12 3z"/>'),
   down: s('<path d="M6 9l6 6 6-6"/>'),
   plan: s('<rect x="3" y="4" width="18" height="16"/><path d="M3 9h18M8 9v11M12 13h5M12 16h3"/>'),
   check: s('<path d="M4.5 12.5l4.5 4.5 10-10"/>'),

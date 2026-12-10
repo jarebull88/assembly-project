@@ -21,6 +21,8 @@ for (const id of readdirSync('products')) {
 }
 // ilustraciones de herramientas y personas (public/flat)
 for (const f of readdirSync(join('public', 'flat'))) if (mime[extname(f)]) media[`flat/${f}`] = `data:${mime[extname(f)]};base64,${readFileSync(join('public', 'flat', f)).toString('base64')}`;
+// banderas de los mercados (public/flags)
+for (const f of readdirSync(join('public', 'flags'))) if (mime[extname(f)]) media[`flags/${f}`] = `data:${mime[extname(f)]};base64,${readFileSync(join('public', 'flags', f)).toString('base64')}`;
 const out = `<title>Guías de montaje</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="theme-color" content="#f4f3ef">
