@@ -235,4 +235,13 @@ MEMORY = {
 "¡Lista! La estantería queda en el suelo y fijada a la pared.": "Fertig! Das Regal steht auf dem Boden und ist an der Wand befestigt.",
 "¡Lista! La estantería queda en horizontal sobre el suelo.": "Fertig! Das Regal liegt auf dem Boden.",
 "¡Lista! La estantería queda en horizontal y fijada a la pared.": "Fertig! Das Regal liegt und ist an der Wand befestigt.",
+"Encaja el otro lateral y únelo al tablero superior con 2 tornillos.": "Stecke das andere Seitenteil auf und verbinde es mit 2 Schrauben mit der oberen Platte.",
+"Estantería, blanco, 77x41 cm": "Regal, weiß, 77x41 cm",
+"Estantería, efecto roble tinte blanco, 77x41 cm": "Regal, Eichenachbildung weiß lasiert, 77x41 cm",
+"Estantería, negro-marrón, 77x41 cm": "Regal, schwarzbraun, 77x41 cm",
+"Necesitas destornillador de estrella, destornillador plano, lápiz y nivel (no incluidos).": "Du brauchst einen Kreuzschlitz-Schraubendreher, einen Schlitz-Schraubendreher, einen Bleistift und eine Wasserwaage (nicht enthalten).",
+"Para colgarla en la pared hacen falta dos personas.": "Zum Aufhängen an der Wand braucht es zwei Personen.",
+"Pon 2 espigas en el centro del tablero superior y encaja la divisoria.": "Setze 2 Dübel in die Mitte der oberen Platte und stecke die Zwischenwand auf.",
+"Pon 2 espigas en el otro extremo de la divisoria.": "Setze 2 Dübel in das andere Ende der Zwischenwand.",
+"Pon el tablero inferior y atornilla los 4 tornillos que faltan con la llave en Z.": "Setze die untere Platte ein und schraube die restlichen 4 Schrauben mit dem Inbusschlüssel in Z-Form ein.",
 }

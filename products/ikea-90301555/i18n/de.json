@@ -1,0 +1,76 @@
+{
+  "subtitle": "Regal, weiß, 77x41 cm",
+  "parts": {
+    "side-l": "Seitenteil",
+    "side-r": "Seitenteil",
+    "top": "Obere und untere Platte",
+    "bottom": "Untere Platte",
+    "d1": "Zwischenwand"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Kreuzschlitz-Schraubendreher, einen Schlitz-Schraubendreher, einen Bleistift und eine Wasserwaage (nicht enthalten).",
+    "two-people": "Zum Aufhängen an der Wand braucht es zwei Personen.",
+    "holes-out": "Die Schraubenlöcher zeigen nach außen, die Dübellöcher nach innen.",
+    "wall-hang": "Aufgehängt wird das Regal nur von den Winkeln gehalten: Verwende Schrauben und Wanddübel, die zu deiner Wand und zum Gewicht passen, das du darauf stellen willst.",
+    "two-people-hold": "Zu zweit: Eine Person hält das Regal in der gewählten Höhe, die andere prüft mit der Wasserwaage und markiert.",
+    "mark": "Prüfe mit der Wasserwaage, ob das Regal gerade steht, bevor du markierst.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach."
+  },
+  "tools": {
+    "screwdriver": "Kreuzschlitz-Schraubendreher",
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "pencil": "Bleistift",
+    "level": "Wasserwaage"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Verbinde die obere Platte mit einem Seitenteil durch 2 Schrauben und den Inbusschlüssel in Z-Form.",
+      "detail": "Das Regal wird liegend aufgebaut, mit der Vorderseite nach oben."
+    },
+    "paso-2": {
+      "title": "Setze 2 Dübel in die Mitte der oberen Platte und stecke die Zwischenwand auf."
+    },
+    "paso-3": {
+      "title": "Stecke das andere Seitenteil auf und verbinde es mit 2 Schrauben mit der oberen Platte."
+    },
+    "paso-4": {
+      "title": "Setze 2 Dübel in das andere Ende der Zwischenwand."
+    },
+    "paso-5": {
+      "title": "Setze die untere Platte ein und schraube die restlichen 4 Schrauben mit dem Inbusschlüssel in Z-Form ein."
+    },
+    "paso-6": {
+      "title": "Stelle das Regal aufrecht hin und schraube die 2 Wandwinkel in die beiden oberen Fächer, bündig an die Rückwand."
+    },
+    "paso-7": {
+      "title": "Halte das Regal in der gewünschten Höhe an die Wand und markiere die Löcher."
+    },
+    "paso-8": {
+      "title": "Setze das Regal ab und schraube die 2 Wandschrauben an den Markierungen ein."
+    },
+    "paso-9": {
+      "title": "Hänge das Regal zu zweit auf: Jede Platte geht durch die große Öffnung hinein und rutscht nach unten, bis der Schlitz die Schraube hält.",
+      "detail": "Ziehe die Schrauben fest und verschließe die Winkel mit den Abdeckungen."
+    },
+    "fin": {
+      "title": "Fertig! Das Regal hängt an der Wand."
+    }
+  },
+  "variants": {
+    "90301555": {
+      "label": "weiß"
+    },
+    "40395877": {
+      "label": "Eichenachbildung weiß lasiert",
+      "subtitle": "Regal, Eichenachbildung weiß lasiert, 77x41 cm"
+    },
+    "40311873": {
+      "label": "schwarzbraun",
+      "subtitle": "Regal, schwarzbraun, 77x41 cm"
+    }
+  }
+}
