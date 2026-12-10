@@ -1,0 +1,80 @@
+{
+  "subtitle": "Base, bianco, 76x39x18 cm",
+  "parts": {
+    "side-f": "Fianco lungo con piedini",
+    "side-b": "Fianco lungo con piedini",
+    "rail-l": "Traversa corta",
+    "rail-r": "Traversa corta",
+    "q-disc-l1": "Blocchetto"
+  },
+  "labels": {},
+  "notes": {
+    "hooks": "I ganci alle estremità di ogni traversa si incastrano nelle squadrette degli angoli.",
+    "level": "Se il pavimento non è piano, ruota i perni per mettere in bolla la base.",
+    "lying": "Distendi la KALLAX su un tappeto o una coperta, con il lato anteriore verso l'alto, e usa la chiave a brugola a Z fornita con la base.",
+    "carry": "Sollevala in piano e appoggiala con attenzione.",
+    "wall-fix": "Fissa la KALLAX alla parete perché non possa ribaltarsi. Viti e tasselli da parete non sono inclusi.",
+    "mark": "Controlla con la livella che la KALLAX sia dritta prima di segnare.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio.",
+    "which-kallax": "Va bene per le KALLAX larghe 77 cm: la 2x4 o la 2x2 in piedi, o la 1x2 in orizzontale. Ti servono un cacciavite a croce, una matita e una livella (non inclusi).",
+    "two-people": "Meglio in due: la KALLAX 2x4 è alta 1,47 m ed è pesante.",
+    "tilt": "Sollevala in piano e appoggiala con attenzione. Se la giri, non appoggiarla su uno spigolo: tienila sollevata da terra."
+  },
+  "tools": {
+    "screwdriver": "cacciavite a croce",
+    "pencil": "matita",
+    "level": "livella"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono.",
+      "detail": "I due fianchi lunghi hanno già i piedini montati."
+    },
+    "paso-1": {
+      "title": "Incastra le due traverse corte tra i fianchi: inseriscile dall'interno e abbassale finché i ganci entrano nelle squadrette."
+    },
+    "paso-2": {
+      "title": "Metti una vite in ogni angolo con il cacciavite a croce: attraversa la squadretta in diagonale ed entra nel piedino."
+    },
+    "paso-3": {
+      "title": "Avvita a mano un perno nella parte alta di ogni piedino. La KALLAX poggia sulle loro teste."
+    },
+    "paso-4": {
+      "title": "Togli con la chiave a brugola a Z le 4 viti del pannello inferiore."
+    },
+    "paso-5": {
+      "title": "Fissa un blocchetto in ogni angolo con le stesse viti, con l'incavo verso l'esterno: lì entra la testa del perno."
+    },
+    "paso-6": {
+      "title": "Appoggia la KALLAX sulla base, con i blocchetti sopra i perni dei piedini."
+    },
+    "paso-7": {
+      "title": "Avvita le 2 squadrette a parete nei due scomparti in alto, a filo con il retro."
+    },
+    "paso-8": {
+      "title": "Segna sulla parete il centro dei fori delle squadrette."
+    },
+    "paso-9": {
+      "title": "Sposta il mobile e avvita le 2 viti da parete sui segni."
+    },
+    "paso-10": {
+      "title": "Aggancia ogni piastra alla sua vite: entra dall'apertura grande e scende finché la fessura la trattiene.",
+      "detail": "Stringi le viti."
+    },
+    "paso-11": {
+      "title": "Metti i coperchi sulle squadrette: si incastrano con un clic."
+    },
+    "fin": {
+      "title": "Fatto! La KALLAX poggia sulla base ed è fissata alla parete."
+    }
+  },
+  "variants": {
+    "90495596": {
+      "label": "bianco"
+    },
+    "30495599": {
+      "label": "nero",
+      "subtitle": "Base, nero, 76x39x18 cm"
+    }
+  }
+}

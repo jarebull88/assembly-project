@@ -1,0 +1,114 @@
+{
+  "subtitle": "Base, bianco, 146x39x18 cm",
+  "parts": {
+    "side-f": "Fianco lungo con piedini",
+    "side-b": "Fianco lungo con piedini",
+    "rail-l": "Traversa corta",
+    "rail-r": "Traversa corta",
+    "h-zb-r1": "Squadretta a Z con blocchetto",
+    "q-disc-l1": "Blocchetto"
+  },
+  "labels": {},
+  "notes": {
+    "which-kallax": "Va bene per le KALLAX larghe 147 cm: in orizzontale (4x1, 4x2 o 4x3) o la 4x4. Nella scheda trovi un tutorial per ogni caso. Ti servono un cacciavite a croce, una matita e una livella (non inclusi).",
+    "hooks": "I ganci alle estremità di ogni traversa si incastrano nelle squadrette degli angoli.",
+    "level": "Se il pavimento non è piano, ruota i perni per mettere in bolla la base.",
+    "lying": "Distendi la KALLAX su un tappeto o una coperta, con il lato anteriore verso l'alto, e usa la chiave a brugola a Z fornita con la base.",
+    "two-people": "Meglio in due: la KALLAX misura 1,47 m ed è pesante.",
+    "carry": "Sollevala in piano e appoggiala con attenzione.",
+    "wall-fix": "Fissa la KALLAX alla parete perché non possa ribaltarsi. Viti e tasselli da parete non sono inclusi.",
+    "mark": "Controlla con la livella che la KALLAX sia dritta prima di segnare.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio.",
+    "other-kallax": "La base va bene per una KALLAX in orizzontale o per la 4x4: nella scheda trovi i due tutorial.",
+    "tilt": "Sollevala in piano e appoggiala con attenzione. Se la giri, non appoggiarla su uno spigolo: tienila sollevata da terra."
+  },
+  "tools": {
+    "screwdriver": "cacciavite a croce",
+    "pencil": "matita",
+    "level": "livella"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono.",
+      "detail": "I due fianchi lunghi hanno già i piedini montati."
+    },
+    "paso-1": {
+      "title": "Incastra le due traverse corte tra i fianchi: inseriscile dall'interno e abbassale finché i ganci entrano nelle squadrette."
+    },
+    "paso-2": {
+      "title": "Metti una vite in ogni angolo con il cacciavite a croce: attraversa la squadretta in diagonale ed entra nel piedino."
+    },
+    "paso-3": {
+      "title": "Avvita a mano un perno nella parte alta di ogni piedino. La KALLAX poggia sulle loro teste."
+    },
+    "paso-4h": {
+      "title": "Prepara le 4 squadrette a Z: avvita un blocchetto sotto ciascuna, con l'incavo verso il basso e la vite corta dall'interno."
+    },
+    "paso-5h": {
+      "title": "Togli con la chiave a brugola a Z le 4 viti alle estremità più vicine al fianco che andrà sul pavimento."
+    },
+    "paso-6h": {
+      "title": "Rimonta le squadrette a Z con le stesse viti, con la lamiera del blocchetto sotto il mobile."
+    },
+    "paso-7h": {
+      "title": "Appoggia la KALLAX sulla base, con i blocchetti sopra i perni dei piedini."
+    },
+    "paso-8h": {
+      "title": "Avvita le 2 squadrette a parete sotto il pannello superiore, negli scomparti d'estremità e a filo con il retro."
+    },
+    "paso-9h": {
+      "title": "Segna sulla parete il centro dei fori delle squadrette."
+    },
+    "paso-10h": {
+      "title": "Sposta il mobile e avvita le 2 viti da parete sui segni."
+    },
+    "paso-11h": {
+      "title": "Aggancia ogni piastra alla sua vite: entra dall'apertura grande e scende finché la fessura la trattiene.",
+      "detail": "Stringi le viti e chiudi le squadrette con i coperchi."
+    },
+    "fin-h": {
+      "title": "Fatto! La KALLAX in orizzontale poggia sulla base ed è fissata alla parete."
+    },
+    "paso-4q": {
+      "title": "Togli con la chiave a brugola a Z le 4 viti del pannello inferiore."
+    },
+    "paso-5q": {
+      "title": "Fissa un blocchetto in ogni angolo con le stesse viti, con l'incavo verso l'esterno: lì entra la testa del perno."
+    },
+    "paso-6q": {
+      "title": "Appoggia la KALLAX sulla base, con i blocchetti sopra i perni dei piedini."
+    },
+    "paso-7q": {
+      "title": "Avvita le 2 squadrette a parete nei due scomparti in alto sui lati, a filo con il retro."
+    },
+    "paso-8q": {
+      "title": "Segna sulla parete il centro dei fori delle squadrette."
+    },
+    "paso-9q": {
+      "title": "Sposta il mobile e avvita le 2 viti da parete sui segni."
+    },
+    "paso-10q": {
+      "title": "Aggancia ogni piastra alla sua vite: entra dall'apertura grande e scende finché la fessura la trattiene.",
+      "detail": "Stringi le viti."
+    },
+    "paso-11q": {
+      "title": "Metti i coperchi sulle squadrette: si incastrano con un clic."
+    },
+    "fin-q": {
+      "title": "Fatto! La KALLAX 4x4 poggia sulla base ed è fissata alla parete."
+    }
+  },
+  "tutorials": {
+    "horizontal": "KALLAX in orizzontale",
+    "4x4": "KALLAX 4x4"
+  },
+  "variants": {
+    "40501892": {
+      "label": "bianco"
+    },
+    "00501889": {
+      "label": "nero",
+      "subtitle": "Base, nero, 146x39x18 cm"
+    }
+  }
+}
