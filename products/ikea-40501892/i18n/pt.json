@@ -1,0 +1,114 @@
+{
+  "subtitle": "Estrutura inferior, branco, 146x39x18 cm",
+  "parts": {
+    "side-f": "Lateral comprida com pés",
+    "side-b": "Lateral comprida com pés",
+    "rail-l": "Travessa curta",
+    "rail-r": "Travessa curta",
+    "h-zb-r1": "Cantoneira em Z com calço",
+    "q-disc-l1": "Calço"
+  },
+  "labels": {},
+  "notes": {
+    "which-kallax": "Serve para as KALLAX com 147 cm de largura: na horizontal (4x1, 4x2 ou 4x3) ou a 4x4. Na ficha tens um tutorial para cada caso. Precisas de uma chave de fendas em cruz, de um lápis e de um nível de bolha (não incluídos).",
+    "hooks": "Os ganchos das extremidades de cada travessa encaixam nas cantoneiras dos cantos.",
+    "level": "Se o chão não for plano, roda os pernos para nivelar a estrutura.",
+    "lying": "Deita a KALLAX sobre um tapete ou uma manta, com a parte da frente virada para cima, e usa a chave Allen em Z que vem com a estrutura.",
+    "two-people": "Melhor a duas pessoas: a KALLAX mede 1,47 m e pesa.",
+    "carry": "Levanta-a a direito e pousa-a com cuidado.",
+    "wall-fix": "Fixa a KALLAX à parede para que não possa tombar. Os parafusos e as buchas de parede não estão incluídos.",
+    "mark": "Verifica com o nível de bolha se a KALLAX está direita antes de marcar.",
+    "wall-screws": "Usa parafusos e buchas adequados à tua parede e deixa a cabeça uns milímetros de fora. Em caso de dúvida, pede conselho.",
+    "other-kallax": "A estrutura serve para uma KALLAX na horizontal ou para a 4x4: na ficha tens os dois tutoriais.",
+    "tilt": "Levanta-a a direito e pousa-a com cuidado. Se a rodares, não a apoies num canto: mantém-na afastada do chão."
+  },
+  "tools": {
+    "screwdriver": "chave de fendas em cruz",
+    "pencil": "lápis",
+    "level": "nível de bolha"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm.",
+      "detail": "As duas laterais compridas já vêm com os pés montados."
+    },
+    "paso-1": {
+      "title": "Encaixa as duas travessas curtas entre as laterais: mete-as por dentro e baixa-as até os ganchos entrarem nas cantoneiras."
+    },
+    "paso-2": {
+      "title": "Põe um parafuso em cada canto com a chave de fendas em cruz: atravessa a cantoneira na diagonal e entra no pé."
+    },
+    "paso-3": {
+      "title": "Enrosca à mão um perno na parte de cima de cada pé. A KALLAX assenta nas cabeças."
+    },
+    "paso-4h": {
+      "title": "Prepara as 4 cantoneiras em Z: aparafusa um calço por baixo de cada uma, com o rebaixo virado para baixo e o parafuso curto por dentro."
+    },
+    "paso-5h": {
+      "title": "Retira com a chave Allen em Z os 4 parafusos das extremidades mais próximas da lateral que ficará no chão."
+    },
+    "paso-6h": {
+      "title": "Põe as cantoneiras em Z com os mesmos parafusos, com a chapa do calço por baixo do móvel."
+    },
+    "paso-7h": {
+      "title": "Põe a KALLAX por cima da estrutura, com os calços sobre os pernos dos pés."
+    },
+    "paso-8h": {
+      "title": "Aparafusa as 2 cantoneiras de parede por baixo do painel superior, nos compartimentos das extremidades e encostadas à traseira."
+    },
+    "paso-9h": {
+      "title": "Marca na parede o centro dos furos das cantoneiras."
+    },
+    "paso-10h": {
+      "title": "Afasta o móvel e aparafusa os 2 parafusos de parede nas marcas."
+    },
+    "paso-11h": {
+      "title": "Pendura cada placa no seu parafuso: entra pela abertura grande e desce até a ranhura o prender.",
+      "detail": "Aperta os parafusos e fecha as cantoneiras com as tampas."
+    },
+    "fin-h": {
+      "title": "Pronto! A KALLAX na horizontal assenta na estrutura e fica fixada à parede."
+    },
+    "paso-4q": {
+      "title": "Retira com a chave Allen em Z os 4 parafusos do painel de baixo."
+    },
+    "paso-5q": {
+      "title": "Põe um calço em cada canto com os mesmos parafusos, com o rebaixo virado para fora: é aí que entra a cabeça do perno."
+    },
+    "paso-6q": {
+      "title": "Põe a KALLAX por cima da estrutura, com os calços sobre os pernos dos pés."
+    },
+    "paso-7q": {
+      "title": "Aparafusa as 2 cantoneiras de parede nos dois compartimentos de cima dos lados, encostadas à traseira."
+    },
+    "paso-8q": {
+      "title": "Marca na parede o centro dos furos das cantoneiras."
+    },
+    "paso-9q": {
+      "title": "Afasta o móvel e aparafusa os 2 parafusos de parede nas marcas."
+    },
+    "paso-10q": {
+      "title": "Pendura cada placa no seu parafuso: entra pela abertura grande e desce até a ranhura o prender.",
+      "detail": "Aperta os parafusos."
+    },
+    "paso-11q": {
+      "title": "Põe as tampas das cantoneiras: encaixam com um clique."
+    },
+    "fin-q": {
+      "title": "Pronto! A KALLAX 4x4 assenta na estrutura e fica fixada à parede."
+    }
+  },
+  "tutorials": {
+    "horizontal": "KALLAX na horizontal",
+    "4x4": "KALLAX 4x4"
+  },
+  "variants": {
+    "40501892": {
+      "label": "branco"
+    },
+    "00501889": {
+      "label": "preto",
+      "subtitle": "Estrutura inferior, preto, 146x39x18 cm"
+    }
+  }
+}

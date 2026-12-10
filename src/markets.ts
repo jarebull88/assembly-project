@@ -49,7 +49,7 @@ export const MARKETS: Market[] = [
 export const marketById = (id: string | null | undefined) => MARKETS.find(x => x.id === id);
 
 /** mercado inicial según el idioma de la web cuando no sabemos nada más */
-const DEFAULT_MARKET: Record<Lang, string> = { es: 'es', en: 'gb', fr: 'fr', de: 'de', it: 'it' };
+const DEFAULT_MARKET: Record<Lang, string> = { es: 'es', en: 'gb', fr: 'fr', de: 'de', it: 'it', pt: 'pt' };
 export const defaultMarket = (lang: Lang): Market => marketById(DEFAULT_MARKET[lang])!;
 
 /**

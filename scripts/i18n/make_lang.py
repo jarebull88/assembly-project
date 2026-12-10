@@ -22,7 +22,7 @@ def tr(v, miss):
     return v
 def polish(s):
     nb = '\u00a0'
-    if lang in ('fr', 'de', 'it'):  # número y unidad no se separan al cambiar de línea
+    if lang in ('fr', 'de', 'it', 'pt'):  # número y unidad no se separan al cambiar de línea
         s = re.sub(r'(\d) (cm|mm|m|kg)\b', r'\1' + nb + r'\2', s)
     if lang == 'fr':  # tipografía francesa: espacio indivisible antes de ? ! : ; » y después de «
         s = re.sub(r' ([?!:;»])', nb + r'\1', s)
@@ -37,7 +37,7 @@ for f in sorted(glob.glob(str(ROOT / 'products/*/i18n/es.json'))):
     open(f.replace('es.json', f'{lang}.json'), 'w').write(json.dumps(out, ensure_ascii=False, indent=2) + '\n')
 if miss:
     print('SIN TRADUCIR:'); [print(' ', m) for m in sorted(miss)]; sys.exit(1)
-if lang in ('fr', 'de', 'it'):  # también la interfaz: la misma tipografía
+if lang in ('fr', 'de', 'it', 'pt'):  # también la interfaz: la misma tipografía
     p = ROOT / f'src/i18n/{lang}.json'; d = json.load(open(p))
     open(p, 'w').write(json.dumps(polish_all(d), ensure_ascii=False, indent=2) + '\n')
 print('ok', lang)
