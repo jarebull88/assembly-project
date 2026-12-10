@@ -34,11 +34,16 @@ describe('mercados de la tienda', () => {
     expect(storeSearchUrl(marketById('my')!, 'KALLAX')).toBe('https://www.ikea.com/my/ms/search/?q=KALLAX');
   });
 
-  it('los países con web propia buscan en su dominio', () => {
+  it('los países con web propia buscan en su dominio y con su propia estructura', () => {
     expect(storeSearchUrl(marketById('cn')!, 'KALLAX')).toBe('https://www.ikea.cn/cn/zh/search/?q=KALLAX');
     expect(storeSearchUrl(marketById('pr')!, 'KALLAX')).toBe('https://www.ikea.pr/puertorico/es/search/?q=KALLAX');
-    expect(storeSearchUrl(marketById('gr')!, 'KALLAX')).toBe('https://www.ikea.gr/search/?q=KALLAX');
-    expect(storeSearchUrl(marketById('tr')!, 'KALLAX')).toBe('https://www.ikea.com.tr/search/?q=KALLAX');
+    expect(storeSearchUrl(marketById('bg')!, 'KALLAX')).toBe('https://www.ikea.bg/search-results/?query=KALLAX');
+    expect(storeSearchUrl(marketById('gr')!, 'KALLAX')).toBe('https://www.ikea.gr/apotelesmata-anazitisis/?query=KALLAX');
+    expect(storeSearchUrl(marketById('cy')!, 'KALLAX')).toBe('https://www.ikea.com.cy/apotelesmata-anazitisis/?query=KALLAX');
+    expect(storeSearchUrl(marketById('tr')!, 'KALLAX')).toBe('https://www.ikea.com.tr/arama?k=KALLAX');
+    expect(storeSearchUrl(marketById('tw')!, 'KALLAX')).toBe('https://www.ikea.com.tw/zh/search?q=KALLAX');
+    expect(storeSearchUrl(marketById('id')!, 'KALLAX')).toBe('https://www.ikea.co.id/in/search?q=KALLAX&sort=RECOMMENDED');
+    expect(storeSearchUrl(marketById('tr')!, 'KALLAX TV')).toBe('https://www.ikea.com.tr/arama?k=KALLAX%20TV');
   });
 
   it('la lista es la oficial: sin Brasil, Vietnam, Hong Kong, Malta ni Perú; con Marruecos, Omán y Puerto Rico', () => {

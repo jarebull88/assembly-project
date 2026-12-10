@@ -8,29 +8,30 @@
  * idiomas tienen una entrada por idioma; la primera de cada país es la principal. Los nombres de país salen de
  * Intl.DisplayNames, no están escritos aquí.
  *
- * La mayoría de webs cuelgan de ikea.com/<país>/<idioma>/. Los países con web propia (ikea.cn, ikea.gr…) llevan su
- * dirección en `site`; en todas la búsqueda es <web>search/?q=<nombre> (confirmado por Jorge).
+ * La mayoría de webs cuelgan de ikea.com/<país>/<idioma>/ y buscan en <web>search/?q=<nombre>. Los países con web
+ * propia llevan `site` (mismo buscador en otro dominio: ikea.cn, ikea.is…) o `search` (su dirección de búsqueda
+ * entera, con {q} donde va el nombre: ikea.gr, ikea.com.tr… tienen otra estructura). Las 10 comprobadas por Jorge.
  * Comprobar con `npm run check:store` (necesita internet) y corregir lo que falle.
  */
 import type { Lang } from './config';
 
-export interface Market { id: string; cc: string; lang: string; site?: string }
+export interface Market { id: string; cc: string; lang: string; site?: string; search?: string }
 
 const m = (cc: string, lang: string, extra: Partial<Market> & { id?: string } = {}): Market => ({ id: cc, cc, lang, ...extra });
 
 export const MARKETS: Market[] = [
   m('ae', 'ar'), m('at', 'de'), m('au', 'en'),
-  m('be', 'nl'), m('be', 'fr', { id: 'be-fr' }), m('bg', 'bg', { site: 'https://www.ikea.bg/' }), m('bh', 'ar'),
+  m('be', 'nl'), m('be', 'fr', { id: 'be-fr' }), m('bg', 'bg', { search: 'https://www.ikea.bg/search-results/?query={q}' }), m('bh', 'ar'),
   m('ca', 'en'), m('ca', 'fr', { id: 'ca-fr' }),
   m('ch', 'de'), m('ch', 'fr', { id: 'ch-fr' }), m('ch', 'it', { id: 'ch-it' }),
   m('cl', 'es'), m('cn', 'zh', { site: 'https://www.ikea.cn/cn/zh/' }), m('co', 'es'),
-  m('cy', 'el', { site: 'https://www.ikea.com.cy/' }), m('cz', 'cs'),
+  m('cy', 'el', { search: 'https://www.ikea.com.cy/apotelesmata-anazitisis/?query={q}' }), m('cz', 'cs'),
   m('de', 'de'), m('dk', 'da'), m('do', 'es', { site: 'https://www.ikea.com.do/es/' }),
   m('ee', 'et'), m('eg', 'ar'), m('es', 'es'),
   m('fi', 'fi'), m('fi', 'sv', { id: 'fi-sv' }), m('fr', 'fr'),
-  m('gb', 'en'), m('gr', 'el', { site: 'https://www.ikea.gr/' }),
+  m('gb', 'en'), m('gr', 'el', { search: 'https://www.ikea.gr/apotelesmata-anazitisis/?query={q}' }),
   m('hr', 'hr'), m('hu', 'hu'),
-  m('id', 'id', { site: 'https://www.ikea.co.id/in/' }), m('ie', 'en'), m('il', 'he'), m('in', 'en'),
+  m('id', 'id', { search: 'https://www.ikea.co.id/in/search?q={q}&sort=RECOMMENDED' }), m('ie', 'en'), m('il', 'he'), m('in', 'en'),
   m('is', 'is', { site: 'https://www.ikea.is/is/' }), m('it', 'it'),
   m('jo', 'ar'), m('jp', 'ja'),
   m('kr', 'ko'), m('kw', 'ar'),
@@ -42,7 +43,7 @@ export const MARKETS: Market[] = [
   m('qa', 'ar'),
   m('ro', 'ro'), m('rs', 'sr'),
   m('sa', 'ar'), m('se', 'sv'), m('sg', 'en'), m('si', 'sl'), m('sk', 'sk'),
-  m('th', 'th'), m('tr', 'tr', { site: 'https://www.ikea.com.tr/' }), m('tw', 'zh', { site: 'https://www.ikea.com.tw/zh/' }),
+  m('th', 'th'), m('tr', 'tr', { search: 'https://www.ikea.com.tr/arama?k={q}' }), m('tw', 'zh', { search: 'https://www.ikea.com.tw/zh/search?q={q}' }),
   m('ua', 'uk'), m('us', 'en'),
 ];
 
@@ -73,8 +74,10 @@ export function detectMarket(languages: readonly string[], lang: Lang): Market {
  * 50611159 en México), puede no haber stock y nada de eso depende de esta web.
  */
 export function storeSearchUrl(market: Market, query: string): string {
+  const q = encodeURIComponent(query);
+  if (market.search) return market.search.replace('{q}', q);
   const base = market.site ?? `https://www.ikea.com/${market.cc}/${market.lang}/`;
-  return `${base}search/?q=${encodeURIComponent(query)}`;
+  return `${base}search/?q=${q}`;
 }
 
 /** URL de la bandera (public/flags/<cc>.svg; la vista previa de un solo archivo las lleva incrustadas) */
