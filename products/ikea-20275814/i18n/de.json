@@ -1,0 +1,119 @@
+{
+  "subtitle": "Regal, weiß, 77x77 cm",
+  "parts": {
+    "side-l": "Seitenteil",
+    "side-r": "Seitenteil",
+    "top": "Obere und untere Platte",
+    "bottom": "Untere Platte",
+    "s1": "Einlegeboden",
+    "d1": "Zwischenwand",
+    "d2": "Zwischenwand"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Hammer und einen Kreuzschlitz-Schraubendreher (nicht enthalten).",
+    "holes-out": "Die Schraubenlöcher zeigen nach außen, die Dübellöcher nach innen.",
+    "wall-fix": "Befestige das Regal an der Wand, damit es nicht umkippen kann. Wandschrauben und Wanddübel sind nicht enthalten.",
+    "mark": "Prüfe mit der Wasserwaage, ob das Regal gerade steht, bevor du markierst.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach.",
+    "two-people": "Zum Aufhängen an der Wand braucht es zwei Personen; auf dem Boden kannst du es allein aufbauen.",
+    "felts": "Sie kommen an die vier Ecken der Unterseite.",
+    "wall-hang": "Aufgehängt wird das Regal nur von den Winkeln gehalten: Verwende Schrauben und Wanddübel, die zu deiner Wand und zum Gewicht passen, das du darauf stellen willst.",
+    "two-people-hold": "Zu zweit: Eine Person hält das Regal in der gewählten Höhe, die andere prüft mit der Wasserwaage und markiert.",
+    "other-way": "Das KALLAX 2x2 kannst du auf den Boden stellen oder an die Wand hängen: Beide Anleitungen findest du auf der Produktseite.",
+    "d2-on-top": "Die Zwischenwand kommt nicht an das Seitenteil."
+  },
+  "tools": {
+    "hammer": "Hammer",
+    "screwdriver": "Kreuzschlitz-Schraubendreher",
+    "pencil": "Bleistift",
+    "level": "Wasserwaage"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Verbinde die obere Platte mit einem Seitenteil durch 2 Schrauben und den Inbusschlüssel in Z-Form.",
+      "detail": "Das Regal wird liegend aufgebaut, mit der Vorderseite nach oben."
+    },
+    "paso-2": {
+      "title": "Setze 2 Dübel in die Mitte der oberen Platte und stecke die erste Zwischenwand auf.",
+      "detail": "Wenn sie schwer gehen, klopfe leicht mit dem Hammer."
+    },
+    "paso-3": {
+      "title": "Setze 4 Dübel, zwei in das Seitenteil und zwei in die Kante der Zwischenwand, und stecke den Einlegeboden auf alle vier gleichzeitig auf."
+    },
+    "paso-4": {
+      "title": "Setze 2 Dübel in die andere Seite des Einlegebodens, für die zweite Zwischenwand."
+    },
+    "paso-5": {
+      "title": "Stecke die zweite Zwischenwand ein."
+    },
+    "paso-6": {
+      "title": "Setze die restlichen 6 Dübel: zwei in das Ende des Einlegebodens, zwei in die Zwischenwand und zwei in die obere Platte."
+    },
+    "paso-7": {
+      "title": "Stecke das andere Seitenteil auf."
+    },
+    "paso-8": {
+      "title": "Setze die untere Platte ein und schraube die restlichen 6 Schrauben mit dem Inbusschlüssel in Z-Form ein."
+    },
+    "paso-9": {
+      "title": "Klebe die 4 Filzgleiter an und stelle das Regal aufrecht hin."
+    },
+    "paso-10": {
+      "title": "Schraube die 2 Wandwinkel in die beiden oberen Fächer, bündig an die Rückwand."
+    },
+    "paso-11": {
+      "title": "Markiere an der Wand die Mitte der Löcher der Winkel."
+    },
+    "paso-12": {
+      "title": "Rücke das Regal zur Seite und schraube die 2 Wandschrauben an den Markierungen ein."
+    },
+    "paso-13": {
+      "title": "Hänge jede Platte an ihre Schraube: Sie geht durch die große Öffnung hinein und rutscht nach unten, bis der Schlitz die Schraube hält.",
+      "detail": "Ziehe die Schrauben fest und verschließe die Winkel mit den Abdeckungen."
+    },
+    "fin": {
+      "title": "Fertig! Das Regal steht auf dem Boden und ist an der Wand befestigt."
+    },
+    "paso-9p": {
+      "title": "Stelle das Regal aufrecht hin und schraube die 2 Wandwinkel in die beiden oberen Fächer, bündig an die Rückwand."
+    },
+    "paso-10p": {
+      "title": "Halte das Regal in der gewünschten Höhe an die Wand und markiere die Löcher."
+    },
+    "paso-11p": {
+      "title": "Setze das Regal ab und schraube die 2 Wandschrauben an den Markierungen ein."
+    },
+    "paso-12p": {
+      "title": "Hänge das Regal zu zweit auf: Jede Platte geht durch die große Öffnung hinein und rutscht nach unten, bis der Schlitz die Schraube hält.",
+      "detail": "Ziehe die Schrauben fest und verschließe die Winkel mit den Abdeckungen."
+    },
+    "fin-p": {
+      "title": "Fertig! Das Regal hängt an der Wand."
+    }
+  },
+  "tutorials": {
+    "suelo": "Auf dem Boden",
+    "pared": "An der Wand hängend"
+  },
+  "variants": {
+    "20275814": {
+      "label": "weiß"
+    },
+    "60324520": {
+      "label": "Eichenachbildung weiß lasiert",
+      "subtitle": "Regal, Eichenachbildung weiß lasiert, 77x77 cm"
+    },
+    "20653320": {
+      "label": "braun Nussbaumachbildung",
+      "subtitle": "Regal, braun Nussbaumachbildung, 77x77 cm"
+    },
+    "60275812": {
+      "label": "schwarzbraun",
+      "subtitle": "Regal, schwarzbraun, 77x77 cm"
+    }
+  }
+}

@@ -13,7 +13,10 @@ import type { Entry } from './catalog';
 export const HASH_MODE = typeof import.meta !== 'undefined' && import.meta.env?.MODE === 'single';
 const BASE = (typeof import.meta !== 'undefined' && import.meta.env?.BASE_URL) || '/';
 
-export const slugify = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
+/** minúsculas y sin acentos; las letras alemanas se escriben como se teclean sin ellas: ß → ss, ä → ae, ö → oe, ü → ue */
+export const fold = (s: string) => s.toLowerCase().replace(/ß/g, 'ss').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue')
+  .normalize('NFD').replace(/[̀-ͯ]/g, '');
+export const slugify = (s: string) => fold(s)
   .replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 
 /** nombre completo con la marca delante (IKEA RAGGBERG) */
