@@ -31,7 +31,7 @@ export const MARKETS: Market[] = [
   m('fi', 'fi'), m('fi', 'sv', { id: 'fi-sv' }), m('fr', 'fr'),
   m('gb', 'en'), m('gr', 'el', { search: 'https://www.ikea.gr/apotelesmata-anazitisis/?query={q}' }),
   m('hr', 'hr'), m('hu', 'hu'),
-  m('id', 'id', { search: 'https://www.ikea.co.id/in/search?q={q}&sort=RECOMMENDED' }), m('ie', 'en'), m('il', 'he'), m('in', 'en'),
+  m('id', 'id', { search: 'https://www.ikea.co.id/in/search?q={q}' }), m('ie', 'en'), m('il', 'he'), m('in', 'en'),
   m('is', 'is', { site: 'https://www.ikea.is/is/' }), m('it', 'it'),
   m('jo', 'ar'), m('jp', 'ja'),
   m('kr', 'ko'), m('kw', 'ar'),

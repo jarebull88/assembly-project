@@ -42,7 +42,7 @@ describe('mercados de la tienda', () => {
     expect(storeSearchUrl(marketById('cy')!, 'KALLAX')).toBe('https://www.ikea.com.cy/apotelesmata-anazitisis/?query=KALLAX');
     expect(storeSearchUrl(marketById('tr')!, 'KALLAX')).toBe('https://www.ikea.com.tr/arama?k=KALLAX');
     expect(storeSearchUrl(marketById('tw')!, 'KALLAX')).toBe('https://www.ikea.com.tw/zh/search?q=KALLAX');
-    expect(storeSearchUrl(marketById('id')!, 'KALLAX')).toBe('https://www.ikea.co.id/in/search?q=KALLAX&sort=RECOMMENDED');
+    expect(storeSearchUrl(marketById('id')!, 'KALLAX')).toBe('https://www.ikea.co.id/in/search?q=KALLAX');
     expect(storeSearchUrl(marketById('tr')!, 'KALLAX TV')).toBe('https://www.ikea.com.tr/arama?k=KALLAX%20TV');
   });
 
