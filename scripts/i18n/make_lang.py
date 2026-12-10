@@ -1,7 +1,7 @@
 """
 Genera products/*/i18n/<idioma>.json desde es.json con la memoria de traducción de scripts/i18n/memory_<idioma>.py
-(diccionario texto en español -> texto traducido) y, para el francés, aplica la tipografía (espacios indivisibles
-antes de ? ! : ; » y entre número y unidad).
+(diccionario texto en español -> texto traducido) y aplica la tipografía (espacio indivisible entre número y unidad en fr y de; en francés también
+antes de ? ! : ; »).
 
     python3 scripts/i18n/make_lang.py fr
 
@@ -21,11 +21,13 @@ def tr(v, miss):
         return TR[v]
     return v
 def polish(s):
-    if lang != 'fr': return s
     nb = '\u00a0'
-    s = re.sub(r' ([?!:;»])', nb + r'\1', s)
-    s = re.sub(r'(\d) (cm|mm|m|kg)\b', r'\1' + nb + r'\2', s)
-    return re.sub(r'« ', '«' + nb, s)
+    if lang in ('fr', 'de'):  # número y unidad no se separan al cambiar de línea
+        s = re.sub(r'(\d) (cm|mm|m|kg)\b', r'\1' + nb + r'\2', s)
+    if lang == 'fr':  # tipografía francesa: espacio indivisible antes de ? ! : ; » y después de «
+        s = re.sub(r' ([?!:;»])', nb + r'\1', s)
+        s = re.sub(r'« ', '«' + nb, s)
+    return s
 def polish_all(v):
     if isinstance(v, dict): return {k: polish_all(x) for k, x in v.items()}
     return polish(v) if isinstance(v, str) else v
@@ -35,7 +37,7 @@ for f in sorted(glob.glob(str(ROOT / 'products/*/i18n/es.json'))):
     open(f.replace('es.json', f'{lang}.json'), 'w').write(json.dumps(out, ensure_ascii=False, indent=2) + '\n')
 if miss:
     print('SIN TRADUCIR:'); [print(' ', m) for m in sorted(miss)]; sys.exit(1)
-if lang == 'fr':  # también la interfaz: poner los espacios finos de la tipografía francesa
-    p = ROOT / 'src/i18n/fr.json'; d = json.load(open(p))
+if lang in ('fr', 'de'):  # también la interfaz: la misma tipografía
+    p = ROOT / f'src/i18n/{lang}.json'; d = json.load(open(p))
     open(p, 'w').write(json.dumps(polish_all(d), ensure_ascii=False, indent=2) + '\n')
 print('ok', lang)

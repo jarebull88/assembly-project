@@ -7,7 +7,7 @@ import './styles.css';
 import '../i18n/load';
 import { setLang } from '../i18n';
 import { bindMenus } from './menus';
-import { HASH_MODE, guidePath, parseLocation, type Route } from './routes';
+import { HASH_MODE, fold, guidePath, parseLocation, type Route } from './routes';
 
 /**
  * Arranque. En la web publicada cada página llega ya generada (scripts/prerender.ts)
@@ -53,7 +53,7 @@ function bind() {
   app.dataset.bound = app.dataset.page;
   const input = app.querySelector<HTMLInputElement>('.search input');
   if (input) {
-    const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/[.\s-]+/g, ' ').trim();
+    const norm = (s: string) => fold(s).replace(/[.\s-]+/g, ' ').trim();
     input.addEventListener('input', () => {
       const q = norm(input.value).split(' ').filter(Boolean);
       let n = 0;

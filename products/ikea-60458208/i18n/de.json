@@ -1,0 +1,95 @@
+{
+  "subtitle": "Korpus, Eichenachbildung weiß lasiert, 100x58x236 cm",
+  "parts": {
+    "frame": "Zusammengeklappter Korpus (Seitenteile und Rückwand)",
+    "top": "Obere Platte",
+    "bottom": "Boden",
+    "plinth-front": "Sockelblende",
+    "plinth-back": "Hintere Sockelblende"
+  },
+  "labels": {
+    "max-22": "Max. 22 mm"
+  },
+  "tools": {
+    "screwdriver": "Schlitz-Schraubendreher",
+    "level": "Wasserwaage",
+    "ladder": "Trittleiter"
+  },
+  "notes": {
+    "two-people": "Dafür braucht es zwei Personen: Die Platten sind über 2 m hoch.",
+    "tools": "Nicht enthalten: Schlitz-Schraubendreher, Wasserwaage, Trittleiter sowie Schrauben und Dübel, die zu deiner Wand passen.",
+    "tape": "Schneide sie nicht mit Schere oder Cutter durch: Du könntest die Platten beschädigen.",
+    "feet-lowest": "Drehe vor dem Einsetzen die Basis jedes Fußes in die niedrigste Stellung.",
+    "plinth-side": "Achte darauf, dass die schöne Seite der Sockelblende nach außen zeigt.",
+    "top-panel": "Halte die Platte beim Einsetzen mit beiden Händen fest: Sie darf nicht in den Schrank fallen.",
+    "level": "Prüfe mit der Wasserwaage, ob er oben und seitlich gerade steht.",
+    "spacer": "Höchstens 22 mm zwischen Schrank und Wand (wegen der Fußleiste).",
+    "wall-fix": "Befestige den Schrank an der Wand, damit er nicht umkippen kann. Schrauben und Dübel sind nicht enthalten: Wähle passende für deine Wand und frage im Zweifel nach.",
+    "join-frames": "Wenn du zwei PAX Korpusse verbindest: Bohre ein Loch mit Ø 5 mm in Loch 5 und verbinde sie mit den Schrauben 100402 und den Hülsen 100644 (enthalten)."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Hebe das zusammengeklappte Paket zu zweit an und stelle es vorsichtig aufrecht hin, ohne das Klebeband schon zu entfernen."
+    },
+    "paso-2": {
+      "title": "Ziehe die beiden Klebebänder nach oben ab."
+    },
+    "paso-3": {
+      "title": "Klappe die beiden Seitenteile auf, zuerst das äußere, dann das andere, bis sie im rechten Winkel zur Rückwand stehen."
+    },
+    "paso-4": {
+      "title": "Hänge die 4 Füße in die unteren Nuten der Seitenteile und drücke sie nach unten."
+    },
+    "paso-5": {
+      "title": "Drücke an jedem hinteren Fuß einen Clip auf."
+    },
+    "paso-6": {
+      "title": "Senke die hintere Sockelblende zwischen die beiden hinteren Füße."
+    },
+    "paso-7": {
+      "title": "Schiebe die vordere Sockelblende von vorn ein und senke sie ab, bis sie in den Füßen einrastet."
+    },
+    "paso-8": {
+      "title": "Setze die Clips an beide Enden der vorderen Sockelblende."
+    },
+    "paso-9": {
+      "title": "Setze die Bodenhalter in die unteren Löcher der Rückwand."
+    },
+    "paso-10": {
+      "title": "Stecke die Eckbeschläge auf die Zapfen der Seitenteile: R oben rechts und L oben links."
+    },
+    "paso-11": {
+      "title": "Schiebe die obere Platte schräg hinein, hebe sie bis zu den Zapfen und drücke sie nach hinten."
+    },
+    "paso-12": {
+      "title": "Schiebe die beiden Eckbeschläge nach oben, um sie zu verriegeln; die Platte schließt bündig mit den Seitenteilen ab."
+    },
+    "paso-13": {
+      "title": "Drehe die vorderen Befestigungen, bis sie in die Löcher unter der Platte einrasten."
+    },
+    "paso-14": {
+      "title": "Richte den Schrank aus, indem du die Füße von oben mit dem Inbusschlüssel drehst."
+    },
+    "paso-15": {
+      "title": "Setze in das obere Loch jedes vorderen Fußes einen Dübel."
+    },
+    "paso-16": {
+      "title": "Drehe die Wandabstandshalter in die Beschläge, bis sie die Wand berühren."
+    },
+    "paso-17": {
+      "title": "Befestige den Schrank mit einer Unterlegscheibe und einer Schraube an jedem Eckbeschlag an der Wand."
+    },
+    "paso-18": {
+      "title": "Setze die Abdeckungen auf die Eckbeschläge: Sie rasten mit einem Klick ein."
+    },
+    "paso-19": {
+      "title": "Senke den Boden ab, bis er auf den Haltern aufliegt und einrastet."
+    },
+    "fin": {
+      "title": "Korpus aufgebaut. Jetzt kannst du PAX Türen, Einlegeböden oder Schubladen ergänzen."
+    }
+  }
+}

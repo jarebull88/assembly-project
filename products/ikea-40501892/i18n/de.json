@@ -1,0 +1,114 @@
+{
+  "subtitle": "Untergestell, weiß, 146x39x18 cm",
+  "parts": {
+    "side-f": "Langes Seitenteil mit Füßen",
+    "side-b": "Langes Seitenteil mit Füßen",
+    "rail-l": "Kurze Querstrebe",
+    "rail-r": "Kurze Querstrebe",
+    "h-zb-r1": "Z-Winkel mit Klotz",
+    "q-disc-l1": "Klotz"
+  },
+  "labels": {},
+  "notes": {
+    "which-kallax": "Passt für KALLAX mit 147 cm Breite: liegend (4x1, 4x2 oder 4x3) oder das 4x4. Auf der Produktseite findest du für jeden Fall eine Anleitung. Du brauchst einen Kreuzschlitz-Schraubendreher, einen Bleistift und eine Wasserwaage (nicht enthalten).",
+    "hooks": "Die Haken an den Enden jeder Querstrebe greifen in die Winkel an den Ecken.",
+    "level": "Wenn der Boden nicht eben ist, drehe die Bolzen, um das Untergestell auszurichten.",
+    "lying": "Lege das KALLAX auf einen Teppich oder eine Decke, mit der Vorderseite nach oben, und benutze den Inbusschlüssel in Z-Form, der beim Untergestell dabei ist.",
+    "two-people": "Besser zu zweit: Das KALLAX misst 1,47 m und ist schwer.",
+    "carry": "Hebe es gerade an und setze es vorsichtig ab.",
+    "wall-fix": "Befestige das KALLAX an der Wand, damit es nicht umkippen kann. Wandschrauben und Wanddübel sind nicht enthalten.",
+    "mark": "Prüfe mit der Wasserwaage, ob das KALLAX gerade steht, bevor du markierst.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach.",
+    "other-kallax": "Das Untergestell passt für ein liegendes KALLAX oder für das 4x4: Beide Anleitungen findest du auf der Produktseite.",
+    "tilt": "Hebe es gerade an und setze es vorsichtig ab. Wenn du es drehst, stelle es nicht auf eine Ecke: Halte es vom Boden frei."
+  },
+  "tools": {
+    "screwdriver": "Kreuzschlitz-Schraubendreher",
+    "pencil": "Bleistift",
+    "level": "Wasserwaage"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt.",
+      "detail": "Die beiden langen Seitenteile haben die Füße schon montiert."
+    },
+    "paso-1": {
+      "title": "Setze die beiden kurzen Querstreben zwischen die Seitenteile: Führe sie von innen ein und senke sie ab, bis die Haken in die Winkel greifen."
+    },
+    "paso-2": {
+      "title": "Setze an jeder Ecke eine Schraube mit dem Kreuzschlitz-Schraubendreher: Sie geht diagonal durch den Winkel in den Fuß."
+    },
+    "paso-3": {
+      "title": "Drehe von Hand einen Bolzen oben in jeden Fuß. Das KALLAX steht auf ihren Köpfen."
+    },
+    "paso-4h": {
+      "title": "Bereite die 4 Z-Winkel vor: Schraube unter jeden einen Klotz, die Aussparung nach unten und die kurze Schraube von innen."
+    },
+    "paso-5h": {
+      "title": "Entferne mit dem Inbusschlüssel in Z-Form die 4 Schrauben an den Enden, die dem Seitenteil am nächsten sind, das auf dem Boden liegt."
+    },
+    "paso-6h": {
+      "title": "Montiere die Z-Winkel mit denselben Schrauben, das Blech mit dem Klotz unter dem Möbel."
+    },
+    "paso-7h": {
+      "title": "Setze das KALLAX auf das Untergestell, mit den Klötzen auf den Bolzen der Füße."
+    },
+    "paso-8h": {
+      "title": "Schraube die 2 Wandwinkel unter die obere Platte, in die äußeren Fächer und bündig an die Rückwand."
+    },
+    "paso-9h": {
+      "title": "Markiere an der Wand die Mitte der Löcher der Winkel."
+    },
+    "paso-10h": {
+      "title": "Rücke das Möbel zur Seite und schraube die 2 Wandschrauben an den Markierungen ein."
+    },
+    "paso-11h": {
+      "title": "Hänge jede Platte an ihre Schraube: Sie geht durch die große Öffnung hinein und rutscht nach unten, bis der Schlitz die Schraube hält.",
+      "detail": "Ziehe die Schrauben fest und verschließe die Winkel mit den Abdeckungen."
+    },
+    "fin-h": {
+      "title": "Fertig! Das liegende KALLAX steht auf dem Untergestell und ist an der Wand befestigt."
+    },
+    "paso-4q": {
+      "title": "Entferne mit dem Inbusschlüssel in Z-Form die 4 Schrauben der unteren Platte."
+    },
+    "paso-5q": {
+      "title": "Befestige an jeder Ecke einen Klotz mit denselben Schrauben, die Aussparung nach außen: Dort greift der Bolzenkopf ein."
+    },
+    "paso-6q": {
+      "title": "Setze das KALLAX auf das Untergestell, mit den Klötzen auf den Bolzen der Füße."
+    },
+    "paso-7q": {
+      "title": "Schraube die 2 Wandwinkel in die beiden oberen seitlichen Fächer, bündig an die Rückwand."
+    },
+    "paso-8q": {
+      "title": "Markiere an der Wand die Mitte der Löcher der Winkel."
+    },
+    "paso-9q": {
+      "title": "Rücke das Möbel zur Seite und schraube die 2 Wandschrauben an den Markierungen ein."
+    },
+    "paso-10q": {
+      "title": "Hänge jede Platte an ihre Schraube: Sie geht durch die große Öffnung hinein und rutscht nach unten, bis der Schlitz die Schraube hält.",
+      "detail": "Ziehe die Schrauben fest."
+    },
+    "paso-11q": {
+      "title": "Setze die Abdeckungen auf die Winkel: Sie rasten mit einem Klick ein."
+    },
+    "fin-q": {
+      "title": "Fertig! Das KALLAX 4x4 steht auf dem Untergestell und ist an der Wand befestigt."
+    }
+  },
+  "tutorials": {
+    "horizontal": "KALLAX liegend",
+    "4x4": "KALLAX 4x4"
+  },
+  "variants": {
+    "40501892": {
+      "label": "weiß"
+    },
+    "00501889": {
+      "label": "schwarz",
+      "subtitle": "Untergestell, schwarz, 146x39x18 cm"
+    }
+  }
+}

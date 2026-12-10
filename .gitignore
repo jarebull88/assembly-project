@@ -8,3 +8,7 @@ dist
 products/*/source/
 dist-single
 preview
+
+# Python
+__pycache__/
+*.pyc

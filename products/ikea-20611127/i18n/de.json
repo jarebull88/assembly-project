@@ -1,0 +1,66 @@
+{
+  "subtitle": "Schuhbank, Kiefer, 60x35x45 cm",
+  "parts": {
+    "side-a": "Seitenteil",
+    "top": "Obere Platte",
+    "slats": "Einlegeboden aus Latten",
+    "shelf-front": "Längsstrebe",
+    "apron": "Querstrebe"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitz-Schraubendreher (nicht enthalten).",
+    "rods-flush": "Drücke, bis die Stangen innen sitzen und nicht mehr herausstehen.",
+    "no-stack": "Stapele keine Bänke übereinander."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Drehe die 6 Bolzen von Hand in die Seitenteile; sie liegen mit der Lochseite nach oben."
+    },
+    "paso-2": {
+      "title": "Drücke die Gleitleisten auf die Unterkante der Seitenteile, bis die Zapfen einrasten."
+    },
+    "paso-3": {
+      "title": "Setze an jedes Ende der Längsstreben und der Querstrebe einen Dübel: insgesamt 6."
+    },
+    "paso-4": {
+      "title": "Drücke die beiden Längsstreben gleichzeitig an, bis sie die Latten des Einlegebodens berühren."
+    },
+    "paso-5": {
+      "title": "Lege den Einlegeboden auf ein liegendes Seitenteil, mit den Dübeln und Bolzen in ihren Löchern."
+    },
+    "paso-6": {
+      "title": "Setze die 2 Exzenter des Einlegebodens ein und drehe sie mit dem Schlitz-Schraubendreher, bis sie den Bolzen greifen."
+    },
+    "paso-7": {
+      "title": "Setze die Querstrebe hinten an das Seitenteil, neben die obere Platte."
+    },
+    "paso-8": {
+      "title": "Setze den Exzenter der Querstrebe ein und drehe ihn wie die des Einlegebodens."
+    },
+    "paso-9": {
+      "title": "Setze 2 Dübel an jedes Ende der oberen Platte."
+    },
+    "paso-10": {
+      "title": "Setze die obere Platte auf das Seitenteil."
+    },
+    "paso-11": {
+      "title": "Lege das andere Seitenteil darauf: Dübel und Bolzen müssen gleichzeitig eingreifen."
+    },
+    "paso-12": {
+      "title": "Setze die 3 Exzenter dieses Seitenteils ein und drehe sie fest: zwei im Einlegeboden und einer in der Querstrebe."
+    },
+    "paso-13": {
+      "title": "Stecke den Inbusschlüssel am markierten Ende in den Griff und ziehe die 2 Schrauben der Platte fest."
+    },
+    "paso-14": {
+      "title": "Stelle die Bank aufrecht hin und schraube das andere Seitenteil mit 2 weiteren Schrauben an."
+    },
+    "fin": {
+      "title": "Schuhbank aufgebaut. Ziehe, um sie aus jedem Blickwinkel zu sehen."
+    }
+  }
+}
