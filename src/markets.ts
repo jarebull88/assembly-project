@@ -7,7 +7,8 @@
  * Los países con varios idiomas oficiales tienen una entrada por idioma; la primera es la
  * principal. Los nombres de país salen de Intl.DisplayNames, no están escritos aquí.
  *
- * Lista revisada de memoria: comprobar con `npm run check:store` (scripts/check-store-links.ts).
+ * ¡Cuidado! La lista se escribió de memoria y ya hubo un país inventado (Brasil: IKEA no tiene web allí): contrastarla con el
+ * selector de país de ikea.com y con `npm run check:store`, que avisa de los mercados que no existen.
  */
 import type { Lang } from './config';
 
@@ -17,7 +18,7 @@ const m = (cc: string, lang: string, id = cc): Market => ({ id, cc, lang });
 
 export const MARKETS: Market[] = [
   m('ae', 'ar'), m('at', 'de'), m('au', 'en'),
-  m('be', 'nl'), m('be', 'fr', 'be-fr'), m('bg', 'bg'), m('bh', 'ar'), m('br', 'pt'),
+  m('be', 'nl'), m('be', 'fr', 'be-fr'), m('bg', 'bg'), m('bh', 'ar'),
   m('ca', 'en'), m('ca', 'fr', 'ca-fr'),
   m('ch', 'de'), m('ch', 'fr', 'ch-fr'), m('ch', 'it', 'ch-it'),
   m('cl', 'es'), m('cn', 'zh'), m('co', 'es'), m('cy', 'en'), m('cz', 'cs'),
@@ -38,7 +39,6 @@ export const MARKETS: Market[] = [
   m('sa', 'ar'), m('se', 'sv'), m('sg', 'en'), m('si', 'sl'), m('sk', 'sk'),
   m('th', 'th'), m('tr', 'tr'), m('tw', 'zh'),
   m('ua', 'uk'), m('us', 'en'),
-  m('vn', 'vi'),
 ];
 
 export const marketById = (id: string | null | undefined) => MARKETS.find(x => x.id === id);

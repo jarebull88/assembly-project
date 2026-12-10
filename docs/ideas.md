@@ -1,0 +1,14 @@
+# Ideas para más adelante
+
+Lo que se ha pensado y descartado por ahora, con su porqué, para no perderlo. Lo pendiente con prioridad está en `CLAUDE.md` (Estado actual y «Pendiente, sin fecha»).
+
+## Tienda por país
+
+- **Encontrar un producto con el código de otro país.** La referencia del artículo cambia de un país a otro (RAGGBERG: `206.111.27` en España, `506.111.59` en México). Tuvimos esto funcionando (`storeUrls` en el producto: de cada enlace de ficha salía el código y el buscador de la portada lo entendía) y se quitó al decidir que el botón de tienda solo busca el nombre. Recuperarlo exigiría que Jorge aporte, por producto, los códigos de los países que interesen.
+- **Mostrar en la ficha la referencia del país elegido.** Hoy se ve siempre la de España encima del nombre y quien tiene la caja en México lee otra. Depende de la idea anterior (necesita los códigos por país).
+- **Enlace a la ficha exacta** cuando se conozca. Descartado: la referencia y el nombre cambian por país, puede no haber stock y nada de eso depende de nosotros. La búsqueda por nombre funciona igual en todas las webs.
+- **Lista de países de IKEA:** contrastarla de vez en cuando con el selector de país de ikea.com (IKEA abre mercados) y pasar `npm run check:store`.
+
+## Idiomas de la web
+
+- Francés, alemán y portugués, de uno en uno y publicando un idioma solo cuando todos los productos estén traducidos. Decidir el portugués (Portugal o Brasil: IKEA no tiene web en Brasil, así que lo lógico es pt-PT).

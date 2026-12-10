@@ -98,7 +98,7 @@ Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; 
    ✅ **Décimo producto:** KALLAX estantería 42x112 (`products/ikea-30372188`): 6 pasos comunes con pernos, excéntricas y espigas, y **tres tutoriales** (de pie / en horizontal en el suelo / colgada en la pared en horizontal); espiga 101372 nueva (misma forma que la 101339).
 5. Nombre, dominio e identidad visual definitivos.
 
-Pendiente, sin fecha:
+Pendiente, sin fecha (más ideas descartadas o aplazadas, con su porqué, en `docs/ideas.md`):
 - **Exportar el montaje a MP4** (para YouTube) a partir de «Reproducir todo». **Herramienta interna** (solo para Jorge, no un botón para usuarios): renderizado fotograma a fotograma, 1080p, con textos incrustados y capítulos por paso para YouTube y `VideoObject`.
 - SEO, siguientes pasos por impacto: vídeo, páginas de herrajes por código, imágenes por paso, categorías (ver `docs/seo.md`).
 - **Piezas más realistas** (espigas estriadas, roscas, cantos redondeados…) a partir de fotos que aportará Jorge, sin salir del estilo blanco y técnico: más detalle geométrico, no texturas.
@@ -138,7 +138,7 @@ Pendientes concretos:
 - **PAX:** confirmar colores de los plásticos que faltan (clips, tapas, fijaciones; la pata ya es negra y las esquinas blancas) y fotos de esos herrajes para afinarlos.
 - **Mango 121030:** el interior es del mismo negro; valorar aclararlo un poco para que se lea hueco.
 - **Páginas legales que esperan los datos del titular** (Jorge decide si particular, autónomo o empresa): aviso legal (LSSI) y política de privacidad (RGPD); también un correo de contacto para errores y peticiones de productos.
-- **Tienda por país:** ejecutar `npm run check:store` desde un ordenador con internet para validar la búsqueda en todos los mercados; revisar la lista de mercados y el idioma de los países árabes (ahora `ar`). Idea: mostrar en la ficha la referencia que lleva la caja en el país elegido (hoy se ve la de España).
+- **Tienda por país:** pasar `npm run check:store` desde un ordenador con internet (también detecta países que no existen) y contrastar `MARKETS` con el selector de país de ikea.com: la lista salió de memoria y ya se había colado Brasil, que no existe. Revisar el idioma de los países árabes (ahora `ar`).
 - **Idiomas de la web:** francés, alemán y portugués (uno cada vez, con todos los productos traducidos antes de publicar el idioma; decidir pt-PT o pt-BR).
 - **Lanzamiento:** nombre y dominio (sin «ikea»), despliegue (recomendado Cloudflare Pages o Netlify), PWA, Search Console.
 - Lo de «Pendiente, sin fecha» en la hoja de ruta (MP4, SEO, piezas más realistas).
