@@ -254,4 +254,10 @@ MEMORY = {
 "Pon 4 espigas en el tablero superior y encaja las dos primeras divisorias.": "Metti 4 tasselli nel pannello superiore e incastra i primi due divisori.",
 "Pon 4 espigas en la balda y encaja las dos divisorias siguientes.": "Metti 4 tasselli nel ripiano e incastra i due divisori successivi.",
 "Pon 4 espigas en la balda y encaja las dos últimas divisorias.": "Metti 4 tasselli nel ripiano e incastra gli ultimi due divisori.",
+"Encaja el otro lateral y únelo a los dos tableros con los 4 tornillos que faltan.": "Incastra l'altro fianco e uniscilo ai due pannelli con le 4 viti rimanenti.",
+"Estantería, blanco, 42x41 cm": "Libreria, bianco, 42x41 cm",
+"Estantería, efecto roble tinte blanco, 42x41 cm": "Libreria, effetto rovere tinto bianco, 42x41 cm",
+"Estantería, negro-marrón, 42x41 cm": "Libreria, nero-marrone, 42x41 cm",
+"Pon la estantería de pie y atornilla las 2 escuadras de pared dentro del hueco, arriba, una en cada lateral y pegadas a la trasera.": "Metti la libreria in piedi e avvita le 2 squadrette a parete dentro il vano, in alto, una su ogni fianco e contro il retro.",
+"Une el tablero inferior al mismo lateral con 2 tornillos.": "Unisci il pannello inferiore allo stesso fianco con 2 viti.",
 }

@@ -253,4 +253,10 @@ MEMORY = {
 "Pon 4 espigas en el tablero superior y encaja las dos primeras divisorias.": "Mettez 4 tourillons dans le panneau supérieur et emboîtez les deux premières cloisons.",
 "Pon 4 espigas en la balda y encaja las dos divisorias siguientes.": "Mettez 4 tourillons dans l'étagère et emboîtez les deux cloisons suivantes.",
 "Pon 4 espigas en la balda y encaja las dos últimas divisorias.": "Mettez 4 tourillons dans l'étagère et emboîtez les deux dernières cloisons.",
+"Encaja el otro lateral y únelo a los dos tableros con los 4 tornillos que faltan.": "Emboîtez l'autre côté et fixez-le aux deux panneaux avec les 4 vis restantes.",
+"Estantería, blanco, 42x41 cm": "Étagère, blanc, 42x41 cm",
+"Estantería, efecto roble tinte blanco, 42x41 cm": "Étagère, effet chêne teinté blanc, 42x41 cm",
+"Estantería, negro-marrón, 42x41 cm": "Étagère, noir-brun, 42x41 cm",
+"Pon la estantería de pie y atornilla las 2 escuadras de pared dentro del hueco, arriba, una en cada lateral y pegadas a la trasera.": "Mettez l'étagère debout et vissez les 2 équerres murales à l'intérieur de la case, en haut, une sur chaque côté et contre le fond.",
+"Une el tablero inferior al mismo lateral con 2 tornillos.": "Fixez le panneau inférieur au même côté avec 2 vis.",
 }

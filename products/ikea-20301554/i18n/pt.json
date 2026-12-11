@@ -1,0 +1,68 @@
+{
+  "subtitle": "Estante, branco, 42x41 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "top": "Painel superior e inferior",
+    "bottom": "Painel inferior"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas em cruz, de uma chave de fendas, de um lápis e de um nível de bolha (não incluídos).",
+    "wall-hang": "Pendurada, a estante só é sustentada pelas cantoneiras: usa parafusos e buchas adequados à tua parede e ao peso que vais pôr.",
+    "two-people-hold": "A dois: uma pessoa segura a estante à altura escolhida e a outra verifica com o nível de bolha e marca.",
+    "mark": "Verifica com o nível de bolha se a estante está direita antes de marcar.",
+    "wall-screws": "Usa parafusos e buchas adequados à tua parede e deixa a cabeça uns milímetros de fora. Em caso de dúvida, pede conselho.",
+    "holes-out": "Os furos dos parafusos ficam virados para fora."
+  },
+  "tools": {
+    "screwdriver": "chave de fendas em cruz",
+    "screwdriver-flat": "chave de fendas",
+    "pencil": "lápis",
+    "level": "nível de bolha"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Une o painel superior a uma lateral com 2 parafusos e a chave Allen em Z.",
+      "detail": "A estante monta-se deitada, com a parte da frente virada para cima."
+    },
+    "paso-2": {
+      "title": "Une o painel inferior à mesma lateral com 2 parafusos."
+    },
+    "paso-3": {
+      "title": "Encaixa a outra lateral e une-a aos dois painéis com os 4 parafusos que faltam."
+    },
+    "paso-4": {
+      "title": "Põe a estante de pé e aparafusa as 2 cantoneiras de parede dentro do compartimento, em cima, uma em cada lateral e encostadas ao fundo."
+    },
+    "paso-5": {
+      "title": "Segura a estante contra a parede à altura que quiseres e marca os furos."
+    },
+    "paso-6": {
+      "title": "Pousa a estante e aparafusa os 2 parafusos de parede nas marcas."
+    },
+    "paso-7": {
+      "title": "Pendura a estante a dois: cada placa entra pela abertura grande e desce até a ranhura prender o parafuso.",
+      "detail": "Aperta os parafusos e fecha as cantoneiras com as tampas."
+    },
+    "fin": {
+      "title": "Pronto! A estante fica pendurada na parede."
+    }
+  },
+  "variants": {
+    "20301554": {
+      "label": "branco"
+    },
+    "70309840": {
+      "label": "preto-castanho",
+      "subtitle": "Estante, preto-castanho, 42x41 cm"
+    },
+    "80395875": {
+      "label": "efeito carvalho pigmentado branco",
+      "subtitle": "Estante, efeito carvalho pigmentado branco, 42x41 cm"
+    }
+  }
+}

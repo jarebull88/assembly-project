@@ -254,4 +254,10 @@ MEMORY = {
 "Pon 4 espigas en el tablero superior y encaja las dos primeras divisorias.": "Põe 4 cavilhas no painel superior e encaixa as duas primeiras divisórias.",
 "Pon 4 espigas en la balda y encaja las dos divisorias siguientes.": "Põe 4 cavilhas na prateleira e encaixa as duas divisórias seguintes.",
 "Pon 4 espigas en la balda y encaja las dos últimas divisorias.": "Põe 4 cavilhas na prateleira e encaixa as duas últimas divisórias.",
+"Encaja el otro lateral y únelo a los dos tableros con los 4 tornillos que faltan.": "Encaixa a outra lateral e une-a aos dois painéis com os 4 parafusos que faltam.",
+"Estantería, blanco, 42x41 cm": "Estante, branco, 42x41 cm",
+"Estantería, efecto roble tinte blanco, 42x41 cm": "Estante, efeito carvalho pigmentado branco, 42x41 cm",
+"Estantería, negro-marrón, 42x41 cm": "Estante, preto-castanho, 42x41 cm",
+"Pon la estantería de pie y atornilla las 2 escuadras de pared dentro del hueco, arriba, una en cada lateral y pegadas a la trasera.": "Põe a estante de pé e aparafusa as 2 cantoneiras de parede dentro do compartimento, em cima, uma em cada lateral e encostadas ao fundo.",
+"Une el tablero inferior al mismo lateral con 2 tornillos.": "Une o painel inferior à mesma lateral com 2 parafusos.",
 }

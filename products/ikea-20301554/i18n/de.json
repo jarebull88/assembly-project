@@ -1,0 +1,68 @@
+{
+  "subtitle": "Regal, weiß, 42x41 cm",
+  "parts": {
+    "side-l": "Seitenteil",
+    "side-r": "Seitenteil",
+    "top": "Obere und untere Platte",
+    "bottom": "Untere Platte"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Kreuzschlitz-Schraubendreher, einen Schlitz-Schraubendreher, einen Bleistift und eine Wasserwaage (nicht enthalten).",
+    "wall-hang": "Aufgehängt wird das Regal nur von den Winkeln gehalten: Verwende Schrauben und Wanddübel, die zu deiner Wand und zum Gewicht passen, das du darauf stellen willst.",
+    "two-people-hold": "Zu zweit: Eine Person hält das Regal in der gewählten Höhe, die andere prüft mit der Wasserwaage und markiert.",
+    "mark": "Prüfe mit der Wasserwaage, ob das Regal gerade steht, bevor du markierst.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach.",
+    "holes-out": "Die Schraubenlöcher zeigen nach außen."
+  },
+  "tools": {
+    "screwdriver": "Kreuzschlitz-Schraubendreher",
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "pencil": "Bleistift",
+    "level": "Wasserwaage"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Verbinde die obere Platte mit einem Seitenteil durch 2 Schrauben und den Inbusschlüssel in Z-Form.",
+      "detail": "Das Regal wird liegend aufgebaut, mit der Vorderseite nach oben."
+    },
+    "paso-2": {
+      "title": "Verbinde die untere Platte mit 2 Schrauben mit demselben Seitenteil."
+    },
+    "paso-3": {
+      "title": "Stecke das andere Seitenteil auf und verbinde es mit den 4 restlichen Schrauben mit beiden Platten."
+    },
+    "paso-4": {
+      "title": "Stelle das Regal auf und schraube die 2 Wandwinkel innen im Fach oben an, je einen an jedem Seitenteil und an der Rückseite."
+    },
+    "paso-5": {
+      "title": "Halte das Regal in der gewünschten Höhe an die Wand und markiere die Löcher."
+    },
+    "paso-6": {
+      "title": "Setze das Regal ab und schraube die 2 Wandschrauben an den Markierungen ein."
+    },
+    "paso-7": {
+      "title": "Hänge das Regal zu zweit auf: Jede Platte geht durch die große Öffnung hinein und rutscht nach unten, bis der Schlitz die Schraube hält.",
+      "detail": "Ziehe die Schrauben fest und verschließe die Winkel mit den Abdeckungen."
+    },
+    "fin": {
+      "title": "Fertig! Das Regal hängt an der Wand."
+    }
+  },
+  "variants": {
+    "20301554": {
+      "label": "weiß"
+    },
+    "70309840": {
+      "label": "schwarzbraun",
+      "subtitle": "Regal, schwarzbraun, 42x41 cm"
+    },
+    "80395875": {
+      "label": "Eichenachbildung weiß lasiert",
+      "subtitle": "Regal, Eichenachbildung weiß lasiert, 42x41 cm"
+    }
+  }
+}

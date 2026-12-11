@@ -1,0 +1,68 @@
+{
+  "subtitle": "Shelving unit, white, 42x41 cm",
+  "parts": {
+    "side-l": "Side panel",
+    "side-r": "Side panel",
+    "top": "Top and bottom panel",
+    "bottom": "Bottom panel"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a Phillips screwdriver, a flat screwdriver, a pencil and a spirit level (not included).",
+    "wall-hang": "When hung, the unit is held only by the brackets: use screws and plugs suitable for your wall and the load.",
+    "two-people-hold": "Two people: one holds the unit at the chosen height, the other checks with the level and marks.",
+    "mark": "Check with the level that the unit is straight before marking.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
+    "holes-out": "The screw holes face outwards."
+  },
+  "tools": {
+    "screwdriver": "Phillips screwdriver",
+    "screwdriver-flat": "flat screwdriver",
+    "pencil": "pencil",
+    "level": "spirit level"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "Join the top panel to a side panel with 2 screws and the Allen key.",
+      "detail": "The unit is assembled lying down, front facing up."
+    },
+    "paso-2": {
+      "title": "Join the bottom panel to the same side panel with 2 screws."
+    },
+    "paso-3": {
+      "title": "Fit the other side panel and join it to both panels with the 4 remaining screws."
+    },
+    "paso-4": {
+      "title": "Stand the unit up and screw the 2 wall brackets inside the compartment, at the top, one on each side panel and against the back."
+    },
+    "paso-5": {
+      "title": "Hold the unit against the wall at the height you want and mark the holes."
+    },
+    "paso-6": {
+      "title": "Take the unit away and fit the 2 wall screws at the marks."
+    },
+    "paso-7": {
+      "title": "Hang the unit, two people together: each plate goes in through the large opening and slides down until the slot holds the screw.",
+      "detail": "Tighten the screws and close the brackets with the covers."
+    },
+    "fin": {
+      "title": "Done! The unit hangs on the wall."
+    }
+  },
+  "variants": {
+    "20301554": {
+      "label": "white"
+    },
+    "70309840": {
+      "label": "black-brown",
+      "subtitle": "Shelving unit, black-brown, 42x41 cm"
+    },
+    "80395875": {
+      "label": "white stained oak effect",
+      "subtitle": "Shelving unit, white stained oak effect, 42x41 cm"
+    }
+  }
+}

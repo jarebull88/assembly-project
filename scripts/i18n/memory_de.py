@@ -254,4 +254,10 @@ MEMORY = {
 "Pon 4 espigas en el tablero superior y encaja las dos primeras divisorias.": "Setze 4 Dübel in die obere Platte und stecke die ersten beiden Zwischenwände auf.",
 "Pon 4 espigas en la balda y encaja las dos divisorias siguientes.": "Setze 4 Dübel in den Einlegeboden und stecke die nächsten beiden Zwischenwände auf.",
 "Pon 4 espigas en la balda y encaja las dos últimas divisorias.": "Setze 4 Dübel in den Einlegeboden und stecke die letzten beiden Zwischenwände auf.",
+"Encaja el otro lateral y únelo a los dos tableros con los 4 tornillos que faltan.": "Stecke das andere Seitenteil auf und verbinde es mit den 4 restlichen Schrauben mit beiden Platten.",
+"Estantería, blanco, 42x41 cm": "Regal, weiß, 42x41 cm",
+"Estantería, efecto roble tinte blanco, 42x41 cm": "Regal, Eichenachbildung weiß lasiert, 42x41 cm",
+"Estantería, negro-marrón, 42x41 cm": "Regal, schwarzbraun, 42x41 cm",
+"Pon la estantería de pie y atornilla las 2 escuadras de pared dentro del hueco, arriba, una en cada lateral y pegadas a la trasera.": "Stelle das Regal auf und schraube die 2 Wandwinkel innen im Fach oben an, je einen an jedem Seitenteil und an der Rückseite.",
+"Une el tablero inferior al mismo lateral con 2 tornillos.": "Verbinde die untere Platte mit 2 Schrauben mit demselben Seitenteil.",
 }
