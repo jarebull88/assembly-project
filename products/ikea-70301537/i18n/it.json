@@ -1,0 +1,133 @@
+{
+  "subtitle": "Libreria, bianco, 182x182 cm",
+  "parts": {
+    "side-l": "Fianco",
+    "side-r": "Fianco",
+    "top": "Pannello superiore e inferiore",
+    "bottom": "Pannello inferiore",
+    "s1": "Ripiano",
+    "s2": "Ripiano",
+    "s3": "Ripiano",
+    "d1": "Divisorio",
+    "d2": "Divisorio",
+    "d3": "Divisorio",
+    "d4": "Divisorio",
+    "d1-l": "Divisorio",
+    "s4": "Ripiano",
+    "d5": "Divisorio"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un martello, un cacciavite a croce, una matita e una livella (non inclusi).",
+    "holes-out": "I fori delle viti sono rivolti verso l'esterno e quelli dei tasselli verso l'interno.",
+    "felts-v": "Vanno su due file da sei, sulla faccia inferiore.",
+    "wall-fix": "Fissa la libreria alla parete perché non possa ribaltarsi. Viti e tasselli da parete non sono inclusi.",
+    "mark": "Controlla con la livella che la libreria sia dritta prima di segnare.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio.",
+    "other-way": "Ci sono due modi per fissarla alla parete: i due tutorial sono nella scheda.",
+    "no-hang": "Non appenderla: va appoggiata sul pavimento e fissata alla parete perché non si ribalti. Viti e tasselli da parete non sono inclusi."
+  },
+  "tools": {
+    "hammer": "martello",
+    "screwdriver": "cacciavite a croce",
+    "pencil": "matita",
+    "level": "livella"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Unisci il pannello superiore a un fianco con 2 viti e la chiave a brugola a Z.",
+      "detail": "La libreria si monta distesa, con il lato anteriore verso l'alto."
+    },
+    "paso-2": {
+      "title": "Metti 8 tasselli nel pannello superiore e incastra i primi quattro divisori."
+    },
+    "paso-3": {
+      "title": "Metti 2 tasselli nel fianco e incastra il primo ripiano, appoggiato ai divisori."
+    },
+    "paso-4": {
+      "title": "Metti 8 tasselli nel ripiano e incastra i quattro divisori successivi."
+    },
+    "paso-5": {
+      "title": "Metti 2 tasselli nel fianco e incastra il secondo ripiano."
+    },
+    "paso-6": {
+      "title": "Metti 8 tasselli nel ripiano e incastra i quattro divisori successivi."
+    },
+    "paso-7": {
+      "title": "Metti 2 tasselli nel fianco e incastra il terzo ripiano."
+    },
+    "paso-8": {
+      "title": "Metti 8 tasselli nel ripiano e incastra i quattro divisori successivi."
+    },
+    "paso-9": {
+      "title": "Metti 2 tasselli nel fianco e incastra l'ultimo ripiano."
+    },
+    "paso-10": {
+      "title": "Metti 8 tasselli nel ripiano e incastra gli ultimi quattro divisori."
+    },
+    "paso-11": {
+      "title": "Metti 8 tasselli alle estremità dei ripiani, per l'altro fianco.",
+      "detail": "Mettine 8 negli ultimi divisori, per il pannello inferiore."
+    },
+    "paso-12": {
+      "title": "Incastra l'altro fianco nei tasselli dei quattro ripiani."
+    },
+    "paso-13": {
+      "title": "Metti il pannello inferiore e inserisci le altre 6 viti: quattro in basso e due in alto."
+    },
+    "paso-14": {
+      "title": "Incolla 12 feltrini sotto e metti la libreria in piedi."
+    },
+    "paso-15": {
+      "title": "Avvita le 2 squadrette a parete negli scomparti in alto, una su ogni fianco sul lato parete, con 2 viti ciascuna."
+    },
+    "paso-16": {
+      "title": "Segna con la matita, attraverso il foro grande, il centro di ogni squadretta sulla parete."
+    },
+    "paso-17": {
+      "title": "Sposta la libreria, avvita le viti da parete sui segni e riavvicinala alla parete."
+    },
+    "paso-18": {
+      "title": "Aggancia ogni piastra alla sua vite: entra dall'apertura grande e scende finché la fessura la trattiene.",
+      "detail": "Stringi le viti e chiudi le squadrette con i coperchi."
+    },
+    "fin": {
+      "title": "La libreria è montata."
+    },
+    "fin-b": {
+      "title": "La libreria è montata."
+    },
+    "paso-15b": {
+      "title": "Appoggia ogni squadretta in acciaio sul pannello superiore, contro la parete, e segna con la matita sulla parete il foro rotondo della sua aletta."
+    },
+    "paso-16b": {
+      "title": "Allontana la libreria, avvita ogni squadretta alla parete dalla sua aletta e riavvicina la libreria."
+    },
+    "paso-17b": {
+      "title": "Avvita una vite nel pannello superiore sotto ogni squadretta, con la chiave a Z, e lascia la testa sporgere di qualche millimetro."
+    },
+    "paso-18b": {
+      "title": "Avvicina la libreria alla parete in modo che ogni vite entri nella fessura della sua squadretta, poi stringila."
+    }
+  },
+  "tutorials": {
+    "laterales": "Squadrette ai lati",
+    "arriba": "Squadrette in alto"
+  },
+  "variants": {
+    "70301537": {
+      "label": "bianco"
+    },
+    "90324509": {
+      "label": "effetto rovere tinto bianco",
+      "subtitle": "Libreria, effetto rovere tinto bianco, 182x182 cm"
+    },
+    "70301542": {
+      "label": "nero-marrone",
+      "subtitle": "Libreria, nero-marrone, 182x182 cm"
+    }
+  }
+}
