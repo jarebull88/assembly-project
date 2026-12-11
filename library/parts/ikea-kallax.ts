@@ -130,6 +130,30 @@ export const kallax = [
     build: (_p, c) => wallBracket(c.tone ?? 'body'),
   }),
   define({
+    id: 'lib:ikea-10091413', category: 'hardware', ikeaCode: '10091413',
+    description: 'Escuadra de pared en L de acero (alternativa de la KALLAX 4x4 para fijarla por arriba): placa de 40 × 70 mm que apoya sobre el tablero superior, con una ranura abierta por delante para el tornillo de unión y dos ranuras largas, y una aleta corta que baja por la pared con un agujero redondo. Origen en la cara de pared, en el pliegue (la placa en el plano XZ hacia +Z, grosor hacia +Y; la aleta hacia −Y)',
+    build: (_p, c) => {
+      const T = 0.002, w = 0.04, len = 0.07, fl = 0.022;
+      const g = new THREE.Group();
+      // placa horizontal: ranura central abierta por delante (para colgarla del tornillo) y dos ranuras largas
+      const s = new THREE.Shape([V2(-w / 2, 0), V2(w / 2, 0), V2(w / 2, len), V2(0.0032, len), V2(0.0032, 0.036)]);
+      s.absarc(0, 0.036, 0.0032, 0, Math.PI, true);
+      s.lineTo(-0.0032, len); s.lineTo(-w / 2, len); s.lineTo(-w / 2, 0);
+      for (const sx of [-1, 1]) {
+        const x = sx * 0.0135, w2 = 0.0036, a = 0.012, b = 0.058;
+        const h = new THREE.Path();
+        h.moveTo(x - w2 / 2, a + w2 / 2); h.lineTo(x - w2 / 2, b - w2 / 2); h.absarc(x, b - w2 / 2, w2 / 2, Math.PI, 0, true);
+        h.lineTo(x + w2 / 2, a + w2 / 2); h.absarc(x, a + w2 / 2, w2 / 2, 0, Math.PI, true);
+        s.holes.push(h);
+      }
+      g.add(styledMesh(plate(s, 0, T).rotateX(Math.PI / 2).translate(0, T, 0), { tone: c.tone ?? 'metal', edges: 30 }));
+      // aleta contra la pared con el agujero redondo
+      const f = rect(-w / 2, -fl, w / 2, T); f.holes.push(circle(0, -fl / 2, 0.0035));
+      g.add(styledMesh(plate(f, 0, T), { tone: c.tone ?? 'metal', edges: 30 }));
+      return g;
+    },
+  }),
+  define({
     id: 'lib:ikea-115754', category: 'hardware', ikeaCode: '115754',
     description: 'Tapa de la escuadra de pared (encaja con un clic y la cubre del lado del mueble): perfil en L de dos alas del mismo grosor (3 mm), abierto arriba y abajo, con la esquina exterior redondeada. Mismo origen y orientación que la escuadra 115753. Variantes 118673, 118225, 119509, 118814, 121184, 123773',
     build: (_p, c) => {

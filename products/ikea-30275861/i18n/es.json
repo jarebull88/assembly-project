@@ -1,0 +1,125 @@
+{
+  "subtitle": "Estantería, blanco, 147x147 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "top": "Tablero superior e inferior",
+    "bottom": "Tablero inferior",
+    "s1": "Balda",
+    "s2": "Balda",
+    "s3": "Balda",
+    "d1": "Divisoria",
+    "d2": "Divisoria",
+    "d3": "Divisoria",
+    "d4": "Divisoria",
+    "d1-l": "Divisoria"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas martillo, destornillador de estrella, lápiz y nivel (no incluidos).",
+    "holes-out": "Los agujeros de los tornillos quedan hacia fuera y los de las espigas, hacia dentro.",
+    "felts-v": "Van en dos filas de cinco, en la cara de abajo.",
+    "wall-fix": "Fija la estantería a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
+    "mark": "Comprueba con el nivel que la estantería está recta antes de marcar.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
+    "other-way": "Hay dos formas de fijarla a la pared: en la ficha tienes los dos tutoriales.",
+    "no-hang": "No la cuelgues: va apoyada en el suelo y fijada a la pared para que no vuelque. Los tornillos y tacos de pared no vienen incluidos."
+  },
+  "tools": {
+    "hammer": "martillo",
+    "screwdriver": "destornillador de estrella",
+    "pencil": "lápiz",
+    "level": "nivel"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Une el tablero superior a un lateral con 2 tornillos y la llave en Z.",
+      "detail": "La estantería se monta tumbada, con la parte de delante hacia arriba."
+    },
+    "paso-2": {
+      "title": "Pon 6 espigas en el tablero superior y encaja las tres primeras divisorias."
+    },
+    "paso-3": {
+      "title": "Pon 2 espigas en el lateral y encaja la primera balda, apoyada en las divisorias."
+    },
+    "paso-4": {
+      "title": "Pon 6 espigas en la balda y encaja las tres divisorias siguientes."
+    },
+    "paso-5": {
+      "title": "Pon 2 espigas en el lateral y encaja la segunda balda."
+    },
+    "paso-6": {
+      "title": "Pon 6 espigas en la balda y encaja las tres divisorias siguientes."
+    },
+    "paso-7": {
+      "title": "Pon 2 espigas en el lateral y encaja la última balda."
+    },
+    "paso-8": {
+      "title": "Pon 6 espigas en la balda y encaja las tres últimas divisorias."
+    },
+    "paso-9": {
+      "title": "Pon 6 espigas en los extremos de las baldas, para el otro lateral.",
+      "detail": "Pon 6 en las últimas divisorias, para el tablero inferior."
+    },
+    "paso-10": {
+      "title": "Encaja el otro lateral en las espigas de las tres baldas."
+    },
+    "paso-11": {
+      "title": "Coloca el tablero inferior y pon los 6 tornillos que faltan: cuatro abajo y dos arriba."
+    },
+    "paso-12": {
+      "title": "Pega 10 fieltros debajo y pon la estantería de pie."
+    },
+    "paso-13": {
+      "title": "Atornilla las 2 escuadras de pared en los huecos de arriba, una en cada lateral junto a la pared, con 2 tornillos cada una."
+    },
+    "paso-14": {
+      "title": "Marca con un lápiz, a través del agujero grande, el centro de cada escuadra en la pared."
+    },
+    "paso-15": {
+      "title": "Aparta la estantería, atornilla los tornillos de pared en las marcas y vuelve a acercarla."
+    },
+    "paso-16": {
+      "title": "Cuelga cada placa en su tornillo: entra por la boca grande y baja hasta que la ranura lo sujeta.",
+      "detail": "Aprieta los tornillos y cierra las escuadras con las tapas."
+    },
+    "fin": {
+      "title": "La estantería está montada."
+    },
+    "paso-13b": {
+      "title": "Apoya cada escuadra de acero sobre el tablero superior, pegada a la pared, y marca con un lápiz el agujero redondo de su aleta."
+    },
+    "paso-14b": {
+      "title": "Aparta la estantería, atornilla cada escuadra a la pared por su aleta y vuelve a acercarla."
+    },
+    "paso-15b": {
+      "title": "Atornilla un tornillo en el tablero superior bajo cada escuadra, con la llave en Z, y deja la cabeza unos milímetros fuera."
+    },
+    "paso-16b": {
+      "title": "Acerca la estantería a la pared para que cada tornillo entre por la ranura de su escuadra y apriétalo."
+    },
+    "fin-b": {
+      "title": "La estantería está montada."
+    }
+  },
+  "tutorials": {
+    "laterales": "Escuadras en los laterales",
+    "arriba": "Escuadras arriba"
+  },
+  "variants": {
+    "30275861": {
+      "label": "blanco"
+    },
+    "10324513": {
+      "label": "efecto roble tinte blanco",
+      "subtitle": "Estantería, efecto roble tinte blanco, 147x147 cm"
+    },
+    "10275862": {
+      "label": "negro-marrón",
+      "subtitle": "Estantería, negro-marrón, 147x147 cm"
+    }
+  }
+}
