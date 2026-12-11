@@ -72,19 +72,19 @@ def room(node, name, x, D, unit):
         node(f"{name}-wall", "gen:box", [0, 1.0, -D / 2 - 0.01], params={"w": 2.0, "h": 2.0, "d": 0.02}, material="soft"),
         unit])
 
-def hang_sino(steps, model, node, dims, rows, step_ids=("paso-14", "paso-14h"), split=2.6):
+def hang_sino(steps, model, node, dims, rows, step_ids=("paso-14", "paso-14h"), split=2.6, cols=2):
     """dims = (W, H, T, t, D): ancho, alto de pie, grosor de las tablas exteriores, de las interiores y fondo;
-    rows: filas de la estantería (la 2x3 tiene 3; la 2x4, 4); step_ids: paso de pie y paso en horizontal.
+    rows: filas de la estantería (la 2x3 tiene 3; la 2x4, 4) y cols: columnas (2; la 3x4 tiene 3); step_ids: paso de pie y paso en horizontal.
     En cada paso los dos círculos van los primeros `split` segundos (después, el detalle de la escuadra) y la nota
     notes.wall-fix pasa a ser notes.no-hang"""
     W, H, T, t, D = dims
     r = lambda v: round(v, 4)
-    def mini_room(name, x, cols, rws, lift):
+    def mini_room(name, x, nc, nr, lift, portrait=True):
         """estantería simplificada contra un trozo de pared y de suelo; `lift` = cuánto queda despegada del suelo"""
-        w, h = (W, H) if cols == 2 else (H, W)
-        return room(node, name, x, D, node(f"{name}-unit", "group", [0, lift, 0], children=shelf_parts(node, name, w, h, cols, rws, T, t, D)))
-    model.extend([mini_room("ex-hang-ok", 3.0, 2, rows, 0), mini_room("ex-hang-no", 6.0, 2, rows, HANG_LIFT),
-                  mini_room("ex-hang-okh", 9.0, rows, 2, 0), mini_room("ex-hang-noh", 12.0, rows, 2, HANG_LIFT)])
+        w, h = (W, H) if portrait else (H, W)
+        return room(node, name, x, D, node(f"{name}-unit", "group", [0, lift, 0], children=shelf_parts(node, name, w, h, nc, nr, T, t, D)))
+    model.extend([mini_room("ex-hang-ok", 3.0, cols, rows, 0), mini_room("ex-hang-no", 6.0, cols, rows, HANG_LIFT),
+                  mini_room("ex-hang-okh", 9.0, rows, cols, 0, False), mini_room("ex-hang-noh", 12.0, rows, cols, HANG_LIFT, False)])
     for st_ in steps:
         if st_["id"] not in step_ids: continue
         k = "" if st_["id"] == step_ids[0] else "h"

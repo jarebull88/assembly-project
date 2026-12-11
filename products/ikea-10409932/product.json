@@ -1,0 +1,6162 @@
+{
+  "id": "ikea-10409932",
+  "brand": "IKEA",
+  "name": "KALLAX",
+  "reference": "10409932",
+  "category": "storage",
+  "media": {
+    "photo": "photo.png",
+    "dimensions": "dimensions.png"
+  },
+  "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-10409932/",
+  "variants": [
+    {
+      "reference": "40409935",
+      "photo": "photo-roble.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-40409935/"
+    },
+    {
+      "reference": "60653323",
+      "photo": "photo-nogal.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-marron-efecto-nogal-60653323/"
+    },
+    {
+      "reference": "20409936",
+      "photo": "photo-negro-marron.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-20409936/"
+    }
+  ],
+  "related": [
+    "40501892"
+  ],
+  "manual": "AA-2702658-1",
+  "dimensions": {
+    "width_cm": 111.5,
+    "depth_cm": 39,
+    "height_cm": 146.5,
+    "compartment_cm": 33.5
+  },
+  "assembly": {
+    "people": 2,
+    "wallFix": true,
+    "tools": [
+      "tools.screwdriver",
+      "tools.pencil",
+      "tools.level"
+    ],
+    "difficulty": 3
+  },
+  "model": [
+    {
+      "id": "blanket",
+      "use": "gen:box",
+      "params": {
+        "w": 3.4,
+        "h": 0.002,
+        "d": 3.4,
+        "outline": false
+      },
+      "material": "soft",
+      "pos": [0, 0.001, 0.2],
+      "visible": false
+    },
+    {
+      "id": "wall",
+      "use": "gen:box",
+      "params": {
+        "w": 3.2,
+        "h": 2.4,
+        "d": 0.02,
+        "outline": false
+      },
+      "material": "soft",
+      "pos": [0, 1.2, -0.2055],
+      "visible": false
+    },
+    {
+      "id": "kallax",
+      "use": "group",
+      "children": [
+        {
+          "id": "bottom",
+          "use": "group",
+          "pos": [0, 0.023, 0],
+          "children": [
+            {
+              "id": "bottom-board",
+              "use": "gen:box",
+              "params": {
+                "w": 1.115,
+                "h": 0.038,
+                "d": 0.39
+              }
+            }
+          ]
+        },
+        {
+          "id": "top",
+          "use": "group",
+          "pos": [0, 1.446, 0],
+          "children": [
+            {
+              "id": "top-board",
+              "use": "gen:box",
+              "params": {
+                "w": 1.115,
+                "h": 0.038,
+                "d": 0.39
+              }
+            }
+          ]
+        },
+        {
+          "id": "side-l",
+          "use": "group",
+          "pos": [-0.5385, 0.7345, 0],
+          "children": [
+            {
+              "id": "side-l-board",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.385,
+                "d": 0.39
+              }
+            }
+          ]
+        },
+        {
+          "id": "side-r",
+          "use": "group",
+          "pos": [0.5385, 0.7345, 0],
+          "children": [
+            {
+              "id": "side-r-board",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.385,
+                "d": 0.39
+              }
+            }
+          ]
+        },
+        {
+          "id": "s1",
+          "use": "group",
+          "pos": [0, 0.3845, 0],
+          "children": [
+            {
+              "id": "s1-board",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              }
+            }
+          ]
+        },
+        {
+          "id": "s2",
+          "use": "group",
+          "pos": [0, 0.7345, 0],
+          "children": [
+            {
+              "id": "s2-board",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              }
+            }
+          ]
+        },
+        {
+          "id": "s3",
+          "use": "group",
+          "pos": [0, 1.0845, 0],
+          "children": [
+            {
+              "id": "s3-board",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              }
+            }
+          ]
+        },
+        {
+          "id": "d1",
+          "use": "group",
+          "pos": [0, 0.2095, 0],
+          "children": [
+            {
+              "id": "d1-l",
+              "use": "group",
+              "pos": [-0.1757, 0, 0],
+              "children": [
+                {
+                  "id": "d1-l-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.335,
+                    "d": 0.39
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d1-r",
+              "use": "group",
+              "pos": [0.1757, 0, 0],
+              "children": [
+                {
+                  "id": "d1-r-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.335,
+                    "d": 0.39
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d2",
+          "use": "group",
+          "pos": [0, 0.5595, 0],
+          "children": [
+            {
+              "id": "d2-l",
+              "use": "group",
+              "pos": [-0.1757, 0, 0],
+              "children": [
+                {
+                  "id": "d2-l-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.335,
+                    "d": 0.39
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d2-r",
+              "use": "group",
+              "pos": [0.1757, 0, 0],
+              "children": [
+                {
+                  "id": "d2-r-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.335,
+                    "d": 0.39
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d3",
+          "use": "group",
+          "pos": [0, 0.9095, 0],
+          "children": [
+            {
+              "id": "d3-l",
+              "use": "group",
+              "pos": [-0.1757, 0, 0],
+              "children": [
+                {
+                  "id": "d3-l-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.335,
+                    "d": 0.39
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d3-r",
+              "use": "group",
+              "pos": [0.1757, 0, 0],
+              "children": [
+                {
+                  "id": "d3-r-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.335,
+                    "d": 0.39
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "d4",
+          "use": "group",
+          "pos": [0, 1.2595, 0],
+          "children": [
+            {
+              "id": "d4-l",
+              "use": "group",
+              "pos": [-0.1757, 0, 0],
+              "children": [
+                {
+                  "id": "d4-l-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.335,
+                    "d": 0.39
+                  }
+                }
+              ]
+            },
+            {
+              "id": "d4-r",
+              "use": "group",
+              "pos": [0.1757, 0, 0],
+              "children": [
+                {
+                  "id": "d4-r-board",
+                  "use": "gen:box",
+                  "params": {
+                    "w": 0.015,
+                    "h": 0.335,
+                    "d": 0.39
+                  }
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dw-t1",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 1.427, 0.1]
+        },
+        {
+          "id": "dw-t2",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 1.427, -0.1]
+        },
+        {
+          "id": "dw-t3",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 1.427, 0.1]
+        },
+        {
+          "id": "dw-t4",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 1.427, -0.1]
+        },
+        {
+          "id": "dw-l11",
+          "use": "lib:ikea-101339",
+          "pos": [-0.5195, 0.3845, 0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-l12",
+          "use": "lib:ikea-101339",
+          "pos": [-0.5195, 0.3845, -0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-s11",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 0.3845, 0.1]
+        },
+        {
+          "id": "dw-s12",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 0.3845, -0.1]
+        },
+        {
+          "id": "dw-s13",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 0.3845, 0.1]
+        },
+        {
+          "id": "dw-s14",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 0.3845, -0.1]
+        },
+        {
+          "id": "dw-r11",
+          "use": "lib:ikea-101339",
+          "pos": [0.5195, 0.3845, 0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-r12",
+          "use": "lib:ikea-101339",
+          "pos": [0.5195, 0.3845, -0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-l21",
+          "use": "lib:ikea-101339",
+          "pos": [-0.5195, 0.7345, 0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-l22",
+          "use": "lib:ikea-101339",
+          "pos": [-0.5195, 0.7345, -0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-s21",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 0.7345, 0.1]
+        },
+        {
+          "id": "dw-s22",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 0.7345, -0.1]
+        },
+        {
+          "id": "dw-s23",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 0.7345, 0.1]
+        },
+        {
+          "id": "dw-s24",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 0.7345, -0.1]
+        },
+        {
+          "id": "dw-r21",
+          "use": "lib:ikea-101339",
+          "pos": [0.5195, 0.7345, 0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-r22",
+          "use": "lib:ikea-101339",
+          "pos": [0.5195, 0.7345, -0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-l31",
+          "use": "lib:ikea-101339",
+          "pos": [-0.5195, 1.0845, 0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-l32",
+          "use": "lib:ikea-101339",
+          "pos": [-0.5195, 1.0845, -0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-s31",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 1.0845, 0.1]
+        },
+        {
+          "id": "dw-s32",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 1.0845, -0.1]
+        },
+        {
+          "id": "dw-s33",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 1.0845, 0.1]
+        },
+        {
+          "id": "dw-s34",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 1.0845, -0.1]
+        },
+        {
+          "id": "dw-r31",
+          "use": "lib:ikea-101339",
+          "pos": [0.5195, 1.0845, 0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-r32",
+          "use": "lib:ikea-101339",
+          "pos": [0.5195, 1.0845, -0.1],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "dw-b1",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 0.042, 0.1]
+        },
+        {
+          "id": "dw-b2",
+          "use": "lib:ikea-101339",
+          "pos": [-0.1757, 0.042, -0.1]
+        },
+        {
+          "id": "dw-b3",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 0.042, 0.1]
+        },
+        {
+          "id": "dw-b4",
+          "use": "lib:ikea-101339",
+          "pos": [0.1757, 0.042, -0.1]
+        },
+        {
+          "id": "sc-tl1",
+          "use": "lib:ikea-104321",
+          "pos": [-0.5385, 1.465, 0.12]
+        },
+        {
+          "id": "sc-tl2",
+          "use": "lib:ikea-104321",
+          "pos": [-0.5385, 1.465, -0.12]
+        },
+        {
+          "id": "sc-tr1",
+          "use": "lib:ikea-104321",
+          "pos": [0.5385, 1.465, 0.12]
+        },
+        {
+          "id": "sc-tr2",
+          "use": "lib:ikea-104321",
+          "pos": [0.5385, 1.465, -0.12]
+        },
+        {
+          "id": "sc-bl1",
+          "use": "lib:ikea-104321",
+          "pos": [-0.5385, 0.004, 0.12],
+          "rot": [180, 0, 0]
+        },
+        {
+          "id": "sc-bl2",
+          "use": "lib:ikea-104321",
+          "pos": [-0.5385, 0.004, -0.12],
+          "rot": [180, 0, 0]
+        },
+        {
+          "id": "sc-br1",
+          "use": "lib:ikea-104321",
+          "pos": [0.5385, 0.004, 0.12],
+          "rot": [180, 0, 0]
+        },
+        {
+          "id": "sc-br2",
+          "use": "lib:ikea-104321",
+          "pos": [0.5385, 0.004, -0.12],
+          "rot": [180, 0, 0]
+        },
+        {
+          "id": "key-tool",
+          "use": "group",
+          "pos": [-0.5385, 1.465, 0.12],
+          "visible": false,
+          "children": [
+            {
+              "id": "key",
+              "use": "lib:ikea-100001",
+              "rot": [0, 0, 90]
+            }
+          ]
+        },
+        {
+          "id": "br-rt",
+          "use": "lib:ikea-115753",
+          "pos": [0.5175, 1.3945, -0.195]
+        },
+        {
+          "id": "bs-rt1",
+          "use": "lib:ikea-100372",
+          "pos": [0.5175, 1.4125, -0.172],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "bs-rt2",
+          "use": "lib:ikea-100372",
+          "pos": [0.5175, 1.3765, -0.172],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "cov-rt",
+          "use": "lib:ikea-115754",
+          "pos": [0.5175, 1.3945, -0.195]
+        },
+        {
+          "id": "br-lt",
+          "use": "lib:ikea-115753",
+          "pos": [-0.5175, 1.3945, -0.195],
+          "rot": [0, 0, 180]
+        },
+        {
+          "id": "bs-lt1",
+          "use": "lib:ikea-100372",
+          "pos": [-0.5175, 1.4125, -0.172],
+          "rot": [0, 0, -90]
+        },
+        {
+          "id": "bs-lt2",
+          "use": "lib:ikea-100372",
+          "pos": [-0.5175, 1.3765, -0.172],
+          "rot": [0, 0, -90]
+        },
+        {
+          "id": "cov-lt",
+          "use": "lib:ikea-115754",
+          "pos": [-0.5175, 1.3945, -0.195],
+          "rot": [0, 0, 180]
+        },
+        {
+          "id": "br-rb",
+          "use": "lib:ikea-115753",
+          "pos": [0.5175, 0.0745, -0.195],
+          "visible": false
+        },
+        {
+          "id": "bs-rb1",
+          "use": "lib:ikea-100372",
+          "pos": [0.5175, 0.0925, -0.172],
+          "rot": [0, 0, 90],
+          "visible": false
+        },
+        {
+          "id": "bs-rb2",
+          "use": "lib:ikea-100372",
+          "pos": [0.5175, 0.0565, -0.172],
+          "rot": [0, 0, 90],
+          "visible": false
+        },
+        {
+          "id": "cov-rb",
+          "use": "lib:ikea-115754",
+          "pos": [0.5175, 0.0745, -0.195],
+          "visible": false
+        },
+        {
+          "id": "fv1",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.45, 0.004, 0.16]
+        },
+        {
+          "id": "fv2",
+          "use": "lib:ikea-10002300",
+          "pos": [0.45, 0.004, 0.16]
+        },
+        {
+          "id": "fv3",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.45, 0.004, -0.16]
+        },
+        {
+          "id": "fv4",
+          "use": "lib:ikea-10002300",
+          "pos": [0.45, 0.004, -0.16]
+        },
+        {
+          "id": "fh1",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.5575, 0.1, 0.16],
+          "rot": [0, 0, -90],
+          "visible": false
+        },
+        {
+          "id": "fh2",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.5575, 0.1, -0.16],
+          "rot": [0, 0, -90],
+          "visible": false
+        },
+        {
+          "id": "fh3",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.5575, 0.55, 0.16],
+          "rot": [0, 0, -90],
+          "visible": false
+        },
+        {
+          "id": "fh4",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.5575, 0.55, -0.16],
+          "rot": [0, 0, -90],
+          "visible": false
+        },
+        {
+          "id": "fh5",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.5575, 0.92, 0.16],
+          "rot": [0, 0, -90],
+          "visible": false
+        },
+        {
+          "id": "fh6",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.5575, 0.92, -0.16],
+          "rot": [0, 0, -90],
+          "visible": false
+        },
+        {
+          "id": "fh7",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.5575, 1.37, 0.16],
+          "rot": [0, 0, -90],
+          "visible": false
+        },
+        {
+          "id": "fh8",
+          "use": "lib:ikea-10002300",
+          "pos": [-0.5575, 1.37, -0.16],
+          "rot": [0, 0, -90],
+          "visible": false
+        }
+      ]
+    },
+    {
+      "id": "ws-v1",
+      "use": "lib:wall-screw",
+      "pos": [0.4965, 1.3995, -0.192],
+      "rot": [90, 0, 0]
+    },
+    {
+      "id": "pl-v1",
+      "use": "lib:ikea-103693",
+      "pos": [0.4965, 1.3945, -0.193]
+    },
+    {
+      "id": "ws-v2",
+      "use": "lib:wall-screw",
+      "pos": [-0.4965, 1.3995, -0.192],
+      "rot": [90, 0, 0]
+    },
+    {
+      "id": "pl-v2",
+      "use": "lib:ikea-103693",
+      "pos": [-0.4965, 1.3945, -0.193]
+    },
+    {
+      "id": "ws-h1",
+      "use": "lib:wall-screw",
+      "pos": [-0.667, 1.058, -0.192],
+      "rot": [90, 0, 0],
+      "visible": false
+    },
+    {
+      "id": "pl-h1",
+      "use": "lib:ikea-103693",
+      "pos": [-0.662, 1.058, -0.193],
+      "rot": [0, 0, 90],
+      "visible": false
+    },
+    {
+      "id": "ws-h2",
+      "use": "lib:wall-screw",
+      "pos": [0.653, 1.058, -0.192],
+      "rot": [90, 0, 0],
+      "visible": false
+    },
+    {
+      "id": "pl-h2",
+      "use": "lib:ikea-103693",
+      "pos": [0.658, 1.058, -0.193],
+      "rot": [0, 0, 90],
+      "visible": false
+    },
+    {
+      "id": "show-sc",
+      "use": "lib:ikea-104321",
+      "pos": [-0.55, 0.0048, 2.0],
+      "rot": [0, 0, 90],
+      "visible": false
+    },
+    {
+      "id": "show-dw",
+      "use": "lib:ikea-101339",
+      "pos": [-0.3, 0.0032, 2.0],
+      "rot": [0, 0, 90],
+      "visible": false
+    },
+    {
+      "id": "show-key",
+      "use": "lib:ikea-100001",
+      "pos": [-0.05, 0.0024, 2.05],
+      "rot": [-90, 0, 0],
+      "visible": false
+    },
+    {
+      "id": "show-bs",
+      "use": "lib:ikea-100372",
+      "pos": [0.15, 0.004, 2.0],
+      "rot": [0, 0, 90],
+      "visible": false
+    },
+    {
+      "id": "show-pl",
+      "use": "lib:ikea-103693",
+      "pos": [0.3, 0.0016, 2.0],
+      "rot": [-90, 0, 0],
+      "visible": false
+    },
+    {
+      "id": "show-br",
+      "use": "lib:ikea-115753",
+      "pos": [0.5, 0.028, 2.0],
+      "visible": false
+    },
+    {
+      "id": "show-cov",
+      "use": "lib:ikea-115754",
+      "pos": [0.75, 0.028, 2.0],
+      "visible": false
+    },
+    {
+      "id": "show-felt",
+      "use": "lib:ikea-10002300",
+      "params": {
+        "count": 4
+      },
+      "pos": [0.25, 0.0036, 2.23],
+      "visible": false
+    },
+    {
+      "id": "ex-ws-ok",
+      "use": "group",
+      "pos": [-0.3, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-ws-ok-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 0.07,
+            "h": 0.07,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 0, -0.01]
+        },
+        {
+          "id": "ex-ws-ok-screw",
+          "use": "lib:wall-screw",
+          "pos": [0, 0, 0.004],
+          "rot": [90, 0, 0]
+        }
+      ]
+    },
+    {
+      "id": "ex-ws-no",
+      "use": "group",
+      "pos": [0.3, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-ws-no-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 0.07,
+            "h": 0.07,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 0, -0.01]
+        },
+        {
+          "id": "ex-ws-no-screw",
+          "use": "lib:wall-screw-countersunk",
+          "pos": [0, 0, 0.0],
+          "rot": [90, 0, 0]
+        }
+      ]
+    },
+    {
+      "id": "ex-hang-ok",
+      "use": "group",
+      "pos": [3.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-hang-ok-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-hang-ok-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-hang-ok-unit",
+          "use": "group",
+          "pos": [0, 0, 0],
+          "children": [
+            {
+              "id": "ex-hang-ok-l",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.465,
+                "d": 0.39
+              },
+              "pos": [-0.5385, 0.7325, 0]
+            },
+            {
+              "id": "ex-hang-ok-r",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.465,
+                "d": 0.39
+              },
+              "pos": [0.5385, 0.7325, 0]
+            },
+            {
+              "id": "ex-hang-ok-t",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 1.446, 0]
+            },
+            {
+              "id": "ex-hang-ok-b",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.019, 0]
+            },
+            {
+              "id": "ex-hang-ok-s0",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.3852, 0]
+            },
+            {
+              "id": "ex-hang-ok-s1",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.7325, 0]
+            },
+            {
+              "id": "ex-hang-ok-s2",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 1.0797, 0]
+            },
+            {
+              "id": "ex-hang-ok-d0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.389,
+                "d": 0.39
+              },
+              "pos": [-0.1732, 0.7325, 0]
+            },
+            {
+              "id": "ex-hang-ok-d1",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.389,
+                "d": 0.39
+              },
+              "pos": [0.1732, 0.7325, 0]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex-hang-no",
+      "use": "group",
+      "pos": [6.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-hang-no-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-hang-no-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-hang-no-unit",
+          "use": "group",
+          "pos": [0, 0.45, 0],
+          "children": [
+            {
+              "id": "ex-hang-no-l",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.465,
+                "d": 0.39
+              },
+              "pos": [-0.5385, 0.7325, 0]
+            },
+            {
+              "id": "ex-hang-no-r",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.465,
+                "d": 0.39
+              },
+              "pos": [0.5385, 0.7325, 0]
+            },
+            {
+              "id": "ex-hang-no-t",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 1.446, 0]
+            },
+            {
+              "id": "ex-hang-no-b",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.019, 0]
+            },
+            {
+              "id": "ex-hang-no-s0",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.3852, 0]
+            },
+            {
+              "id": "ex-hang-no-s1",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.7325, 0]
+            },
+            {
+              "id": "ex-hang-no-s2",
+              "use": "gen:box",
+              "params": {
+                "w": 1.039,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 1.0797, 0]
+            },
+            {
+              "id": "ex-hang-no-d0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.389,
+                "d": 0.39
+              },
+              "pos": [-0.1732, 0.7325, 0]
+            },
+            {
+              "id": "ex-hang-no-d1",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.389,
+                "d": 0.39
+              },
+              "pos": [0.1732, 0.7325, 0]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex-hang-okh",
+      "use": "group",
+      "pos": [9.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-hang-okh-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-hang-okh-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-hang-okh-unit",
+          "use": "group",
+          "pos": [0, 0, 0],
+          "children": [
+            {
+              "id": "ex-hang-okh-l",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.115,
+                "d": 0.39
+              },
+              "pos": [-0.7135, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-okh-r",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.115,
+                "d": 0.39
+              },
+              "pos": [0.7135, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-okh-t",
+              "use": "gen:box",
+              "params": {
+                "w": 1.389,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 1.096, 0]
+            },
+            {
+              "id": "ex-hang-okh-b",
+              "use": "gen:box",
+              "params": {
+                "w": 1.389,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.019, 0]
+            },
+            {
+              "id": "ex-hang-okh-s0",
+              "use": "gen:box",
+              "params": {
+                "w": 1.389,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.3843, 0]
+            },
+            {
+              "id": "ex-hang-okh-s1",
+              "use": "gen:box",
+              "params": {
+                "w": 1.389,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.7307, 0]
+            },
+            {
+              "id": "ex-hang-okh-d0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.039,
+                "d": 0.39
+              },
+              "pos": [-0.3473, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-okh-d1",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.039,
+                "d": 0.39
+              },
+              "pos": [0.0, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-okh-d2",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.039,
+                "d": 0.39
+              },
+              "pos": [0.3472, 0.5575, 0]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ex-hang-noh",
+      "use": "group",
+      "pos": [12.0, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-hang-noh-floor",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 0.02,
+            "d": 1.3
+          },
+          "material": "soft",
+          "pos": [0, -0.01, 0.25]
+        },
+        {
+          "id": "ex-hang-noh-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 2.0,
+            "h": 2.0,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 1.0, -0.205]
+        },
+        {
+          "id": "ex-hang-noh-unit",
+          "use": "group",
+          "pos": [0, 0.45, 0],
+          "children": [
+            {
+              "id": "ex-hang-noh-l",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.115,
+                "d": 0.39
+              },
+              "pos": [-0.7135, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-noh-r",
+              "use": "gen:box",
+              "params": {
+                "w": 0.038,
+                "h": 1.115,
+                "d": 0.39
+              },
+              "pos": [0.7135, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-noh-t",
+              "use": "gen:box",
+              "params": {
+                "w": 1.389,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 1.096, 0]
+            },
+            {
+              "id": "ex-hang-noh-b",
+              "use": "gen:box",
+              "params": {
+                "w": 1.389,
+                "h": 0.038,
+                "d": 0.39
+              },
+              "pos": [0, 0.019, 0]
+            },
+            {
+              "id": "ex-hang-noh-s0",
+              "use": "gen:box",
+              "params": {
+                "w": 1.389,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.3843, 0]
+            },
+            {
+              "id": "ex-hang-noh-s1",
+              "use": "gen:box",
+              "params": {
+                "w": 1.389,
+                "h": 0.015,
+                "d": 0.39
+              },
+              "pos": [0, 0.7307, 0]
+            },
+            {
+              "id": "ex-hang-noh-d0",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.039,
+                "d": 0.39
+              },
+              "pos": [-0.3473, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-noh-d1",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.039,
+                "d": 0.39
+              },
+              "pos": [0.0, 0.5575, 0]
+            },
+            {
+              "id": "ex-hang-noh-d2",
+              "use": "gen:box",
+              "params": {
+                "w": 0.015,
+                "h": 1.039,
+                "d": 0.39
+              },
+              "pos": [0.3472, 0.5575, 0]
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "cameras": {
+    "parts": {
+      "pos": [0.0, 3.696, 3.5976],
+      "target": [0, 0, 0.82]
+    },
+    "corner-top": {
+      "pos": [1.05, 1.25, 0.45],
+      "target": [-0.15, 0.15, -0.5]
+    },
+    "build-top": {
+      "pos": [1.3, 1.6, 0.9],
+      "target": [0, 0.15, -0.38]
+    },
+    "build-mid": {
+      "pos": [1.45, 1.75, 1.35],
+      "target": [0, 0.15, -0.1]
+    },
+    "build-low": {
+      "pos": [1.45, 1.75, 1.75],
+      "target": [0, 0.15, 0.15]
+    },
+    "build-right": {
+      "pos": [2.0, 1.8, 1.4],
+      "target": [0.05, 0.15, 0]
+    },
+    "build-all": {
+      "pos": [1.6, 1.9, 2.2],
+      "target": [0, 0.15, 0.1]
+    },
+    "felts": {
+      "pos": [2.875, 1.825, 4.175],
+      "target": [0, 0.7, 0.3]
+    },
+    "brackets": {
+      "pos": [0.05, 1.2, 1.25],
+      "target": [0, 1.33, -0.15]
+    },
+    "wall": {
+      "pos": [1.1, 1.55, 2.1],
+      "target": [0, 1.15, 0.1]
+    },
+    "plate": {
+      "pos": [0.02, 1.27, 0.42],
+      "target": [0.3, 1.38, -0.18]
+    },
+    "done": {
+      "pos": [2.0, 1.5, 3.2],
+      "target": [0, 0.72, 0],
+      "autoRotate": 12
+    },
+    "felts-h": {
+      "pos": [-4.025, 2.6906, 4.5125],
+      "target": [0, 0.75, 0.2]
+    },
+    "brackets-h": {
+      "pos": [0, 0.5, 1.75],
+      "target": [0, 0.62, -0.15]
+    },
+    "wall-h": {
+      "pos": [1.6, 1.5, 2.6],
+      "target": [0, 0.5, 0.1]
+    },
+    "plate-h": {
+      "pos": [0.3, 0.55, 0.45],
+      "target": [0.62, 0.69, -0.18]
+    },
+    "done-h": {
+      "pos": [2.1, 1.4, 3.0],
+      "target": [0, 0.38, 0],
+      "autoRotate": 12
+    }
+  },
+  "states": {
+    "bare": {
+      "nodes": {
+        "dw-t1": {
+          "visible": false
+        },
+        "dw-t2": {
+          "visible": false
+        },
+        "dw-t3": {
+          "visible": false
+        },
+        "dw-t4": {
+          "visible": false
+        },
+        "dw-l11": {
+          "visible": false
+        },
+        "dw-l12": {
+          "visible": false
+        },
+        "dw-s11": {
+          "visible": false
+        },
+        "dw-s12": {
+          "visible": false
+        },
+        "dw-s13": {
+          "visible": false
+        },
+        "dw-s14": {
+          "visible": false
+        },
+        "dw-r11": {
+          "visible": false
+        },
+        "dw-r12": {
+          "visible": false
+        },
+        "dw-l21": {
+          "visible": false
+        },
+        "dw-l22": {
+          "visible": false
+        },
+        "dw-s21": {
+          "visible": false
+        },
+        "dw-s22": {
+          "visible": false
+        },
+        "dw-s23": {
+          "visible": false
+        },
+        "dw-s24": {
+          "visible": false
+        },
+        "dw-r21": {
+          "visible": false
+        },
+        "dw-r22": {
+          "visible": false
+        },
+        "dw-l31": {
+          "visible": false
+        },
+        "dw-l32": {
+          "visible": false
+        },
+        "dw-s31": {
+          "visible": false
+        },
+        "dw-s32": {
+          "visible": false
+        },
+        "dw-s33": {
+          "visible": false
+        },
+        "dw-s34": {
+          "visible": false
+        },
+        "dw-r31": {
+          "visible": false
+        },
+        "dw-r32": {
+          "visible": false
+        },
+        "dw-b1": {
+          "visible": false
+        },
+        "dw-b2": {
+          "visible": false
+        },
+        "dw-b3": {
+          "visible": false
+        },
+        "dw-b4": {
+          "visible": false
+        },
+        "sc-tl1": {
+          "visible": false
+        },
+        "sc-tl2": {
+          "visible": false
+        },
+        "sc-tr1": {
+          "visible": false
+        },
+        "sc-tr2": {
+          "visible": false
+        },
+        "sc-bl1": {
+          "visible": false
+        },
+        "sc-bl2": {
+          "visible": false
+        },
+        "sc-br1": {
+          "visible": false
+        },
+        "sc-br2": {
+          "visible": false
+        },
+        "fv1": {
+          "visible": false
+        },
+        "fv2": {
+          "visible": false
+        },
+        "fv3": {
+          "visible": false
+        },
+        "fv4": {
+          "visible": false
+        },
+        "br-lt": {
+          "visible": false
+        },
+        "bs-lt1": {
+          "visible": false
+        },
+        "bs-lt2": {
+          "visible": false
+        },
+        "cov-lt": {
+          "visible": false
+        },
+        "ws-v1": {
+          "visible": false
+        },
+        "ws-v2": {
+          "visible": false
+        },
+        "pl-v1": {
+          "visible": false
+        },
+        "pl-v2": {
+          "visible": false
+        },
+        "fh1": {
+          "visible": false
+        },
+        "fh2": {
+          "visible": false
+        },
+        "fh3": {
+          "visible": false
+        },
+        "fh4": {
+          "visible": false
+        },
+        "fh5": {
+          "visible": false
+        },
+        "fh6": {
+          "visible": false
+        },
+        "fh7": {
+          "visible": false
+        },
+        "fh8": {
+          "visible": false
+        },
+        "br-rb": {
+          "visible": false
+        },
+        "bs-rb1": {
+          "visible": false
+        },
+        "bs-rb2": {
+          "visible": false
+        },
+        "cov-rb": {
+          "visible": false
+        },
+        "ws-h1": {
+          "visible": false
+        },
+        "ws-h2": {
+          "visible": false
+        },
+        "pl-h1": {
+          "visible": false
+        },
+        "pl-h2": {
+          "visible": false
+        },
+        "br-rt": {
+          "visible": false
+        },
+        "bs-rt1": {
+          "visible": false
+        },
+        "bs-rt2": {
+          "visible": false
+        },
+        "cov-rt": {
+          "visible": false
+        }
+      }
+    },
+    "lying": {
+      "nodes": {
+        "kallax": {
+          "pos": [0, 0.197, 0.7325],
+          "rot": [-90, 0, 0]
+        },
+        "blanket": {
+          "visible": true
+        }
+      }
+    },
+    "horiz": {
+      "nodes": {
+        "kallax": {
+          "pos": [0.7325, 0.5615, 0],
+          "rot": [0, 0, 90]
+        }
+      }
+    },
+    "wall": {
+      "nodes": {
+        "wall": {
+          "visible": true
+        }
+      }
+    },
+    "v-hw": {
+      "nodes": {
+        "fv1": {
+          "visible": true
+        },
+        "fv2": {
+          "visible": true
+        },
+        "fv3": {
+          "visible": true
+        },
+        "fv4": {
+          "visible": true
+        },
+        "br-lt": {
+          "visible": true
+        },
+        "bs-lt1": {
+          "visible": true
+        },
+        "bs-lt2": {
+          "visible": true
+        },
+        "cov-lt": {
+          "visible": true
+        },
+        "ws-v1": {
+          "visible": true
+        },
+        "ws-v2": {
+          "visible": true
+        },
+        "pl-v1": {
+          "visible": true
+        },
+        "pl-v2": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true
+        },
+        "bs-rt1": {
+          "visible": true
+        },
+        "bs-rt2": {
+          "visible": true
+        },
+        "cov-rt": {
+          "visible": true
+        }
+      }
+    },
+    "h-hw": {
+      "nodes": {
+        "fh1": {
+          "visible": true
+        },
+        "fh2": {
+          "visible": true
+        },
+        "fh3": {
+          "visible": true
+        },
+        "fh4": {
+          "visible": true
+        },
+        "fh5": {
+          "visible": true
+        },
+        "fh6": {
+          "visible": true
+        },
+        "fh7": {
+          "visible": true
+        },
+        "fh8": {
+          "visible": true
+        },
+        "br-rb": {
+          "visible": true
+        },
+        "bs-rb1": {
+          "visible": true
+        },
+        "bs-rb2": {
+          "visible": true
+        },
+        "cov-rb": {
+          "visible": true
+        },
+        "ws-h1": {
+          "visible": true
+        },
+        "ws-h2": {
+          "visible": true
+        },
+        "pl-h1": {
+          "visible": true
+        },
+        "pl-h2": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true
+        },
+        "bs-rt1": {
+          "visible": true
+        },
+        "bs-rt2": {
+          "visible": true
+        },
+        "cov-rt": {
+          "visible": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "piezas",
+      "duration": 10,
+      "camera": "parts",
+      "inventory": true,
+      "use": [
+        "bare"
+      ],
+      "state": {
+        "side-l": {
+          "pos": [0, 0.021, -0.8],
+          "rot": [0, 0, 90]
+        },
+        "side-r": {
+          "pos": [0, 0.021, -0.36],
+          "rot": [0, 0, 90]
+        },
+        "top": {
+          "pos": [-0.6, 0.021, 0.08]
+        },
+        "bottom": {
+          "pos": [0.6, 0.021, 0.08]
+        },
+        "blanket": {
+          "visible": true
+        },
+        "s1": {
+          "pos": [-0.55, 0.0095, 0.56]
+        },
+        "s2": {
+          "pos": [0.55, 0.0095, 0.56]
+        },
+        "s3": {
+          "pos": [-0.55, 0.0095, 1.0]
+        },
+        "d1": {
+          "pos": [0, 0, 0]
+        },
+        "d1-l": {
+          "pos": [0.1, 0.0095, 1.0],
+          "rot": [0, 0, 90]
+        },
+        "d1-r": {
+          "pos": [0.5, 0.0095, 1.0],
+          "rot": [0, 0, 90]
+        },
+        "d2": {
+          "pos": [0, 0, 0]
+        },
+        "d2-l": {
+          "pos": [0.9, 0.0095, 1.0],
+          "rot": [0, 0, 90]
+        },
+        "d2-r": {
+          "pos": [-0.8, 0.0095, 1.45],
+          "rot": [0, 0, 90]
+        },
+        "d3": {
+          "pos": [0, 0, 0]
+        },
+        "d3-l": {
+          "pos": [-0.4, 0.0095, 1.45],
+          "rot": [0, 0, 90]
+        },
+        "d3-r": {
+          "pos": [0.0, 0.0095, 1.45],
+          "rot": [0, 0, 90]
+        },
+        "d4": {
+          "pos": [0, 0, 0]
+        },
+        "d4-l": {
+          "pos": [0.4, 0.0095, 1.45],
+          "rot": [0, 0, 90]
+        },
+        "d4-r": {
+          "pos": [0.8, 0.0095, 1.45],
+          "rot": [0, 0, 90]
+        },
+        "show-sc": {
+          "visible": true
+        },
+        "show-dw": {
+          "visible": true
+        },
+        "show-key": {
+          "visible": true
+        },
+        "show-bs": {
+          "visible": true
+        },
+        "show-pl": {
+          "visible": true
+        },
+        "show-br": {
+          "visible": true
+        },
+        "show-cov": {
+          "visible": true
+        },
+        "show-felt": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "highlight",
+          "part": [
+            "side-l",
+            "side-r"
+          ],
+          "t": [0.3, 1.3]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "top",
+            "bottom"
+          ],
+          "t": [1.3, 2.3]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "s1",
+            "s2",
+            "s3"
+          ],
+          "t": [2.3, 3.3]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "d1-l",
+            "d1-r",
+            "d2-l",
+            "d2-r",
+            "d3-l",
+            "d3-r",
+            "d4-l",
+            "d4-r"
+          ],
+          "t": [3.3, 4.3]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "show-sc",
+            "show-dw",
+            "show-key"
+          ],
+          "t": [4.5, 6.0]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "show-bs",
+            "show-pl",
+            "show-br",
+            "show-cov",
+            "show-felt"
+          ],
+          "t": [6.0, 7.5]
+        }
+      ],
+      "parts": [
+        {
+          "part": "side-l",
+          "qty": 2
+        },
+        {
+          "part": "top",
+          "qty": 2
+        },
+        {
+          "part": "s1",
+          "qty": 3
+        },
+        {
+          "part": "d1-l",
+          "qty": 8
+        },
+        {
+          "part": "show-sc",
+          "qty": 8
+        },
+        {
+          "part": "show-dw",
+          "qty": 32
+        },
+        {
+          "part": "show-key",
+          "qty": 1
+        },
+        {
+          "part": "show-bs",
+          "qty": 4
+        },
+        {
+          "part": "show-pl",
+          "qty": 2
+        },
+        {
+          "part": "show-br",
+          "qty": 2
+        },
+        {
+          "part": "show-cov",
+          "qty": 2
+        },
+        {
+          "part": "show-felt",
+          "qty": 2
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.need-tools"
+        }
+      ]
+    },
+    {
+      "id": "paso-1",
+      "duration": 5.6,
+      "camera": "corner-top",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true,
+          "pos": [0, 1.566, 0]
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": false
+        },
+        "s3": {
+          "visible": false
+        },
+        "d3": {
+          "visible": false
+        },
+        "s2": {
+          "visible": false
+        },
+        "d2": {
+          "visible": false
+        },
+        "s1": {
+          "visible": false
+        },
+        "d1": {
+          "visible": false
+        },
+        "side-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        },
+        "sc-tl1": {
+          "visible": false,
+          "pos": [-0.5385, 1.505, 0.12]
+        },
+        "sc-tl2": {
+          "visible": false,
+          "pos": [-0.5385, 1.505, -0.12]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "top",
+          "to": [0, 1.446, 0],
+          "t": [0.3, 1.5]
+        },
+        {
+          "do": "highlight",
+          "part": "top",
+          "t": [0.3, 1.9]
+        },
+        {
+          "do": "show",
+          "part": "sc-tl1",
+          "t": [1.9, 2.15]
+        },
+        {
+          "do": "screw",
+          "part": "sc-tl1",
+          "axis": "y",
+          "turns": 5,
+          "advance": -0.04,
+          "t": [2.15, 3.35]
+        },
+        {
+          "do": "highlight",
+          "part": "sc-tl1",
+          "t": [1.9, 3.5]
+        },
+        {
+          "do": "show",
+          "part": "sc-tl2",
+          "t": [3.5, 3.75]
+        },
+        {
+          "do": "screw",
+          "part": "sc-tl2",
+          "axis": "y",
+          "turns": 5,
+          "advance": -0.04,
+          "t": [3.75, 4.949999999999999]
+        },
+        {
+          "do": "highlight",
+          "part": "sc-tl2",
+          "t": [3.5, 5.1]
+        },
+        {
+          "do": "tool",
+          "icon": "allen-z",
+          "at": [-0.3985, 1.495, 0.12],
+          "t": [1.9, 5.1],
+          "in": "kallax"
+        }
+      ],
+      "parts": [
+        {
+          "part": "sc-tl1",
+          "qty": 2
+        },
+        {
+          "part": "show-key",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.holes-out"
+        }
+      ],
+      "zoom": [
+        {
+          "in": "sc-tl1",
+          "at": [0, -0.004, 0],
+          "radius": 0.05,
+          "view": [0.3, -0.5, 1]
+        }
+      ]
+    },
+    {
+      "id": "paso-2",
+      "duration": 4.2,
+      "camera": "build-top",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true,
+          "pos": [0, 1.1395, 0]
+        },
+        "s3": {
+          "visible": false
+        },
+        "d3": {
+          "visible": false
+        },
+        "s2": {
+          "visible": false
+        },
+        "d2": {
+          "visible": false
+        },
+        "s1": {
+          "visible": false
+        },
+        "d1": {
+          "visible": false
+        },
+        "side-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "dw-t1": {
+          "visible": true,
+          "pos": [-0.1757, 1.377, 0.1]
+        },
+        "dw-t2": {
+          "visible": true,
+          "pos": [-0.1757, 1.377, -0.1]
+        },
+        "dw-t3": {
+          "visible": true,
+          "pos": [0.1757, 1.377, 0.1]
+        },
+        "dw-t4": {
+          "visible": true,
+          "pos": [0.1757, 1.377, -0.1]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dw-t1",
+          "to": [-0.1757, 1.427, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-t2",
+          "to": [-0.1757, 1.427, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-t3",
+          "to": [0.1757, 1.427, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-t4",
+          "to": [0.1757, 1.427, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-t1",
+            "dw-t2",
+            "dw-t3",
+            "dw-t4"
+          ],
+          "t": [0.2, 1.4000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "d4",
+          "to": [0, 1.2595, 0],
+          "t": [1.6, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": "d4",
+          "t": [1.6, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dw-t1",
+          "qty": 4
+        },
+        {
+          "part": "d4",
+          "qty": 1
+        }
+      ],
+      "zoom": [
+        {
+          "in": "dw-t1",
+          "at": [0, 0, 0],
+          "radius": 0.06
+        }
+      ]
+    },
+    {
+      "id": "paso-3",
+      "duration": 4.2,
+      "camera": "build-top",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true,
+          "pos": [0.14, 1.0845, 0]
+        },
+        "d3": {
+          "visible": false
+        },
+        "s2": {
+          "visible": false
+        },
+        "d2": {
+          "visible": false
+        },
+        "s1": {
+          "visible": false
+        },
+        "d1": {
+          "visible": false
+        },
+        "side-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        },
+        "dw-t1": {
+          "visible": true
+        },
+        "dw-t2": {
+          "visible": true
+        },
+        "dw-t3": {
+          "visible": true
+        },
+        "dw-t4": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "dw-l31": {
+          "visible": true,
+          "pos": [-0.4695, 1.0845, 0.1]
+        },
+        "dw-l32": {
+          "visible": true,
+          "pos": [-0.4695, 1.0845, -0.1]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dw-l31",
+          "to": [-0.5195, 1.0845, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-l32",
+          "to": [-0.5195, 1.0845, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-l31",
+            "dw-l32"
+          ],
+          "t": [0.2, 1.4000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "s3",
+          "to": [0, 1.0845, 0],
+          "t": [1.6, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": "s3",
+          "t": [1.6, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dw-l31",
+          "qty": 2
+        },
+        {
+          "part": "s3",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-4",
+      "duration": 4.2,
+      "camera": "build-mid",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true,
+          "pos": [0, 0.7895, 0]
+        },
+        "s2": {
+          "visible": false
+        },
+        "d2": {
+          "visible": false
+        },
+        "s1": {
+          "visible": false
+        },
+        "d1": {
+          "visible": false
+        },
+        "side-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        },
+        "dw-t1": {
+          "visible": true
+        },
+        "dw-t2": {
+          "visible": true
+        },
+        "dw-t3": {
+          "visible": true
+        },
+        "dw-t4": {
+          "visible": true
+        },
+        "dw-l31": {
+          "visible": true
+        },
+        "dw-l32": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "dw-s31": {
+          "visible": true,
+          "pos": [-0.1757, 1.0345, 0.1]
+        },
+        "dw-s32": {
+          "visible": true,
+          "pos": [-0.1757, 1.0345, -0.1]
+        },
+        "dw-s33": {
+          "visible": true,
+          "pos": [0.1757, 1.0345, 0.1]
+        },
+        "dw-s34": {
+          "visible": true,
+          "pos": [0.1757, 1.0345, -0.1]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dw-s31",
+          "to": [-0.1757, 1.0845, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-s32",
+          "to": [-0.1757, 1.0845, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-s33",
+          "to": [0.1757, 1.0845, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-s34",
+          "to": [0.1757, 1.0845, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-s31",
+            "dw-s32",
+            "dw-s33",
+            "dw-s34"
+          ],
+          "t": [0.2, 1.4000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "d3",
+          "to": [0, 0.9095, 0],
+          "t": [1.6, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": "d3",
+          "t": [1.6, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dw-s31",
+          "qty": 4
+        },
+        {
+          "part": "d3",
+          "qty": 1
+        }
+      ],
+      "zoom": [
+        {
+          "in": "dw-s31",
+          "at": [0, -0.015, 0],
+          "radius": 0.06
+        }
+      ]
+    },
+    {
+      "id": "paso-5",
+      "duration": 4.2,
+      "camera": "build-mid",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true,
+          "pos": [0.14, 0.7345, 0]
+        },
+        "d2": {
+          "visible": false
+        },
+        "s1": {
+          "visible": false
+        },
+        "d1": {
+          "visible": false
+        },
+        "side-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        },
+        "dw-t1": {
+          "visible": true
+        },
+        "dw-t2": {
+          "visible": true
+        },
+        "dw-t3": {
+          "visible": true
+        },
+        "dw-t4": {
+          "visible": true
+        },
+        "dw-l31": {
+          "visible": true
+        },
+        "dw-l32": {
+          "visible": true
+        },
+        "dw-s31": {
+          "visible": true
+        },
+        "dw-s32": {
+          "visible": true
+        },
+        "dw-s33": {
+          "visible": true
+        },
+        "dw-s34": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "dw-l21": {
+          "visible": true,
+          "pos": [-0.4695, 0.7345, 0.1]
+        },
+        "dw-l22": {
+          "visible": true,
+          "pos": [-0.4695, 0.7345, -0.1]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dw-l21",
+          "to": [-0.5195, 0.7345, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-l22",
+          "to": [-0.5195, 0.7345, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-l21",
+            "dw-l22"
+          ],
+          "t": [0.2, 1.4000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "s2",
+          "to": [0, 0.7345, 0],
+          "t": [1.6, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": "s2",
+          "t": [1.6, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dw-l21",
+          "qty": 2
+        },
+        {
+          "part": "s2",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-6",
+      "duration": 4.2,
+      "camera": "build-mid",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true,
+          "pos": [0, 0.4395, 0]
+        },
+        "s1": {
+          "visible": false
+        },
+        "d1": {
+          "visible": false
+        },
+        "side-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        },
+        "dw-t1": {
+          "visible": true
+        },
+        "dw-t2": {
+          "visible": true
+        },
+        "dw-t3": {
+          "visible": true
+        },
+        "dw-t4": {
+          "visible": true
+        },
+        "dw-l31": {
+          "visible": true
+        },
+        "dw-l32": {
+          "visible": true
+        },
+        "dw-s31": {
+          "visible": true
+        },
+        "dw-s32": {
+          "visible": true
+        },
+        "dw-s33": {
+          "visible": true
+        },
+        "dw-s34": {
+          "visible": true
+        },
+        "dw-l21": {
+          "visible": true
+        },
+        "dw-l22": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "dw-s21": {
+          "visible": true,
+          "pos": [-0.1757, 0.6845, 0.1]
+        },
+        "dw-s22": {
+          "visible": true,
+          "pos": [-0.1757, 0.6845, -0.1]
+        },
+        "dw-s23": {
+          "visible": true,
+          "pos": [0.1757, 0.6845, 0.1]
+        },
+        "dw-s24": {
+          "visible": true,
+          "pos": [0.1757, 0.6845, -0.1]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dw-s21",
+          "to": [-0.1757, 0.7345, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-s22",
+          "to": [-0.1757, 0.7345, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-s23",
+          "to": [0.1757, 0.7345, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-s24",
+          "to": [0.1757, 0.7345, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-s21",
+            "dw-s22",
+            "dw-s23",
+            "dw-s24"
+          ],
+          "t": [0.2, 1.4000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "d2",
+          "to": [0, 0.5595, 0],
+          "t": [1.6, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": "d2",
+          "t": [1.6, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dw-s21",
+          "qty": 4
+        },
+        {
+          "part": "d2",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-7",
+      "duration": 4.2,
+      "camera": "build-low",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true,
+          "pos": [0.14, 0.3845, 0]
+        },
+        "d1": {
+          "visible": false
+        },
+        "side-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        },
+        "dw-t1": {
+          "visible": true
+        },
+        "dw-t2": {
+          "visible": true
+        },
+        "dw-t3": {
+          "visible": true
+        },
+        "dw-t4": {
+          "visible": true
+        },
+        "dw-l31": {
+          "visible": true
+        },
+        "dw-l32": {
+          "visible": true
+        },
+        "dw-s31": {
+          "visible": true
+        },
+        "dw-s32": {
+          "visible": true
+        },
+        "dw-s33": {
+          "visible": true
+        },
+        "dw-s34": {
+          "visible": true
+        },
+        "dw-l21": {
+          "visible": true
+        },
+        "dw-l22": {
+          "visible": true
+        },
+        "dw-s21": {
+          "visible": true
+        },
+        "dw-s22": {
+          "visible": true
+        },
+        "dw-s23": {
+          "visible": true
+        },
+        "dw-s24": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "dw-l11": {
+          "visible": true,
+          "pos": [-0.4695, 0.3845, 0.1]
+        },
+        "dw-l12": {
+          "visible": true,
+          "pos": [-0.4695, 0.3845, -0.1]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dw-l11",
+          "to": [-0.5195, 0.3845, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-l12",
+          "to": [-0.5195, 0.3845, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-l11",
+            "dw-l12"
+          ],
+          "t": [0.2, 1.4000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "s1",
+          "to": [0, 0.3845, 0],
+          "t": [1.6, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": "s1",
+          "t": [1.6, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dw-l11",
+          "qty": 2
+        },
+        {
+          "part": "s1",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-8",
+      "duration": 4.2,
+      "camera": "build-low",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true,
+          "pos": [0, 0.0895, 0]
+        },
+        "side-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        },
+        "dw-t1": {
+          "visible": true
+        },
+        "dw-t2": {
+          "visible": true
+        },
+        "dw-t3": {
+          "visible": true
+        },
+        "dw-t4": {
+          "visible": true
+        },
+        "dw-l31": {
+          "visible": true
+        },
+        "dw-l32": {
+          "visible": true
+        },
+        "dw-s31": {
+          "visible": true
+        },
+        "dw-s32": {
+          "visible": true
+        },
+        "dw-s33": {
+          "visible": true
+        },
+        "dw-s34": {
+          "visible": true
+        },
+        "dw-l21": {
+          "visible": true
+        },
+        "dw-l22": {
+          "visible": true
+        },
+        "dw-s21": {
+          "visible": true
+        },
+        "dw-s22": {
+          "visible": true
+        },
+        "dw-s23": {
+          "visible": true
+        },
+        "dw-s24": {
+          "visible": true
+        },
+        "dw-l11": {
+          "visible": true
+        },
+        "dw-l12": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "dw-s11": {
+          "visible": true,
+          "pos": [-0.1757, 0.3345, 0.1]
+        },
+        "dw-s12": {
+          "visible": true,
+          "pos": [-0.1757, 0.3345, -0.1]
+        },
+        "dw-s13": {
+          "visible": true,
+          "pos": [0.1757, 0.3345, 0.1]
+        },
+        "dw-s14": {
+          "visible": true,
+          "pos": [0.1757, 0.3345, -0.1]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dw-s11",
+          "to": [-0.1757, 0.3845, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-s12",
+          "to": [-0.1757, 0.3845, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-s13",
+          "to": [0.1757, 0.3845, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-s14",
+          "to": [0.1757, 0.3845, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-s11",
+            "dw-s12",
+            "dw-s13",
+            "dw-s14"
+          ],
+          "t": [0.2, 1.4000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "d1",
+          "to": [0, 0.2095, 0],
+          "t": [1.6, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": "d1",
+          "t": [1.6, 3.6]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dw-s11",
+          "qty": 4
+        },
+        {
+          "part": "d1",
+          "qty": 1
+        }
+      ]
+    },
+    {
+      "id": "paso-9",
+      "duration": 3.6,
+      "camera": "build-right",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": false
+        },
+        "bottom": {
+          "visible": false
+        },
+        "dw-t1": {
+          "visible": true
+        },
+        "dw-t2": {
+          "visible": true
+        },
+        "dw-t3": {
+          "visible": true
+        },
+        "dw-t4": {
+          "visible": true
+        },
+        "dw-l31": {
+          "visible": true
+        },
+        "dw-l32": {
+          "visible": true
+        },
+        "dw-s31": {
+          "visible": true
+        },
+        "dw-s32": {
+          "visible": true
+        },
+        "dw-s33": {
+          "visible": true
+        },
+        "dw-s34": {
+          "visible": true
+        },
+        "dw-l21": {
+          "visible": true
+        },
+        "dw-l22": {
+          "visible": true
+        },
+        "dw-s21": {
+          "visible": true
+        },
+        "dw-s22": {
+          "visible": true
+        },
+        "dw-s23": {
+          "visible": true
+        },
+        "dw-s24": {
+          "visible": true
+        },
+        "dw-l11": {
+          "visible": true
+        },
+        "dw-l12": {
+          "visible": true
+        },
+        "dw-s11": {
+          "visible": true
+        },
+        "dw-s12": {
+          "visible": true
+        },
+        "dw-s13": {
+          "visible": true
+        },
+        "dw-s14": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "dw-r31": {
+          "visible": true,
+          "pos": [0.5695, 1.0845, 0.1]
+        },
+        "dw-r32": {
+          "visible": true,
+          "pos": [0.5695, 1.0845, -0.1]
+        },
+        "dw-r21": {
+          "visible": true,
+          "pos": [0.5695, 0.7345, 0.1]
+        },
+        "dw-r22": {
+          "visible": true,
+          "pos": [0.5695, 0.7345, -0.1]
+        },
+        "dw-r11": {
+          "visible": true,
+          "pos": [0.5695, 0.3845, 0.1]
+        },
+        "dw-r12": {
+          "visible": true,
+          "pos": [0.5695, 0.3845, -0.1]
+        },
+        "dw-b1": {
+          "visible": true,
+          "pos": [-0.1757, -0.008, 0.1]
+        },
+        "dw-b2": {
+          "visible": true,
+          "pos": [-0.1757, -0.008, -0.1]
+        },
+        "dw-b3": {
+          "visible": true,
+          "pos": [0.1757, -0.008, 0.1]
+        },
+        "dw-b4": {
+          "visible": true,
+          "pos": [0.1757, -0.008, -0.1]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "dw-r31",
+          "to": [0.5195, 1.0845, 0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "insert",
+          "part": "dw-r32",
+          "to": [0.5195, 1.0845, -0.1],
+          "t": [0.4, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-r31",
+            "dw-r32"
+          ],
+          "t": [0.2, 1.4000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "dw-r21",
+          "to": [0.5195, 0.7345, 0.1],
+          "t": [0.9, 1.6]
+        },
+        {
+          "do": "insert",
+          "part": "dw-r22",
+          "to": [0.5195, 0.7345, -0.1],
+          "t": [0.9, 1.6]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-r21",
+            "dw-r22"
+          ],
+          "t": [0.7, 1.9000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "dw-r11",
+          "to": [0.5195, 0.3845, 0.1],
+          "t": [1.4, 2.0999999999999996]
+        },
+        {
+          "do": "insert",
+          "part": "dw-r12",
+          "to": [0.5195, 0.3845, -0.1],
+          "t": [1.4, 2.0999999999999996]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-r11",
+            "dw-r12"
+          ],
+          "t": [1.2, 2.3999999999999995]
+        },
+        {
+          "do": "insert",
+          "part": "dw-b1",
+          "to": [-0.1757, 0.042, 0.1],
+          "t": [1.9, 2.5999999999999996]
+        },
+        {
+          "do": "insert",
+          "part": "dw-b2",
+          "to": [-0.1757, 0.042, -0.1],
+          "t": [1.9, 2.5999999999999996]
+        },
+        {
+          "do": "insert",
+          "part": "dw-b3",
+          "to": [0.1757, 0.042, 0.1],
+          "t": [1.9, 2.5999999999999996]
+        },
+        {
+          "do": "insert",
+          "part": "dw-b4",
+          "to": [0.1757, 0.042, -0.1],
+          "t": [1.9, 2.5999999999999996]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "dw-b1",
+            "dw-b2",
+            "dw-b3",
+            "dw-b4"
+          ],
+          "t": [1.7, 2.8999999999999995]
+        }
+      ],
+      "parts": [
+        {
+          "part": "dw-r11",
+          "qty": 10
+        }
+      ]
+    },
+    {
+      "id": "paso-10",
+      "duration": 3.8,
+      "camera": "build-right",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true,
+          "pos": [0.7385, 0.7345, 0]
+        },
+        "bottom": {
+          "visible": false
+        },
+        "dw-t1": {
+          "visible": true
+        },
+        "dw-t2": {
+          "visible": true
+        },
+        "dw-t3": {
+          "visible": true
+        },
+        "dw-t4": {
+          "visible": true
+        },
+        "dw-l31": {
+          "visible": true
+        },
+        "dw-l32": {
+          "visible": true
+        },
+        "dw-s31": {
+          "visible": true
+        },
+        "dw-s32": {
+          "visible": true
+        },
+        "dw-s33": {
+          "visible": true
+        },
+        "dw-s34": {
+          "visible": true
+        },
+        "dw-l21": {
+          "visible": true
+        },
+        "dw-l22": {
+          "visible": true
+        },
+        "dw-s21": {
+          "visible": true
+        },
+        "dw-s22": {
+          "visible": true
+        },
+        "dw-s23": {
+          "visible": true
+        },
+        "dw-s24": {
+          "visible": true
+        },
+        "dw-l11": {
+          "visible": true
+        },
+        "dw-l12": {
+          "visible": true
+        },
+        "dw-s11": {
+          "visible": true
+        },
+        "dw-s12": {
+          "visible": true
+        },
+        "dw-s13": {
+          "visible": true
+        },
+        "dw-s14": {
+          "visible": true
+        },
+        "dw-r11": {
+          "visible": true
+        },
+        "dw-r12": {
+          "visible": true
+        },
+        "dw-r21": {
+          "visible": true
+        },
+        "dw-r22": {
+          "visible": true
+        },
+        "dw-r31": {
+          "visible": true
+        },
+        "dw-r32": {
+          "visible": true
+        },
+        "dw-b1": {
+          "visible": true
+        },
+        "dw-b2": {
+          "visible": true
+        },
+        "dw-b3": {
+          "visible": true
+        },
+        "dw-b4": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "side-r",
+          "to": [0.5385, 0.7345, 0],
+          "t": [0.6, 2.4]
+        },
+        {
+          "do": "highlight",
+          "part": "side-r",
+          "t": [0.6, 2.8]
+        },
+        {
+          "do": "arrow",
+          "type": "straight",
+          "in": "kallax",
+          "at": [0.62, 0.73, 0.25],
+          "rot": [0, 0, 90],
+          "length": 0.12,
+          "t": [0.3, 2.4]
+        }
+      ],
+      "parts": [
+        {
+          "part": "side-r",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.holes-out"
+        }
+      ]
+    },
+    {
+      "id": "paso-11",
+      "duration": 10.1,
+      "camera": "build-all",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true,
+          "pos": [0, -0.117, 0]
+        },
+        "dw-t1": {
+          "visible": true
+        },
+        "dw-t2": {
+          "visible": true
+        },
+        "dw-t3": {
+          "visible": true
+        },
+        "dw-t4": {
+          "visible": true
+        },
+        "dw-l31": {
+          "visible": true
+        },
+        "dw-l32": {
+          "visible": true
+        },
+        "dw-s31": {
+          "visible": true
+        },
+        "dw-s32": {
+          "visible": true
+        },
+        "dw-s33": {
+          "visible": true
+        },
+        "dw-s34": {
+          "visible": true
+        },
+        "dw-l21": {
+          "visible": true
+        },
+        "dw-l22": {
+          "visible": true
+        },
+        "dw-s21": {
+          "visible": true
+        },
+        "dw-s22": {
+          "visible": true
+        },
+        "dw-s23": {
+          "visible": true
+        },
+        "dw-s24": {
+          "visible": true
+        },
+        "dw-l11": {
+          "visible": true
+        },
+        "dw-l12": {
+          "visible": true
+        },
+        "dw-s11": {
+          "visible": true
+        },
+        "dw-s12": {
+          "visible": true
+        },
+        "dw-s13": {
+          "visible": true
+        },
+        "dw-s14": {
+          "visible": true
+        },
+        "dw-r11": {
+          "visible": true
+        },
+        "dw-r12": {
+          "visible": true
+        },
+        "dw-r21": {
+          "visible": true
+        },
+        "dw-r22": {
+          "visible": true
+        },
+        "dw-r31": {
+          "visible": true
+        },
+        "dw-r32": {
+          "visible": true
+        },
+        "dw-b1": {
+          "visible": true
+        },
+        "dw-b2": {
+          "visible": true
+        },
+        "dw-b3": {
+          "visible": true
+        },
+        "dw-b4": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": false,
+          "pos": [-0.5385, -0.036, 0.12]
+        },
+        "sc-bl2": {
+          "visible": false,
+          "pos": [-0.5385, -0.036, -0.12]
+        },
+        "sc-br1": {
+          "visible": false,
+          "pos": [0.5385, -0.036, 0.12]
+        },
+        "sc-br2": {
+          "visible": false,
+          "pos": [0.5385, -0.036, -0.12]
+        },
+        "sc-tr1": {
+          "visible": false,
+          "pos": [0.5385, 1.505, 0.12]
+        },
+        "sc-tr2": {
+          "visible": false,
+          "pos": [0.5385, 1.505, -0.12]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "bottom",
+          "to": [0, 0.023, 0],
+          "t": [0.3, 1.6]
+        },
+        {
+          "do": "highlight",
+          "part": "bottom",
+          "t": [0.3, 2.0]
+        },
+        {
+          "do": "show",
+          "part": "sc-bl1",
+          "t": [1.9, 2.15]
+        },
+        {
+          "do": "screw",
+          "part": "sc-bl1",
+          "axis": "y",
+          "turns": 5,
+          "advance": 0.04,
+          "t": [2.15, 3.0500000000000003]
+        },
+        {
+          "do": "highlight",
+          "part": "sc-bl1",
+          "t": [1.9, 3.2]
+        },
+        {
+          "do": "show",
+          "part": "sc-bl2",
+          "t": [3.2, 3.45]
+        },
+        {
+          "do": "screw",
+          "part": "sc-bl2",
+          "axis": "y",
+          "turns": 5,
+          "advance": 0.04,
+          "t": [3.45, 4.35]
+        },
+        {
+          "do": "highlight",
+          "part": "sc-bl2",
+          "t": [3.2, 4.5]
+        },
+        {
+          "do": "show",
+          "part": "sc-br1",
+          "t": [4.5, 4.75]
+        },
+        {
+          "do": "screw",
+          "part": "sc-br1",
+          "axis": "y",
+          "turns": 5,
+          "advance": 0.04,
+          "t": [4.75, 5.6499999999999995]
+        },
+        {
+          "do": "highlight",
+          "part": "sc-br1",
+          "t": [4.5, 5.8]
+        },
+        {
+          "do": "show",
+          "part": "sc-br2",
+          "t": [5.800000000000001, 6.050000000000001]
+        },
+        {
+          "do": "screw",
+          "part": "sc-br2",
+          "axis": "y",
+          "turns": 5,
+          "advance": 0.04,
+          "t": [6.050000000000001, 6.95]
+        },
+        {
+          "do": "highlight",
+          "part": "sc-br2",
+          "t": [5.800000000000001, 7.1000000000000005]
+        },
+        {
+          "do": "show",
+          "part": "sc-tr1",
+          "t": [7.1, 7.35]
+        },
+        {
+          "do": "screw",
+          "part": "sc-tr1",
+          "axis": "y",
+          "turns": 5,
+          "advance": -0.04,
+          "t": [7.35, 8.25]
+        },
+        {
+          "do": "highlight",
+          "part": "sc-tr1",
+          "t": [7.1, 8.4]
+        },
+        {
+          "do": "show",
+          "part": "sc-tr2",
+          "t": [8.4, 8.65]
+        },
+        {
+          "do": "screw",
+          "part": "sc-tr2",
+          "axis": "y",
+          "turns": 5,
+          "advance": -0.04,
+          "t": [8.65, 9.55]
+        },
+        {
+          "do": "highlight",
+          "part": "sc-tr2",
+          "t": [8.4, 9.700000000000001]
+        },
+        {
+          "do": "tool",
+          "icon": "allen-z",
+          "at": [-0.3985, -0.026, 0.12],
+          "t": [1.9, 9.7],
+          "in": "kallax"
+        }
+      ],
+      "parts": [
+        {
+          "part": "sc-tl1",
+          "qty": 6
+        }
+      ],
+      "zoom": [
+        {
+          "in": "sc-bl1",
+          "at": [0, -0.004, 0],
+          "radius": 0.05,
+          "t": [1.9, 4.5]
+        }
+      ]
+    },
+    {
+      "id": "paso-12",
+      "duration": 6.6,
+      "camera": "felts",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fv1": {
+          "visible": true,
+          "pos": [-0.45, -0.056, 0.16]
+        },
+        "fv2": {
+          "visible": true,
+          "pos": [0.45, -0.056, 0.16]
+        },
+        "fv3": {
+          "visible": true,
+          "pos": [-0.45, -0.056, -0.16]
+        },
+        "fv4": {
+          "visible": true,
+          "pos": [0.45, -0.056, -0.16]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "fv1",
+          "to": [-0.45, 0.004, 0.16],
+          "t": [0.4, 0.9]
+        },
+        {
+          "do": "insert",
+          "part": "fv2",
+          "to": [0.45, 0.004, 0.16],
+          "t": [0.75, 1.25]
+        },
+        {
+          "do": "insert",
+          "part": "fv3",
+          "to": [-0.45, 0.004, -0.16],
+          "t": [1.1, 1.6]
+        },
+        {
+          "do": "insert",
+          "part": "fv4",
+          "to": [0.45, 0.004, -0.16],
+          "t": [1.4499999999999997, 1.9499999999999997]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "fv1",
+            "fv2",
+            "fv3",
+            "fv4"
+          ],
+          "t": [0.3, 2.3]
+        },
+        {
+          "do": "lay",
+          "part": "kallax",
+          "to": {
+            "pos": [0, 0, 0],
+            "rot": [0, 0, 0]
+          },
+          "t": [2.8, 4.8]
+        },
+        {
+          "do": "hide",
+          "part": "blanket",
+          "t": [4.8, 5.0]
+        },
+        {
+          "do": "tool",
+          "icon": "person",
+          "at": [-0.9775, 0, 0],
+          "t": [2.4, 6.6],
+          "hand": 0.5343,
+          "pose": "lift"
+        },
+        {
+          "do": "tool",
+          "icon": "person",
+          "at": [0.9775, 0, 0],
+          "t": [2.4, 6.6],
+          "hand": 0.5343,
+          "pose": "lift",
+          "flip": true
+        }
+      ],
+      "parts": [
+        {
+          "part": "show-felt",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.felts-v"
+        }
+      ]
+    },
+    {
+      "id": "paso-13",
+      "duration": 6.0,
+      "camera": "brackets",
+      "use": [
+        "bare",
+        "wall"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fv1": {
+          "visible": true
+        },
+        "fv2": {
+          "visible": true
+        },
+        "fv3": {
+          "visible": true
+        },
+        "fv4": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true,
+          "pos": [0.4375, 1.3945, -0.195]
+        },
+        "bs-rt1": {
+          "visible": false,
+          "pos": [0.5055, 1.4125, -0.172]
+        },
+        "bs-rt2": {
+          "visible": false,
+          "pos": [0.5055, 1.3765, -0.172]
+        },
+        "br-lt": {
+          "visible": true,
+          "pos": [-0.4375, 1.3945, -0.195]
+        },
+        "bs-lt1": {
+          "visible": false,
+          "pos": [-0.5055, 1.4125, -0.172]
+        },
+        "bs-lt2": {
+          "visible": false,
+          "pos": [-0.5055, 1.3765, -0.172]
+        },
+        "ex-hang-ok": {
+          "visible": true
+        },
+        "ex-hang-no": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "br-rt",
+          "to": [0.5175, 1.3945, -0.195],
+          "t": [0.5, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": "br-rt",
+          "t": [0.5, 3.1]
+        },
+        {
+          "do": "tool",
+          "icon": "screwdriver-cross",
+          "at": [0.4275, 1.3745, -0.125],
+          "t": [1.0, 3.0],
+          "in": "kallax",
+          "tilt": 60
+        },
+        {
+          "do": "show",
+          "part": "bs-rt1",
+          "t": [1.2, 1.3]
+        },
+        {
+          "do": "screw",
+          "part": "bs-rt1",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.012,
+          "t": [1.3499999999999999, 2.05]
+        },
+        {
+          "do": "show",
+          "part": "bs-rt2",
+          "t": [2.1, 2.2]
+        },
+        {
+          "do": "screw",
+          "part": "bs-rt2",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.012,
+          "t": [2.25, 2.95]
+        },
+        {
+          "do": "insert",
+          "part": "br-lt",
+          "to": [-0.5175, 1.3945, -0.195],
+          "t": [3.1, 3.7]
+        },
+        {
+          "do": "highlight",
+          "part": "br-lt",
+          "t": [3.1, 5.7]
+        },
+        {
+          "do": "tool",
+          "icon": "screwdriver-cross",
+          "at": [-0.4275, 1.3745, -0.125],
+          "t": [3.6, 5.6],
+          "in": "kallax",
+          "tilt": -60
+        },
+        {
+          "do": "show",
+          "part": "bs-lt1",
+          "t": [3.8, 3.9]
+        },
+        {
+          "do": "screw",
+          "part": "bs-lt1",
+          "axis": "x",
+          "turns": 4,
+          "advance": -0.012,
+          "t": [3.9499999999999997, 4.6499999999999995]
+        },
+        {
+          "do": "show",
+          "part": "bs-lt2",
+          "t": [4.7, 4.8]
+        },
+        {
+          "do": "screw",
+          "part": "bs-lt2",
+          "axis": "x",
+          "turns": 4,
+          "advance": -0.012,
+          "t": [4.8500000000000005, 5.55]
+        }
+      ],
+      "parts": [
+        {
+          "part": "br-rt",
+          "qty": 2
+        },
+        {
+          "part": "bs-rt1",
+          "qty": 4
+        }
+      ],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.no-hang"
+        }
+      ],
+      "zoom": [
+        {
+          "in": "ex-hang-ok",
+          "at": [0, 0.9575, 0],
+          "radius": 1.1775,
+          "only": [
+            "ex-hang-ok"
+          ],
+          "view": [0.55, -0.25, -1],
+          "t": [0, 2.6]
+        },
+        {
+          "in": "ex-hang-no",
+          "at": [0, 0.9575, 0],
+          "radius": 1.1775,
+          "only": [
+            "ex-hang-no"
+          ],
+          "view": [0.55, -0.25, -1],
+          "mark": "no",
+          "t": [0, 2.6]
+        },
+        {
+          "in": "br-rt",
+          "at": [-0.01, 0, 0.02],
+          "radius": 0.06,
+          "t": [2.6, 6.0]
+        }
+      ]
+    },
+    {
+      "id": "paso-14",
+      "duration": 3.4,
+      "camera": "brackets",
+      "use": [
+        "bare",
+        "wall"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fv1": {
+          "visible": true
+        },
+        "fv2": {
+          "visible": true
+        },
+        "fv3": {
+          "visible": true
+        },
+        "fv4": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true
+        },
+        "br-lt": {
+          "visible": true
+        },
+        "bs-rt1": {
+          "visible": true
+        },
+        "bs-rt2": {
+          "visible": true
+        },
+        "bs-lt1": {
+          "visible": true
+        },
+        "bs-lt2": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "tool",
+          "icon": "level",
+          "at": [0, 1.495, 0.12],
+          "t": [0.1, 2.3],
+          "size": 0.32
+        },
+        {
+          "do": "tool",
+          "icon": "pencil",
+          "at": [0.4365, 1.3245, -0.145],
+          "t": [0.5, 1.35],
+          "tilt": 150
+        },
+        {
+          "do": "click",
+          "at": [0.4965, 1.3945, -0.196],
+          "t": [0.8, 1.4]
+        },
+        {
+          "do": "tool",
+          "icon": "pencil",
+          "at": [-0.4365, 1.3245, -0.145],
+          "t": [1.4, 2.25],
+          "tilt": 210
+        },
+        {
+          "do": "click",
+          "at": [-0.4965, 1.3945, -0.196],
+          "t": [1.7, 2.3]
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.mark"
+        }
+      ]
+    },
+    {
+      "id": "paso-15",
+      "duration": 5.4,
+      "camera": "wall",
+      "use": [
+        "bare",
+        "wall"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fv1": {
+          "visible": true
+        },
+        "fv2": {
+          "visible": true
+        },
+        "fv3": {
+          "visible": true
+        },
+        "fv4": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true
+        },
+        "br-lt": {
+          "visible": true
+        },
+        "bs-rt1": {
+          "visible": true
+        },
+        "bs-rt2": {
+          "visible": true
+        },
+        "bs-lt1": {
+          "visible": true
+        },
+        "bs-lt2": {
+          "visible": true
+        },
+        "ws-v1": {
+          "visible": true,
+          "pos": [0.4965, 1.3995, -0.155]
+        },
+        "ws-v2": {
+          "visible": true,
+          "pos": [-0.4965, 1.3995, -0.155]
+        },
+        "ex-ws-ok": {
+          "visible": true
+        },
+        "ex-ws-no": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "move",
+          "part": "kallax",
+          "to": [0, 0, 0.6],
+          "t": [0.3, 1.3]
+        },
+        {
+          "do": "screw",
+          "part": "ws-v1",
+          "axis": "y",
+          "turns": 5,
+          "t": [1.5, 2.5]
+        },
+        {
+          "do": "move",
+          "part": "ws-v1",
+          "to": [0.4965, 1.3995, -0.192],
+          "t": [1.5, 2.5]
+        },
+        {
+          "do": "highlight",
+          "part": "ws-v1",
+          "t": [1.5, 2.7]
+        },
+        {
+          "do": "screw",
+          "part": "ws-v2",
+          "axis": "y",
+          "turns": 5,
+          "t": [2.6, 3.6]
+        },
+        {
+          "do": "move",
+          "part": "ws-v2",
+          "to": [-0.4965, 1.3995, -0.192],
+          "t": [2.6, 3.6]
+        },
+        {
+          "do": "highlight",
+          "part": "ws-v2",
+          "t": [2.6, 3.8]
+        },
+        {
+          "do": "move",
+          "part": "kallax",
+          "to": [0, 0, 0],
+          "t": [4.0, 5.0]
+        }
+      ],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.wall-screws"
+        }
+      ],
+      "zoom": [
+        {
+          "in": "ex-ws-ok",
+          "at": [0, 0, 0.004],
+          "radius": 0.028,
+          "only": [
+            "ex-ws-ok"
+          ],
+          "view": [-1, -0.3, -0.45]
+        },
+        {
+          "in": "ex-ws-no",
+          "at": [0, 0, 0.002],
+          "radius": 0.028,
+          "only": [
+            "ex-ws-no"
+          ],
+          "view": [-1, -0.3, -0.45],
+          "mark": "no"
+        }
+      ]
+    },
+    {
+      "id": "paso-16",
+      "duration": 7.2,
+      "camera": "plate",
+      "use": [
+        "bare",
+        "wall"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fv1": {
+          "visible": true
+        },
+        "fv2": {
+          "visible": true
+        },
+        "fv3": {
+          "visible": true
+        },
+        "fv4": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true
+        },
+        "br-lt": {
+          "visible": true
+        },
+        "bs-rt1": {
+          "visible": true
+        },
+        "bs-rt2": {
+          "visible": true
+        },
+        "bs-lt1": {
+          "visible": true
+        },
+        "bs-lt2": {
+          "visible": true
+        },
+        "ws-v1": {
+          "visible": true
+        },
+        "ws-v2": {
+          "visible": true
+        },
+        "pl-v1": {
+          "visible": true,
+          "pos": [0.4965, 1.3995, -0.135]
+        },
+        "pl-v2": {
+          "visible": true,
+          "pos": [-0.4965, 1.3995, -0.135]
+        },
+        "cov-rt": {
+          "visible": true,
+          "pos": [0.5175, 1.3945, -0.075]
+        },
+        "cov-lt": {
+          "visible": true,
+          "pos": [-0.5175, 1.3945, -0.075]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "pl-v1",
+          "to": [0.4965, 1.3995, -0.193],
+          "t": [0.4, 1.0]
+        },
+        {
+          "do": "move",
+          "part": "pl-v1",
+          "to": [0.4965, 1.3945, -0.193],
+          "t": [1.1, 1.5]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "pl-v1",
+            "ws-v1"
+          ],
+          "t": [0.4, 2.4]
+        },
+        {
+          "do": "insert",
+          "part": "pl-v2",
+          "to": [-0.4965, 1.3995, -0.193],
+          "t": [2.6, 3.2]
+        },
+        {
+          "do": "move",
+          "part": "pl-v2",
+          "to": [-0.4965, 1.3945, -0.193],
+          "t": [3.3, 3.7]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "pl-v2",
+            "ws-v2"
+          ],
+          "t": [2.6, 4.6]
+        },
+        {
+          "do": "insert",
+          "part": "cov-rt",
+          "to": [0.5175, 1.3945, -0.195],
+          "t": [4.800000000000001, 5.500000000000001]
+        },
+        {
+          "do": "click",
+          "in": "kallax",
+          "at": [0.4975, 1.4245, -0.175],
+          "t": [5.4, 6.000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "cov-lt",
+          "to": [-0.5175, 1.3945, -0.195],
+          "t": [5.700000000000001, 6.400000000000001]
+        },
+        {
+          "do": "click",
+          "in": "kallax",
+          "at": [-0.4975, 1.4245, -0.175],
+          "t": [6.300000000000001, 6.900000000000001]
+        }
+      ],
+      "parts": [
+        {
+          "part": "pl-v1",
+          "qty": 2
+        },
+        {
+          "part": "cov-rt",
+          "qty": 2
+        }
+      ],
+      "zoom": [
+        {
+          "in": "br-rt",
+          "at": [-0.021, 0, 0.004],
+          "radius": 0.05,
+          "t": [0, 2.4]
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "duration": 14,
+      "camera": "done",
+      "use": [
+        "bare",
+        "v-hw"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fv1": {
+          "visible": true
+        },
+        "fv2": {
+          "visible": true
+        },
+        "fv3": {
+          "visible": true
+        },
+        "fv4": {
+          "visible": true
+        }
+      },
+      "actions": [],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.other-way"
+        }
+      ]
+    },
+    {
+      "id": "paso-12h",
+      "duration": 6.8,
+      "camera": "felts-h",
+      "use": [
+        "bare",
+        "lying"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fh1": {
+          "visible": true,
+          "pos": [-0.6175, 0.1, 0.16]
+        },
+        "fh2": {
+          "visible": true,
+          "pos": [-0.6175, 0.1, -0.16]
+        },
+        "fh3": {
+          "visible": true,
+          "pos": [-0.6175, 0.55, 0.16]
+        },
+        "fh4": {
+          "visible": true,
+          "pos": [-0.6175, 0.55, -0.16]
+        },
+        "fh5": {
+          "visible": true,
+          "pos": [-0.6175, 0.92, 0.16]
+        },
+        "fh6": {
+          "visible": true,
+          "pos": [-0.6175, 0.92, -0.16]
+        },
+        "fh7": {
+          "visible": true,
+          "pos": [-0.6175, 1.37, 0.16]
+        },
+        "fh8": {
+          "visible": true,
+          "pos": [-0.6175, 1.37, -0.16]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "fh1",
+          "to": [-0.5575, 0.1, 0.16],
+          "t": [0.4, 0.9]
+        },
+        {
+          "do": "insert",
+          "part": "fh2",
+          "to": [-0.5575, 0.1, -0.16],
+          "t": [0.65, 1.15]
+        },
+        {
+          "do": "insert",
+          "part": "fh3",
+          "to": [-0.5575, 0.55, 0.16],
+          "t": [0.9, 1.4]
+        },
+        {
+          "do": "insert",
+          "part": "fh4",
+          "to": [-0.5575, 0.55, -0.16],
+          "t": [1.15, 1.65]
+        },
+        {
+          "do": "insert",
+          "part": "fh5",
+          "to": [-0.5575, 0.92, 0.16],
+          "t": [1.4, 1.9]
+        },
+        {
+          "do": "insert",
+          "part": "fh6",
+          "to": [-0.5575, 0.92, -0.16],
+          "t": [1.65, 2.15]
+        },
+        {
+          "do": "insert",
+          "part": "fh7",
+          "to": [-0.5575, 1.37, 0.16],
+          "t": [1.9, 2.4]
+        },
+        {
+          "do": "insert",
+          "part": "fh8",
+          "to": [-0.5575, 1.37, -0.16],
+          "t": [2.15, 2.65]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "fh1",
+            "fh2",
+            "fh3",
+            "fh4",
+            "fh5",
+            "fh6",
+            "fh7",
+            "fh8"
+          ],
+          "t": [0.3, 2.6]
+        },
+        {
+          "do": "lay",
+          "part": "kallax",
+          "to": {
+            "pos": [0.7325, 0.5615, 0],
+            "rot": [0, 0, 90]
+          },
+          "t": [3.0, 5.0]
+        },
+        {
+          "do": "hide",
+          "part": "blanket",
+          "t": [5.0, 5.2]
+        },
+        {
+          "do": "tool",
+          "icon": "person",
+          "at": [-1.1525, 0, 0],
+          "t": [2.6, 6.8],
+          "hand": 0.6229,
+          "pose": "tilt"
+        },
+        {
+          "do": "tool",
+          "icon": "person",
+          "at": [1.1525, 0, 0],
+          "t": [2.6, 6.8],
+          "hand": 0.6229,
+          "pose": "tilt",
+          "flip": true
+        }
+      ],
+      "parts": [
+        {
+          "part": "show-felt",
+          "qty": 2
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.felts-h"
+        }
+      ]
+    },
+    {
+      "id": "paso-13h",
+      "duration": 6.0,
+      "camera": "brackets-h",
+      "use": [
+        "bare",
+        "horiz",
+        "wall"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fh1": {
+          "visible": true
+        },
+        "fh2": {
+          "visible": true
+        },
+        "fh3": {
+          "visible": true
+        },
+        "fh4": {
+          "visible": true
+        },
+        "fh5": {
+          "visible": true
+        },
+        "fh6": {
+          "visible": true
+        },
+        "fh7": {
+          "visible": true
+        },
+        "fh8": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true,
+          "pos": [0.4375, 1.3945, -0.195]
+        },
+        "bs-rt1": {
+          "visible": false,
+          "pos": [0.5055, 1.4125, -0.172]
+        },
+        "bs-rt2": {
+          "visible": false,
+          "pos": [0.5055, 1.3765, -0.172]
+        },
+        "br-rb": {
+          "visible": true,
+          "pos": [0.4375, 0.0745, -0.195]
+        },
+        "bs-rb1": {
+          "visible": false,
+          "pos": [0.5055, 0.0925, -0.172]
+        },
+        "bs-rb2": {
+          "visible": false,
+          "pos": [0.5055, 0.0565, -0.172]
+        },
+        "ex-hang-okh": {
+          "visible": true
+        },
+        "ex-hang-noh": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "br-rt",
+          "to": [0.5175, 1.3945, -0.195],
+          "t": [0.5, 1.1]
+        },
+        {
+          "do": "highlight",
+          "part": "br-rt",
+          "t": [0.5, 3.1]
+        },
+        {
+          "do": "tool",
+          "icon": "screwdriver-cross",
+          "at": [0.4275, 1.3745, -0.125],
+          "t": [1.0, 3.0],
+          "in": "kallax",
+          "tilt": 60
+        },
+        {
+          "do": "show",
+          "part": "bs-rt1",
+          "t": [1.2, 1.3]
+        },
+        {
+          "do": "screw",
+          "part": "bs-rt1",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.012,
+          "t": [1.3499999999999999, 2.05]
+        },
+        {
+          "do": "show",
+          "part": "bs-rt2",
+          "t": [2.1, 2.2]
+        },
+        {
+          "do": "screw",
+          "part": "bs-rt2",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.012,
+          "t": [2.25, 2.95]
+        },
+        {
+          "do": "insert",
+          "part": "br-rb",
+          "to": [0.5175, 0.0745, -0.195],
+          "t": [3.1, 3.7]
+        },
+        {
+          "do": "highlight",
+          "part": "br-rb",
+          "t": [3.1, 5.7]
+        },
+        {
+          "do": "tool",
+          "icon": "screwdriver-cross",
+          "at": [0.4275, 0.0545, -0.125],
+          "t": [3.6, 5.6],
+          "in": "kallax",
+          "tilt": 60
+        },
+        {
+          "do": "show",
+          "part": "bs-rb1",
+          "t": [3.8, 3.9]
+        },
+        {
+          "do": "screw",
+          "part": "bs-rb1",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.012,
+          "t": [3.9499999999999997, 4.6499999999999995]
+        },
+        {
+          "do": "show",
+          "part": "bs-rb2",
+          "t": [4.7, 4.8]
+        },
+        {
+          "do": "screw",
+          "part": "bs-rb2",
+          "axis": "x",
+          "turns": 4,
+          "advance": 0.012,
+          "t": [4.8500000000000005, 5.55]
+        }
+      ],
+      "parts": [
+        {
+          "part": "br-rt",
+          "qty": 2
+        },
+        {
+          "part": "bs-rt1",
+          "qty": 4
+        }
+      ],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.no-hang"
+        }
+      ],
+      "zoom": [
+        {
+          "in": "ex-hang-okh",
+          "at": [0, 0.7825, 0],
+          "radius": 1.0025,
+          "only": [
+            "ex-hang-okh"
+          ],
+          "view": [0.55, -0.25, -1],
+          "t": [0, 2.6]
+        },
+        {
+          "in": "ex-hang-noh",
+          "at": [0, 0.7825, 0],
+          "radius": 1.0025,
+          "only": [
+            "ex-hang-noh"
+          ],
+          "view": [0.55, -0.25, -1],
+          "mark": "no",
+          "t": [0, 2.6]
+        },
+        {
+          "in": "br-rt",
+          "at": [-0.01, 0, 0.02],
+          "radius": 0.06,
+          "t": [2.6, 6.0]
+        }
+      ]
+    },
+    {
+      "id": "paso-14h",
+      "duration": 3.4,
+      "camera": "brackets-h",
+      "use": [
+        "bare",
+        "horiz",
+        "wall"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fh1": {
+          "visible": true
+        },
+        "fh2": {
+          "visible": true
+        },
+        "fh3": {
+          "visible": true
+        },
+        "fh4": {
+          "visible": true
+        },
+        "fh5": {
+          "visible": true
+        },
+        "fh6": {
+          "visible": true
+        },
+        "fh7": {
+          "visible": true
+        },
+        "fh8": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true
+        },
+        "br-rb": {
+          "visible": true
+        },
+        "bs-rt1": {
+          "visible": true
+        },
+        "bs-rt2": {
+          "visible": true
+        },
+        "bs-rb1": {
+          "visible": true
+        },
+        "bs-rb2": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "tool",
+          "icon": "level",
+          "at": [0, 1.149, 0.12],
+          "t": [0.1, 2.3],
+          "size": 0.32
+        },
+        {
+          "do": "tool",
+          "icon": "pencil",
+          "at": [-0.602, 0.988, -0.145],
+          "t": [0.5, 1.35],
+          "tilt": 210
+        },
+        {
+          "do": "click",
+          "at": [-0.662, 1.058, -0.196],
+          "t": [0.8, 1.4]
+        },
+        {
+          "do": "tool",
+          "icon": "pencil",
+          "at": [0.598, 0.988, -0.145],
+          "t": [1.4, 2.25],
+          "tilt": 150
+        },
+        {
+          "do": "click",
+          "at": [0.658, 1.058, -0.196],
+          "t": [1.7, 2.3]
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.mark"
+        }
+      ]
+    },
+    {
+      "id": "paso-15h",
+      "duration": 5.4,
+      "camera": "wall-h",
+      "use": [
+        "bare",
+        "horiz",
+        "wall"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fh1": {
+          "visible": true
+        },
+        "fh2": {
+          "visible": true
+        },
+        "fh3": {
+          "visible": true
+        },
+        "fh4": {
+          "visible": true
+        },
+        "fh5": {
+          "visible": true
+        },
+        "fh6": {
+          "visible": true
+        },
+        "fh7": {
+          "visible": true
+        },
+        "fh8": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true
+        },
+        "br-rb": {
+          "visible": true
+        },
+        "bs-rt1": {
+          "visible": true
+        },
+        "bs-rt2": {
+          "visible": true
+        },
+        "bs-rb1": {
+          "visible": true
+        },
+        "bs-rb2": {
+          "visible": true
+        },
+        "ws-h1": {
+          "visible": true,
+          "pos": [-0.667, 1.058, -0.155]
+        },
+        "ws-h2": {
+          "visible": true,
+          "pos": [0.653, 1.058, -0.155]
+        },
+        "ex-ws-ok": {
+          "visible": true
+        },
+        "ex-ws-no": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "move",
+          "part": "kallax",
+          "to": [0.7325, 0.5615, 0.6],
+          "t": [0.3, 1.3]
+        },
+        {
+          "do": "screw",
+          "part": "ws-h1",
+          "axis": "y",
+          "turns": 5,
+          "t": [1.5, 2.5]
+        },
+        {
+          "do": "move",
+          "part": "ws-h1",
+          "to": [-0.667, 1.058, -0.192],
+          "t": [1.5, 2.5]
+        },
+        {
+          "do": "highlight",
+          "part": "ws-h1",
+          "t": [1.5, 2.7]
+        },
+        {
+          "do": "screw",
+          "part": "ws-h2",
+          "axis": "y",
+          "turns": 5,
+          "t": [2.6, 3.6]
+        },
+        {
+          "do": "move",
+          "part": "ws-h2",
+          "to": [0.653, 1.058, -0.192],
+          "t": [2.6, 3.6]
+        },
+        {
+          "do": "highlight",
+          "part": "ws-h2",
+          "t": [2.6, 3.8]
+        },
+        {
+          "do": "move",
+          "part": "kallax",
+          "to": [0.7325, 0.5615, 0],
+          "t": [4.0, 5.0]
+        }
+      ],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.wall-screws"
+        }
+      ],
+      "zoom": [
+        {
+          "in": "ex-ws-ok",
+          "at": [0, 0, 0.004],
+          "radius": 0.028,
+          "only": [
+            "ex-ws-ok"
+          ],
+          "view": [-1, -0.3, -0.45]
+        },
+        {
+          "in": "ex-ws-no",
+          "at": [0, 0, 0.002],
+          "radius": 0.028,
+          "only": [
+            "ex-ws-no"
+          ],
+          "view": [-1, -0.3, -0.45],
+          "mark": "no"
+        }
+      ]
+    },
+    {
+      "id": "paso-16h",
+      "duration": 7.2,
+      "camera": "plate-h",
+      "use": [
+        "bare",
+        "horiz",
+        "wall"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fh1": {
+          "visible": true
+        },
+        "fh2": {
+          "visible": true
+        },
+        "fh3": {
+          "visible": true
+        },
+        "fh4": {
+          "visible": true
+        },
+        "fh5": {
+          "visible": true
+        },
+        "fh6": {
+          "visible": true
+        },
+        "fh7": {
+          "visible": true
+        },
+        "fh8": {
+          "visible": true
+        },
+        "br-rt": {
+          "visible": true
+        },
+        "br-rb": {
+          "visible": true
+        },
+        "bs-rt1": {
+          "visible": true
+        },
+        "bs-rt2": {
+          "visible": true
+        },
+        "bs-rb1": {
+          "visible": true
+        },
+        "bs-rb2": {
+          "visible": true
+        },
+        "ws-h1": {
+          "visible": true
+        },
+        "ws-h2": {
+          "visible": true
+        },
+        "pl-h1": {
+          "visible": true,
+          "pos": [-0.667, 1.058, -0.135]
+        },
+        "pl-h2": {
+          "visible": true,
+          "pos": [0.653, 1.058, -0.135]
+        },
+        "cov-rt": {
+          "visible": true,
+          "pos": [0.5175, 1.3945, -0.075]
+        },
+        "cov-rb": {
+          "visible": true,
+          "pos": [0.5175, 0.0745, -0.075]
+        }
+      },
+      "actions": [
+        {
+          "do": "insert",
+          "part": "pl-h1",
+          "to": [-0.667, 1.058, -0.193],
+          "t": [0.4, 1.0]
+        },
+        {
+          "do": "move",
+          "part": "pl-h1",
+          "to": [-0.662, 1.058, -0.193],
+          "t": [1.1, 1.5]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "pl-h1",
+            "ws-h1"
+          ],
+          "t": [0.4, 2.4]
+        },
+        {
+          "do": "insert",
+          "part": "pl-h2",
+          "to": [0.653, 1.058, -0.193],
+          "t": [2.6, 3.2]
+        },
+        {
+          "do": "move",
+          "part": "pl-h2",
+          "to": [0.658, 1.058, -0.193],
+          "t": [3.3, 3.7]
+        },
+        {
+          "do": "highlight",
+          "part": [
+            "pl-h2",
+            "ws-h2"
+          ],
+          "t": [2.6, 4.6]
+        },
+        {
+          "do": "insert",
+          "part": "cov-rt",
+          "to": [0.5175, 1.3945, -0.195],
+          "t": [4.800000000000001, 5.500000000000001]
+        },
+        {
+          "do": "click",
+          "in": "kallax",
+          "at": [0.4975, 1.4245, -0.175],
+          "t": [5.4, 6.000000000000001]
+        },
+        {
+          "do": "insert",
+          "part": "cov-rb",
+          "to": [0.5175, 0.0745, -0.195],
+          "t": [5.700000000000001, 6.400000000000001]
+        },
+        {
+          "do": "click",
+          "in": "kallax",
+          "at": [0.4975, 0.1045, -0.175],
+          "t": [6.300000000000001, 6.900000000000001]
+        }
+      ],
+      "parts": [
+        {
+          "part": "pl-h1",
+          "qty": 2
+        },
+        {
+          "part": "cov-rt",
+          "qty": 2
+        }
+      ],
+      "zoom": [
+        {
+          "in": "br-rt",
+          "at": [-0.021, 0, 0.004],
+          "radius": 0.05,
+          "t": [0, 2.4]
+        }
+      ]
+    },
+    {
+      "id": "fin-h",
+      "duration": 14,
+      "camera": "done-h",
+      "use": [
+        "bare",
+        "horiz",
+        "h-hw"
+      ],
+      "state": {
+        "top": {
+          "visible": true
+        },
+        "side-l": {
+          "visible": true
+        },
+        "d4": {
+          "visible": true
+        },
+        "s3": {
+          "visible": true
+        },
+        "d3": {
+          "visible": true
+        },
+        "s2": {
+          "visible": true
+        },
+        "d2": {
+          "visible": true
+        },
+        "s1": {
+          "visible": true
+        },
+        "d1": {
+          "visible": true
+        },
+        "side-r": {
+          "visible": true
+        },
+        "bottom": {
+          "visible": true
+        },
+        "sc-tl1": {
+          "visible": true
+        },
+        "sc-tl2": {
+          "visible": true
+        },
+        "sc-bl1": {
+          "visible": true
+        },
+        "sc-bl2": {
+          "visible": true
+        },
+        "sc-br1": {
+          "visible": true
+        },
+        "sc-br2": {
+          "visible": true
+        },
+        "sc-tr1": {
+          "visible": true
+        },
+        "sc-tr2": {
+          "visible": true
+        },
+        "fh1": {
+          "visible": true
+        },
+        "fh2": {
+          "visible": true
+        },
+        "fh3": {
+          "visible": true
+        },
+        "fh4": {
+          "visible": true
+        },
+        "fh5": {
+          "visible": true
+        },
+        "fh6": {
+          "visible": true
+        },
+        "fh7": {
+          "visible": true
+        },
+        "fh8": {
+          "visible": true
+        }
+      },
+      "actions": [],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.other-way"
+        }
+      ]
+    }
+  ],
+  "tutorials": [
+    {
+      "id": "de-pie",
+      "steps": [
+        "piezas",
+        "paso-1",
+        "paso-2",
+        "paso-3",
+        "paso-4",
+        "paso-5",
+        "paso-6",
+        "paso-7",
+        "paso-8",
+        "paso-9",
+        "paso-10",
+        "paso-11",
+        "paso-12",
+        "paso-13",
+        "paso-14",
+        "paso-15",
+        "paso-16",
+        "fin"
+      ]
+    },
+    {
+      "id": "horizontal",
+      "steps": [
+        "piezas",
+        "paso-1",
+        "paso-2",
+        "paso-3",
+        "paso-4",
+        "paso-5",
+        "paso-6",
+        "paso-7",
+        "paso-8",
+        "paso-9",
+        "paso-10",
+        "paso-11",
+        "paso-12h",
+        "paso-13h",
+        "paso-14h",
+        "paso-15h",
+        "paso-16h",
+        "fin-h"
+      ]
+    }
+  ]
+}
