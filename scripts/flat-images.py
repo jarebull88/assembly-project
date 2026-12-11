@@ -1,7 +1,7 @@
 """
 Prepara las ilustraciones planas (generadas con Gemini, ver docs/ilustraciones-prompts.md) para la web:
 quita el fondo blanco (solo el que toca el borde: el relleno blanco de la pieza se queda), borra manchas
-sueltas (marca de agua), lleva el naranja de las personas al exacto de la interfaz (#E8590C), recorta, escala y
+sueltas (marca de agua), lleva el naranja de las personas al exacto de la interfaz (#EB6B47), recorta, escala y
 guarda en WebP con transparencia en public/flat/. Los avisos (warn-*) son escenas: conservan el fondo blanco
 y el cuadrado, solo se ajusta el naranja y se escalan.
 
@@ -17,7 +17,7 @@ from scipy import ndimage
 
 OUT = Path(__file__).resolve().parent.parent / "public" / "flat"
 SIZE = {"tool": 512, "person": 768, "warn": 640}   # lado mayor (herramientas, avisos) o alto (personas), en px
-ORANGE = np.array((232, 89, 12), np.float32)   # #E8590C, el naranja de «ahora» de la interfaz
+ORANGE = np.array((235, 107, 71), np.float32)   # #EB6B47, el naranja de «ahora» de la interfaz
 
 def orange(rgb):
     """las siluetas salen de Gemini en naranjas parecidos pero no iguales: lleva al naranja exacto los píxeles

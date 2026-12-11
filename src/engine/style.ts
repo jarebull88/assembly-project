@@ -12,7 +12,7 @@ export const THEME = {
   grid: '#c3bfb5',
   ink: '#1a1a1a',
   /** color de intención: resaltados, clics */
-  accent: '#ff5a1f',
+  accent: '#eb6b47',
   outlinePx: 1.7,
   edgeAngle: 28,
 };
