@@ -14,7 +14,7 @@ export const TOOL_ICON: Record<string, string> = {
 };
 
 /** logotipo: el cuerpo toma el color del texto; play y pausa, el naranja de la web */
-export const LOGO = `<svg viewBox="12 11 593 497" aria-hidden="true"><rect x="32.5" y="31.5" width="552" height="394" rx="70" fill="none" stroke="currentColor" stroke-width="41"/><rect x="40" y="213" width="537" height="37" fill="currentColor"/><path d="M107.5 443v40.5M508.5 443v40.5" fill="none" stroke="currentColor" stroke-width="49" stroke-linecap="round"/><path d="M269 91l86 44-86 45z" fill="#E8590C" stroke="#E8590C" stroke-width="20" stroke-linejoin="round"/><rect x="258" y="275" width="42" height="104" rx="21" fill="#E8590C"/><rect x="317" y="275" width="42" height="104" rx="21" fill="#E8590C"/></svg>`;
+export const LOGO = `<svg viewBox="12 11 593 497" aria-hidden="true"><rect x="32.5" y="31.5" width="552" height="394" rx="70" fill="none" stroke="currentColor" stroke-width="41"/><rect x="40" y="213" width="537" height="37" fill="currentColor"/><path d="M107.5 443v40.5M508.5 443v40.5" fill="none" stroke="currentColor" stroke-width="49" stroke-linecap="round"/><path d="M269 91l86 44-86 45z" fill="#EB6B47" stroke="#EB6B47" stroke-width="20" stroke-linejoin="round"/><rect x="258" y="275" width="42" height="104" rx="21" fill="#EB6B47"/><rect x="317" y="275" width="42" height="104" rx="21" fill="#EB6B47"/></svg>`;
 export const ICON = {
   back: s('<path d="M15 5l-7 7 7 7"/>'),
   prev: s('<path d="M15 5l-7 7 7 7"/>'),

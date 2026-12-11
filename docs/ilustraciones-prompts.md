@@ -80,7 +80,7 @@ shadow side, tape grey.
 
 ## Personas y avisos: siluetas naranjas (dic. 2026)
 
-Las personas son **siluetas de maniquí sin cara, rellenas de un solo naranja** (#E8590C, el «ahora» de la
+Las personas son **siluetas de maniquí sin cara, rellenas de un solo naranja** (#EB6B47, el «ahora» de la
 interfaz) con el contorno negro. Referencia de estilo para todas: `warn-wall-no` (la silueta que eligió
 Jorge); adjuntarla siempre ("Match the style of the attached image exactly"). `scripts/flat-images.py`
 lleva cualquier relleno plano al naranja exacto.
@@ -91,7 +91,7 @@ lleva cualquier relleno plano al naranja exacto.
 Flat vector pictogram for a furniture assembly guide, NOT a photo, NOT a 3D render. Match the style of
 the attached image exactly.
 - One smooth faceless mannequin silhouette: the whole body is ONE solid flat fill of exactly this orange:
-  #E8590C (bright warm orange, the same in every image). No clothes, no hair, no face, no ears, no shoes,
+  #EB6B47 (bright coral orange, the same in every image). No clothes, no hair, no face, no ears, no shoes,
   no second tone, no gradient, no shading.
 - Thick black outline (#1D1B18) of uniform weight around the body; inner outline only where a limb passes
   in front of the body. Rounded head, simple hands with the fingers suggested, natural human proportions.
@@ -117,7 +117,7 @@ Flat vector pictogram for a furniture assembly guide, like the do / don't vignet
 booklet. NOT a photo, NOT a 3D render. Match the style of the attached image exactly.
 - Furniture: simple white boxes (#FFFFFF) with a thick black outline (#1D1B18), shelves visible, light warm
   grey (#D9D4CA) only for inner and shadow faces.
-- People: smooth faceless mannequin silhouettes, ONE solid flat fill of exactly #E8590C (bright warm
+- People: smooth faceless mannequin silhouettes, ONE solid flat fill of exactly #EB6B47 (bright warm
   orange), no clothes, no hair, no face, no second tone, same black outline.
 - Only what the scene needs: the furniture, the people and a simple floor line or wall corner drawn with
   thin black lines. Plain pure white background, no shadow.
