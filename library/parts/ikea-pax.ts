@@ -47,12 +47,22 @@ export const pax = [
   }),
   define({
     id: 'lib:ikea-10046278', category: 'hardware', ikeaCode: '10046278',
-    description: 'Soporte en U para el fondo (se encaja en el agujero de la trasera, −Z)',
-    holes: () => [{ at: [0, 0, 0], dir: [0, 0, -1], len: 0.022, r: 0.004 }],
+    description: 'Soporte del fondo (según el dibujo de la pág. 6 y el detalle del paso 10): grapa en ⊓ que se baja sobre el canto del zócalo trasero. Dos patas de 2,5 mm con 16,5 mm entre ellas (el espesor del zócalo); la de atrás lleva tres nervios de ajuste y un pivote redondo que entra en el agujero del zócalo; la placa de arriba se prolonga hacia delante (+Z) en una lengüeta en D sobre la que apoya el fondo. 24 mm de ancho, 16 de alto. Origen: centro de la separación entre patas, bajo la placa de arriba (las patas cuelgan hacia −Y)',
+    // el pivote sale de la pata de atrás hacia +Z y entra en el agujero del zócalo
+    holes: () => [{ at: [0, -0.008, -0.00825], dir: [0, 0, 1], len: 0.004, r: 0.0035 }],
     build: () => {
-      const s = new THREE.Shape();
-      s.moveTo(-0.014, 0); s.lineTo(-0.014, 0.03); s.lineTo(0.014, 0.03); s.lineTo(0.014, 0); s.lineTo(0.011, 0); s.lineTo(0.011, 0.026); s.lineTo(-0.011, 0.026); s.lineTo(-0.011, 0); s.lineTo(-0.014, 0);
-      return styledMesh(new THREE.ExtrudeGeometry(s, { depth: 0.02, bevelEnabled: false }).translate(0, -0.015, -0.01), { edges: 40 });
+      const GAP = 0.0165, T = 0.0025, W = 0.024, H = 0.016;
+      const g = styledMesh(box(W, 0.002, GAP + 2 * T, 0, 0.001, 0), { edges: 30 });                  // placa de arriba
+      g.add(styledMesh(box(0.016, 0.002, 0.012, 0, 0.001, GAP / 2 + T + 0.006), { edges: 30 }));      // lengüeta en D (tramo recto)
+      g.add(styledMesh(cyl(0.008, 0, 0.002, 24).translate(0, 0, GAP / 2 + T + 0.012), { edges: 30 })); // y su extremo redondo
+      const zb = -(GAP / 2 + T / 2);
+      // pata de atrás: rejilla (marco de 2 mm y nervios verticales), con el pivote redondo en el hueco del centro
+      for (const x of [-(W / 2 - 0.001), W / 2 - 0.001]) g.add(styledMesh(box(0.002, H, T, x, -H / 2, zb), { edges: 30 }));
+      g.add(styledMesh(box(W, 0.002, T, 0, -H + 0.001, zb), { edges: 30 }));
+      for (const x of [-0.008, -0.0045, 0.0045, 0.008]) g.add(styledMesh(box(0.0016, H - 0.004, T, x, -H / 2 - 0.0005, zb), { edges: 30 }));
+      g.add(styledMesh(cyl(0.0035, 0, 0.0022, 20).rotateX(Math.PI / 2).translate(0, -0.008, -GAP / 2 + 0.0011), { outline: false }));
+      g.add(styledMesh(box(W, H, T, 0, -H / 2, GAP / 2 + T / 2), { edges: 30 }));                     // pata de delante (lisa)
+      return g;
     },
   }),
   define({

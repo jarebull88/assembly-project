@@ -294,4 +294,5 @@ MEMORY = {
 "Estructura armario, gris oscuro, 100x58x236 cm": "Estrutura de roupeiro, cinzento-escuro, 100x58x236 cm",
 "beige grisáceo": "bege acinzentado",
 "gris oscuro": "cinzento-escuro",
+"Baja cada soporte del fondo sobre el canto del zócalo trasero, con la lengüeta hacia delante.": "Baixa cada suporte do fundo sobre a aresta do soco traseiro, com a lingueta virada para a frente.",
 }

@@ -49,7 +49,7 @@ model = [
         node("top", "group", [0, 2.355, 0.29], children=[node("top-board", "gen:box", params={"w": 0.962, "h": T, "d": 0.56})] + [
             node(f"top-pin-{k}", "gen:pin", [0.481 * sx, 0, dz], rot=[0, 0, -90 * sx], params={"r": 0.0035, "len": 0.012})
             for k, (sx, dz) in enumerate([(-1, -0.19), (-1, 0.19), (1, -0.19), (1, 0.19)])]),
-        board("bottom", [0, 0.077, 0.29], 0.962, T, 0.56),
+        board("bottom", [0, 0.08, 0.29], 0.962, T, 0.56),
         board("plinth-front", [0, 0.036, 0.545], 0.962, 0.066, 0.016),
         node("plinth-back", "group", [0, 0.036, 0.075], children=[node("plinth-back-board", "gen:box", params={"w": 0.898, "h": 0.066, "d": 0.016})] + [
             # ranura vertical en cada extremo: por ella entra la lengüeta ondulada de la pata
@@ -60,7 +60,7 @@ model = [
         node("foot-bl", "lib:ikea-10108698", [-0.466, 0.04, 0.075], params={"slotZ": -1}), node("foot-br", "lib:ikea-10108698", [0.466, 0.04, 0.075], rot=[0, 180, 0], params={"slotZ": 1}),
         *pair("clip", "lib:ikea-10042526", 0.466, [0.045, 0.088], mirror=False),
         *pair("fclip", "lib:ikea-10120505", 0.44, [0.05, 0.53]),
-        *pair("brk", "lib:ikea-10046278", 0.25, [0.06, 0.013], mirror=False),
+        *pair("brk", "lib:ikea-10046278", 0.25, [0.069, 0.075], mirror=False),
         node("cf-l", "lib:ikea-10042612", [-0.454, 2.31, 0.025]), node("cf-r", "lib:ikea-10042625", [0.454, 2.31, 0.025]),
         *pair("cov", "lib:ikea-10042610", 0.454, [2.31, 0.041], mirror=False),
         *pair("tf", "lib:ikea-10042543", 0.3, [2.338, 0.53]),
@@ -181,8 +181,9 @@ steps.append({"id": "paso-8", "duration": 4.5, "camera": "feet", "use": upto("pl
     "parts": [{"part": "plinth-front", "qty": 1}], "notes": [{"type": "info", "text": "notes.plinth-side"}]})
 st, acts = seq_insert(["fclip-l", "fclip-r"], [[-0.38, 0.05, 0.53], [0.38, 0.05, 0.53]], [[-0.44, 0.05, 0.53], [0.44, 0.05, 0.53]], 0.6)
 steps.append({"id": "paso-9", "duration": 3.4, "camera": "feet", "use": upto("clips-front"), "state": st, "actions": acts, "parts": [{"part": "fclip-l", "qty": 2}]})
-st, acts = seq_insert(["brk-l", "brk-r"], [[-0.25, 0.14, 0.013], [0.25, 0.14, 0.013]], [[-0.25, 0.06, 0.013], [0.25, 0.06, 0.013]], 0.6)
-steps.append({"id": "paso-10", "duration": 3.4, "camera": "feet-back", "use": upto("brackets"), "state": st, "actions": acts, "parts": [{"part": "brk-l", "qty": 2}]})
+st, acts = seq_insert(["brk-l", "brk-r"], [[-0.25, 0.15, 0.075], [0.25, 0.15, 0.075]], [[-0.25, 0.069, 0.075], [0.25, 0.069, 0.075]], 0.6)
+steps.append({"id": "paso-10", "duration": 3.4, "camera": "feet-back", "use": upto("brackets"), "state": st, "actions": acts,
+              "zoom": [{"in": "brk-l", "at": [0, -0.006, 0.0], "radius": 0.04, "view": [1.0, -0.35, -0.6]}], "parts": [{"part": "brk-l", "qty": 2}]})
 st, acts = seq_insert(["cf-r", "cf-l"], [[0.39, 2.31, 0.025], [-0.39, 2.31, 0.025]], [[0.454, 2.31, 0.025], [-0.454, 2.31, 0.025]], 0.6, dur=1.0, gap=0.3)
 acts += [{"do": "label", "text": "lib.ikea-10042625", "at": [0.454, 2.36, 0.03], "t": [0.4, 4.2]}, {"do": "label", "text": "lib.ikea-10042612", "at": [-0.454, 2.36, 0.03], "t": [1.7, 4.2]}]
 steps.append({"id": "paso-11", "duration": 4.4, "camera": "corners", "use": upto("cf-r"), "state": st, "actions": acts, "parts": [{"part": "cf-r", "qty": 1}, {"part": "cf-l", "qty": 1}]})
@@ -237,7 +238,7 @@ acts += [{"do": "click", "at": [-0.454, 2.37, 0.06], "t": [1.4, 2.2]}, {"do": "c
 steps.append({"id": "paso-20", "duration": 3.8, "camera": "corners", "use": upto("covers") + ["wall"], "state": st, "actions": acts, "parts": [{"part": "cov-l", "qty": 2}]})
 steps.append({"id": "paso-21", "duration": 4.2, "camera": "bottom", "use": upto("bottom") + ["wall"],
     "state": {"bottom": {"visible": True, "pos": [0, 0.55, 0.29]}},
-    "actions": [{"do": "insert", "part": "bottom", "to": [0, 0.077, 0.29], "t": [0.8, 2.8]},
+    "actions": [{"do": "insert", "part": "bottom", "to": [0, 0.08, 0.29], "t": [0.8, 2.8]},
                 {"do": "highlight", "part": ["brk-l", "brk-r"], "t": [2.2, 3.6]},
                 down([0.0, 0.8, 0.5], [0.3, 2.8]),
                 {"do": "click", "at": [0.3, 0.12, 0.56], "t": [2.8, 3.8]}],

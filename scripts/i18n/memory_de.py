@@ -294,4 +294,5 @@ MEMORY = {
 "Estructura armario, gris oscuro, 100x58x236 cm": "Korpus, dunkelgrau, 100x58x236 cm",
 "beige grisáceo": "graubeige",
 "gris oscuro": "dunkelgrau",
+"Baja cada soporte del fondo sobre el canto del zócalo trasero, con la lengüeta hacia delante.": "Setze jede Bodenhalterung von oben auf die Kante der hinteren Sockelblende, die Zunge nach vorn.",
 }

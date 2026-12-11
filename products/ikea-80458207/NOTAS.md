@@ -31,3 +31,7 @@ Segunda pasada con el manual AA-2174072-9 (el mismo PDF para los tres acabados) 
 - Ficha: referencia principal blanca con tres acabados más; herramienta «destornillador plano» (`tools.screwdriver-flat`), nivel y escalera como pide el manual (pág. 5).
 - Animación: dos personas planas al levantar el paquete (paso 1, postura `lift`) y al abrir los laterales (paso 3); en la fijación a la pared (paso 17) los tornillos de pared entran por la arandela y el separador (nodos `wsc-l/r`, `lib:wall-screw`) con el destornillador plano y el nivel dibujados, cámara `wall-fix` más abierta y lupa sobre el herraje.
 - Pendiente (decidir con Jorge): sí/no del manual (cinta sin tijeras, patas lo más bajas posible, tablero superior inclinado y no en vertical, tablero enrasado con los laterales); iconos de escalera y persona subida a ella; colores de clips, tapas y fijaciones (siguen en blanco, pendientes de fotos).
+
+## Soporte del fondo 10046278 (remodelado, dic. 2026)
+
+Dibujos de la pág. 6 y del detalle del paso 10: grapa en ⊓ con 16,5 mm entre patas (el espesor del zócalo trasero), pata de atrás en rejilla con un pivote redondo que entra en el agujero, y lengüeta en D prolongando la placa de arriba hacia delante para apoyar el fondo. **Interpretación mía:** se baja sobre el canto del zócalo trasero (antes se colocaba junto a la trasera); el fondo sube 3 mm (`y = 0,08`). Si el manual quiere decir otra cosa, se cambia en el generador (`brk-*`) y en la biblioteca.
