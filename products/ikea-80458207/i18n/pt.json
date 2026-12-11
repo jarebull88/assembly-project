@@ -1,5 +1,5 @@
 {
-  "subtitle": "Estrutura de roupeiro, efeito carvalho pigmentado branco, 100x58x236 cm",
+  "subtitle": "Estrutura de roupeiro, branco, 100x58x236 cm",
   "parts": {
     "frame": "Estrutura dobrada (laterais e traseira)",
     "top": "Painel superior",
@@ -11,9 +11,9 @@
     "max-22": "Máx. 22 mm"
   },
   "tools": {
-    "screwdriver": "chave de fendas",
     "level": "nível de bolha",
-    "ladder": "escadote"
+    "ladder": "escadote",
+    "screwdriver-flat": "chave de fendas"
   },
   "notes": {
     "two-people": "São precisas duas pessoas: os painéis têm mais de 2 m.",
@@ -90,6 +90,23 @@
     },
     "fin": {
       "title": "Estrutura montada. Já podes acrescentar portas, prateleiras ou gavetas PAX."
+    }
+  },
+  "variants": {
+    "80458207": {
+      "label": "branco"
+    },
+    "60458208": {
+      "label": "efeito carvalho pigmentado branco",
+      "subtitle": "Estrutura de roupeiro, efeito carvalho pigmentado branco, 100x58x236 cm"
+    },
+    "00458206": {
+      "label": "bege acinzentado",
+      "subtitle": "Estrutura de roupeiro, bege acinzentado, 100x58x236 cm"
+    },
+    "20458205": {
+      "label": "cinzento-escuro",
+      "subtitle": "Estrutura de roupeiro, cinzento-escuro, 100x58x236 cm"
     }
   }
 }

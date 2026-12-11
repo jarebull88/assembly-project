@@ -1,5 +1,5 @@
 {
-  "subtitle": "Wardrobe frame, white stained oak effect, 100x58x236 cm",
+  "subtitle": "Wardrobe frame, white, 100x58x236 cm",
   "parts": {
     "frame": "Folded frame (sides and back)",
     "top": "Top panel",
@@ -11,9 +11,9 @@
     "max-22": "Max. 22 mm"
   },
   "tools": {
-    "screwdriver": "flat screwdriver",
     "level": "spirit level",
-    "ladder": "step ladder"
+    "ladder": "step ladder",
+    "screwdriver-flat": "flat screwdriver"
   },
   "notes": {
     "two-people": "Two people are needed: the panels are over 2 m tall.",
@@ -90,6 +90,23 @@
     },
     "fin": {
       "title": "Frame assembled. You can now add PAX doors, shelves or drawers."
+    }
+  },
+  "variants": {
+    "80458207": {
+      "label": "white"
+    },
+    "60458208": {
+      "label": "white stained oak effect",
+      "subtitle": "Wardrobe frame, white stained oak effect, 100x58x236 cm"
+    },
+    "00458206": {
+      "label": "greyish beige",
+      "subtitle": "Wardrobe frame, greyish beige, 100x58x236 cm"
+    },
+    "20458205": {
+      "label": "dark grey",
+      "subtitle": "Wardrobe frame, dark grey, 100x58x236 cm"
     }
   }
 }

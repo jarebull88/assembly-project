@@ -289,4 +289,9 @@ MEMORY = {
 "Pon 8 espigas en la balda y encaja las cuatro últimas divisorias.": "Põe 8 cavilhas na prateleira e encaixa as quatro últimas divisórias.",
 "Pon 8 espigas en los extremos de las baldas, para el otro lateral.": "Põe 8 cavilhas nas extremidades das prateleiras, para a outra lateral.",
 "Van en dos filas de seis, en la cara de abajo.": "Vão em duas filas de seis, na face de baixo.",
+"Estructura armario, beige grisáceo, 100x58x236 cm": "Estrutura de roupeiro, bege acinzentado, 100x58x236 cm",
+"Estructura armario, blanco, 100x58x236 cm": "Estrutura de roupeiro, branco, 100x58x236 cm",
+"Estructura armario, gris oscuro, 100x58x236 cm": "Estrutura de roupeiro, cinzento-escuro, 100x58x236 cm",
+"beige grisáceo": "bege acinzentado",
+"gris oscuro": "cinzento-escuro",
 }

@@ -289,4 +289,9 @@ MEMORY = {
 "Pon 8 espigas en la balda y encaja las cuatro últimas divisorias.": "Setze 8 Dübel in den Einlegeboden und stecke die letzten vier Zwischenwände auf.",
 "Pon 8 espigas en los extremos de las baldas, para el otro lateral.": "Setze 8 Dübel in die Enden der Einlegeböden, für das andere Seitenteil.",
 "Van en dos filas de seis, en la cara de abajo.": "Sie kommen in zwei Reihen zu je sechs an die Unterseite.",
+"Estructura armario, beige grisáceo, 100x58x236 cm": "Korpus, graubeige, 100x58x236 cm",
+"Estructura armario, blanco, 100x58x236 cm": "Korpus, weiß, 100x58x236 cm",
+"Estructura armario, gris oscuro, 100x58x236 cm": "Korpus, dunkelgrau, 100x58x236 cm",
+"beige grisáceo": "graubeige",
+"gris oscuro": "dunkelgrau",
 }

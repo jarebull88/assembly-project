@@ -1,9 +1,10 @@
-"""Genera products/ikea-60458208/product.json (pasos, modelo y cámaras).
+"""Genera products/ikea-80458207/product.json (pasos, modelo y cámaras).
 
-Uso: python3 scripts/products/ikea-60458208.py products/ikea-60458208/product.json
+Uso: python3 scripts/products/ikea-80458207.py products/ikea-80458207/product.json
 Editar este script y regenerar; no editar el JSON a mano. Los textos (i18n) no se tocan aquí.
 """
 import json, re, sys
+from flat_tools import tool, people, fit_tools, widen, POSES
 r = lambda v: round(v, 4)
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
     n = {"id": id, "use": use}
@@ -36,7 +37,7 @@ HW = {
     "clips-back": ["clip-l", "clip-r"], "plinth-back": ["plinth-back"], "plinth-front": ["plinth-front"],
     "clips-front": ["fclip-l", "fclip-r"], "brackets": ["brk-l", "brk-r"], "cf-r": ["cf-r"], "cf-l": ["cf-l"],
     "top": ["top"], "top-fittings": ["tf-l", "tf-r"], "dowels": ["dw-l", "dw-r"], "spacers": ["ws-l", "ws-r"],
-    "washers": ["wa-l", "wa-r"], "covers": ["cov-l", "cov-r"], "bottom": ["bottom"],
+    "washers": ["wa-l", "wa-r"], "wscrews": ["wsc-l", "wsc-r"], "covers": ["cov-l", "cov-r"], "bottom": ["bottom"],
 }
 model = [
     node("wall", "gen:box", [0, 1.35, -0.032], params={"w": 2.6, "h": 2.7, "d": 0.02, "outline": False}, material="soft", visible=False),
@@ -66,6 +67,7 @@ model = [
         *pair("dw", "lib:ikea-101349", 0.466, [0.085, 0.53], mirror=False),
         *pair("ws", "lib:ikea-10046275", 0.442, [2.306, 0.005], mirror=False, rotl=[-90, 0, 0]),
         *pair("wa", "lib:ikea-100823", 0.442, [2.306, 0.0266], mirror=False, rotl=[90, 0, 0]),
+        *[node(f"wsc-{k}", "lib:wall-screw", [x, 2.306, 0.0295], rot=[90, 0, 0]) for k, x in (("l", -0.442), ("r", 0.442))],
         node("allen", "lib:ikea-10094315", [0.466, 0.079, 0.53], visible=False),
     ]),
 ]
@@ -123,6 +125,7 @@ steps.append({"id": "paso-1", "duration": 5, "camera": "lift", "use": ["bare", "
     "actions": [{"do": "rotate", "part": "frame", "axis": "x", "to": 0, "t": [0.8, 3.6]},
                 {"do": "arrow", "type": "arc", "at": [0.62, 0, 0], "rot": [0, -90, 0], "radius": 1.3, "from": 12, "to": 72, "thickness": 0.012, "t": [0.3, 3.6]}],
     "notes": [{"type": "warning", "text": "notes.two-people"}]})
+steps[-1]["actions"] += people(-0.5, 0.5, 0.3, 1.15, 0.2, 4.4, pose=POSES["up"])
 # 2 cinta
 steps.append({"id": "paso-2", "duration": 4.5, "camera": "stack", "use": ["bare", "folded"],
     "state": {"strap-1": {"visible": True}, "strap-2": {"visible": True}},
@@ -138,6 +141,7 @@ steps.append({"id": "paso-3", "duration": 5, "camera": "unfold", "use": ["bare",
                 {"do": "rotate", "part": "hinge-l", "axis": "y", "to": 0, "t": [1.2, 3.4]},
                 {"do": "arrow", "type": "arc", "at": [0.499, 1.3, 0], "rot": [90, 0, 0], "radius": 0.45, "from": 172, "to": 102, "thickness": 0.01, "t": [0.3, 2.9]},
                 {"do": "arrow", "type": "arc", "at": [-0.499, 1.3, 0], "rot": [90, 0, 0], "radius": 0.45, "from": 8, "to": 78, "thickness": 0.01, "t": [0.8, 3.4]}]})
+steps[-1]["actions"] += people(-0.5, 0.5, 0.45, 1.2, 0.1, None, pose=POSES["h"])
 # 5 patas: encajar los pivotes en la ranura y desplazar la pata hacia abajo
 F = {"foot-fl": [-0.466, 0.04, 0.53], "foot-fr": [0.466, 0.04, 0.53], "foot-bl": [-0.466, 0.04, 0.075], "foot-br": [0.466, 0.04, 0.075]}
 st, acts = {}, []
@@ -219,9 +223,15 @@ acts.append({"do": "label", "text": "labels.max-22", "at": [0.442, 2.36, 0.0], "
 steps.append({"id": "paso-18", "duration": 4.6, "camera": "corners", "use": upto("spacers") + ["wall"], "state": st, "actions": acts,
               "parts": [{"part": "ws-l", "qty": 2}], "notes": [{"type": "info", "text": "notes.spacer"}]})
 st, acts = seq_insert(["wa-l", "wa-r"], [[-0.442, 2.306, 0.12], [0.442, 2.306, 0.12]], [[-0.442, 2.306, 0.0266], [0.442, 2.306, 0.0266]], 0.6)
-acts += [{"do": "arrow", "type": "straight", "at": [x, 2.306, 0.22], "rot": [-90, 0, 0], "length": 0.12, "t": [2.6, 4.2]} for x in (-0.442, 0.442)]
-steps.append({"id": "paso-19", "duration": 4.4, "camera": "corners", "use": upto("washers") + ["wall"], "state": st, "actions": acts,
-              "parts": [{"part": "wa-l", "qty": 2}], "notes": [{"type": "warning", "text": "notes.wall-fix"}]})
+# los tornillos de pared entran por la arandela y el separador, hasta la pared; el destornillador plano se dibuja junto al primero
+for k, (i, x) in enumerate([("wsc-l", -0.442), ("wsc-r", 0.442)]):
+    a0 = 2.3 + k * 1.4
+    st[i] = {"visible": True, "pos": [x, 2.306, 0.1]}
+    acts += [{"do": "move", "part": i, "to": [x, 2.306, 0.0295], "t": [a0, a0 + 1.1]}, {"do": "screw", "part": i, "axis": "y", "turns": 4, "t": [a0, a0 + 1.1]},
+             {"do": "highlight", "part": i, "t": [a0 - 0.1, a0 + 1.3]}]
+acts += [tool("screwdriver-flat", [-0.3, 2.28, 0.2], [2.1, None], tilt=60, size=0.3), tool("level", [0, 2.42, 0.29], [0.1, None], size=0.4)]
+steps.append({"id": "paso-19", "duration": 5.4, "camera": "wall-fix", "use": upto("washers") + ["wall"], "state": st, "actions": acts,
+              "zoom": [{"in": "cf-r", "at": [-0.012, -0.004, 0.03], "radius": 0.045}], "parts": [{"part": "wa-l", "qty": 2}, {"part": "wsc-l", "qty": 2}], "notes": [{"type": "warning", "text": "notes.wall-fix"}]})
 st, acts = seq_insert(["cov-l", "cov-r"], [[-0.454, 2.31, 0.12], [0.454, 2.31, 0.12]], [[-0.454, 2.31, 0.041], [0.454, 2.31, 0.041]], 0.6)
 acts += [{"do": "click", "at": [-0.454, 2.37, 0.06], "t": [1.4, 2.2]}, {"do": "click", "at": [0.454, 2.37, 0.06], "t": [2.45, 3.25]}]
 steps.append({"id": "paso-20", "duration": 3.8, "camera": "corners", "use": upto("covers") + ["wall"], "state": st, "actions": acts, "parts": [{"part": "cov-l", "qty": 2}]})
@@ -243,12 +253,18 @@ for st_ in steps:
         st_["id"] = renum[st_["id"]]
 
 product = {
-    "id": "ikea-60458208", "brand": "IKEA", "name": "PAX", "reference": "60458208", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.jpg"},
-    "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-efecto-roble-tinte-blanco-60458208/",
+    "id": "ikea-80458207", "brand": "IKEA", "name": "PAX", "reference": "80458207", "category": "furniture",
+    "media": {"photo": "photo.png", "dimensions": "dimensions.jpg"},
+    "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-blanco-80458207/",
+    # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
+    "variants": [
+        {"reference": "60458208", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-efecto-roble-tinte-blanco-60458208/"},
+        {"reference": "00458206", "photo": "photo-beige.jpg", "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-beige-grisaceo-00458206/"},
+        {"reference": "20458205", "photo": "photo-gris-oscuro.jpg", "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-gris-oscuro-20458205/"},
+    ],
     "manual": "AA-2174072-9",
     "dimensions": {"width_cm": 100, "depth_cm": 58, "height_cm": 236},
-    "assembly": {"people": 2, "wallFix": True, "tools": ["tools.screwdriver", "tools.level", "tools.ladder"]},
+    "assembly": {"people": 2, "wallFix": True, "tools": ["tools.screwdriver-flat", "tools.level", "tools.ladder"]},
     "model": model,
     "cameras": {
         "parts": {"pos": [0.2, 3.5, 3.0], "target": [0.05, 0, 0.12]},
@@ -260,6 +276,7 @@ product = {
         "corner-r": {"pos": [0.05, 1.95, 1.0], "target": [0.42, 2.3, 0.06]},
         "corner-l": {"pos": [-0.05, 1.95, 1.0], "target": [-0.42, 2.3, 0.06]},
         "corners": {"pos": [0, 1.8, 1.5], "target": [0, 2.24, 0.08]},
+        "wall-fix": {"pos": [0, 2.05, 2.3], "target": [0, 2.22, 0.1]},
         "top": {"pos": [1.7, 1.9, 2.6], "target": [0, 1.95, 0.3]},
         "top-front": {"pos": [0.3, 1.8, 1.6], "target": [0, 2.32, 0.5]},
         "level": {"pos": [0.15, 0.62, 1.25], "target": [0.42, 0.09, 0.52]},
@@ -269,6 +286,8 @@ product = {
     },
     "states": states, "steps": steps,
 }
+widen(product["cameras"], ["lift", "unfold"], 1.12)
+fit_tools(product["steps"])
 out = json.dumps(product, ensure_ascii=False, indent=2)
 out = re.sub(r'\[\s+([-\d.,\s]+?)\s+\]', lambda m: '[' + ', '.join(x.strip() for x in m.group(1).split(',')) + ']', out)
 open(sys.argv[1], 'w').write(out + '\n')

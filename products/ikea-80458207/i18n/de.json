@@ -1,5 +1,5 @@
 {
-  "subtitle": "Korpus, Eichenachbildung weiß lasiert, 100x58x236 cm",
+  "subtitle": "Korpus, weiß, 100x58x236 cm",
   "parts": {
     "frame": "Zusammengeklappter Korpus (Seitenteile und Rückwand)",
     "top": "Obere Platte",
@@ -11,9 +11,9 @@
     "max-22": "Max. 22 mm"
   },
   "tools": {
-    "screwdriver": "Schlitz-Schraubendreher",
     "level": "Wasserwaage",
-    "ladder": "Trittleiter"
+    "ladder": "Trittleiter",
+    "screwdriver-flat": "Schlitz-Schraubendreher"
   },
   "notes": {
     "two-people": "Dafür braucht es zwei Personen: Die Platten sind über 2 m hoch.",
@@ -90,6 +90,23 @@
     },
     "fin": {
       "title": "Korpus aufgebaut. Jetzt kannst du PAX Türen, Einlegeböden oder Schubladen ergänzen."
+    }
+  },
+  "variants": {
+    "80458207": {
+      "label": "weiß"
+    },
+    "60458208": {
+      "label": "Eichenachbildung weiß lasiert",
+      "subtitle": "Korpus, Eichenachbildung weiß lasiert, 100x58x236 cm"
+    },
+    "00458206": {
+      "label": "graubeige",
+      "subtitle": "Korpus, graubeige, 100x58x236 cm"
+    },
+    "20458205": {
+      "label": "dunkelgrau",
+      "subtitle": "Korpus, dunkelgrau, 100x58x236 cm"
     }
   }
 }

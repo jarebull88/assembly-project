@@ -1,14 +1,31 @@
 {
-  "id": "ikea-60458208",
+  "id": "ikea-80458207",
   "brand": "IKEA",
   "name": "PAX",
-  "reference": "60458208",
+  "reference": "80458207",
   "category": "furniture",
   "media": {
-    "photo": "photo.jpg",
+    "photo": "photo.png",
     "dimensions": "dimensions.jpg"
   },
-  "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-efecto-roble-tinte-blanco-60458208/",
+  "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-blanco-80458207/",
+  "variants": [
+    {
+      "reference": "60458208",
+      "photo": "photo-roble.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-efecto-roble-tinte-blanco-60458208/"
+    },
+    {
+      "reference": "00458206",
+      "photo": "photo-beige.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-beige-grisaceo-00458206/"
+    },
+    {
+      "reference": "20458205",
+      "photo": "photo-gris-oscuro.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-gris-oscuro-20458205/"
+    }
+  ],
   "manual": "AA-2174072-9",
   "dimensions": {
     "width_cm": 100,
@@ -19,7 +36,7 @@
     "people": 2,
     "wallFix": true,
     "tools": [
-      "tools.screwdriver",
+      "tools.screwdriver-flat",
       "tools.level",
       "tools.ladder"
     ]
@@ -433,6 +450,18 @@
           "rot": [90, 0, 0]
         },
         {
+          "id": "wsc-l",
+          "use": "lib:wall-screw",
+          "pos": [-0.442, 2.306, 0.0295],
+          "rot": [90, 0, 0]
+        },
+        {
+          "id": "wsc-r",
+          "use": "lib:wall-screw",
+          "pos": [0.442, 2.306, 0.0295],
+          "rot": [90, 0, 0]
+        },
+        {
           "id": "allen",
           "use": "lib:ikea-10094315",
           "pos": [0.466, 0.079, 0.53],
@@ -549,7 +578,7 @@
       "target": [0.05, 0, 0.12]
     },
     "lift": {
-      "pos": [3.6, 2.1, 4.4],
+      "pos": [4.032, 2.25, 4.844],
       "target": [0, 0.85, 0.7]
     },
     "stack": {
@@ -557,7 +586,7 @@
       "target": [0, 1.15, 0]
     },
     "unfold": {
-      "pos": [2.6, 2.3, 4.4],
+      "pos": [2.912, 2.444, 4.898],
       "target": [0, 1.1, 0.25]
     },
     "feet": {
@@ -579,6 +608,10 @@
     "corners": {
       "pos": [0, 1.8, 1.5],
       "target": [0, 2.24, 0.08]
+    },
+    "wall-fix": {
+      "pos": [0, 2.05, 2.3],
+      "target": [0, 2.22, 0.1]
     },
     "top": {
       "pos": [1.7, 1.9, 2.6],
@@ -676,6 +709,12 @@
           "visible": false
         },
         "wa-r": {
+          "visible": false
+        },
+        "wsc-l": {
+          "visible": false
+        },
+        "wsc-r": {
           "visible": false
         },
         "cov-l": {
@@ -824,6 +863,16 @@
           "visible": true
         },
         "wa-r": {
+          "visible": true
+        }
+      }
+    },
+    "hw-wscrews": {
+      "nodes": {
+        "wsc-l": {
+          "visible": true
+        },
+        "wsc-r": {
           "visible": true
         }
       }
@@ -1115,6 +1164,23 @@
           "to": 72,
           "thickness": 0.012,
           "t": [0.3, 3.6]
+        },
+        {
+          "do": "tool",
+          "icon": "person",
+          "at": [-0.92, 0, 0.3],
+          "t": [0.2, 4.4],
+          "hand": 0.6765,
+          "pose": "lift"
+        },
+        {
+          "do": "tool",
+          "icon": "person",
+          "at": [0.92, 0, 0.3],
+          "t": [0.2, 4.4],
+          "hand": 0.6765,
+          "pose": "lift",
+          "flip": true
         }
       ],
       "notes": [
@@ -1245,6 +1311,23 @@
           "to": 78,
           "thickness": 0.01,
           "t": [0.8, 3.4]
+        },
+        {
+          "do": "tool",
+          "icon": "person",
+          "at": [-0.92, 0, 0.45],
+          "t": [0.1, 5],
+          "hand": 0.7059,
+          "pose": "carry"
+        },
+        {
+          "do": "tool",
+          "icon": "person",
+          "at": [0.92, 0, 0.45],
+          "t": [0.1, 5],
+          "hand": 0.7059,
+          "pose": "carry",
+          "flip": true
         }
       ]
     },
@@ -2152,8 +2235,8 @@
     },
     {
       "id": "paso-17",
-      "duration": 4.4,
-      "camera": "corners",
+      "duration": 5.4,
+      "camera": "wall-fix",
       "use": [
         "bare",
         "hw-feet",
@@ -2178,6 +2261,14 @@
         "wa-r": {
           "visible": true,
           "pos": [0.442, 2.306, 0.12]
+        },
+        "wsc-l": {
+          "visible": true,
+          "pos": [-0.442, 2.306, 0.1]
+        },
+        "wsc-r": {
+          "visible": true,
+          "pos": [0.442, 2.306, 0.1]
         }
       },
       "actions": [
@@ -2204,25 +2295,71 @@
           "t": [1.45, 2.85]
         },
         {
-          "do": "arrow",
-          "type": "straight",
-          "at": [-0.442, 2.306, 0.22],
-          "rot": [-90, 0, 0],
-          "length": 0.12,
-          "t": [2.6, 4.2]
+          "do": "move",
+          "part": "wsc-l",
+          "to": [-0.442, 2.306, 0.0295],
+          "t": [2.3, 3.4]
         },
         {
-          "do": "arrow",
-          "type": "straight",
-          "at": [0.442, 2.306, 0.22],
-          "rot": [-90, 0, 0],
-          "length": 0.12,
-          "t": [2.6, 4.2]
+          "do": "screw",
+          "part": "wsc-l",
+          "axis": "y",
+          "turns": 4,
+          "t": [2.3, 3.4]
+        },
+        {
+          "do": "highlight",
+          "part": "wsc-l",
+          "t": [2.1999999999999997, 3.5999999999999996]
+        },
+        {
+          "do": "move",
+          "part": "wsc-r",
+          "to": [0.442, 2.306, 0.0295],
+          "t": [3.6999999999999997, 4.8]
+        },
+        {
+          "do": "screw",
+          "part": "wsc-r",
+          "axis": "y",
+          "turns": 4,
+          "t": [3.6999999999999997, 4.8]
+        },
+        {
+          "do": "highlight",
+          "part": "wsc-r",
+          "t": [3.5999999999999996, 5.0]
+        },
+        {
+          "do": "tool",
+          "icon": "screwdriver-flat",
+          "at": [-0.3, 2.28, 0.2],
+          "t": [2.1, 5.4],
+          "tilt": 60,
+          "size": 0.3
+        },
+        {
+          "do": "tool",
+          "icon": "level",
+          "at": [0, 2.42, 0.29],
+          "t": [0.1, 5.4],
+          "size": 0.4
+        }
+      ],
+      "zoom": [
+        {
+          "in": "cf-r",
+          "at": [-0.012, -0.004, 0.03],
+          "radius": 0.045
         }
       ],
       "parts": [
         {
           "part": "wa-l",
+          "qty": 2
+        },
+        {
+          "part": "wsc-l",
           "qty": 2
         }
       ],
@@ -2252,6 +2389,7 @@
         "hw-dowels",
         "hw-spacers",
         "hw-washers",
+        "hw-wscrews",
         "wall"
       ],
       "state": {
@@ -2324,6 +2462,7 @@
         "hw-dowels",
         "hw-spacers",
         "hw-washers",
+        "hw-wscrews",
         "hw-covers",
         "wall"
       ],

@@ -288,4 +288,9 @@ MEMORY = {
 "Pon 8 espigas en la balda y encaja las cuatro últimas divisorias.": "Mettez 8 tourillons dans l'étagère et emboîtez les quatre dernières cloisons.",
 "Pon 8 espigas en los extremos de las baldas, para el otro lateral.": "Mettez 8 tourillons aux extrémités des étagères, pour l'autre côté.",
 "Van en dos filas de seis, en la cara de abajo.": "Ils vont sur deux rangées de six, sous le meuble.",
+"Estructura armario, beige grisáceo, 100x58x236 cm": "Caisson, beige grisâtre, 100x58x236 cm",
+"Estructura armario, blanco, 100x58x236 cm": "Caisson, blanc, 100x58x236 cm",
+"Estructura armario, gris oscuro, 100x58x236 cm": "Caisson, gris foncé, 100x58x236 cm",
+"beige grisáceo": "beige grisâtre",
+"gris oscuro": "gris foncé",
 }

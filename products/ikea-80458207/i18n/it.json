@@ -1,5 +1,5 @@
 {
-  "subtitle": "Struttura armadio, effetto rovere tinto bianco, 100x58x236 cm",
+  "subtitle": "Struttura armadio, bianco, 100x58x236 cm",
   "parts": {
     "frame": "Struttura ripiegata (fianchi e retro)",
     "top": "Pannello superiore",
@@ -11,9 +11,9 @@
     "max-22": "Max. 22 mm"
   },
   "tools": {
-    "screwdriver": "cacciavite a taglio",
     "level": "livella",
-    "ladder": "scala"
+    "ladder": "scala",
+    "screwdriver-flat": "cacciavite a taglio"
   },
   "notes": {
     "two-people": "Servono due persone: i pannelli sono alti più di 2 m.",
@@ -90,6 +90,23 @@
     },
     "fin": {
       "title": "Struttura montata. Ora puoi aggiungere ante, ripiani o cassetti PAX."
+    }
+  },
+  "variants": {
+    "80458207": {
+      "label": "bianco"
+    },
+    "60458208": {
+      "label": "effetto rovere tinto bianco",
+      "subtitle": "Struttura armadio, effetto rovere tinto bianco, 100x58x236 cm"
+    },
+    "00458206": {
+      "label": "beige grigiastro",
+      "subtitle": "Struttura armadio, beige grigiastro, 100x58x236 cm"
+    },
+    "20458205": {
+      "label": "grigio scuro",
+      "subtitle": "Struttura armadio, grigio scuro, 100x58x236 cm"
     }
   }
 }

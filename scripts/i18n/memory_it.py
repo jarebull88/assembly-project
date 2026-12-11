@@ -289,4 +289,9 @@ MEMORY = {
 "Pon 8 espigas en la balda y encaja las cuatro últimas divisorias.": "Metti 8 tasselli nel ripiano e incastra gli ultimi quattro divisori.",
 "Pon 8 espigas en los extremos de las baldas, para el otro lateral.": "Metti 8 tasselli alle estremità dei ripiani, per l'altro fianco.",
 "Van en dos filas de seis, en la cara de abajo.": "Vanno su due file da sei, sulla faccia inferiore.",
+"Estructura armario, beige grisáceo, 100x58x236 cm": "Struttura armadio, beige grigiastro, 100x58x236 cm",
+"Estructura armario, blanco, 100x58x236 cm": "Struttura armadio, bianco, 100x58x236 cm",
+"Estructura armario, gris oscuro, 100x58x236 cm": "Struttura armadio, grigio scuro, 100x58x236 cm",
+"beige grisáceo": "beige grigiastro",
+"gris oscuro": "grigio scuro",
 }

@@ -1,5 +1,7 @@
 # PAX estructura 100x58x236: notas de trabajo
 
+- **Acabados con la misma guía (`variants`):** blanco 80458207 (principal), efecto roble tinte blanco 60458208 (la referencia original de esta guía), beige grisáceo 00458206 y gris oscuro 20458205 (fotos en `media/photo*.jpg`). El 3D sigue blanco. La carpeta se llamaba `ikea-60458208`; renombrada al cambiar la principal (dic. 2026).
+
 - **Nombre:** PAX · **Subtítulo (es):** Estructura armario, efecto roble tinte blanco, 100x58x236 cm
 - **Referencia:** 60458208 (604.582.08) · **Manual:** AA-2174072-9 (24 páginas; el PDF se borra al terminar)
 - **Montaje:** 2 personas, fijación a la pared obligatoria. No incluidos: destornillador plano, nivel, escalera, tornillos y tacos de pared.
@@ -22,3 +24,10 @@
 - Vistas de detalle en patas, clips y zócalo trasero.
 - Pivotes del tablero superior (`top-pin-*`, `gen:pin`) para que se vean sus agujeros en los laterales.
 - No se animan personas ni la escalera; se indican en los avisos.
+
+## Revisión (dic. 2026)
+
+Segunda pasada con el manual AA-2174072-9 (el mismo PDF para los tres acabados) y lo aprendido en las KALLAX:
+- Ficha: referencia principal blanca con tres acabados más; herramienta «destornillador plano» (`tools.screwdriver-flat`), nivel y escalera como pide el manual (pág. 5).
+- Animación: dos personas planas al levantar el paquete (paso 1, postura `lift`) y al abrir los laterales (paso 3); en la fijación a la pared (paso 17) los tornillos de pared entran por la arandela y el separador (nodos `wsc-l/r`, `lib:wall-screw`) con el destornillador plano y el nivel dibujados, cámara `wall-fix` más abierta y lupa sobre el herraje.
+- Pendiente (decidir con Jorge): sí/no del manual (cinta sin tijeras, patas lo más bajas posible, tablero superior inclinado y no en vertical, tablero enrasado con los laterales); iconos de escalera y persona subida a ella; colores de clips, tapas y fijaciones (siguen en blanco, pendientes de fotos).

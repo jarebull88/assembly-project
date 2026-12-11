@@ -1,5 +1,5 @@
 {
-  "subtitle": "Estructura armario, efecto roble tinte blanco, 100x58x236 cm",
+  "subtitle": "Estructura armario, blanco, 100x58x236 cm",
   "parts": {
     "frame": "Estructura plegada (laterales y trasera)",
     "top": "Tablero superior",
@@ -11,9 +11,9 @@
     "max-22": "Máx. 22 mm"
   },
   "tools": {
-    "screwdriver": "destornillador plano",
     "level": "nivel",
-    "ladder": "escalera"
+    "ladder": "escalera",
+    "screwdriver-flat": "destornillador plano"
   },
   "notes": {
     "two-people": "Hacen falta dos personas: los paneles miden más de 2 m.",
@@ -90,6 +90,23 @@
     },
     "fin": {
       "title": "Estructura montada. Ya puedes añadir puertas, baldas o cajones PAX."
+    }
+  },
+  "variants": {
+    "80458207": {
+      "label": "blanco"
+    },
+    "60458208": {
+      "label": "efecto roble tinte blanco",
+      "subtitle": "Estructura armario, efecto roble tinte blanco, 100x58x236 cm"
+    },
+    "00458206": {
+      "label": "beige grisáceo",
+      "subtitle": "Estructura armario, beige grisáceo, 100x58x236 cm"
+    },
+    "20458205": {
+      "label": "gris oscuro",
+      "subtitle": "Estructura armario, gris oscuro, 100x58x236 cm"
     }
   }
 }

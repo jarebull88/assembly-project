@@ -1,5 +1,5 @@
 {
-  "subtitle": "Caisson, effet chêne teinté blanc, 100x58x236 cm",
+  "subtitle": "Caisson, blanc, 100x58x236 cm",
   "parts": {
     "frame": "Caisson plié (côtés et dos)",
     "top": "Panneau supérieur",
@@ -11,9 +11,9 @@
     "max-22": "Max. 22 mm"
   },
   "tools": {
-    "screwdriver": "tournevis plat",
     "level": "niveau à bulle",
-    "ladder": "escabeau"
+    "ladder": "escabeau",
+    "screwdriver-flat": "tournevis plat"
   },
   "notes": {
     "two-people": "Il faut être deux : les panneaux mesurent plus de 2 m.",
@@ -90,6 +90,23 @@
     },
     "fin": {
       "title": "Caisson monté. Vous pouvez maintenant ajouter des portes, des étagères ou des tiroirs PAX."
+    }
+  },
+  "variants": {
+    "80458207": {
+      "label": "blanc"
+    },
+    "60458208": {
+      "label": "effet chêne teinté blanc",
+      "subtitle": "Caisson, effet chêne teinté blanc, 100x58x236 cm"
+    },
+    "00458206": {
+      "label": "beige grisâtre",
+      "subtitle": "Caisson, beige grisâtre, 100x58x236 cm"
+    },
+    "20458205": {
+      "label": "gris foncé",
+      "subtitle": "Caisson, gris foncé, 100x58x236 cm"
     }
   }
 }
