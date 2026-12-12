@@ -46,7 +46,7 @@ export const generators = [
   }),
   define({
     id: 'gen:box', category: 'generator',
-    description: 'Caja centrada: w (x), h (y), d (z). Para tableros usar gen:panel',
+    description: 'Caja centrada: w (x), h (y), d (z). Opcional notch: [alto, fondo], rebaje de la arista −Y/−Z en todo el ancho (laterales de librería con hueco para el rodapié). Para tableros usar gen:panel',
     defaults: { w: 0.1, h: 0.1, d: 0.1 },
     build: (p, c) => styledMesh(new THREE.BoxGeometry(p.w, p.h, p.d), opts(p, c.tone)),
   }),

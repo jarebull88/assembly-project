@@ -31,8 +31,11 @@ Metal cincado. Disco central de unos Ø 9,2 mm con la cara de arriba en cono (em
 
 101351 espiga en hélice · 119081 excéntrica (cuerpo de la 106720) · 131372 soporte de balda (desde las fotos) · 151705 pasador de disco · 151706 taco con aletas · 109041 tornillo · 106989 escuadra en L. Nombres en `src/i18n/*.json → lib.*`.
 
+## Hecho después
+
+- Sí/no del paso 3 (agujeros de las excéntricas hacia dentro / hacia fuera): `cam_holes_sino` en `scripts/products/sino.py`, con un lateral y dos tableros de ejemplo.
+- Escotadura de abajo atrás de los laterales (7 × 2 cm, a la altura del zócalo): `notch` de `gen:box` (`NOTCH` en el generador); el motor sigue perforando los agujeros en la tabla en L.
+
 ## Pendiente
 
-- Sí/no del paso 3 del manual (tableros con los agujeros de las excéntricas hacia dentro): de momento es una nota.
-- La escotadura de 8 cm de abajo atrás de los laterales (para el rodapié) no está modelada: los laterales son cajas para poder perforarlas.
 - Fotos de la escuadra 106989, de los tacos 151705/151706 y de la espiga 101351 para afinarlos.

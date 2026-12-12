@@ -85,7 +85,8 @@
               "params": {
                 "w": 0.018,
                 "h": 1.06,
-                "d": 0.28
+                "d": 0.28,
+                "notch": [0.07, 0.02]
               },
               "pos": [0, 0.53, 0]
             },
@@ -148,7 +149,8 @@
               "params": {
                 "w": 0.018,
                 "h": 1.06,
-                "d": 0.28
+                "d": 0.28,
+                "notch": [0.07, 0.02]
               },
               "pos": [0, 0.53, 0]
             },
@@ -600,6 +602,128 @@
       "pos": [0.4, 0.002, 0.95],
       "rot": [-90, 0, 0],
       "visible": false
+    },
+    {
+      "id": "ex-cam-ok",
+      "use": "group",
+      "pos": [-20.0, -50.0, 0],
+      "children": [
+        {
+          "id": "ex-cam-ok-side",
+          "use": "gen:box",
+          "params": {
+            "w": 0.34,
+            "h": 0.018,
+            "d": 0.14
+          },
+          "pos": [0, 0.009, 0]
+        },
+        {
+          "id": "ex-cam-ok-bl",
+          "use": "gen:box",
+          "params": {
+            "w": 0.018,
+            "h": 0.12,
+            "d": 0.14
+          },
+          "pos": [-0.15, 0.078, 0]
+        },
+        {
+          "id": "ex-cam-ok-cml0",
+          "use": "lib:ikea-119081",
+          "pos": [-0.141, 0.052, 0.04],
+          "rot": [0, 0, -90]
+        },
+        {
+          "id": "ex-cam-ok-cml1",
+          "use": "lib:ikea-119081",
+          "pos": [-0.141, 0.052, -0.04],
+          "rot": [0, 0, -90]
+        },
+        {
+          "id": "ex-cam-ok-br",
+          "use": "gen:box",
+          "params": {
+            "w": 0.018,
+            "h": 0.12,
+            "d": 0.14
+          },
+          "pos": [0.15, 0.078, 0]
+        },
+        {
+          "id": "ex-cam-ok-cmr0",
+          "use": "lib:ikea-119081",
+          "pos": [0.141, 0.052, 0.04],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "ex-cam-ok-cmr1",
+          "use": "lib:ikea-119081",
+          "pos": [0.141, 0.052, -0.04],
+          "rot": [0, 0, 90]
+        }
+      ]
+    },
+    {
+      "id": "ex-cam-no",
+      "use": "group",
+      "pos": [-17.0, -50.0, 0],
+      "children": [
+        {
+          "id": "ex-cam-no-side",
+          "use": "gen:box",
+          "params": {
+            "w": 0.34,
+            "h": 0.018,
+            "d": 0.14
+          },
+          "pos": [0, 0.009, 0]
+        },
+        {
+          "id": "ex-cam-no-bl",
+          "use": "gen:box",
+          "params": {
+            "w": 0.018,
+            "h": 0.12,
+            "d": 0.14
+          },
+          "pos": [-0.15, 0.078, 0]
+        },
+        {
+          "id": "ex-cam-no-cml0",
+          "use": "lib:ikea-119081",
+          "pos": [-0.159, 0.052, 0.04],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "ex-cam-no-cml1",
+          "use": "lib:ikea-119081",
+          "pos": [-0.159, 0.052, -0.04],
+          "rot": [0, 0, 90]
+        },
+        {
+          "id": "ex-cam-no-br",
+          "use": "gen:box",
+          "params": {
+            "w": 0.018,
+            "h": 0.12,
+            "d": 0.14
+          },
+          "pos": [0.15, 0.078, 0]
+        },
+        {
+          "id": "ex-cam-no-cmr0",
+          "use": "lib:ikea-119081",
+          "pos": [0.159, 0.052, 0.04],
+          "rot": [0, 0, -90]
+        },
+        {
+          "id": "ex-cam-no-cmr1",
+          "use": "lib:ikea-119081",
+          "pos": [0.159, 0.052, -0.04],
+          "rot": [0, 0, -90]
+        }
+      ]
     }
   ],
   "cameras": {
@@ -1551,6 +1675,36 @@
         },
         "blanket": {
           "visible": true
+        },
+        "ex-cam-ok": {
+          "visible": true
+        },
+        "ex-cam-no": {
+          "visible": true
+        },
+        "ex-cam-ok-cml0": {
+          "visible": false
+        },
+        "ex-cam-ok-cml1": {
+          "visible": false
+        },
+        "ex-cam-ok-cmr0": {
+          "visible": false
+        },
+        "ex-cam-ok-cmr1": {
+          "visible": false
+        },
+        "ex-cam-no-cml0": {
+          "visible": false
+        },
+        "ex-cam-no-cml1": {
+          "visible": false
+        },
+        "ex-cam-no-cmr0": {
+          "visible": false
+        },
+        "ex-cam-no-cmr1": {
+          "visible": false
         }
       },
       "actions": [
@@ -1606,6 +1760,27 @@
         {
           "type": "info",
           "text": "notes.cam-holes"
+        }
+      ],
+      "zoom": [
+        {
+          "in": "ex-cam-ok",
+          "at": [0, 0.072, 0],
+          "radius": 0.2,
+          "only": [
+            "ex-cam-ok"
+          ],
+          "view": [0.6, -0.45, -1]
+        },
+        {
+          "in": "ex-cam-no",
+          "at": [0, 0.072, 0],
+          "radius": 0.2,
+          "only": [
+            "ex-cam-no"
+          ],
+          "view": [0.6, -0.45, -1],
+          "mark": "no"
         }
       ]
     },

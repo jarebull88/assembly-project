@@ -116,3 +116,28 @@ def tilt_sino(step, model, node, dims, split=2.8, angle=35, cols=2, rows=2, w=0.
     sino(step, ok, no, [round(-0.12 * k, 4), round(0.5 * k, 4), 0], round(0.85 * k, 4), TILT_VIEW, t=[0, split])
     # el consejo de levantar con cuidado (notes.carry) pasa a incluir lo de la esquina (notes.tilt)
     step["notes"] = [{"type": "info", "text": "notes.tilt"} if n["text"] == "notes.carry" else n for n in step.get("notes", [])]
+
+
+# Agujeros de las excéntricas hacia dentro (BILLY, paso 3): un trozo de lateral tumbado con dos tableros de pie;
+# los agujeros de las excéntricas miran uno al otro (sí) o hacia fuera (no). Los ejemplos van visibles en el modelo
+# (lejos, en EX_Y) para que el motor perfore los agujeros con las excéntricas, que el paso esconde.
+CAM_HOLES_VIEW = [0.6, -0.45, -1]
+
+def cam_holes_sino(step, model, node, cam, T, x=-20.0, cam_in=0.034, when=None):
+    """cam: herraje de la excéntrica (su agujero entra en −y); T: grosor de las tablas"""
+    r = lambda v: round(v, 4)
+    L, Hb, D, X = 0.34, 0.12, 0.14, 0.15
+    hidden = {}
+    def example(name, x0, ok):
+        kids = [node(f"{name}-side", "gen:box", [0, r(T / 2), 0], params={"w": L, "h": T, "d": D})]
+        for sx in (-1, 1):
+            lr = "l" if sx < 0 else "r"
+            kids.append(node(f"{name}-b{lr}", "gen:box", [sx * X, r(T + Hb / 2), 0], params={"w": T, "h": Hb, "d": D}))
+            face = -sx if ok else sx                       # cara de dentro (hacia el centro) o de fuera
+            for i, z in enumerate((0.04, -0.04)):
+                n = f"{name}-cm{lr}{i}"; hidden[n] = {"visible": False}
+                kids.append(node(n, cam, [r(sx * X + face * T / 2), r(T + cam_in), z], rot=[0, 0, -90 * face]))
+        return node(name, "group", [x0, EX_Y, 0], children=kids)
+    model.extend([example("ex-cam-ok", x, True), example("ex-cam-no", x + 3, False)])
+    sino(step, "ex-cam-ok", "ex-cam-no", [0, r(T + Hb * 0.45), 0], 0.2, CAM_HOLES_VIEW, t=when)
+    step["state"].update(hidden)

@@ -14,6 +14,7 @@ los laterales), así que viajan con ella cuando la tabla se mueve.
 """
 import json, re, sys
 from flat_tools import tool, fit_tools, widen
+from sino import cam_holes_sino
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -48,6 +49,7 @@ CAM_IN = 0.034                                   # del lateral al centro de la e
 Z_WALL = -0.143                                  # cara de la pared (3 mm de holgura tras la librería)
 BRK_X = [-0.12, 0.12]
 Y_ARM = r(H - T)                                 # el brazo de la escuadra toca el tablero de arriba por debajo
+NOTCH = [0.07, 0.02]                             # rebaje de abajo atrás de los laterales para el rodapié (alto, fondo)
 
 def box(id, pos, w, h, d, children=None, rot=None):
     return node(id, "group", pos, rot=rot, children=[node(f"{id}-board", "gen:box", params={"w": w, "h": h, "d": d})] + (children or []))
@@ -75,7 +77,7 @@ def side(s):
              for k, z in (("f", COLS[0]), ("b", COLS[1]))]
     bolts = [node(f"bo-{s}-{b}{i+1}", "lib:ikea-118331", [-sx * T / 2, y, r(ZB0 + z)], rot=[0, 0, 90 * sx])
              for b, y in (("t", Y_TOP), ("b", Y_BOT)) for i, z in enumerate(BZ)]
-    return node(f"side-{s}", "group", [sx * XS, 0, 0], children=[node(f"side-{s}-board", "gen:box", [0, H / 2, 0], params={"w": T, "h": H, "d": D})] + holes + bolts)
+    return node(f"side-{s}", "group", [sx * XS, 0, 0], children=[node(f"side-{s}-board", "gen:box", [0, H / 2, 0], params={"w": T, "h": H, "d": D, "notch": NOTCH})] + holes + bolts)
 
 top = box("top", [0, Y_TOP, ZB0], WB, T, DB, board_dowels("top", [0, 0], DZ, WB / 2) + board_cams("top", -1))
 bottom = box("bottom", [0, Y_BOT, ZB0], WB, T, DB, board_dowels("bottom", [0, 0], DZ, WB / 2) + board_cams("bottom", 1))
@@ -212,6 +214,7 @@ for k, b in enumerate(("top", "bottom", "plinth")):
 steps.append({"id": "paso-3", "duration": 3.6, "camera": "lying", "use": LY, "state": st, "actions": acts,
     "parts": [{"part": "top", "qty": 1}, {"part": "bottom", "qty": 1}, {"part": "plinth", "qty": 1}],
     "notes": [{"type": "info", "text": "notes.cam-holes"}]})
+cam_holes_sino(steps[-1], model, node, "lib:ikea-119081", T)
 
 def cams_seq(ids_, t0, tool_at):
     """las excéntricas entran en su agujero y giran media vuelta (destornillador plano dibujado al lado)"""

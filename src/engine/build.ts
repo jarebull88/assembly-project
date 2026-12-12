@@ -62,7 +62,7 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
   const root = nodes.values().next().value?.obj.parent;
   root?.updateMatrixWorld(true);
 
-  const boards: { obj: THREE.Object3D; min: THREE.Vector3; max: THREE.Vector3; inv: THREE.Matrix4; holes: Map<string, Hole> }[] = [];
+  const boards: { obj: THREE.Object3D; min: THREE.Vector3; max: THREE.Vector3; inv: THREE.Matrix4; holes: Map<string, Hole>; notch?: [number, number] }[] = [];
   const segments: { a: THREE.Vector3; b: THREE.Vector3; r: number; owner: string; slot?: { dir: THREE.Vector3; len: number; entryR: number } }[] = [];
   const walk = (n: ModelNode) => {
     const entry = n.use === 'group' ? undefined : LIBRARY.get(n.use);
@@ -71,7 +71,7 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
     // tablas visibles en el mueble montado (la manta o la pared, ocultas por defecto, no se perforan)
     if (n.visible === false) { /* sin agujeros */ } else if (n.use === 'gen:box') {
       const h = new THREE.Vector3(p.w / 2, p.h / 2, p.d / 2);
-      boards.push({ obj, min: h.clone().negate(), max: h, inv: obj.matrixWorld.clone().invert(), holes: new Map() });
+      boards.push({ obj, min: h.clone().negate(), max: h, inv: obj.matrixWorld.clone().invert(), holes: new Map(), notch: p.notch });
     } else if (n.use === 'gen:panel') {
       boards.push({ obj, min: new THREE.Vector3(), max: new THREE.Vector3(p.w, p.h, p.t), inv: obj.matrixWorld.clone().invert(), holes: new Map() });
     }
@@ -110,7 +110,7 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
         }
       }
     }
-    const decals = bd.holes.size ? drillBoard(bd.obj, bd.min, bd.max, [...bd.holes.values()]) : [];
+    const decals = bd.holes.size || bd.notch ? drillBoard(bd.obj, bd.min, bd.max, [...bd.holes.values()], bd.notch) : [];
     for (const h of decals) bd.obj.add(h.slot ? slotMark(h.p, h.n, h.r, h.slot) : holeMark(h.p, h.n, h.r));
   }
 }
@@ -154,40 +154,89 @@ function holeFrame(h: Hole): { shape: THREE.Shape; basis: THREE.Matrix4 } {
  * Devuelve los agujeros que no se pueden recortar limpio (se salen de la cara o se
  * solapan con otro) para dibujarlos como antes, con un círculo.
  */
-function drillBoard(obj: THREE.Object3D, min: THREE.Vector3, max: THREE.Vector3, holes: Hole[]): Hole[] {
+/**
+ * Caras de la tabla como polígonos en su plano (centro `fc` y contorno en ejes u, v de FACE_UV).
+ * Sin escotadura, las seis caras de la caja. Con `notch` = [alto, fondo], la caja pierde el prisma
+ * de la arista −Y/−Z en todo su ancho (rebaje para el rodapié en los laterales de una librería):
+ * las caras ±X quedan en L, −Y y −Z se acortan y aparecen dos caras nuevas dentro del rebaje.
+ */
+function boardFaces(min: THREE.Vector3, max: THREE.Vector3, notch?: [number, number]) {
+  const faces: { n: number; fc: THREE.Vector3; poly: THREE.Vector2[] }[] = [];
+  const add = (n: number, pts: THREE.Vector3[]) => {
+    const [ku, kv] = FACE_UV[n], u = axis(ku), v = axis(kv);
+    const fc = pts.reduce((a, q) => a.add(q), new THREE.Vector3()).multiplyScalar(1 / pts.length);
+    let poly = pts.map(q => new THREE.Vector2(q.clone().sub(fc).dot(u), q.clone().sub(fc).dot(v)));
+    if (THREE.ShapeUtils.isClockWise(poly)) poly = poly.reverse();
+    faces.push({ n, fc, poly });
+  };
+  const P = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
+  const [x0, y0, z0, x1, y1, z1] = [min.x, min.y, min.z, max.x, max.y, max.z];
+  if (!notch) {
+    add(0, [P(x0, y0, z0), P(x0, y1, z0), P(x0, y1, z1), P(x0, y0, z1)]); add(1, [P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)]);
+    add(2, [P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)]); add(3, [P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)]);
+    add(4, [P(x0, y0, z0), P(x1, y0, z0), P(x1, y1, z0), P(x0, y1, z0)]); add(5, [P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)]);
+    return faces;
+  }
+  const yn = y0 + notch[0], zn = z0 + notch[1];
+  for (const [n, x] of [[0, x0], [1, x1]] as const) add(n, [P(x, y0, zn), P(x, y0, z1), P(x, y1, z1), P(x, y1, z0), P(x, yn, z0), P(x, yn, zn)]);
+  add(2, [P(x0, y0, zn), P(x1, y0, zn), P(x1, y0, z1), P(x0, y0, z1)]);          // suelo, sin el rebaje
+  add(3, [P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)]);
+  add(4, [P(x0, yn, z0), P(x1, yn, z0), P(x1, y1, z0), P(x0, y1, z0)]);          // trasera, por encima del rebaje
+  add(5, [P(x0, y0, z1), P(x1, y0, z1), P(x1, y1, z1), P(x0, y1, z1)]);
+  add(2, [P(x0, yn, z0), P(x1, yn, z0), P(x1, yn, zn), P(x0, yn, zn)]);          // techo del rebaje
+  add(4, [P(x0, y0, zn), P(x1, y0, zn), P(x1, yn, zn), P(x0, yn, zn)]);          // fondo del rebaje
+  return faces;
+}
+
+/** el punto está dentro del polígono y a más de `m` de sus lados */
+function insidePoly(q: THREE.Vector2, poly: THREE.Vector2[], m: number) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const a = poly[i], b = poly[j];
+    if ((a.y > q.y) !== (b.y > q.y) && q.x < ((b.x - a.x) * (q.y - a.y)) / (b.y - a.y) + a.x) inside = !inside;
+    const ab = b.clone().sub(a), t = Math.max(0, Math.min(1, q.clone().sub(a).dot(ab) / Math.max(ab.lengthSq(), 1e-12)));
+    if (a.clone().addScaledVector(ab, t).distanceTo(q) < m) return false;
+  }
+  return inside;
+}
+
+function drillBoard(obj: THREE.Object3D, min: THREE.Vector3, max: THREE.Vector3, holes: Hole[], notch?: [number, number]): Hole[] {
   const styled = obj.children.find(c => !c.name && c.children.some(m => (m as THREE.Mesh).isMesh && m.userData.styled));
   const mesh = styled?.children.find(m => (m as THREE.Mesh).isMesh && m.userData.styled) as THREE.Mesh | undefined;
   if (!styled || !mesh || (mesh.geometry as THREE.BufferGeometry).type !== 'BoxGeometry') return holes;
   const outline = styled.children.find(m => (m as THREE.Mesh).isMesh && m !== mesh) as THREE.Mesh | undefined;
   const lines = styled.children.find(m => (m as THREE.LineSegments).isLineSegments) as THREE.LineSegments | undefined;
 
-  const center = min.clone().add(max).multiplyScalar(0.5), half = max.clone().sub(min).multiplyScalar(0.5);
   const fallback: Hole[] = [];
   const cut: { h: Hole; frame: ReturnType<typeof holeFrame> }[] = [];
   const faces: THREE.BufferGeometry[] = [];
-  for (let n = 0; n < 6; n++) {
-    const N = new THREE.Vector3(...NORMALS[n]), [ku, kv] = FACE_UV[n];
-    const u = axis(ku), v = axis(kv), hu = half.getComponent(ku), hv = half.getComponent(kv);
-    const fc = center.clone().addScaledVector(N, half.getComponent(n >> 1));
-    const rect = new THREE.Shape([new THREE.Vector2(-hu, -hv), new THREE.Vector2(hu, -hv), new THREE.Vector2(hu, hv), new THREE.Vector2(-hu, hv)]);
+  const all = boardFaces(min, max, notch);
+  const used = new Set<Hole>();
+  for (const f of all) {
+    const N = new THREE.Vector3(...NORMALS[f.n]), [ku, kv] = FACE_UV[f.n], u = axis(ku), v = axis(kv);
+    const rect = new THREE.Shape(f.poly);
     const placed: { c: THREE.Vector2; r: number }[] = [];
-    for (const h of holes.filter(h => h.n === n)) {
+    const onFace = (q: THREE.Vector3) => new THREE.Vector2(q.clone().sub(f.fc).dot(u), q.clone().sub(f.fc).dot(v));
+    for (const h of holes.filter(h => h.n === f.n && !used.has(h) && Math.abs(h.p.clone().sub(f.fc).dot(N)) < 1e-6)) {
       const frame = holeFrame(h);
-      const pts = frame.shape.getPoints(12).map(q => new THREE.Vector3(q.x, q.y, 0).applyMatrix4(frame.basis).sub(fc)).map(q => new THREE.Vector2(q.dot(u), q.dot(v)));
+      const pts = frame.shape.getPoints(12).map(q => onFace(new THREE.Vector3(q.x, q.y, 0).applyMatrix4(frame.basis)));
       const c = pts.reduce((a, q) => a.add(q), new THREE.Vector2()).multiplyScalar(1 / pts.length);
+      if (!insidePoly(c, f.poly, 0)) continue;                     // es de otra cara con la misma normal
+      used.add(h);
       const r = Math.max(...pts.map(q => q.distanceTo(c)));
-      const fits = pts.every(q => Math.abs(q.x) < hu - 0.0004 && Math.abs(q.y) < hv - 0.0004);
+      const fits = pts.every(q => insidePoly(q, f.poly, 0.0004));
       if (!fits || placed.some(o => o.c.distanceTo(c) < o.r + r + 0.0004)) { fallback.push(h); continue; }
       placed.push({ c, r });
       rect.holes.push(new THREE.Path(pts));
       cut.push({ h, frame });
     }
     const geo = new THREE.ShapeGeometry(rect);
-    geo.applyMatrix4(new THREE.Matrix4().makeBasis(u, v, N).setPosition(fc));
+    geo.applyMatrix4(new THREE.Matrix4().makeBasis(u, v, N).setPosition(f.fc));
     geo.deleteAttribute('uv');
     faces.push(geo);
   }
-  if (!cut.length) return fallback;
+  fallback.push(...holes.filter(h => !used.has(h)));
+  if (!cut.length && !notch) return fallback;
   const geo = mergeGeometries(faces);
   mesh.geometry = geo;
   if (outline) outline.geometry = geo;
