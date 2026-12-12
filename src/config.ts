@@ -15,7 +15,7 @@ export const DEFAULT_SPEED = 1.5;
  * Dominio público (sin barra final). Se usa en canonical, hreflang, sitemap y
  * Open Graph. PROVISIONAL: cambiar al comprar el dominio.
  */
-export const SITE_URL = 'https://guias-montaje.example';
+export const SITE_URL = 'https://houssembly.com';
 
 /** palabra de la ruta de las guías en cada idioma: /es/montaje/…, /en/assembly/… */
 export const GUIDE_PATH: Record<Lang, string> = { es: 'montaje', en: 'assembly', fr: 'montage', de: 'aufbau', it: 'montaggio', pt: 'montagem' };

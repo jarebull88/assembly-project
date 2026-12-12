@@ -8,13 +8,13 @@ const json = (p: string) => JSON.parse(readFileSync(p, 'utf8'));
 initI18n({ es: json('src/i18n/es.json') });
 setLang('es');
 
-const A = 'ikea-20611127', B = 'ikea-80458207';
+const A = 'ikea-20611127', B = 'ikea-20301554';
 const load = (id: string, extra: object = {}) => ({ ...json(`products/${id}/product.json`), ...extra });
 const tx = (id: string) => ({ es: json(`products/${id}/i18n/es.json`) });
 
 describe('artículos relacionados', () => {
   it('basta declararlo en uno: se muestra en los dos sentidos', () => {
-    const cat = buildCatalog({ [A]: load(A, { related: ['80458207'] }), [B]: load(B) }, { [A]: tx(A), [B]: tx(B) });
+    const cat = buildCatalog({ [A]: load(A, { related: ['20301554'] }), [B]: load(B) }, { [A]: tx(A), [B]: tx(B) });
     expect(relatedOf(cat, cat.get(A)!).map(r => r.entry.product.id)).toEqual([B]);
     expect(relatedOf(cat, cat.get(B)!).map(r => r.entry.product.id)).toEqual([A]);
     const html = guidePage(cat.get(B)!, 'es', undefined, cat).body;
@@ -32,7 +32,7 @@ describe('artículos relacionados', () => {
   });
   it('si apunta a una variante, enlaza a ese acabado', () => {
     const b = load(B, { variants: [{ reference: '00000001' }] });
-    const btx = { es: { ...json(`products/${B}/i18n/es.json`), variants: { '80458207': { label: 'blanco' }, '00000001': { label: 'roble', subtitle: 'Estructura armario, roble' } } } };
+    const btx = { es: { ...json(`products/${B}/i18n/es.json`), variants: { '20301554': { label: 'blanco' }, '00000001': { label: 'roble', subtitle: 'Estructura armario, roble' } } } };
     const cat = buildCatalog({ [A]: load(A, { related: ['00000001'] }), [B]: b }, { [A]: tx(A), [B]: btx });
     const r = relatedOf(cat, cat.get(A)!);
     expect(r[0].ref).toBe('00000001');
