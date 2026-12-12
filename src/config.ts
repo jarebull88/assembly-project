@@ -28,10 +28,11 @@ export const GUIDE_PATH: Record<Lang, string> = { es: 'montaje', en: 'assembly',
 
 /**
  * Páginas informativas (texto en src/i18n/<lang>.json → pages.<clave>) y su ruta en cada idioma.
- * Pendientes de los datos del titular: aviso legal y política de privacidad.
+ * Pendiente: aviso legal (solo hace falta si hay actividad económica; Jorge seguirá como particular).
  */
 export const INFO_PAGES = {
   about: { es: 'sobre-el-proyecto', en: 'about', fr: 'a-propos', de: 'ueber-das-projekt', it: 'il-progetto', pt: 'sobre-o-projeto' },
   cookies: { es: 'cookies', en: 'cookies', fr: 'cookies', de: 'cookies', it: 'cookie', pt: 'cookies' },
+  privacy: { es: 'privacidad', en: 'privacy', fr: 'confidentialite', de: 'datenschutz', it: 'privacy', pt: 'privacidade' },
 } as const satisfies Record<string, Record<Lang, string>>;
 export type InfoPage = keyof typeof INFO_PAGES;
