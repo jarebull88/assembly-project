@@ -1,0 +1,93 @@
+{
+  "subtitle": "Bibliothèque, blanc, 40x28x106 cm",
+  "parts": {
+    "side-l": "Côté",
+    "side-r": "Côté",
+    "top": "Panneau supérieur",
+    "bottom": "Panneau inférieur",
+    "plinth": "Plinthe",
+    "back": "Fond",
+    "s1": "Étagère",
+    "s2": "Étagère"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Il vous faut un tournevis plat, un tournevis cruciforme, un crayon et un marteau (non fournis).",
+    "cam-holes": "Les trous des excentriques sont tournés vers l'intérieur du meuble.",
+    "cams": "La flèche de chaque excentrique pointe vers la tête du boulon.",
+    "wall-fix": "Fixez la bibliothèque au mur pour qu'elle ne puisse pas basculer. Les vis et chevilles murales ne sont pas fournies.",
+    "wall-screws": "Utilisez des vis et des chevilles adaptées à votre mur et laissez la tête dépasser de quelques millimètres. En cas de doute, demandez conseil."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat",
+    "screwdriver": "tournevis cruciforme",
+    "pencil": "crayon",
+    "hammer": "marteau"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Placez 12 tourillons dans les extrémités des trois panneaux : deux à chaque bout.",
+      "detail": "S'ils résistent, tapez doucement avec le marteau."
+    },
+    "paso-2": {
+      "title": "Vissez 8 boulons sur la face intérieure des côtés, quatre sur chacun."
+    },
+    "paso-3": {
+      "title": "Avec un côté posé à plat, emboîtez les trois panneaux sur leurs tourillons et leurs boulons."
+    },
+    "paso-4": {
+      "title": "Placez 4 excentriques dans les panneaux et tournez-les avec le tournevis plat pour qu'ils serrent les boulons."
+    },
+    "paso-5": {
+      "title": "Emboîtez l'autre côté par-dessus."
+    },
+    "paso-6": {
+      "title": "Placez les 4 excentriques restants et tournez-les."
+    },
+    "paso-7": {
+      "title": "Glissez le fond dans la rainure arrière et fixez-le en bas avec 2 chevilles et leurs goupilles.",
+      "detail": "Mettez la bibliothèque debout."
+    },
+    "paso-8": {
+      "title": "Placez la bibliothèque contre le mur et, sous le panneau du haut, marquez au crayon l'emplacement des 2 équerres."
+    },
+    "paso-9": {
+      "title": "Écartez la bibliothèque et vissez les 2 équerres au mur, chacune avec une rondelle."
+    },
+    "paso-10": {
+      "title": "Rapprochez la bibliothèque du mur : le bras de chaque équerre passe sous le panneau du haut."
+    },
+    "paso-11": {
+      "title": "Vissez chaque équerre au panneau du haut avec une rondelle et une vis."
+    },
+    "paso-12": {
+      "title": "Placez les 8 taquets dans les trous des côtés, à la hauteur souhaitée."
+    },
+    "paso-13": {
+      "title": "Posez les 2 étagères sur les taquets."
+    },
+    "fin": {
+      "title": "Terminé ! La bibliothèque est montée et fixée au mur."
+    }
+  },
+  "variants": {
+    "10522037": {
+      "label": "blanc"
+    },
+    "20477379": {
+      "label": "effet chêne",
+      "subtitle": "Bibliothèque, effet chêne, 40x28x106 cm"
+    },
+    "10508625": {
+      "label": "brun effet noyer",
+      "subtitle": "Bibliothèque, brun effet noyer, 40x28x106 cm"
+    },
+    "30477331": {
+      "label": "noir effet chêne",
+      "subtitle": "Bibliothèque, noir effet chêne, 40x28x106 cm"
+    }
+  }
+}

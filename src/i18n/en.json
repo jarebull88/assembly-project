@@ -105,7 +105,14 @@
     "level": "Spirit level",
     "pencil": "Pencil",
     "person": "Person",
-    "wall-screw-countersunk": "Countersunk screw (do not use)"
+    "wall-screw-countersunk": "Countersunk screw (do not use)",
+    "ikea-101351": "Dowel",
+    "ikea-119081": "Cam lock",
+    "ikea-131372": "Shelf support",
+    "ikea-151705": "Plug pin",
+    "ikea-151706": "Back panel plug",
+    "ikea-109041": "Bracket screw",
+    "ikea-106989": "Wall bracket"
   },
   "seo": {
     "factSteps": "Steps",

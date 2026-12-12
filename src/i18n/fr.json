@@ -105,7 +105,14 @@
     "level": "Niveau à bulle",
     "pencil": "Crayon",
     "person": "Personne",
-    "wall-screw-countersunk": "Vis à tête plate (à ne pas utiliser)"
+    "wall-screw-countersunk": "Vis à tête plate (à ne pas utiliser)",
+    "ikea-101351": "Tourillon",
+    "ikea-119081": "Excentrique",
+    "ikea-131372": "Taquet d'étagère",
+    "ikea-151705": "Goupille de la cheville",
+    "ikea-151706": "Cheville du fond",
+    "ikea-109041": "Vis de l'équerre",
+    "ikea-106989": "Équerre murale"
   },
   "seo": {
     "factSteps": "Étapes",

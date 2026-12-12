@@ -105,7 +105,14 @@
     "level": "Nivel",
     "pencil": "Lápiz",
     "person": "Persona",
-    "wall-screw-countersunk": "Tornillo de cabeza plana (no usar)"
+    "wall-screw-countersunk": "Tornillo de cabeza plana (no usar)",
+    "ikea-101351": "Espiga",
+    "ikea-119081": "Excéntrica",
+    "ikea-131372": "Soporte de balda",
+    "ikea-151705": "Pasador del taco",
+    "ikea-151706": "Taco del fondo",
+    "ikea-109041": "Tornillo de la escuadra",
+    "ikea-106989": "Escuadra de pared"
   },
   "seo": {
     "factSteps": "Pasos",

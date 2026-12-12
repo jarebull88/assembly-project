@@ -105,7 +105,14 @@
     "level": "Livella",
     "pencil": "Matita",
     "person": "Persona",
-    "wall-screw-countersunk": "Vite a testa piatta (da non usare)"
+    "wall-screw-countersunk": "Vite a testa piatta (da non usare)",
+    "ikea-101351": "Tassello",
+    "ikea-119081": "Eccentrico",
+    "ikea-131372": "Reggiripiano",
+    "ikea-151705": "Perno del tassello",
+    "ikea-151706": "Tassello del pannello posteriore",
+    "ikea-109041": "Vite della squadretta",
+    "ikea-106989": "Squadretta a parete"
   },
   "seo": {
     "factSteps": "Passi",

@@ -105,7 +105,14 @@
     "level": "Wasserwaage",
     "pencil": "Bleistift",
     "person": "Person",
-    "wall-screw-countersunk": "Schraube mit Flachkopf (nicht verwenden)"
+    "wall-screw-countersunk": "Schraube mit Flachkopf (nicht verwenden)",
+    "ikea-101351": "Dübel",
+    "ikea-119081": "Exzenter",
+    "ikea-131372": "Bodenträger",
+    "ikea-151705": "Spreizstift",
+    "ikea-151706": "Rückwanddübel",
+    "ikea-109041": "Schraube für den Winkel",
+    "ikea-106989": "Wandwinkel"
   },
   "seo": {
     "factSteps": "Schritte",

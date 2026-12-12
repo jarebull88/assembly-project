@@ -105,7 +105,14 @@
     "level": "Nível de bolha",
     "pencil": "Lápis",
     "person": "Pessoa",
-    "wall-screw-countersunk": "Parafuso de cabeça chata (não usar)"
+    "wall-screw-countersunk": "Parafuso de cabeça chata (não usar)",
+    "ikea-101351": "Cavilha",
+    "ikea-119081": "Excêntrico",
+    "ikea-131372": "Suporte de prateleira",
+    "ikea-151705": "Pino da bucha",
+    "ikea-151706": "Bucha do painel traseiro",
+    "ikea-109041": "Parafuso da cantoneira",
+    "ikea-106989": "Cantoneira de parede"
   },
   "seo": {
     "factSteps": "Passos",

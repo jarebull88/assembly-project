@@ -1,4 +1,4 @@
-# BILLY librería 40x28x106: notas de trabajo (empezada; falta el producto)
+# BILLY librería 40x28x106: notas de trabajo
 
 - **Nombre:** BILLY · **Subtítulo (es):** Librería, blanco, 40x28x106 cm
 - **Referencia principal:** 10522037 (blanco). **Acabados:** efecto roble 20477379, marrón efecto nogal 10508625, negro efecto roble 30477331 (fotos en `media/photo-*.jpg`; la foto de la ficha `photo.png` es la blanca).
@@ -19,6 +19,20 @@
 
 Metal cincado. Disco central de unos Ø 9,2 mm con la cara de arriba en cono (embudo), un pivote en la cara de abajo (corto, Ø 3,5), un vástago largo y delgado en horizontal (Ø 3,5 mm, con un resalte de ajuste cerca de la punta) que entra en el agujero del lateral, y un tallo con facetas (hexagonal, con el canto superior biselado) que sube en vertical y sobre el que apoya la balda. Los tres brazos forman una «T». Dibujo del manual (pág. 7): cabeza cilíndrica con un tope redondo y una patilla en gancho debajo.
 
+## Modelo y animación (dic. 2026, con Opus)
+
+- Generador `scripts/products/ikea-10522037.py`. Laterales de 18 mm con dos filas de 22 agujeros (`gen:hole-row`, paso 32 mm, desde 14 cm sobre la balda de abajo); tableros de 364 × 270 mm entre laterales, enrasados delante; zócalo metido 12 mm; fondo de 3 mm en la ranura, a 7 mm de la trasera.
+- **Los herrajes cuelgan de su tabla** (espigas y excéntricas en sus tableros, pernos en los laterales), así que viajan con ella: el paso 1 pone las espigas con los tableros tumbados en la manta y el paso 2 los pernos con los laterales tumbados; del 3 al 7 la librería está tumbada sobre el lateral izquierdo (como la KALLAX 1x4) y al final del 7 se pone de pie.
+- Pared en z = −0,143. Escuadra 106989: aleta contra la pared con arandela y tornillo de pared; brazo bajo el tablero de arriba con arandela y tornillo 109041 hacia arriba.
+- Baldas en los agujeros 5 y 15 (a 39 y 71 cm); apoyan en el cono del soporte y su tallo entra en un agujero de debajo de la balda.
+- Una persona (el manual no dibuja dos), fijación a la pared; dificultad 2 (Fácil).
+
+## Piezas nuevas en la biblioteca (`library/parts/ikea-billy.ts`)
+
+101351 espiga en hélice · 119081 excéntrica (cuerpo de la 106720) · 131372 soporte de balda (desde las fotos) · 151705 pasador de disco · 151706 taco con aletas · 109041 tornillo · 106989 escuadra en L. Nombres en `src/i18n/*.json → lib.*`.
+
 ## Pendiente
 
-Todo el producto (generador, textos en los seis idiomas, piezas nuevas, sí/no, personas, cámaras). Se recomienda hacerlo con Opus: producto nuevo de otra familia y seis o siete herrajes con forma propia.
+- Sí/no del paso 3 del manual (tableros con los agujeros de las excéntricas hacia dentro): de momento es una nota.
+- La escotadura de 8 cm de abajo atrás de los laterales (para el rodapié) no está modelada: los laterales son cajas para poder perforarlas.
+- Fotos de la escuadra 106989, de los tacos 151705/151706 y de la espiga 101351 para afinarlos.

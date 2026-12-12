@@ -1,0 +1,93 @@
+{
+  "subtitle": "Estante, branco, 40x28x106 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "top": "Painel superior",
+    "bottom": "Painel inferior",
+    "plinth": "Soco",
+    "back": "Fundo",
+    "s1": "Prateleira",
+    "s2": "Prateleira"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas plana, de uma chave de fendas em cruz, de um lápis e de um martelo (não incluídos).",
+    "cam-holes": "Os furos dos excêntricos ficam virados para dentro do móvel.",
+    "cams": "A seta de cada excêntrico aponta para a cabeça do perno.",
+    "wall-fix": "Fixa a estante à parede para que não possa tombar. Os parafusos e buchas de parede não estão incluídos.",
+    "wall-screws": "Usa parafusos e buchas adequados à tua parede e deixa a cabeça uns milímetros de fora. Em caso de dúvida, pede conselho."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas",
+    "screwdriver": "chave de fendas em cruz",
+    "pencil": "lápis",
+    "hammer": "martelo"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Põe 12 cavilhas nos topos dos três painéis: duas em cada extremo.",
+      "detail": "Se custarem a entrar, bate com suavidade com o martelo."
+    },
+    "paso-2": {
+      "title": "Aparafusa 8 pernos na face interior das laterais, quatro em cada uma."
+    },
+    "paso-3": {
+      "title": "Com uma lateral deitada, encaixa os três painéis nas suas cavilhas e pernos."
+    },
+    "paso-4": {
+      "title": "Mete 4 excêntricos nos painéis e roda-os com a chave de fendas plana para que prendam os pernos."
+    },
+    "paso-5": {
+      "title": "Encaixa a outra lateral por cima."
+    },
+    "paso-6": {
+      "title": "Mete os 4 excêntricos que faltam e roda-os."
+    },
+    "paso-7": {
+      "title": "Desliza o painel traseiro pela ranhura de trás e fixa-o em baixo com 2 buchas e os seus pinos.",
+      "detail": "Põe a estante de pé."
+    },
+    "paso-8": {
+      "title": "Encosta a estante à parede e marca com um lápis, por baixo do painel de cima, onde vão ficar as 2 cantoneiras."
+    },
+    "paso-9": {
+      "title": "Afasta a estante e aparafusa as 2 cantoneiras à parede, cada uma com uma anilha."
+    },
+    "paso-10": {
+      "title": "Volta a encostar a estante à parede: o braço de cada cantoneira entra por baixo do painel de cima."
+    },
+    "paso-11": {
+      "title": "Aparafusa cada cantoneira ao painel de cima com uma anilha e um parafuso."
+    },
+    "paso-12": {
+      "title": "Põe os 8 suportes de prateleira nos furos das laterais, à altura que quiseres."
+    },
+    "paso-13": {
+      "title": "Coloca as 2 prateleiras sobre os suportes."
+    },
+    "fin": {
+      "title": "Pronto! A estante está montada e fixada à parede."
+    }
+  },
+  "variants": {
+    "10522037": {
+      "label": "branco"
+    },
+    "20477379": {
+      "label": "efeito carvalho",
+      "subtitle": "Estante, efeito carvalho, 40x28x106 cm"
+    },
+    "10508625": {
+      "label": "castanho efeito nogueira",
+      "subtitle": "Estante, castanho efeito nogueira, 40x28x106 cm"
+    },
+    "30477331": {
+      "label": "preto efeito carvalho",
+      "subtitle": "Estante, preto efeito carvalho, 40x28x106 cm"
+    }
+  }
+}

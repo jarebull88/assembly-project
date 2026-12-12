@@ -1,0 +1,93 @@
+{
+  "subtitle": "Bücherregal, weiß, 40x28x106 cm",
+  "parts": {
+    "side-l": "Seitenteil",
+    "side-r": "Seitenteil",
+    "top": "Obere Platte",
+    "bottom": "Untere Platte",
+    "plinth": "Sockelblende",
+    "back": "Boden",
+    "s1": "Einlegeboden",
+    "s2": "Einlegeboden"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitz-Schraubendreher, einen Kreuzschlitz-Schraubendreher, einen Bleistift und einen Hammer (nicht enthalten).",
+    "cam-holes": "Die Löcher für die Exzenter zeigen nach innen.",
+    "cams": "Der Pfeil jedes Exzenters zeigt zum Bolzenkopf.",
+    "wall-fix": "Befestige das Regal an der Wand, damit es nicht umkippen kann. Wandschrauben und Dübel sind nicht enthalten.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "screwdriver": "Kreuzschlitz-Schraubendreher",
+    "pencil": "Bleistift",
+    "hammer": "Hammer"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Setze 12 Dübel in die Stirnseiten der drei Platten: zwei an jedes Ende.",
+      "detail": "Wenn sie schwer gehen, klopfe leicht mit dem Hammer."
+    },
+    "paso-2": {
+      "title": "Schraube 8 Bolzen in die Innenseite der Seitenteile, vier in jedes."
+    },
+    "paso-3": {
+      "title": "Leg ein Seitenteil flach hin und stecke die drei Platten auf ihre Dübel und Bolzen."
+    },
+    "paso-4": {
+      "title": "Setze 4 Exzenter in die Platten und dreh sie mit dem Schlitz-Schraubendreher, damit sie die Bolzen greifen."
+    },
+    "paso-5": {
+      "title": "Stecke das andere Seitenteil oben auf."
+    },
+    "paso-6": {
+      "title": "Setze die restlichen 4 Exzenter ein und dreh sie."
+    },
+    "paso-7": {
+      "title": "Schieb die Rückwand in die hintere Nut und befestige sie unten mit 2 Spreizdübeln und ihren Stiften.",
+      "detail": "Stell das Regal auf."
+    },
+    "paso-8": {
+      "title": "Stell das Regal an die Wand und markiere unter der oberen Platte mit einem Bleistift, wo die 2 Wandwinkel hinkommen."
+    },
+    "paso-9": {
+      "title": "Schieb das Regal weg und schraube die 2 Wandwinkel mit je einer Unterlegscheibe an die Wand."
+    },
+    "paso-10": {
+      "title": "Schieb das Regal wieder an die Wand: Der Arm jedes Wandwinkels kommt unter die obere Platte."
+    },
+    "paso-11": {
+      "title": "Schraube jeden Wandwinkel mit einer Unterlegscheibe und einer Schraube an die obere Platte."
+    },
+    "paso-12": {
+      "title": "Setze die 8 Bodenträger in die Löcher der Seitenteile, in der gewünschten Höhe."
+    },
+    "paso-13": {
+      "title": "Lege die 2 Einlegeböden auf die Bodenträger."
+    },
+    "fin": {
+      "title": "Fertig! Das Regal ist aufgebaut und an der Wand befestigt."
+    }
+  },
+  "variants": {
+    "10522037": {
+      "label": "weiß"
+    },
+    "20477379": {
+      "label": "Eichenachbildung",
+      "subtitle": "Bücherregal, Eichenachbildung, 40x28x106 cm"
+    },
+    "10508625": {
+      "label": "braun Nussbaumachbildung",
+      "subtitle": "Bücherregal, braun Nussbaumachbildung, 40x28x106 cm"
+    },
+    "30477331": {
+      "label": "schwarz Eichenachbildung",
+      "subtitle": "Bücherregal, schwarz Eichenachbildung, 40x28x106 cm"
+    }
+  }
+}
