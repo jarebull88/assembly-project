@@ -212,9 +212,9 @@
     "cookies": {
       "link": "Cookies",
       "title": "Cookie-Richtlinie",
-      "date": "5. Dezember 2026",
-      "description": "Diese Website verwendet keine Cookies; sie speichert nur, wenn du es wählst, das Land des Shops.",
-      "body": "Diese Website verwendet keine Cookies. Das Einzige, was sie auf deinem Gerät speichern kann, ist das Land des Shops, das du in der Kopfzeile auswählst, damit die Links zu IKEA beim nächsten Mal zu deinem Land führen. Das ist eine Einstellung, die du selbst vornimmst; sie dient weder dazu, dich zu identifizieren, noch dazu, dich zu verfolgen. Deshalb wird beim Besuch keine Einwilligung abgefragt.\n\n## Was Cookies sind\nCookies sind kleine Dateien, die manche Websites in deinem Browser speichern, um dich wiederzuerkennen, Besuche zu messen oder dir Werbung zu zeigen. Andere Technologien, etwa der lokale Speicher des Browsers, erfüllen denselben Zweck und unterliegen denselben Regeln.\n\n## Was diese Website verwendet\n- Keine Cookies, weder eigene noch von Dritten.\n- In deinem Browser wird nur eine Einstellung gespeichert, und nur wenn du sie wählst: das Land des Shops (siehe unten).\n- Keine Analyse-, Werbe- oder Social-Media-Werkzeuge.\n- Schriften, 3D-Viewer und der übrige Code kommen von der Website selbst, ohne Aufrufe externer Dienste.\n\n## Das Land des Shops\nWenn du ein Land wählst, speichern wir es im lokalen Speicher deines Browsers (Schlüssel „market“, nur der Ländercode). Es verlässt dein Gerät nie: Es wird an keinen Server gesendet. Wenn du nichts wählst, nutzen wir die Region deines Browsers, um eines vorzuschlagen, ohne es zu speichern. Du kannst es jederzeit in den Einstellungen deines Browsers löschen.\n\n## Wenn sich das ändert\nSollten wir künftig einen Dienst mit nicht unbedingt erforderlichen Cookies hinzufügen, aktualisieren wir diese Seite und bitten dich vor der Nutzung um Erlaubnis, wobei du sie genauso einfach ablehnen wie annehmen kannst.\n\n## Cookies verwalten\nDu kannst die Cookies jeder Website in den Datenschutzeinstellungen deines Browsers ansehen und löschen (Chrome, Safari, Firefox, Edge …)."
+      "date": "12. Dezember 2026",
+      "description": "Diese Website nutzt Google Analytics nur, wenn du zustimmst; Besuche zählt sie außerdem ohne Cookies. Hier steht, was gespeichert wird und wie du es änderst.",
+      "body": "Diese Website misst, wie viele Menschen sie besuchen und welche Seiten sie nutzen, damit wir sie verbessern können. Das geschieht auf zwei Wegen: einer ohne Cookies und einer mit Cookies von Google Analytics, der nur läuft, wenn du im Hinweis beim Aufruf zustimmst.\n\n## Was diese Website nutzt\n- Statistik ohne Cookies (Cloudflare Web Analytics): zählt Besuche, Länder und Seiten zusammengefasst. Es speichert nichts auf deinem Gerät und identifiziert dich nicht, deshalb braucht es keine Einwilligung.\n- Google Analytics 4 (nur wenn du zustimmst): speichert die Cookies „_ga“ und „_ga_“ mit einem Code, bis zu 2 Jahre lang, um Besuche zu unterscheiden und die Nutzung der Website zu messen. Anbieter ist Google Ireland Limited; die Daten können in den USA mit den Garantien des EU-US Data Privacy Framework verarbeitet werden.\n- Einstellungen in deinem Browser: das Land des Shops, wenn du eines wählst (Schlüssel „market“), und deine Antwort auf diesen Hinweis (Schlüssel „consent“). Sie verlassen dein Gerät nie.\n- Keine Werbung und keine Social-Media-Tools. Schriften, 3D-Viewer und der restliche Code kommen von der Website selbst.\n\n## Deine Wahl\n- Wenn du „Ablehnen“ drückst, wird Google Analytics nicht geladen und es wird kein Cookie davon gespeichert.\n- Wenn du „Akzeptieren“ drückst, wird es aktiviert. Du kannst es jederzeit über den Link „Cookie-Einstellungen“ im Seitenfuß ändern; beim Widerruf werden die Cookies von Google Analytics gelöscht.\n- Wir fragen nicht erneut, bis du deine Wahl änderst oder die Browserdaten löschst.\n\n## Was Cookies sind\nCookies sind kleine Dateien, die manche Websites in deinem Browser speichern, um dich wiederzuerkennen, Besuche zu zählen oder Werbung zu zeigen. Andere Technologien wie der lokale Speicher des Browsers erfüllen denselben Zweck und unterliegen denselben Regeln.\n\n## Cookies verwalten\nNeben dem Link im Seitenfuß kannst du die Cookies jeder Website in den Datenschutzeinstellungen deines Browsers ansehen und löschen (Chrome, Safari, Firefox, Edge …).\n\n## Falls sich das ändert\nWenn wir einen weiteren Dienst mit nicht unbedingt erforderlichen Cookies hinzufügen, aktualisieren wir diese Seite und fragen dich vorher um Erlaubnis."
     }
   },
   "warn": {
@@ -241,5 +241,13 @@
     "country": "Land des Shops",
     "searchCountry": "Land suchen",
     "noCountry": "Kein Land gefunden."
+  },
+  "consent": {
+    "text": "Wir nutzen Google Analytics, um zu verstehen, wie diese Website genutzt wird, und sie zu verbessern. Es läuft nur, wenn du zustimmst, und du kannst es jederzeit ändern.",
+    "accept": "Akzeptieren",
+    "reject": "Ablehnen",
+    "more": "Mehr Informationen",
+    "manage": "Cookie-Einstellungen",
+    "label": "Cookies"
   }
 }

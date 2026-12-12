@@ -212,9 +212,9 @@
     "cookies": {
       "link": "Cookies",
       "title": "Política de cookies",
-      "date": "5 de diciembre de 2026",
-      "description": "Esta web no usa cookies; solo guarda, si lo eliges, el país de la tienda.",
-      "body": "Esta web no usa cookies. Lo único que puede guardar en tu dispositivo es el país de la tienda que elijas en la cabecera, para que los enlaces a IKEA vayan a tu país la próxima vez. Es una preferencia que pides tú y no sirve para identificarte ni para seguirte, por eso no te pide consentimiento al entrar.\n\n## Qué son las cookies\nLas cookies son pequeños archivos que algunas webs guardan en tu navegador para recordarte, medir las visitas o mostrarte publicidad. Otras tecnologías, como el almacenamiento local del navegador, sirven para lo mismo y siguen las mismas reglas.\n\n## Qué usa esta web\n- Ninguna cookie, ni propia ni de terceros.\n- Solo se guarda en tu navegador una preferencia, y solo si la eliges: el país de la tienda (ver más abajo).\n- Ninguna herramienta de analítica, publicidad ni redes sociales.\n- Las fuentes, el visor 3D y el resto del código se sirven desde la propia web, sin llamadas a servicios externos.\n\n## El país de la tienda\nSi eliges un país, lo guardamos en el almacenamiento local de tu navegador (clave «market», solo el código del país). Nunca sale de tu dispositivo: no se envía a ningún servidor. Si no eliges nada, usamos la región de tu navegador para proponer uno, sin guardarla. Puedes borrarlo en cualquier momento desde la configuración de tu navegador.\n\n## Si esto cambia\nSi en el futuro añadimos algún servicio con cookies que no sean estrictamente necesarias, actualizaremos esta página y te pediremos permiso antes de usarlas, con la opción de rechazarlas igual de fácil que de aceptarlas.\n\n## Cómo gestionar las cookies\nPuedes ver y borrar las cookies de cualquier web desde la configuración de privacidad de tu navegador (Chrome, Safari, Firefox, Edge…)."
+      "date": "12 de diciembre de 2026",
+      "description": "Esta web usa Google Analytics solo si lo aceptas; también mide visitas sin cookies. Aquí se explica qué guarda y cómo cambiarlo.",
+      "body": "Esta web mide cuántas personas la visitan y qué páginas usan para poder mejorarla. Lo hace de dos maneras: una sin cookies y otra con cookies de Google Analytics, que solo se activa si tú lo aceptas en el aviso que sale al entrar.\n\n## Qué usa esta web\n- Estadísticas sin cookies (Cloudflare Web Analytics): cuenta visitas, países y páginas de forma agregada. No guarda nada en tu dispositivo ni te identifica, por eso no pide consentimiento.\n- Google Analytics 4 (solo si aceptas): guarda las cookies «_ga» y «_ga_» seguidas de un código, de hasta 2 años de duración, para distinguir visitas y medir cómo se usa la web. El proveedor es Google Ireland Limited y los datos pueden tratarse en Estados Unidos con las garantías del Marco de Privacidad de Datos UE-EE. UU.\n- Preferencias en tu navegador: el país de la tienda, si lo eliges (clave «market»), y tu respuesta a este aviso (clave «consent»). No salen de tu dispositivo.\n- Sin publicidad ni redes sociales. Las fuentes, el visor 3D y el resto del código se sirven desde la propia web.\n\n## Tu elección\n- Si pulsas «Rechazar», no se carga Google Analytics ni se guarda ninguna cookie suya.\n- Si pulsas «Aceptar», se activa. Puedes cambiar de opinión cuando quieras con el enlace «Configurar cookies» del pie de página; al retirar el permiso se borran las cookies de Google Analytics.\n- No te volvemos a preguntar hasta que cambies tu elección o borres los datos del navegador.\n\n## Qué son las cookies\nLas cookies son pequeños archivos que algunas webs guardan en tu navegador para recordarte, medir las visitas o mostrarte publicidad. Otras tecnologías, como el almacenamiento local del navegador, sirven para lo mismo y siguen las mismas reglas.\n\n## Cómo gestionar las cookies\nAdemás del enlace del pie de página, puedes ver y borrar las cookies de cualquier web desde la configuración de privacidad de tu navegador (Chrome, Safari, Firefox, Edge…).\n\n## Si esto cambia\nSi añadimos otro servicio con cookies que no sean estrictamente necesarias, actualizaremos esta página y te pediremos permiso antes de usarlas."
     }
   },
   "warn": {
@@ -241,5 +241,13 @@
     "country": "País de la tienda",
     "searchCountry": "Buscar país",
     "noCountry": "Ningún país coincide."
+  },
+  "consent": {
+    "text": "Usamos Google Analytics para saber cómo se usa esta web y mejorarla. Solo se activa si lo aceptas, y puedes cambiarlo cuando quieras.",
+    "accept": "Aceptar",
+    "reject": "Rechazar",
+    "more": "Más información",
+    "manage": "Configurar cookies",
+    "label": "Cookies"
   }
 }

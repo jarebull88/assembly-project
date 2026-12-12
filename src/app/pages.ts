@@ -3,7 +3,7 @@
  * publicar (lo que leen Google y las redes sociales) y el navegador en desarrollo
  * y en la vista previa. El reproductor 3D se carga aparte, solo al abrirlo.
  */
-import { BASE_LANG, INFO_PAGES, LANGS, LOCALE, SITE_NAME, type InfoPage, type Lang } from '../config';
+import { BASE_LANG, GA_ID, INFO_PAGES, LANGS, LOCALE, SITE_NAME, type InfoPage, type Lang } from '../config';
 import { defaultMarket, flagUrl, storeSearchUrl } from '../markets';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
@@ -63,7 +63,7 @@ const siteHead = (lang: Lang, alternates: Partial<Record<Lang, string>>, back?: 
   </div></header>`;
 /** enlaces del pie a las páginas informativas */
 const footLinks = (lang: Lang) => `<nav class="foot-links" aria-label="${esc(t('pages.footLabel'))}">${(Object.keys(INFO_PAGES) as InfoPage[])
-  .map(k => `<a href="${href(infoPath(k, lang))}">${esc(t(`pages.${k}.link`))}</a>`).join('')}</nav>`;
+  .map(k => `<a href="${href(infoPath(k, lang))}">${esc(t(`pages.${k}.link`))}</a>`).join('')}${GA_ID ? `<button type="button" class="foot-consent" data-consent-open>${esc(t('consent.manage'))}</button>` : ''}</nav>`;
 const siteFoot = (lang: Lang) => `
   <footer class="site-foot"><div class="wrap">
     ${footLinks(lang)}

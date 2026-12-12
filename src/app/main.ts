@@ -7,6 +7,7 @@ import './styles.css';
 import '../i18n/load';
 import { setLang } from '../i18n';
 import { bindMenus } from './menus';
+import { initConsent } from './consent';
 import { HASH_MODE, fold, guidePath, parseLocation, type Route } from './routes';
 
 /**
@@ -44,6 +45,7 @@ async function render() {
     window.scrollTo(0, 0);
   }
   bind();
+  initConsent(route.lang);
   await syncPlayer();
 }
 

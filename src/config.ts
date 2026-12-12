@@ -17,6 +17,12 @@ export const DEFAULT_SPEED = 1.5;
  */
 export const SITE_URL = 'https://houssembly.com';
 
+/**
+ * ID de medición de Google Analytics 4 (G-XXXXXXXXXX). Vacío = Analytics apagado: no hay banner de consentimiento
+ * ni se carga nada de Google. Si se rellena, la política de cookies (src/i18n/<lang>.json → pages.cookies) debe decirlo.
+ */
+export const GA_ID = '';
+
 /** palabra de la ruta de las guías en cada idioma: /es/montaje/…, /en/assembly/… */
 export const GUIDE_PATH: Record<Lang, string> = { es: 'montaje', en: 'assembly', fr: 'montage', de: 'aufbau', it: 'montaggio', pt: 'montagem' };
 
