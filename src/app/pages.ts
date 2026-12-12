@@ -123,7 +123,7 @@ const requestBlock = (lang: Lang) => `
       <label>${esc(t('request.email'))}<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
       <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <label class="check"><input type="checkbox" name="consent" required><span>${esc(t('request.consent'))} <a href="${href(infoPath('privacy', lang))}">${esc(t('request.consentLink'))}</a>.</span></label>
-      <button type="submit" class="btn primary" data-sending="${esc(t('request.sending'))}"><span>${esc(t('request.send'))}</span></button>
+      <button type="submit" class="btn primary" data-sending="${esc(t('request.sending'))}"><span>${esc(t('request.send'))}</span>${ICON.stepNext}</button>
       <p class="request-msg" role="status" aria-live="polite" hidden data-ok="${esc(t('request.ok'))}" data-invalid="${esc(t('request.errInvalid'))}" data-limit="${esc(t('request.errLimit'))}" data-error="${esc(t('request.errGeneric'))}"></p>
     </form>
   </section>`;
