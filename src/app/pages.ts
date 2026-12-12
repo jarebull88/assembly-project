@@ -113,6 +113,21 @@ function card(e: Entry, lang: Lang, ref: string = e.product.reference) {
 
 /* ---------- portada ---------- */
 
+/** «¿No encuentras tu producto?»: el formulario envía el email y el enlace a /api/request (functions/api/request.ts) */
+const requestBlock = (lang: Lang) => `
+  <section class="request" id="request" aria-labelledby="request-title">
+    <h2 id="request-title">${esc(t('request.title'))}</h2>
+    <p>${esc(t('request.text'))}</p>
+    <form data-request novalidate>
+      <label>${esc(t('request.url'))}<input type="url" name="url" required maxlength="500" inputmode="url" autocomplete="off" placeholder="${esc(t('request.urlPh'))}"></label>
+      <label>${esc(t('request.email'))}<input type="email" name="email" required maxlength="254" autocomplete="email"></label>
+      <input type="text" name="website" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="check"><input type="checkbox" name="consent" required><span>${esc(t('request.consent'))} <a href="${href(infoPath('privacy', lang))}">${esc(t('request.consentLink'))}</a>.</span></label>
+      <button type="submit" class="btn primary" data-sending="${esc(t('request.sending'))}"><span>${esc(t('request.send'))}</span></button>
+      <p class="request-msg" role="status" aria-live="polite" hidden data-ok="${esc(t('request.ok'))}" data-invalid="${esc(t('request.errInvalid'))}" data-limit="${esc(t('request.errLimit'))}" data-error="${esc(t('request.errGeneric'))}"></p>
+    </form>
+  </section>`;
+
 export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
   const alternates = allLangs(homePath);
   const entries = [...catalog.values()];
@@ -144,7 +159,8 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
       <main class="wrap home">
         <div class="block-head"><h2>${esc(t('home.guidesTitle'))}</h2><span class="count mono">${esc(t('home.countRefs', { n: entries.length, r: entries.reduce((n, e) => n + refsOf(e).length, 0) }))}</span></div>
         <ul class="cards">${cards}</ul>
-        <p class="empty" hidden>${esc(t('home.empty'))}</p>
+        <p class="empty" hidden>${esc(t('home.empty'))} <button type="button" class="linkbtn" data-request-focus>${esc(t('request.cta'))}</button></p>
+        ${requestBlock(lang)}
       </main>
       ${siteFoot(lang)}`,
   };

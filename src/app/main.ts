@@ -5,6 +5,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '@fontsource/ibm-plex-mono/500.css';
 import './styles.css';
 import '../i18n/load';
+import { SITE_URL } from '../config';
 import { setLang } from '../i18n';
 import { bindMenus } from './menus';
 import { initConsent } from './consent';
@@ -17,6 +18,8 @@ import { HASH_MODE, fold, guidePath, parseLocation, type Route } from './routes'
  * El reproductor 3D (Three.js) se descarga solo al abrirlo.
  */
 const app = document.getElementById('app')!;
+/** la función vive en el mismo dominio; en la vista previa de un solo archivo no existe y el formulario muestra el error */
+const SITE_API = HASH_MODE ? SITE_URL : '';
 let route: Route = parseLocation(location);
 let closePlayer: (() => void) | undefined;
 let playerStep: string | undefined;
@@ -49,6 +52,33 @@ async function render() {
   await syncPlayer();
 }
 
+/* ---------- «¿No encuentras tu producto?» ---------- */
+function bindRequest() {
+  const form = app.querySelector<HTMLFormElement>('form[data-request]');
+  if (!form) return;
+  app.querySelector('[data-request-focus]')?.addEventListener('click', () => {
+    form.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'center' });
+    form.querySelector<HTMLInputElement>('input[name=url]')?.focus({ preventScroll: true });
+  });
+  const msg = form.querySelector<HTMLElement>('.request-msg')!, btn = form.querySelector<HTMLButtonElement>('button[type=submit]')!;
+  const label = btn.querySelector('span')!, idle = label.textContent ?? '';
+  const say = (key: 'ok' | 'invalid' | 'limit' | 'error') => { msg.textContent = msg.dataset[key] ?? ''; msg.dataset.state = key; msg.hidden = false; };
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const f = new FormData(form);
+    if (!form.checkValidity()) { say('invalid'); return; }
+    btn.disabled = true; label.textContent = btn.dataset.sending ?? idle;
+    try {
+      const res = await fetch(`${SITE_API}/api/request`, {
+        method: 'POST', headers: { 'content-type': 'application/json' },
+        body: JSON.stringify({ email: f.get('email'), url: f.get('url'), website: f.get('website'), consent: f.get('consent') === 'on', lang: route.lang }),
+      });
+      if (res.ok) { say('ok'); form.reset(); } else say(res.status === 429 ? 'limit' : res.status === 400 ? 'invalid' : 'error');
+    } catch { say('error'); }
+    btn.disabled = false; label.textContent = idle;
+  });
+}
+
 /* ---------- comportamiento de las páginas ---------- */
 function bind() {
   if (app.dataset.bound === app.dataset.page) return;
@@ -68,6 +98,7 @@ function bind() {
       app.querySelector<HTMLElement>('.empty')!.hidden = n > 0;
     });
   }
+  bindRequest();
   app.querySelectorAll<HTMLElement>('[data-play-all]').forEach(a => a.addEventListener('click', () => { playAllNext = true; }));
   bindMenus(app, route.lang);
   void mountHeroModel();
