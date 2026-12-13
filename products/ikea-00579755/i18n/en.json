@@ -1,0 +1,160 @@
+{
+  "subtitle": "Bookcase with fold-out table, white, 80x33/112x106 cm",
+  "parts": {
+    "side-l": "Side panel",
+    "side-r": "Side panel",
+    "top": "Top panel",
+    "csh": "Fixed shelf",
+    "cback": "Back of the top compartment",
+    "plinth": "Plinth",
+    "ml": "Unit side panel",
+    "mr": "Unit side panel",
+    "msh": "Middle shelf",
+    "bsh": "Bottom shelf",
+    "rail": "Wheel rail",
+    "mback": "Unit back panel",
+    "tf": "Front table top",
+    "tr": "Rear table top"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat screwdriver and a Phillips screwdriver (not included). The Allen key comes in the box.",
+    "long-dowels": "Use the long dowels (101351); the short ones (101343) are for the wheel rail.",
+    "short-dowels": "The short dowels (101343) go here, not the long ones.",
+    "flush": "The edges of the three boards must be flush.",
+    "cams": "The arrow on each cam lock points towards the head of the bolt.",
+    "cam-holes": "The cam lock holes face the inside of the furniture.",
+    "wall-fix": "Fix the bookcase to the wall so it cannot tip over. Wall screws and plugs are not included.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice.",
+    "brake-out": "The wheels with brakes go at the front, with the pedal on the outside.",
+    "back-stop": "Push the back panel all the way to the end of the grooves.",
+    "plate-edge": "The tab of each plate is flush with the edge of the board, with the roller facing out.",
+    "hinge-fingers": "When folding the table, keep your fingers away from between the two boards."
+  },
+  "tools": {
+    "screwdriver-flat": "flat screwdriver",
+    "screwdriver": "Phillips screwdriver"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "Start with the fixed bookcase (bag 1). Put 16 dowels in the ends and edges of the top panel, the fixed shelf and the back of the top compartment."
+    },
+    "paso-2": {
+      "title": "Turn the top panel over and screw two bolts into it and two more into the fixed shelf, next to the back edge."
+    },
+    "paso-3": {
+      "title": "Stand the back of the top compartment on its edge on the fixed shelf, with the dowels and bolts in their holes."
+    },
+    "paso-4": {
+      "title": "With two people, lower the top panel onto the back of the compartment."
+    },
+    "paso-5": {
+      "title": "Insert four cam locks in the back of the compartment and turn them to tighten. Then lay the assembly on its side."
+    },
+    "paso-6": {
+      "title": "Screw 14 bolts into the inner face of the two side panels, seven in each."
+    },
+    "paso-7": {
+      "title": "With one side panel lying down and the curved track facing up, fit the top compartment onto its end."
+    },
+    "paso-8": {
+      "title": "Put two dowels in the ends of the plinth."
+    },
+    "paso-9": {
+      "title": "Fit the plinth on its edge at the other end of the side panel, at the back."
+    },
+    "paso-10": {
+      "title": "Insert seven cam locks on the side panel side and turn them to tighten."
+    },
+    "paso-11": {
+      "title": "Lower the other side panel on top, with the dowels and bolts in their holes."
+    },
+    "paso-12": {
+      "title": "Insert the remaining seven cam locks and turn them to tighten."
+    },
+    "paso-13": {
+      "title": "Stand the bookcase up next to the wall and screw the two wall brackets under the fixed shelf, with two screws each."
+    },
+    "paso-14": {
+      "title": "Put the plate in each bracket and screw it to the wall with a screw suitable for your wall."
+    },
+    "paso-15": {
+      "title": "Click the cover onto each bracket."
+    },
+    "paso-16": {
+      "title": "Now the wheeled unit (bag 2). Put in ten dowels: two in the top edge of one side panel and four in each shelf."
+    },
+    "paso-17": {
+      "title": "Screw five bolts into the inner face of that side panel."
+    },
+    "paso-18": {
+      "title": "With the side panel lying down, fit the two shelves on their edge onto its dowels and bolts."
+    },
+    "paso-19": {
+      "title": "Put four short dowels in the ends of the wheel rail."
+    },
+    "paso-20": {
+      "title": "Screw a wheel with brake to each end of the rail with two screws and the Allen key."
+    },
+    "paso-21": {
+      "title": "Fit the rail with the wheels at the bottom end of the side panel."
+    },
+    "paso-22": {
+      "title": "Insert five cam locks on the side panel side and turn them to tighten."
+    },
+    "paso-23": {
+      "title": "Put two dowels in the top edge of the other side panel."
+    },
+    "paso-24": {
+      "title": "Screw five bolts into the inner face of that side panel."
+    },
+    "paso-25": {
+      "title": "Lower the other side panel on top, with the dowels and bolts in their holes."
+    },
+    "paso-26": {
+      "title": "Insert the remaining five cam locks and turn them to tighten."
+    },
+    "paso-27": {
+      "title": "Turn the unit face down and slide the back panel into the grooves of the side panels."
+    },
+    "paso-28": {
+      "title": "Screw a fixed wheel into each back corner, with two screws each."
+    },
+    "paso-29": {
+      "title": "Secure the back panel with 12 plugs and push a pin into each one."
+    },
+    "paso-30": {
+      "title": "Screw the arm with the swivel wheel behind the rail, with four screws."
+    },
+    "paso-31": {
+      "title": "Now the table. With the rear table top face down, screw a plate with roller into each back corner, with four screws each."
+    },
+    "paso-32": {
+      "title": "Place the front table top face down next to the rear one."
+    },
+    "paso-33": {
+      "title": "Join the two table tops with two hinges, with eight screws each."
+    },
+    "paso-34": {
+      "title": "Screw four bolts into the front table top."
+    },
+    "paso-35": {
+      "title": "Put the table into the bookcase with the rollers of the plates in the curved track of each side panel."
+    },
+    "paso-36": {
+      "title": "Roll the wheeled unit under the table and lower the front table top onto it, with the dowels and bolts in their holes."
+    },
+    "paso-37": {
+      "title": "Insert four cam locks at the top of the unit's side panels and turn them to tighten."
+    },
+    "cerrar": {
+      "title": "To put the table away, lift the rear table top and push the unit towards the bookcase. To open it, pull the unit out."
+    },
+    "fin": {
+      "title": "Done! The bookcase with table is assembled."
+    }
+  }
+}

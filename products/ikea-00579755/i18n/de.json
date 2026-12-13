@@ -1,0 +1,160 @@
+{
+  "subtitle": "Regal mit Klapptisch, weiß, 80x33/112x106 cm",
+  "parts": {
+    "side-l": "Seitenteil",
+    "side-r": "Seitenteil",
+    "top": "Obere Platte",
+    "csh": "Fester Einlegeboden",
+    "cback": "Rückwand des Fachs",
+    "plinth": "Sockelblende",
+    "ml": "Seitenteil des Moduls",
+    "mr": "Seitenteil des Moduls",
+    "msh": "Mittlerer Einlegeboden",
+    "bsh": "Unterer Einlegeboden",
+    "rail": "Querstrebe der Rollen",
+    "mback": "Rückwand des Moduls",
+    "tf": "Vordere Tischplatte",
+    "tr": "Hintere Tischplatte"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitzschraubendreher und einen Kreuzschraubendreher (nicht enthalten). Der Inbusschlüssel liegt bei.",
+    "long-dowels": "Nimm die langen Dübel (101351); die kurzen (101343) sind für die Querstrebe der Rollen.",
+    "short-dowels": "Hier kommen die kurzen Dübel (101343) hinein, nicht die langen.",
+    "flush": "Die Kanten der drei Platten müssen bündig abschließen.",
+    "cams": "Der Pfeil jedes Exzenters zeigt zum Bolzenkopf.",
+    "cam-holes": "Die Löcher für die Exzenter zeigen nach innen.",
+    "wall-fix": "Befestige das Regal an der Wand, damit es nicht umkippen kann. Wandschrauben und Dübel sind nicht enthalten.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach.",
+    "brake-out": "Die Rollen mit Bremse kommen nach vorn, mit dem Pedal nach außen.",
+    "back-stop": "Schieb die Rückwand bis zum Ende der Nuten.",
+    "plate-edge": "Die Lasche jeder Platte schließt bündig mit der Plattenkante ab, die Rolle zeigt nach außen.",
+    "hinge-fingers": "Wenn du den Tisch zusammenklappst, halte die Finger nicht zwischen die beiden Platten."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "screwdriver": "Kreuzschlitz-Schraubendreher"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Fang mit dem festen Regal an (Beutel 1). Steck 16 Dübel in die Stirnseiten und Kanten der oberen Platte, des festen Einlegebodens und der Rückwand des Fachs."
+    },
+    "paso-2": {
+      "title": "Dreh die obere Platte um und schraub zwei Bolzen hinein und zwei weitere in den festen Einlegeboden, an der hinteren Kante."
+    },
+    "paso-3": {
+      "title": "Stell die Rückwand des Fachs hochkant auf den festen Einlegeboden, mit den Dübeln und Bolzen in ihren Löchern."
+    },
+    "paso-4": {
+      "title": "Senkt zu zweit die obere Platte auf die Rückwand des Fachs."
+    },
+    "paso-5": {
+      "title": "Steck vier Exzenter in die Rückwand des Fachs und dreh sie fest. Leg das Ganze dann auf die Seite."
+    },
+    "paso-6": {
+      "title": "Schraub 14 Bolzen in die Innenseite der beiden Seitenteile, sieben in jedes."
+    },
+    "paso-7": {
+      "title": "Leg ein Seitenteil hin, mit der gebogenen Führung nach oben, und setz das obere Fach an sein Ende."
+    },
+    "paso-8": {
+      "title": "Steck zwei Dübel in die Stirnseiten der Sockelblende."
+    },
+    "paso-9": {
+      "title": "Setz die Sockelblende hochkant am anderen Ende des Seitenteils ein, hinten."
+    },
+    "paso-10": {
+      "title": "Steck sieben Exzenter auf der Seite des Seitenteils ein und dreh sie fest."
+    },
+    "paso-11": {
+      "title": "Senk das andere Seitenteil von oben auf, mit den Dübeln und Bolzen in ihren Löchern."
+    },
+    "paso-12": {
+      "title": "Steck die sieben übrigen Exzenter ein und dreh sie fest."
+    },
+    "paso-13": {
+      "title": "Stell das Regal an der Wand auf und schraub die beiden Wandwinkel unter den festen Einlegeboden, mit je zwei Schrauben."
+    },
+    "paso-14": {
+      "title": "Setz die Platte in jeden Wandwinkel und schraub sie mit einer für deine Wand geeigneten Schraube an die Wand."
+    },
+    "paso-15": {
+      "title": "Steck die Abdeckung auf jeden Wandwinkel."
+    },
+    "paso-16": {
+      "title": "Jetzt das Rollmodul (Beutel 2). Steck zehn Dübel ein: zwei in die obere Kante eines Seitenteils und vier in jeden Einlegeboden."
+    },
+    "paso-17": {
+      "title": "Schraub fünf Bolzen in die Innenseite dieses Seitenteils."
+    },
+    "paso-18": {
+      "title": "Setz bei liegendem Seitenteil die beiden Einlegeböden hochkant auf ihre Dübel und Bolzen."
+    },
+    "paso-19": {
+      "title": "Steck vier kurze Dübel in die Stirnseiten der Querstrebe der Rollen."
+    },
+    "paso-20": {
+      "title": "Schraub an jedes Ende der Querstrebe eine Rolle mit Bremse, mit zwei Schrauben und dem Inbusschlüssel."
+    },
+    "paso-21": {
+      "title": "Setz die Querstrebe mit den Rollen am unteren Ende des Seitenteils ein."
+    },
+    "paso-22": {
+      "title": "Steck fünf Exzenter auf der Seite des Seitenteils ein und dreh sie fest."
+    },
+    "paso-23": {
+      "title": "Steck zwei Dübel in die obere Kante des anderen Seitenteils."
+    },
+    "paso-24": {
+      "title": "Schraub fünf Bolzen in die Innenseite dieses Seitenteils."
+    },
+    "paso-25": {
+      "title": "Senk das andere Seitenteil von oben auf, mit den Dübeln und Bolzen in ihren Löchern."
+    },
+    "paso-26": {
+      "title": "Steck die fünf übrigen Exzenter ein und dreh sie fest."
+    },
+    "paso-27": {
+      "title": "Leg das Modul mit der Vorderseite nach unten und schieb die Rückwand in die Nuten der Seitenteile."
+    },
+    "paso-28": {
+      "title": "Schraub in jede hintere Ecke eine feste Rolle, mit je zwei Schrauben."
+    },
+    "paso-29": {
+      "title": "Befestige die Rückwand mit 12 Spreizdübeln und steck in jeden einen Stift."
+    },
+    "paso-30": {
+      "title": "Schraub den Arm mit der Lenkrolle hinter die Querstrebe, mit vier Schrauben."
+    },
+    "paso-31": {
+      "title": "Jetzt der Tisch. Leg die hintere Tischplatte umgedreht hin und schraub in jede hintere Ecke eine Platte mit Rolle, mit je vier Schrauben."
+    },
+    "paso-32": {
+      "title": "Leg die vordere Tischplatte umgedreht an die hintere."
+    },
+    "paso-33": {
+      "title": "Verbinde die beiden Platten mit zwei Scharnieren, mit je acht Schrauben."
+    },
+    "paso-34": {
+      "title": "Schraub vier Bolzen in die vordere Tischplatte."
+    },
+    "paso-35": {
+      "title": "Setz den Tisch ins Regal, mit den Rollen der Platten in der gebogenen Führung jedes Seitenteils."
+    },
+    "paso-36": {
+      "title": "Roll das Modul unter den Tisch und senk die vordere Tischplatte darauf, mit den Dübeln und Bolzen in ihren Löchern."
+    },
+    "paso-37": {
+      "title": "Steck vier Exzenter oben in die Seitenteile des Moduls und dreh sie fest."
+    },
+    "cerrar": {
+      "title": "Zum Einklappen heb die hintere Tischplatte an und schieb das Modul zum Regal. Zum Ausklappen zieh das Modul heraus."
+    },
+    "fin": {
+      "title": "Fertig! Das Regal mit Tisch ist aufgebaut."
+    }
+  }
+}

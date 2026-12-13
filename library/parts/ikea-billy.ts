@@ -13,7 +13,7 @@ import { camLock, camLockHoles } from './ikea-hardware';
 const mm = 0.001;
 
 /** espiga con estrías en hélice (las de BILLY): como la estriada recta, pero el perfil gira a lo largo del eje */
-function spiralDowel(r = 4 * mm, len = 30 * mm, turns = 0.35) {
+export function spiralDowel(r = 4 * mm, len = 30 * mm, turns = 0.35) {
   const body = len - 4 * mm;
   const geo = new THREE.ExtrudeGeometry(flutedShape(r, 12, r * 0.14), { depth: body, bevelEnabled: false, curveSegments: 4, steps: 16 })
     .rotateX(-Math.PI / 2).translate(0, -body / 2, 0);

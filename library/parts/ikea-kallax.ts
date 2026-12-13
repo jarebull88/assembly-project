@@ -130,6 +130,11 @@ export const kallax = [
     build: (_p, c) => wallBracket(c.tone ?? 'body'),
   }),
   define({
+    id: 'lib:ikea-102591', category: 'hardware', ikeaCode: '102591',
+    description: 'Escuadra de pared de la BILLY con mesa: la misma forma que la 115753 en el dibujo del manual (ala de pared con agujero grande y estrías, ala de fijación con cuatro agujeros y guías para la placa 103693). Mismo origen y orientación que la 115753',
+    build: (_p, c) => wallBracket(c.tone ?? 'body'),
+  }),
+  define({
     id: 'lib:ikea-10091413', category: 'hardware', ikeaCode: '10091413',
     description: 'Escuadra de pared en L de acero (alternativa de la KALLAX 4x4 para fijarla por arriba): placa de 40 × 70 mm que apoya sobre el tablero superior, con una ranura abierta por delante para el tornillo de unión y dos ranuras largas, y una aleta corta que baja por la pared con un agujero redondo. Origen en la cara de pared, en el pliegue (la placa en el plano XZ hacia +Z, grosor hacia +Y; la aleta hacia −Y)',
     build: (_p, c) => {
@@ -156,6 +161,20 @@ export const kallax = [
   define({
     id: 'lib:ikea-115754', category: 'hardware', ikeaCode: '115754',
     description: 'Tapa de la escuadra de pared (encaja con un clic y la cubre del lado del mueble): perfil en L de dos alas del mismo grosor (3 mm), abierto arriba y abajo, con la esquina exterior redondeada. Mismo origen y orientación que la escuadra 115753. Variantes 118673, 118225, 119509, 118814, 121184, 123773',
+    build: (_p, c) => {
+      const tone = c.tone ?? 'body', t = 0.003, rr = 0.002, { wall, h } = BR, d = BR.fix + 0.004;
+      const x0 = -wall - 0.003, x1 = 0.0005, z0 = 0.0025;
+      // ala corta a lo largo de Z (en x0) y ala ancha a lo largo de X (en z = d); esquina exterior redondeada
+      const L = new THREE.Shape();
+      L.moveTo(x0, z0); L.lineTo(x0 + t, z0); L.lineTo(x0 + t, d - t); L.lineTo(x1, d - t); L.lineTo(x1, d);
+      L.lineTo(x0 + rr, d); L.absarc(x0 + rr, d - rr, rr, Math.PI / 2, Math.PI, false); L.lineTo(x0, z0);
+      const geo = new THREE.ExtrudeGeometry(L, { depth: h + 0.004, bevelEnabled: false, curveSegments: 8 }).rotateX(Math.PI / 2).translate(0, h / 2 + 0.002, 0);
+      return styledMesh(geo, { tone, edges: 30 });
+    },
+  }),
+  define({
+    id: 'lib:ikea-102220', category: 'hardware', ikeaCode: '102220',
+    description: 'Tapa de la escuadra de pared 102591 de la BILLY con mesa (misma forma que la 115754): perfil en L de dos alas de 3 mm, abierto arriba y abajo. Mismo origen y orientación que la escuadra 102591',
     build: (_p, c) => {
       const tone = c.tone ?? 'body', t = 0.003, rr = 0.002, { wall, h } = BR, d = BR.fix + 0.004;
       const x0 = -wall - 0.003, x1 = 0.0005, z0 = 0.0025;

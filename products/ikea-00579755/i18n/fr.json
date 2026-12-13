@@ -1,0 +1,160 @@
+{
+  "subtitle": "Bibliothèque avec table rabattable, blanc, 80x33/112x106 cm",
+  "parts": {
+    "side-l": "Côté",
+    "side-r": "Côté",
+    "top": "Panneau supérieur",
+    "csh": "Étagère fixe",
+    "cback": "Fond du compartiment",
+    "plinth": "Plinthe",
+    "ml": "Côté du module",
+    "mr": "Côté du module",
+    "msh": "Étagère du milieu",
+    "bsh": "Étagère du bas",
+    "rail": "Traverse des roulettes",
+    "mback": "Fond du module",
+    "tf": "Plateau avant de la table",
+    "tr": "Plateau arrière de la table"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Vous avez besoin d'un tournevis plat et d'un tournevis cruciforme (non inclus). La clé Allen est fournie.",
+    "long-dowels": "Utilisez les tourillons longs (101351) ; les courts (101343) sont pour la traverse des roulettes.",
+    "short-dowels": "Ici, ce sont les tourillons courts (101343), pas les longs.",
+    "flush": "Les chants des trois panneaux doivent être bien alignés.",
+    "cams": "La flèche de chaque excentrique pointe vers la tête du boulon.",
+    "cam-holes": "Les trous des excentriques sont tournés vers l'intérieur du meuble.",
+    "wall-fix": "Fixez la bibliothèque au mur pour qu'elle ne puisse pas basculer. Les vis et chevilles murales ne sont pas fournies.",
+    "wall-screws": "Utilisez des vis et des chevilles adaptées à votre mur et laissez la tête dépasser de quelques millimètres. En cas de doute, demandez conseil.",
+    "brake-out": "Les roulettes avec frein vont à l'avant, avec la pédale vers l'extérieur.",
+    "back-stop": "Poussez le fond jusqu'au bout des rainures.",
+    "plate-edge": "La patte de chaque plaque affleure le chant du plateau, avec le galet vers l'extérieur.",
+    "hinge-fingers": "En repliant la table, ne mettez pas les doigts entre les deux plateaux."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat",
+    "screwdriver": "tournevis cruciforme"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Commencez par la bibliothèque fixe (sachet 1). Insérez 16 tourillons dans les extrémités et les chants du panneau du haut, de l'étagère fixe et du fond du compartiment."
+    },
+    "paso-2": {
+      "title": "Retournez le panneau du haut et vissez-y deux boulons, puis deux autres dans l'étagère fixe, près du chant arrière."
+    },
+    "paso-3": {
+      "title": "Posez le fond du compartiment sur chant sur l'étagère fixe, avec les tourillons et les boulons dans leurs trous."
+    },
+    "paso-4": {
+      "title": "À deux, descendez le panneau du haut sur le fond du compartiment."
+    },
+    "paso-5": {
+      "title": "Insérez quatre excentriques dans le fond du compartiment et tournez-les pour serrer. Couchez ensuite l'ensemble sur le côté."
+    },
+    "paso-6": {
+      "title": "Vissez 14 boulons sur la face intérieure des deux côtés, sept sur chacun."
+    },
+    "paso-7": {
+      "title": "Avec un côté posé à plat, rail courbe vers le haut, emboîtez le compartiment du haut à son extrémité."
+    },
+    "paso-8": {
+      "title": "Insérez deux tourillons dans les extrémités de la plinthe."
+    },
+    "paso-9": {
+      "title": "Emboîtez la plinthe sur chant à l'autre extrémité du côté, à l'arrière."
+    },
+    "paso-10": {
+      "title": "Insérez sept excentriques du côté du panneau latéral et tournez-les pour serrer."
+    },
+    "paso-11": {
+      "title": "Descendez l'autre côté par-dessus, avec les tourillons et les boulons dans leurs trous."
+    },
+    "paso-12": {
+      "title": "Insérez les sept excentriques restants et tournez-les pour serrer."
+    },
+    "paso-13": {
+      "title": "Mettez la bibliothèque debout contre le mur et vissez les deux équerres sous l'étagère fixe, avec deux vis chacune."
+    },
+    "paso-14": {
+      "title": "Placez la plaque dans chaque équerre et vissez-la au mur avec une vis adaptée à votre mur."
+    },
+    "paso-15": {
+      "title": "Clipsez le cache sur chaque équerre."
+    },
+    "paso-16": {
+      "title": "Passez au module à roulettes (sachet 2). Insérez dix tourillons : deux dans le chant du haut d'un côté et quatre dans chaque étagère."
+    },
+    "paso-17": {
+      "title": "Vissez cinq boulons sur la face intérieure de ce côté."
+    },
+    "paso-18": {
+      "title": "Avec le côté posé à plat, emboîtez les deux étagères sur chant sur leurs tourillons et boulons."
+    },
+    "paso-19": {
+      "title": "Insérez quatre tourillons courts dans les extrémités de la traverse des roulettes."
+    },
+    "paso-20": {
+      "title": "Vissez une roulette avec frein à chaque extrémité de la traverse avec deux vis et la clé Allen."
+    },
+    "paso-21": {
+      "title": "Emboîtez la traverse avec les roulettes à l'extrémité du bas du côté."
+    },
+    "paso-22": {
+      "title": "Insérez cinq excentriques du côté du panneau latéral et tournez-les pour serrer."
+    },
+    "paso-23": {
+      "title": "Insérez deux tourillons dans le chant du haut de l'autre côté."
+    },
+    "paso-24": {
+      "title": "Vissez cinq boulons sur la face intérieure de ce côté."
+    },
+    "paso-25": {
+      "title": "Descendez l'autre côté par-dessus, avec les tourillons et les boulons dans leurs trous."
+    },
+    "paso-26": {
+      "title": "Insérez les cinq excentriques restants et tournez-les pour serrer."
+    },
+    "paso-27": {
+      "title": "Retournez le module face vers le bas et glissez le fond dans les rainures des côtés."
+    },
+    "paso-28": {
+      "title": "Vissez une roulette fixe dans chaque coin arrière, avec deux vis chacune."
+    },
+    "paso-29": {
+      "title": "Fixez le fond avec 12 chevilles et enfoncez une goupille dans chacune."
+    },
+    "paso-30": {
+      "title": "Vissez le bras avec la roulette pivotante derrière la traverse, avec quatre vis."
+    },
+    "paso-31": {
+      "title": "Passez à la table. Plateau arrière retourné, vissez une plaque avec galet dans chaque coin arrière, avec quatre vis chacune."
+    },
+    "paso-32": {
+      "title": "Posez le plateau avant retourné contre le plateau arrière."
+    },
+    "paso-33": {
+      "title": "Assemblez les deux plateaux avec deux charnières, avec huit vis chacune."
+    },
+    "paso-34": {
+      "title": "Vissez quatre boulons dans le plateau avant."
+    },
+    "paso-35": {
+      "title": "Placez la table dans la bibliothèque, avec les galets des plaques dans le rail courbe de chaque côté."
+    },
+    "paso-36": {
+      "title": "Amenez le module à roulettes sous la table et descendez le plateau avant dessus, avec les tourillons et les boulons dans leurs trous."
+    },
+    "paso-37": {
+      "title": "Insérez quatre excentriques en haut des côtés du module et tournez-les pour serrer."
+    },
+    "cerrar": {
+      "title": "Pour ranger la table, soulevez le plateau arrière et poussez le module vers la bibliothèque. Pour l'ouvrir, tirez le module."
+    },
+    "fin": {
+      "title": "Terminé ! La bibliothèque avec table est montée."
+    }
+  }
+}

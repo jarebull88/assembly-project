@@ -1,0 +1,160 @@
+{
+  "subtitle": "Libreria con tavolo pieghevole, bianco, 80x33/112x106 cm",
+  "parts": {
+    "side-l": "Fianco",
+    "side-r": "Fianco",
+    "top": "Pannello superiore",
+    "csh": "Ripiano fisso",
+    "cback": "Fondo del vano",
+    "plinth": "Zoccolo",
+    "ml": "Fianco del modulo",
+    "mr": "Fianco del modulo",
+    "msh": "Ripiano centrale",
+    "bsh": "Ripiano inferiore",
+    "rail": "Traversa delle ruote",
+    "mback": "Pannello posteriore del modulo",
+    "tf": "Piano anteriore del tavolo",
+    "tr": "Piano posteriore del tavolo"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un cacciavite a taglio e un cacciavite a croce (non inclusi). La chiave a brugola è inclusa.",
+    "long-dowels": "Usa i tasselli lunghi (101351); quelli corti (101343) sono per la traversa delle ruote.",
+    "short-dowels": "Qui vanno i tasselli corti (101343), non quelli lunghi.",
+    "flush": "I bordi dei tre pannelli devono essere a filo.",
+    "cams": "La freccia di ogni eccentrico punta verso la testa del perno.",
+    "cam-holes": "I fori degli eccentrici sono rivolti verso l'interno del mobile.",
+    "wall-fix": "Fissa la libreria alla parete perché non possa ribaltarsi. Le viti e i tasselli da parete non sono inclusi.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio.",
+    "brake-out": "Le ruote con freno vanno davanti, con il pedale verso l'esterno.",
+    "back-stop": "Spingi il pannello posteriore fino in fondo alle scanalature.",
+    "plate-edge": "L'aletta di ogni piastra è a filo con il bordo del piano, con il rullo verso l'esterno.",
+    "hinge-fingers": "Quando pieghi il tavolo, non mettere le dita tra i due piani."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio",
+    "screwdriver": "cacciavite a croce"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Inizia dalla libreria fissa (sacchetto 1). Inserisci 16 tasselli nelle testate e nei bordi del pannello superiore, del ripiano fisso e del fondo del vano."
+    },
+    "paso-2": {
+      "title": "Gira il pannello superiore e avvitaci due perni, e altri due nel ripiano fisso, vicino al bordo posteriore."
+    },
+    "paso-3": {
+      "title": "Appoggia il fondo del vano di taglio sul ripiano fisso, con i tasselli e i perni nei loro fori."
+    },
+    "paso-4": {
+      "title": "In due, abbassate il pannello superiore sul fondo del vano."
+    },
+    "paso-5": {
+      "title": "Inserisci quattro eccentrici nel fondo del vano e girali per stringere. Poi appoggia l'insieme su un lato."
+    },
+    "paso-6": {
+      "title": "Avvita 14 perni sul lato interno dei due fianchi, sette su ciascuno."
+    },
+    "paso-7": {
+      "title": "Con un fianco appoggiato e la guida curva verso l'alto, incastra il vano superiore alla sua estremità."
+    },
+    "paso-8": {
+      "title": "Inserisci due tasselli nelle testate dello zoccolo."
+    },
+    "paso-9": {
+      "title": "Incastra lo zoccolo di taglio all'altra estremità del fianco, dietro."
+    },
+    "paso-10": {
+      "title": "Inserisci sette eccentrici dal lato del fianco e girali per stringere."
+    },
+    "paso-11": {
+      "title": "Abbassa l'altro fianco sopra, con i tasselli e i perni nei loro fori."
+    },
+    "paso-12": {
+      "title": "Inserisci i sette eccentrici rimanenti e girali per stringere."
+    },
+    "paso-13": {
+      "title": "Metti la libreria in piedi vicino alla parete e avvita le due squadrette sotto il ripiano fisso, con due viti ciascuna."
+    },
+    "paso-14": {
+      "title": "Inserisci la piastra in ogni squadretta e avvitala alla parete con una vite adatta alla tua parete."
+    },
+    "paso-15": {
+      "title": "Incastra il coperchio su ogni squadretta."
+    },
+    "paso-16": {
+      "title": "Ora il modulo con ruote (sacchetto 2). Inserisci dieci tasselli: due nel bordo superiore di un fianco e quattro in ogni ripiano."
+    },
+    "paso-17": {
+      "title": "Avvita cinque perni sul lato interno di quel fianco."
+    },
+    "paso-18": {
+      "title": "Con il fianco appoggiato, incastra i due ripiani di taglio sui loro tasselli e perni."
+    },
+    "paso-19": {
+      "title": "Inserisci quattro tasselli corti nelle testate della traversa delle ruote."
+    },
+    "paso-20": {
+      "title": "Avvita una ruota con freno a ogni estremità della traversa con due viti e la chiave a brugola."
+    },
+    "paso-21": {
+      "title": "Incastra la traversa con le ruote all'estremità inferiore del fianco."
+    },
+    "paso-22": {
+      "title": "Inserisci cinque eccentrici dal lato del fianco e girali per stringere."
+    },
+    "paso-23": {
+      "title": "Inserisci due tasselli nel bordo superiore dell'altro fianco."
+    },
+    "paso-24": {
+      "title": "Avvita cinque perni sul lato interno di quel fianco."
+    },
+    "paso-25": {
+      "title": "Abbassa l'altro fianco sopra, con i tasselli e i perni nei loro fori."
+    },
+    "paso-26": {
+      "title": "Inserisci i cinque eccentrici rimanenti e girali per stringere."
+    },
+    "paso-27": {
+      "title": "Capovolgi il modulo a faccia in giù e fai scorrere il pannello posteriore nelle scanalature dei fianchi."
+    },
+    "paso-28": {
+      "title": "Avvita una ruota fissa in ogni angolo posteriore, con due viti ciascuna."
+    },
+    "paso-29": {
+      "title": "Fissa il pannello posteriore con 12 fermi e inserisci uno spinotto in ciascuno."
+    },
+    "paso-30": {
+      "title": "Avvita il braccio con la ruota girevole dietro la traversa, con quattro viti."
+    },
+    "paso-31": {
+      "title": "Ora il tavolo. Con il piano posteriore capovolto, avvita una piastra con rullo in ogni angolo posteriore, con quattro viti ciascuna."
+    },
+    "paso-32": {
+      "title": "Appoggia il piano anteriore capovolto accanto a quello posteriore."
+    },
+    "paso-33": {
+      "title": "Unisci i due piani con due cerniere, con otto viti ciascuna."
+    },
+    "paso-34": {
+      "title": "Avvita quattro perni nel piano anteriore."
+    },
+    "paso-35": {
+      "title": "Inserisci il tavolo nella libreria con i rulli delle piastre nella guida curva di ogni fianco."
+    },
+    "paso-36": {
+      "title": "Porta il modulo con ruote sotto il tavolo e abbassa il piano anteriore sopra, con i tasselli e i perni nei loro fori."
+    },
+    "paso-37": {
+      "title": "Inserisci quattro eccentrici in alto nei fianchi del modulo e girali per stringere."
+    },
+    "cerrar": {
+      "title": "Per chiudere il tavolo, solleva il piano posteriore e spingi il modulo verso la libreria. Per aprirlo, tira il modulo."
+    },
+    "fin": {
+      "title": "Fatto! La libreria con tavolo è montata."
+    }
+  }
+}

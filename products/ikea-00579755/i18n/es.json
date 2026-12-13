@@ -1,0 +1,160 @@
+{
+  "subtitle": "Librería con mesa plegable, blanco, 80x33/112x106 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "top": "Tablero superior",
+    "csh": "Balda fija",
+    "cback": "Fondo del hueco",
+    "plinth": "Zócalo",
+    "ml": "Lateral del módulo",
+    "mr": "Lateral del módulo",
+    "msh": "Balda del medio",
+    "bsh": "Balda de abajo",
+    "rail": "Travesaño de las ruedas",
+    "mback": "Trasera del módulo",
+    "tf": "Tablero delantero de la mesa",
+    "tr": "Tablero trasero de la mesa"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas destornillador plano y destornillador de estrella (no incluidos). La llave Allen viene en la caja.",
+    "long-dowels": "Usa las espigas largas (101351); las cortas (101343) son para el travesaño de las ruedas.",
+    "short-dowels": "Aquí van las espigas cortas (101343), no las largas.",
+    "flush": "Los cantos de los tres tableros tienen que quedar enrasados.",
+    "cams": "La flecha de cada excéntrica apunta hacia la cabeza del perno.",
+    "cam-holes": "Los agujeros de las excéntricas quedan hacia dentro del mueble.",
+    "wall-fix": "Fija la librería a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo.",
+    "brake-out": "Las ruedas con freno quedan hacia delante, con el pedal por fuera.",
+    "back-stop": "Empuja la trasera hasta el final de las ranuras.",
+    "plate-edge": "La aleta de cada placa queda enrasada con el canto del tablero, con el rodillo hacia fuera.",
+    "hinge-fingers": "Al plegar la mesa no pongas los dedos entre los dos tableros."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano",
+    "screwdriver": "destornillador de estrella"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Empieza por la librería fija (bolsa 1). Pon 16 espigas en las testas y en los cantos del tablero superior, la balda fija y el fondo del hueco."
+    },
+    "paso-2": {
+      "title": "Da la vuelta al tablero superior y atornilla dos pernos en él y otros dos en la balda fija, junto al canto de atrás."
+    },
+    "paso-3": {
+      "title": "Pon el fondo del hueco de canto sobre la balda fija, con las espigas y los pernos en sus agujeros."
+    },
+    "paso-4": {
+      "title": "Entre dos personas, baja el tablero superior sobre el fondo del hueco."
+    },
+    "paso-5": {
+      "title": "Mete cuatro excéntricas en el fondo del hueco y gíralas para apretar. Después tumba el conjunto de lado."
+    },
+    "paso-6": {
+      "title": "Atornilla 14 pernos en la cara de dentro de los dos laterales, siete en cada uno."
+    },
+    "paso-7": {
+      "title": "Con un lateral tumbado y la guía curva hacia arriba, encaja el hueco de arriba en su extremo."
+    },
+    "paso-8": {
+      "title": "Pon dos espigas en las testas del zócalo."
+    },
+    "paso-9": {
+      "title": "Encaja el zócalo de canto en el otro extremo del lateral, atrás."
+    },
+    "paso-10": {
+      "title": "Mete siete excéntricas del lado del lateral y gíralas para apretar."
+    },
+    "paso-11": {
+      "title": "Baja el otro lateral encima, con las espigas y los pernos en sus agujeros."
+    },
+    "paso-12": {
+      "title": "Mete las siete excéntricas que faltan y gíralas para apretar."
+    },
+    "paso-13": {
+      "title": "Pon la librería de pie junto a la pared y atornilla las dos escuadras bajo la balda fija, con dos tornillos cada una."
+    },
+    "paso-14": {
+      "title": "Mete la placa en cada escuadra y atorníllala a la pared con un tornillo adecuado para tu pared."
+    },
+    "paso-15": {
+      "title": "Encaja la tapa en cada escuadra."
+    },
+    "paso-16": {
+      "title": "Ahora el módulo con ruedas (bolsa 2). Pon diez espigas: dos en el canto de arriba de un lateral y cuatro en cada balda."
+    },
+    "paso-17": {
+      "title": "Atornilla cinco pernos en la cara de dentro de ese lateral."
+    },
+    "paso-18": {
+      "title": "Con el lateral tumbado, encaja las dos baldas de canto en sus espigas y pernos."
+    },
+    "paso-19": {
+      "title": "Pon cuatro espigas cortas en las testas del travesaño de las ruedas."
+    },
+    "paso-20": {
+      "title": "Atornilla una rueda con freno en cada extremo del travesaño con dos tornillos y la llave Allen."
+    },
+    "paso-21": {
+      "title": "Encaja el travesaño con las ruedas en el extremo de abajo del lateral."
+    },
+    "paso-22": {
+      "title": "Mete cinco excéntricas del lado del lateral y gíralas para apretar."
+    },
+    "paso-23": {
+      "title": "Pon dos espigas en el canto de arriba del otro lateral."
+    },
+    "paso-24": {
+      "title": "Atornilla cinco pernos en la cara de dentro de ese lateral."
+    },
+    "paso-25": {
+      "title": "Baja el otro lateral encima, con las espigas y los pernos en sus agujeros."
+    },
+    "paso-26": {
+      "title": "Mete las cinco excéntricas que faltan y gíralas para apretar."
+    },
+    "paso-27": {
+      "title": "Pon el módulo boca abajo y desliza la trasera por las ranuras de los laterales."
+    },
+    "paso-28": {
+      "title": "Atornilla una rueda fija en cada esquina de atrás, con dos tornillos cada una."
+    },
+    "paso-29": {
+      "title": "Fija la trasera con 12 tacos y mete un pasador en cada uno."
+    },
+    "paso-30": {
+      "title": "Atornilla el brazo con la rueda giratoria detrás del travesaño, con cuatro tornillos."
+    },
+    "paso-31": {
+      "title": "Ahora la mesa. Con el tablero trasero boca abajo, atornilla una placa con rodillo en cada esquina de atrás, con cuatro tornillos cada una."
+    },
+    "paso-32": {
+      "title": "Pon el tablero delantero boca abajo junto al trasero."
+    },
+    "paso-33": {
+      "title": "Une los dos tableros con dos bisagras, con ocho tornillos cada una."
+    },
+    "paso-34": {
+      "title": "Atornilla cuatro pernos en el tablero delantero."
+    },
+    "paso-35": {
+      "title": "Mete la mesa en la librería con los rodillos de las placas en la guía curva de cada lateral."
+    },
+    "paso-36": {
+      "title": "Acerca el módulo con ruedas hasta debajo de la mesa y baja el tablero delantero sobre él, con las espigas y los pernos en sus agujeros."
+    },
+    "paso-37": {
+      "title": "Mete cuatro excéntricas arriba en los laterales del módulo y gíralas para apretar."
+    },
+    "cerrar": {
+      "title": "Para recoger la mesa, levanta el tablero trasero y empuja el módulo hacia la librería. Para abrirla, tira del módulo."
+    },
+    "fin": {
+      "title": "¡Listo! La librería con mesa está montada."
+    }
+  }
+}

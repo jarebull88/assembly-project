@@ -13,12 +13,13 @@ import { kallaxFrame } from './parts/ikea-kallax-frame';
 import { billy } from './parts/ikea-billy'
 import { bollpojke } from './parts/ikea-bollpojke';
 import { altillo } from './parts/ikea-altillo';
+import { billyMesa } from './parts/ikea-billy-mesa';
 import { people } from './parts/people';
 import type { LibEntry } from './types';
 
 export type { LibEntry, BuildCtx } from './types';
 
-const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...bollpojke, ...altillo, ...people];
+const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...bollpojke, ...altillo, ...billyMesa, ...people];
 
 export const LIBRARY = new Map<string, LibEntry>();
 for (const e of all) {
