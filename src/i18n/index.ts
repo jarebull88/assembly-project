@@ -31,6 +31,9 @@ export function t(key: string, vars?: Record<string, string | number>): string {
   return fill(lookup(dicts[lang], key) ?? lookup(dicts[BASE_LANG], key) ?? key, vars);
 }
 
+/** texto de interfaz en un idioma concreto (para avisos que se escriben en otro idioma distinto al de la página) */
+export const tIn = (l: Lang, key: string) => lookup(dicts[l], key) ?? lookup(dicts[BASE_LANG], key) ?? key;
+
 /** ¿existe la clave en la interfaz? */
 export const has = (key: string) => lookup(dicts[lang], key) !== undefined || lookup(dicts[BASE_LANG], key) !== undefined;
 

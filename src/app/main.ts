@@ -9,6 +9,7 @@ import { SITE_URL } from '../config';
 import { setLang } from '../i18n';
 import { bindMenus } from './menus';
 import { initConsent } from './consent';
+import { initLangBar } from './langbar';
 import { HASH_MODE, fold, guidePath, parseLocation, type Route } from './routes';
 
 /**
@@ -49,6 +50,7 @@ async function render() {
   }
   bind();
   initConsent(route.lang);
+  initLangBar(app, route.lang);
   await syncPlayer();
 }
 

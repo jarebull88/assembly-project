@@ -1,12 +1,14 @@
 /**
  * Selector de país de la cabecera y enlaces a la tienda.
  * El país solo decide a qué web de IKEA lleva «Ficha del producto»; no cambia el idioma ni la dirección.
- * Sin elección guardada se usa la región del navegador (es-MX → México). Solo se guarda lo que el
+ * Sin elección guardada se usa el país de la conexión (Cloudflare, /api/geo; no se guarda) y, si no hay, la región
+ * del navegador (es-MX → México). Solo se guarda lo que el
  * visitante elige a mano (localStorage, clave «market»): es una preferencia, no un seguimiento.
  */
 import type { Lang } from '../config';
 import { t } from '../i18n';
-import { MARKETS, detectMarket, flagUrl, marketById, marketLabel, storeSearchUrl, type Market } from '../markets';
+import { MARKETS, detectMarket, flagUrl, marketById, marketForCountry, marketLabel, storeSearchUrl, type Market } from '../markets';
+import { HASH_MODE } from './routes';
 import { ICON } from './icons';
 
 const KEY = 'market';
@@ -14,7 +16,20 @@ const norm = (s: string) => s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,
 
 const stored = (): Market | undefined => { try { return marketById(localStorage.getItem(KEY)); } catch { return undefined; } };
 let chosen: Market | undefined = stored();
-export const currentMarket = (lang: Lang): Market => chosen ?? detectMarket(navigator.languages ?? [], lang);
+/** país por IP (Cloudflare lo da en /api/geo): solo cuando el visitante no ha elegido; no se guarda en ningún sitio */
+let geo: Market | undefined;
+let geoAsked = false;
+export const currentMarket = (lang: Lang): Market => chosen ?? geo ?? detectMarket(navigator.languages ?? [], lang);
+async function askGeo(root: HTMLElement, lang: Lang) {
+  if (geoAsked || chosen || HASH_MODE) return;
+  geoAsked = true;
+  try {
+    const res = await fetch('/api/geo', { headers: { accept: 'application/json' } });
+    if (!res.ok) return;
+    const found = marketForCountry(((await res.json()) as { country?: string }).country, navigator.languages ?? []);
+    if (found && !chosen) { geo = found; apply(root, lang); }
+  } catch { /* sin red o sin función: se queda el país del navegador */ }
+}
 
 /** pinta el país actual en el selector y en los enlaces a la tienda de la página */
 function apply(root: HTMLElement, lang: Lang) {
@@ -43,6 +58,7 @@ function closeOnOutside() {
 
 export function bindMenus(root: HTMLElement, lang: Lang) {
   closeOnOutside();
+  void askGeo(root, lang);
   const menu = root.querySelector<HTMLDetailsElement>('[data-market-menu]');
   if (menu && !menu.querySelector('.menu-panel')) {
     const items = MARKETS.map(mk => ({ mk, label: marketLabel(mk, lang) })).sort((a, b) => a.label.localeCompare(b.label, lang));

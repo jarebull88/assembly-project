@@ -69,6 +69,18 @@ export function detectMarket(languages: readonly string[], lang: Lang): Market {
 }
 
 /**
+ * Mercado de un país conocido por su código (el que da Cloudflare por la IP, p. ej. «MX»). Si el país tiene varios
+ * idiomas, el del navegador; sin coincidencia, el principal. Si IKEA no tiene web allí, undefined.
+ */
+export function marketForCountry(country: string | null | undefined, languages: readonly string[]): Market | undefined {
+  const cc = (country ?? '').toLowerCase();
+  const inCountry = MARKETS.filter(x => x.cc === cc);
+  if (!inCountry.length) return undefined;
+  const wanted = languages.map(l => l.toLowerCase().split('-')[0]);
+  return wanted.map(l => inCountry.find(x => x.lang === l)).find(Boolean) ?? inCountry[0];
+}
+
+/**
  * Enlace de «Buscar este producto en tu web de IKEA»: la búsqueda del nombre en la web del país, en su idioma original.
  * No enlazamos la ficha: la referencia y el nombre del artículo cambian de un país a otro (RAGGBERG: 20611127 en España,
  * 50611159 en México), puede no haber stock y nada de eso depende de esta web.

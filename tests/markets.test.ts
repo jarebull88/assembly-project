@@ -59,3 +59,18 @@ describe('mercados de la tienda', () => {
     expect(marketLabel(marketById('de')!, 'en')).toBe('Germany');
   });
 });
+
+import { marketForCountry } from '../src/markets';
+describe('país por conexión (CF-IPCountry)', () => {
+  it('devuelve el mercado del país y respeta el idioma del navegador cuando hay varios', () => {
+    expect(marketForCountry('MX', ['en-US'])?.id).toBe('mx');
+    expect(marketForCountry('es', [])?.id).toBe('es');
+    expect(marketForCountry('BE', ['fr-FR'])?.lang).toBe('fr');
+    expect(marketForCountry('BE', ['nl'])?.lang).toBe('nl');
+  });
+  it('sin web de IKEA en ese país o sin dato, nada', () => {
+    expect(marketForCountry('KP', ['en'])).toBeUndefined();
+    expect(marketForCountry(null, ['en'])).toBeUndefined();
+    expect(marketForCountry('', [])).toBeUndefined();
+  });
+});
