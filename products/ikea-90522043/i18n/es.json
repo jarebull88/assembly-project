@@ -1,0 +1,93 @@
+{
+  "subtitle": "Librería, blanco, 80x28x106 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "top": "Tablero superior",
+    "bottom": "Tablero inferior",
+    "plinth": "Zócalo",
+    "back": "Fondo",
+    "s1": "Balda",
+    "s2": "Balda"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas destornillador plano, destornillador de estrella, lápiz y martillo (no incluidos).",
+    "cam-holes": "Los agujeros de las excéntricas quedan hacia dentro del mueble.",
+    "cams": "La flecha de cada excéntrica apunta hacia la cabeza del perno.",
+    "wall-fix": "Fija la librería a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano",
+    "screwdriver": "destornillador de estrella",
+    "pencil": "lápiz",
+    "hammer": "martillo"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Pon 12 espigas en las testas de los tres tableros: dos en cada extremo.",
+      "detail": "Si cuestan, golpea suave con el martillo."
+    },
+    "paso-2": {
+      "title": "Atornilla 8 pernos en la cara de dentro de los laterales, cuatro en cada uno."
+    },
+    "paso-3": {
+      "title": "Con un lateral tumbado, encaja los tres tableros en sus espigas y pernos."
+    },
+    "paso-4": {
+      "title": "Mete 4 excéntricas en los tableros y gíralas con el destornillador plano para que agarren los pernos."
+    },
+    "paso-5": {
+      "title": "Encaja el otro lateral encima."
+    },
+    "paso-6": {
+      "title": "Mete las 4 excéntricas que faltan y gíralas."
+    },
+    "paso-7": {
+      "title": "Desliza el fondo por la ranura de atrás y sujétalo abajo con 6 tacos y sus pasadores.",
+      "detail": "Pon la librería de pie."
+    },
+    "paso-8": {
+      "title": "Pon la librería contra la pared y marca con un lápiz, bajo el tablero de arriba, dónde irán las 2 escuadras."
+    },
+    "paso-9": {
+      "title": "Aparta la librería y atornilla las 2 escuadras a la pared, con una arandela cada una."
+    },
+    "paso-10": {
+      "title": "Vuelve a acercar la librería a la pared: el brazo de cada escuadra entra por debajo del tablero de arriba."
+    },
+    "paso-11": {
+      "title": "Atornilla cada escuadra al tablero de arriba con una arandela y un tornillo."
+    },
+    "paso-12": {
+      "title": "Pon los 8 soportes de balda en los agujeros de los laterales, a la altura que quieras."
+    },
+    "paso-13": {
+      "title": "Coloca las 2 baldas sobre los soportes."
+    },
+    "fin": {
+      "title": "¡Lista! La librería está montada y fijada a la pared."
+    }
+  },
+  "variants": {
+    "90522043": {
+      "label": "blanco"
+    },
+    "90477385": {
+      "label": "efecto roble",
+      "subtitle": "Librería, efecto roble, 80x28x106 cm"
+    },
+    "30508648": {
+      "label": "marrón efecto nogal",
+      "subtitle": "Librería, marrón efecto nogal, 80x28x106 cm"
+    },
+    "00477337": {
+      "label": "negro efecto roble",
+      "subtitle": "Librería, negro efecto roble, 80x28x106 cm"
+    }
+  }
+}
