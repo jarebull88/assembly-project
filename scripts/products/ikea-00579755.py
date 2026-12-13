@@ -805,7 +805,7 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare", "wa
 
 product = {
     "id": "ikea-00579755", "added": "2026-12-13T23:43:37Z", "brand": "IKEA", "name": "BILLY", "reference": "00579755", "category": "storage",
-    "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-con-mesa-plegable-blanco-00579755/",
     # la librería fija es una BILLY de 80 × 28: el altillo de 80 × 28 va encima
     "related": ["80525278"],
