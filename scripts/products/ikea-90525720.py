@@ -329,7 +329,7 @@ product = {
     "variants": [
         {"reference": "30525718", "photo": "photo-negro-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-negro-efecto-roble-30525718/"},
     ],
-    # 40 × 39: todavía no hay ninguna BILLY de 40 de ancho y 39 de fondo en la web con la que relacionarlo
+    # 40 × 39: la relación con la BILLY 40x39x202 (30525704) está declarada en la librería
     "related": [],
     "manual": "AA-2287627-4",
     "dimensions": {"width_cm": 40, "depth_cm": 39, "height_cm": 35},
