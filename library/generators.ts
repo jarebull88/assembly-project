@@ -67,6 +67,16 @@ export const generators = [
     },
   }),
   define({
+    id: 'gen:prism', category: 'generator',
+    description: 'Prisma recto: perfil pts [[z, y], …] en el plano YZ y grosor w en x (centrado). Para listones con los extremos cortados en ángulo (patas en X que apoyan planas en el suelo)',
+    defaults: { w: 0.03 },
+    build: (p, c) => {
+      const shape = new THREE.Shape(((p.pts ?? [[0, 0], [0.1, 0], [0, 0.1]]) as number[][]).map(([z, y]) => new THREE.Vector2(-z, y)));
+      const geo = new THREE.ExtrudeGeometry(shape, { depth: p.w, bevelEnabled: false }).translate(0, 0, -p.w / 2).rotateY(Math.PI / 2);
+      return styledMesh(geo, opts(p, c.tone));
+    },
+  }),
+  define({
     id: 'gen:sphere', category: 'generator',
     description: 'Esfera: r',
     defaults: { r: 0.005 },

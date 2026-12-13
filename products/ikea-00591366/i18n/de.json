@@ -1,0 +1,70 @@
+{
+  "subtitle": "Schreibtisch, Kiefer/weiß, 90x55 cm",
+  "parts": {
+    "top": "Tischplatte",
+    "frame-l": "Bein",
+    "frame-r": "Bein",
+    "shelf": "Boden",
+    "rail": "Rückleiste"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitz- und einen Kreuzschlitzschraubendreher (nicht enthalten). Die beiden Z-Schlüssel liegen bei.",
+    "short-cams": "Hier kommen die kurzen Exzenter (102509) hin; die langen (123509) sind für die Tischplatte.",
+    "brace-loose": "Zieh die Bolzen erst fest, wenn die Platte angeschraubt ist."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "screwdriver": "Kreuzschlitz-Schraubendreher"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Setze 2 Dübel in die untere Kante der Rückleiste."
+    },
+    "paso-2": {
+      "title": "Steck die Rückleiste auf den Boden."
+    },
+    "paso-3": {
+      "title": "Setze 6 Dübel in die Stirnseiten von Boden und Rückleiste, drei auf jeder Seite, und dreh alles um."
+    },
+    "paso-4": {
+      "title": "Schraube 4 Bolzen in die Innenseite des Querriegels der Beine, zwei in jedes."
+    },
+    "paso-5": {
+      "title": "Kopfüber: Setz den Boden zwischen die beiden Beine. Setze 4 Exzenter in den Boden ein und dreh sie mit dem Schlitzschraubendreher."
+    },
+    "paso-6": {
+      "title": "Schraube 2 Schrauben von außen durch die Querriegel bis in die Rückleiste, mit dem Z-Schlüssel."
+    },
+    "paso-7": {
+      "title": "Leg die Tischplatte kopfüber auf eine weiche Unterlage und schraube 4 Bolzen in ihre Unterseite."
+    },
+    "paso-8": {
+      "title": "Setze einen Dübel in die obere Kante jedes Querriegels."
+    },
+    "paso-9": {
+      "title": "Setz die Beine und den Boden auf die Tischplatte. Setze 4 lange Exzenter in die Querriegel ein und dreh sie."
+    },
+    "paso-10": {
+      "title": "Schraube die 6 langen Bolzen mit dem Z-Schlüssel bis in die Tischplatte: vier durch die Querriegel und zwei durch den Boden."
+    },
+    "paso-11": {
+      "title": "Befestige jede Strebe an der Kreuzung ihres Beins, mit dem Bolzen innen und der Hülsenmutter außen."
+    },
+    "paso-12": {
+      "title": "Schraube die Platte jeder Strebe mit 2 Schrauben unter den Boden."
+    },
+    "paso-13": {
+      "title": "Zieh den Bolzen an jeder Kreuzung mit den beiden Z-Schlüsseln fest, einen auf jeder Seite."
+    },
+    "paso-14": {
+      "title": "Setze an jedes Bein einen Bodengleiter und dreh den Schreibtisch zu zweit um."
+    },
+    "fin": {
+      "title": "Fertig! Der Schreibtisch ist aufgebaut."
+    }
+  }
+}

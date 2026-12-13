@@ -1,0 +1,70 @@
+{
+  "subtitle": "Scrivania, pino/bianco, 90x55 cm",
+  "parts": {
+    "top": "Piano",
+    "frame-l": "Gamba",
+    "frame-r": "Gamba",
+    "shelf": "Ripiano",
+    "rail": "Traversa posteriore"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un cacciavite a taglio e uno a croce (non inclusi). Le due chiavi a Z sono nella confezione.",
+    "short-cams": "Qui vanno gli eccentrici corti (102509); quelli lunghi (123509) sono per il piano.",
+    "brace-loose": "Non stringere i bulloni finché la piastrina non è avvitata."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio",
+    "screwdriver": "cacciavite a croce"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Metti 2 tasselli nel bordo inferiore della traversa posteriore."
+    },
+    "paso-2": {
+      "title": "Incastra la traversa posteriore sul ripiano."
+    },
+    "paso-3": {
+      "title": "Metti 6 tasselli nelle testate del ripiano e della traversa posteriore, tre per lato, e capovolgi."
+    },
+    "paso-4": {
+      "title": "Avvita 4 perni sul lato interno della traversa delle gambe, due su ciascuna."
+    },
+    "paso-5": {
+      "title": "A testa in giù, incastra il ripiano tra le due gambe. Inserisci 4 eccentrici nel ripiano e girali con il cacciavite a taglio."
+    },
+    "paso-6": {
+      "title": "Avvita 2 viti dall’esterno delle traverse fino alla traversa posteriore con la chiave a Z."
+    },
+    "paso-7": {
+      "title": "Appoggia il piano a testa in giù su una superficie morbida e avvita 4 perni sul lato inferiore."
+    },
+    "paso-8": {
+      "title": "Metti un tassello nel bordo superiore di ogni traversa."
+    },
+    "paso-9": {
+      "title": "Abbassa le gambe e il ripiano sul piano. Inserisci 4 eccentrici lunghi nelle traverse e girali."
+    },
+    "paso-10": {
+      "title": "Avvita i 6 bulloni lunghi fino al piano con la chiave a Z: quattro attraverso le traverse e due attraverso il ripiano."
+    },
+    "paso-11": {
+      "title": "Fissa ogni tirante all’incrocio della sua gamba, con il bullone all’interno e il dado a bussola all’esterno."
+    },
+    "paso-12": {
+      "title": "Avvita la piastrina di ogni tirante sotto il ripiano con 2 viti."
+    },
+    "paso-13": {
+      "title": "Stringi il bullone di ogni incrocio con le due chiavi a Z, una per lato."
+    },
+    "paso-14": {
+      "title": "Metti un piedino su ogni gamba e, in due, capovolgi la scrivania."
+    },
+    "fin": {
+      "title": "Fatto! La scrivania è montata."
+    }
+  }
+}

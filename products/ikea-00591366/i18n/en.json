@@ -1,0 +1,70 @@
+{
+  "subtitle": "Desk, pine/white, 90x55 cm",
+  "parts": {
+    "top": "Table top",
+    "frame-l": "Leg frame",
+    "frame-r": "Leg frame",
+    "shelf": "Shelf",
+    "rail": "Shelf back rail"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat screwdriver and a cross-head screwdriver (not included). The two Z-shaped keys come in the box.",
+    "short-cams": "Use the short cam locks here (102509); the long ones (123509) are for the table top.",
+    "brace-loose": "Leave the bolts loose until the plate is screwed on."
+  },
+  "tools": {
+    "screwdriver-flat": "flat screwdriver",
+    "screwdriver": "cross-head screwdriver"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "Put 2 dowels in the bottom edge of the shelf back rail."
+    },
+    "paso-2": {
+      "title": "Fit the back rail onto the shelf."
+    },
+    "paso-3": {
+      "title": "Put 6 dowels in the ends of the shelf and the back rail, three on each side, and turn it over."
+    },
+    "paso-4": {
+      "title": "Screw 4 bolts into the inner face of the top rail of the leg frames, two in each."
+    },
+    "paso-5": {
+      "title": "Upside down, fit the shelf between the two leg frames. Insert 4 cam locks in the shelf and turn them with the flat screwdriver."
+    },
+    "paso-6": {
+      "title": "Screw 2 screws through the outside of the top rails into the back rail with the Z-shaped key."
+    },
+    "paso-7": {
+      "title": "Lay the table top upside down on a soft surface and screw 4 bolts into its underside."
+    },
+    "paso-8": {
+      "title": "Put a dowel in the top edge of each top rail."
+    },
+    "paso-9": {
+      "title": "Lower the legs and the shelf onto the table top. Insert 4 long cam locks in the top rails and turn them."
+    },
+    "paso-10": {
+      "title": "Screw the 6 long bolts into the table top with the Z-shaped key: four through the top rails and two through the shelf."
+    },
+    "paso-11": {
+      "title": "Attach each brace to the crossing of its leg frame, with the bolt on the inside and the barrel nut on the outside."
+    },
+    "paso-12": {
+      "title": "Screw the plate of each brace under the shelf with 2 screws."
+    },
+    "paso-13": {
+      "title": "Tighten the bolt at each crossing with the two Z-shaped keys, one on each side."
+    },
+    "paso-14": {
+      "title": "Put a floor protector on each leg and, with two people, turn the desk over."
+    },
+    "fin": {
+      "title": "Done! The desk is assembled."
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "subtitle": "Secretária, pinho/branco, 90x55 cm",
+  "parts": {
+    "top": "Tampo",
+    "frame-l": "Perna",
+    "frame-r": "Perna",
+    "shelf": "Prateleira",
+    "rail": "Travessa traseira"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas e de uma chave de estrela (não incluídas). As duas chaves em Z vêm na caixa.",
+    "short-cams": "Aqui vão os excêntricos curtos (102509); os longos (123509) são para o tampo.",
+    "brace-loose": "Não apertes os pernos até a chapa estar aparafusada."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas",
+    "screwdriver": "chave de fendas em cruz"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Põe 2 cavilhas no topo de baixo da travessa traseira."
+    },
+    "paso-2": {
+      "title": "Encaixa a travessa traseira na prateleira."
+    },
+    "paso-3": {
+      "title": "Põe 6 cavilhas nos topos da prateleira e da travessa traseira, três de cada lado, e vira o conjunto."
+    },
+    "paso-4": {
+      "title": "Aparafusa 4 pernos na face interior da travessa das pernas, dois em cada uma."
+    },
+    "paso-5": {
+      "title": "Ao contrário, encaixa a prateleira entre as duas pernas. Mete 4 excêntricos na prateleira e roda-os com a chave de fendas."
+    },
+    "paso-6": {
+      "title": "Aparafusa 2 parafusos por fora das travessas até à travessa traseira com a chave em Z."
+    },
+    "paso-7": {
+      "title": "Põe o tampo ao contrário sobre uma superfície macia e aparafusa 4 pernos na face de baixo."
+    },
+    "paso-8": {
+      "title": "Põe uma cavilha no topo de cima de cada travessa."
+    },
+    "paso-9": {
+      "title": "Baixa as pernas e a prateleira sobre o tampo. Mete 4 excêntricos longos nas travessas e roda-os."
+    },
+    "paso-10": {
+      "title": "Aparafusa os 6 pernos longos até ao tampo com a chave em Z: quatro pelas travessas e dois pela prateleira."
+    },
+    "paso-11": {
+      "title": "Fixa cada tirante ao cruzamento da sua perna, com o perno por dentro e a porca de casquilho por fora."
+    },
+    "paso-12": {
+      "title": "Aparafusa a chapa de cada tirante por baixo da prateleira com 2 parafusos."
+    },
+    "paso-13": {
+      "title": "Aperta o perno de cada cruzamento com as duas chaves em Z, uma de cada lado."
+    },
+    "paso-14": {
+      "title": "Põe uma ponteira em cada perna e, entre duas pessoas, vira a secretária."
+    },
+    "fin": {
+      "title": "Pronto! A secretária está montada."
+    }
+  }
+}

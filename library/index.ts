@@ -10,13 +10,14 @@ import { ikeaHardware } from './parts/ikea-hardware';
 import { pax } from './parts/ikea-pax';
 import { kallax } from './parts/ikea-kallax';
 import { kallaxFrame } from './parts/ikea-kallax-frame';
-import { billy } from './parts/ikea-billy';
+import { billy } from './parts/ikea-billy'
+import { bollpojke } from './parts/ikea-bollpojke';
 import { people } from './parts/people';
 import type { LibEntry } from './types';
 
 export type { LibEntry, BuildCtx } from './types';
 
-const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...people];
+const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...bollpojke, ...people];
 
 export const LIBRARY = new Map<string, LibEntry>();
 for (const e of all) {

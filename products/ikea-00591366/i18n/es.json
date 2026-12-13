@@ -1,0 +1,70 @@
+{
+  "subtitle": "Escritorio, pino/blanco, 90x55 cm",
+  "parts": {
+    "top": "Tablero",
+    "frame-l": "Pata",
+    "frame-r": "Pata",
+    "shelf": "Estante",
+    "rail": "Trasera del estante"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas destornillador plano y destornillador de estrella (no incluidos). Las dos llaves en Z vienen en la caja.",
+    "short-cams": "Aquí van las excéntricas cortas (102509); las largas (123509) son para el tablero.",
+    "brace-loose": "Deja los pernos sin apretar hasta que la pletina esté atornillada."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano",
+    "screwdriver": "destornillador de estrella"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Pon 2 espigas en el canto de abajo de la trasera del estante."
+    },
+    "paso-2": {
+      "title": "Encaja la trasera en el estante."
+    },
+    "paso-3": {
+      "title": "Pon 6 espigas en las testas del estante y de la trasera, tres a cada lado, y dale la vuelta."
+    },
+    "paso-4": {
+      "title": "Atornilla 4 pernos en la cara de dentro del travesaño de las patas, dos en cada una."
+    },
+    "paso-5": {
+      "title": "Boca abajo, encaja el estante entre las dos patas. Mete 4 excéntricas en el estante y gíralas con el destornillador plano."
+    },
+    "paso-6": {
+      "title": "Atornilla 2 tornillos por fuera de los travesaños hasta la trasera con la llave en Z."
+    },
+    "paso-7": {
+      "title": "Pon el tablero boca abajo sobre una superficie blanda y atornilla 4 pernos en su cara de abajo."
+    },
+    "paso-8": {
+      "title": "Pon una espiga en el canto de arriba de cada travesaño."
+    },
+    "paso-9": {
+      "title": "Baja las patas y el estante sobre el tablero. Mete 4 excéntricas largas en los travesaños y gíralas."
+    },
+    "paso-10": {
+      "title": "Atornilla los 6 pernos largos hasta el tablero con la llave en Z: cuatro por los travesaños y dos por el estante."
+    },
+    "paso-11": {
+      "title": "Une cada riostra al cruce de su pata, con el perno por dentro y la tuerca de manguito por fuera."
+    },
+    "paso-12": {
+      "title": "Atornilla la pletina de cada riostra bajo el estante con 2 tornillos."
+    },
+    "paso-13": {
+      "title": "Aprieta el perno de cada cruce con las dos llaves en Z, una por cada lado."
+    },
+    "paso-14": {
+      "title": "Pon una contera en cada pata y, entre dos personas, dale la vuelta al escritorio."
+    },
+    "fin": {
+      "title": "¡Listo! El escritorio está montado."
+    }
+  }
+}

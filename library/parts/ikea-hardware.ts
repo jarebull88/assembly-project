@@ -6,7 +6,7 @@
  * `holes`: agujeros que dejan en las tablas (el motor los dibuja solo).
  */
 import * as THREE from 'three';
-import { styledMesh } from '../../src/engine/style';
+import { styledMesh, type Tone } from '../../src/engine/style';
 import { cyl, facetedSleeve, flutedShape, hexHole, hexRod, lathe, screwThread, starMark, topMark } from '../shapes';
 import { define } from '../types';
 
@@ -38,8 +38,9 @@ export function allenKey(long = 0.07, short = 0.022, r = 0.0023) {
  * (arriba y abajo) cuyo borde interior es una espiral que atrapa la cabeza del perno, unidos por la pared
  * de atrás. Por la entrada se ve la cabeza dentro al girarla.
  */
-export function camLock(top: 'cross' | 'slot' = 'cross') {
-  const mm = 0.001, R = 7.5 * mm, Ri = 6.7 * mm, deg = Math.PI / 180;
+/** `long` (mm): excéntrica larga (123509 de BOLLPOJKE): entre la tapa y el tambor, un cuello más estrecho con nervios de ese alto */
+export function camLock(top: 'cross' | 'slot' = 'cross', long = 0, tone: Tone = 'metal') {
+  const mm = 0.001, L = long * mm, R = 7.5 * mm, Ri = 6.7 * mm, deg = Math.PI / 180;
   const ext = (shape: THREE.Shape, y0: number, y1: number) =>
     new THREE.ExtrudeGeometry(shape, { depth: y1 - y0, bevelEnabled: false, curveSegments: 24 }).rotateX(Math.PI / 2).translate(0, y1, 0);
   /** sector macizo de a0 a a1 (grados, sentido de +X a +Z); el borde interior va de rIn0 a rIn1 (espiral) */
@@ -52,7 +53,7 @@ export function camLock(top: 'cross' | 'slot' = 'cross') {
     }
     return new THREE.Shape(pts);
   };
-  const add = (geo: THREE.BufferGeometry, edges = 35) => g.add(styledMesh(geo, { tone: 'metal', edges }));
+  const add = (geo: THREE.BufferGeometry, edges = 35) => g.add(styledMesh(geo, { tone, edges }));
   // hueco de la tapa: cruz para destornillador de estrella (como el CAD) o ranura para destornillador plano
   const V = (x: number, z: number) => new THREE.Vector2(x * mm, z * mm);
   const recess = () => top === 'cross'
@@ -62,22 +63,29 @@ export function camLock(top: 'cross' | 'slot' = 'cross') {
   const disc = new THREE.Shape().absarc(0, 0, R - 0.25 * mm, 0, Math.PI * 2, false); disc.holes.push(recess());
   const lid = new THREE.ExtrudeGeometry(disc, { depth: 0.35 * mm, bevelEnabled: true, bevelThickness: 0.125 * mm, bevelSize: 0.25 * mm, bevelSegments: 1, curveSegments: 40 })
     .rotateX(Math.PI / 2).translate(0, -0.125 * mm, 0);
-  const g = styledMesh(lid, { tone: 'metal', edges: 40 });                           // tapa con el hueco
+  const g = styledMesh(lid, { tone, edges: 40 });                           // tapa con el hueco
   // tambor bajo la tapa: pared con la ventana (43°–117°) y la entrada (−37°–37°); entre ambas, un nervio
-  add(ext(sector(R, Ri, Ri, 117, 323), -4 * mm, -0.6 * mm));
-  add(ext(sector(R, Ri, Ri, 37, 43), -4 * mm, -0.6 * mm));
+  if (L) {                                                                          // cuello de la excéntrica larga
+    const col = (hole: boolean) => { const c = new THREE.Shape().absarc(0, 0, 5.4 * mm, 0, Math.PI * 2, false); if (hole) c.holes.push(recess()); return c; };
+    add(ext(col(true), -depth, -0.6 * mm)); add(ext(col(false), -0.6 * mm - L, -depth));
+    for (const a of [0, 90, 180, 270]) add(ext(sector(Ri, 5.3 * mm, 5.3 * mm, a + 45 - 7, a + 45 + 7), -0.6 * mm - L, -0.6 * mm), 30);
+  }
+  const Y = (v: number) => v - L;                                                   // el tambor baja lo que mide el cuello
+  add(ext(sector(R, Ri, Ri, 117, 323), Y(-4 * mm), Y(-0.6 * mm)));
+  add(ext(sector(R, Ri, Ri, 37, 43), Y(-4 * mm), Y(-0.6 * mm)));
   const oct = new THREE.Shape(Array.from({ length: 8 }, (_, i) => { const a = (i + 0.5) * Math.PI / 4; return new THREE.Vector2(Math.cos(a) * 4.4 * mm, Math.sin(a) * 4.4 * mm); }));
   const octHole = oct.clone(); octHole.holes.push(recess());
-  add(ext(octHole, -depth, -0.6 * mm)); add(ext(oct, -4 * mm, -depth));               // cubo octogonal (con el hueco arriba)
-  for (const sx of [-1, 1]) add(ext(sector(Ri + 0.1 * mm, 4.2 * mm, 4.2 * mm, 90 + sx * 90 - 8, 90 + sx * 90 + 8), -4 * mm, -0.6 * mm)); // tabiques
+  if (L) add(ext(oct, Y(-4 * mm), Y(-0.6 * mm)));
+  else { add(ext(octHole, -depth, -0.6 * mm)); add(ext(oct, -4 * mm, -depth)); }      // cubo octogonal (con el hueco arriba)
+  for (const sx of [-1, 1]) add(ext(sector(Ri + 0.1 * mm, 4.2 * mm, 4.2 * mm, 90 + sx * 90 - 8, 90 + sx * 90 + 8), Y(-4 * mm), Y(-0.6 * mm))); // tabiques
   // platos en C con el borde interior en espiral (se cierra al girar) y pared de atrás que los une
-  add(ext(sector(R, 6.1 * mm, 2.9 * mm, 37, 323), -5.5 * mm, -4 * mm));
-  add(ext(sector(R, 6.1 * mm, 2.9 * mm, 37, 323), -11.5 * mm, -10.3 * mm));
-  add(ext(sector(R, Ri, Ri, 117, 280), -10.3 * mm, -5.5 * mm));
+  add(ext(sector(R, 6.1 * mm, 2.9 * mm, 37, 323), Y(-5.5 * mm), Y(-4 * mm)));
+  add(ext(sector(R, 6.1 * mm, 2.9 * mm, 37, 323), Y(-11.5 * mm), Y(-10.3 * mm)));
+  add(ext(sector(R, Ri, Ri, 117, 280), Y(-10.3 * mm), Y(-5.5 * mm)));
   // dientes bajo el plato de arriba, a lo largo del borde en espiral (agarran la cabeza)
   for (let a = 69; a <= 309; a += 16) {
     const r = 6.1 * mm + ((2.9 - 6.1) * mm * (a - 37)) / 286;
-    add(ext(sector(r + 1.1 * mm, r, r, a - 2, a + 2), -6.1 * mm, -5.5 * mm), 30);
+    add(ext(sector(r + 1.1 * mm, r, r, a - 2, a + 2), Y(-6.1 * mm), Y(-5.5 * mm)), 30);
   }
   // marcas en relieve de la tapa: flecha curva del sentido de apriete y triángulo que señala la entrada;
   // la de cruz lleva además «−» y «+» como el CAD
@@ -95,7 +103,7 @@ export function camLock(top: 'cross' | 'slot' = 'cross') {
   }
   return g;
 }
-export const camLockHoles = () => [{ at: [0, -0.0125, 0] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len: 0.0128, r: 0.0075 }];
+export const camLockHoles = (long = 0) => [{ at: [0, -0.0125 - long * 0.001, 0] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len: 0.0128 + long * 0.001, r: 0.0075 }];
 
 export const ikeaHardware = [
   define({

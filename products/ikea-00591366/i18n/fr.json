@@ -1,0 +1,70 @@
+{
+  "subtitle": "Bureau, pin/blanc, 90x55 cm",
+  "parts": {
+    "top": "Plateau",
+    "frame-l": "Pied",
+    "frame-r": "Pied",
+    "shelf": "Étagère",
+    "rail": "Traverse arrière"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Il vous faut un tournevis plat et un tournevis cruciforme (non inclus). Les deux clés en Z sont fournies.",
+    "short-cams": "Utilisez ici les excentriques courts (102509) ; les longs (123509) sont pour le plateau.",
+    "brace-loose": "Ne serrez pas les boulons avant d’avoir vissé la platine."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat",
+    "screwdriver": "tournevis cruciforme"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Placez 2 tourillons dans le chant inférieur de la traverse arrière."
+    },
+    "paso-2": {
+      "title": "Emboîtez la traverse arrière sur l’étagère."
+    },
+    "paso-3": {
+      "title": "Placez 6 tourillons dans les extrémités de l’étagère et de la traverse arrière, trois de chaque côté, puis retournez-les."
+    },
+    "paso-4": {
+      "title": "Vissez 4 boulons sur la face intérieure de la traverse des pieds, deux sur chacun."
+    },
+    "paso-5": {
+      "title": "À l’envers, emboîtez l’étagère entre les deux pieds. Placez 4 excentriques dans l’étagère et tournez-les avec le tournevis plat."
+    },
+    "paso-6": {
+      "title": "Vissez 2 vis par l’extérieur des traverses jusqu’à la traverse arrière avec la clé en Z."
+    },
+    "paso-7": {
+      "title": "Posez le plateau à l’envers sur une surface douce et vissez 4 boulons sur sa face inférieure."
+    },
+    "paso-8": {
+      "title": "Placez un tourillon dans le chant supérieur de chaque traverse."
+    },
+    "paso-9": {
+      "title": "Posez les pieds et l’étagère sur le plateau. Placez 4 excentriques longs dans les traverses et tournez-les."
+    },
+    "paso-10": {
+      "title": "Vissez les 6 boulons longs jusqu’au plateau avec la clé en Z : quatre par les traverses et deux par l’étagère."
+    },
+    "paso-11": {
+      "title": "Fixez chaque entretoise au croisement de son pied, le boulon à l’intérieur et l’écrou à douille à l’extérieur."
+    },
+    "paso-12": {
+      "title": "Vissez la platine de chaque entretoise sous l’étagère avec 2 vis."
+    },
+    "paso-13": {
+      "title": "Serrez le boulon de chaque croisement avec les deux clés en Z, une de chaque côté."
+    },
+    "paso-14": {
+      "title": "Placez un patin sous chaque pied et, à deux, retournez le bureau."
+    },
+    "fin": {
+      "title": "Terminé ! Le bureau est monté."
+    }
+  }
+}
