@@ -37,7 +37,8 @@ Y_CB = r(Y_TB - CBH / 2)
 ZF, ZT = 0.243, 0.22                        # pie y cabeza de cada listón (centro, en z)
 WS = r(2 * (XF - CBW / 2))                  # estante y trasera: de travesaño a travesaño
 ST, SD, Y_SH = 0.016, 0.39, r(Y_TB - CBH + 0.008)   # estante (cara de abajo a 65 cm)
-RH, RT, Z_R = r(Y_TB - (Y_SH + ST / 2)), 0.016, r(-SD / 2 + 0.008)  # trasera sobre el estante, al fondo
+RH, RT, Z_R = r(Y_TB - (Y_SH + ST / 2)), 0.016, r(-SD / 2 + 0.11)   # trasera sobre el estante, a 11 cm del borde de atrás (medido en el dibujo)
+NOTCH_X, NOTCH_H = (-0.22, -0.17), 0.016          # muesca para cables en el canto de arriba de la trasera
 Y_RL = r(ST / 2 + RH / 2)                   # centro de la trasera respecto al estante
 Y_X = r(Y_TB * ZF / (ZF + ZT))              # altura del cruce de los listones
 BZ = [0.09, -0.09]                          # pernos y excéntricas del estante
@@ -70,15 +71,18 @@ def board(id, pos, w, h, d, children=()):
     return node(id, "group", pos, children=[node(f"{id}-board", "gen:box", params={"w": w, "h": h, "d": d})] + list(children))
 
 # estante + trasera (grupo con origen en el centro del estante)
-rail = board("rail", [0, Y_RL, Z_R], WS, RH, RT, [
-    *[node(f"dr-{i+1}", "lib:ikea-101350", [x, r(-RH / 2), 0]) for i, x in enumerate((-0.25, 0.25))],
+# la trasera es un prisma (perfil con la muesca, grosor en z): no se perfora
+hw_, hh_ = WS / 2, RH / 2
+RAIL_PTS = [[-hw_, -hh_], [hw_, -hh_], [hw_, hh_], [NOTCH_X[1], hh_], [NOTCH_X[1], hh_ - NOTCH_H], [NOTCH_X[0], hh_ - NOTCH_H], [NOTCH_X[0], hh_], [-hw_, hh_]]
+rail = node("rail", "group", [0, Y_RL, Z_R], children=[node("rail-board", "gen:prism", params={"axis": "z", "w": RT, "pts": [[r(a), r(b)] for a, b in RAIL_PTS]}),
+    *[node(f"dr-{i+1}", "lib:ikea-101350", [x, r(-RH / 2), 0]) for i, x in enumerate((-0.23, 0.23))],
     *[node(f"de-r{s}", "lib:ikea-101350", [r(e * WS / 2), 0, 0], rot=[0, 0, 90]) for s, e in (("l", -1), ("r", 1))],
 ])
 shelf = board("shelf", [0, 0, 0], WS, ST, SD, [
     *[node(f"de-s{s}{i+1}", "lib:ikea-101350", [r(e * WS / 2), 0, z], rot=[0, 0, 90]) for s, e in (("l", -1), ("r", 1)) for i, z in enumerate(DZ)],
     *[node(f"cm-{s}{i+1}", "lib:ikea-102509", [r(e * (WS / 2 - 0.034)), r(-ST / 2), z], rot=[180, 0, 0] if e > 0 else [0, 0, 180])
       for s, e in (("l", -1), ("r", 1)) for i, z in enumerate(BZ)],
-    *[node(f"lm-{i+1}", "lib:ikea-105330", [x, r(-ST / 2), Z_R], rot=[180, 0, 0]) for i, x in enumerate((-0.2, 0.2))],
+    *[node(f"lm-{i+1}", "lib:ikea-105330", [x, r(-ST / 2), Z_R], rot=[180, 0, 0]) for i, x in enumerate((-0.14, 0.14))],
 ])
 shelfset = node("shelfset", "group", [0, Y_SH, 0], children=[shelf, rail])
 
@@ -194,7 +198,7 @@ steps.append({"id": "piezas", "duration": 9, "camera": "parts", "inventory": Tru
     "notes": [{"type": "info", "text": "notes.need-tools"}]})
 
 # --- 1 dos espigas en el canto de abajo de la trasera (de canto, boca arriba, sobre la manta)
-RAIL_UP = {"shelfset": {"pos": [0, r(Y_RL + RH / 2 + 0.002), Z_R], "rot": [180, 0, 0]}}
+RAIL_UP = {"shelfset": {"pos": [0, r(RT / 2 + 0.002 - Z_R), Y_RL], "rot": [-90, 0, 0]}}   # tumbada sobre su cara, canto de abajo hacia delante
 st = build(["rail"]); st.update(RAIL_UP); st["blanket"] = {"visible": True}; acts = []
 for k, i in enumerate(pick("dr-")):
     s_, a_ = insert_from(i, "y", -0.04, 0.4 + k * 0.5, 0.5, hl=False); st.update(s_); acts += a_
