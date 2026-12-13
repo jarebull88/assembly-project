@@ -44,6 +44,7 @@ Y_X = r(Y_TB * ZF / (ZF + ZT))              # altura del cruce de los listones
 BZ = [0.09, -0.09]                          # pernos y excéntricas del estante
 DZ = [0.16, -0.16]                          # espigas en las testas del estante
 TZ = [0.12, -0.12]                          # pernos del tablero en los travesaños
+LBZ = (0.035, -0.035)                       # pernos largos de los travesaños: cerca del centro, donde los listones no tapan el agujero (más hacia las puntas, la pata pasa por encima)
 PL = (0.26, 0.0)                            # pletina de la riostra (x, z) bajo el estante: a media profundidad (agujeros medidos en el dibujo del paso 10)
 
 def leg_pts(zf, zt):
@@ -62,7 +63,7 @@ def frame(s):
     # excéntricas largas en la cara de dentro, a la altura de la cabeza de los pernos del tablero
     kids += [node(f"cl-{s}{i+1}", "lib:ikea-123509", [inr * CBW / 2, r(Y_TB - 0.034), z], rot=[0, 0, -90 * inr]) for i, z in enumerate(TZ)]
     kids.append(node(f"dt-{s}", "lib:ikea-101350", [0, Y_TB, 0]))                                     # espiga arriba
-    kids += [node(f"lb-{s}{i+1}", "lib:ikea-105330", [0, r(Y_TB - CBH), z], rot=[180, 0, 0]) for i, z in enumerate((0.17, -0.17))]
+    kids += [node(f"lb-{s}{i+1}", "lib:ikea-105330", [0, r(Y_TB - CBH), z], rot=[180, 0, 0]) for i, z in enumerate(LBZ)]
     kids.append(node(f"sc-{s}", "lib:ikea-100212", [sx * CBW / 2, r(Y_SH + Y_RL), Z_R], rot=[0, 0, 90 * inr]))  # a la trasera
     kids += [node(f"gl-{s}{i+1}", "lib:ikea-107271", [0, 0, z]) for i, z in enumerate((ZF, -ZF))]  # conteras
     return node(f"frame-{s}", "group", [sx * XF, 0, 0], children=kids)
@@ -332,7 +333,8 @@ for k, i in enumerate(LB):
              {"do": "highlight", "part": i, "t": [r(a), r(a + 1.0)]}]
 acts.append(tool("allen-z", [0.1, 0.85, 0.3], [0.3, None], size=0.14))
 steps.append({"id": "paso-10", "duration": r(0.4 + 6 * 0.45 + 1.1), "camera": "inv", "use": ["bare"], "state": st, "actions": acts,
-    "parts": [{"part": "show-lb", "qty": 6}, {"part": "show-key", "qty": 1}]})
+    "parts": [{"part": "show-lb", "qty": 6}, {"part": "show-key", "qty": 1}],
+    "zoom": [{"in": "frame-l-bar", "at": [0, r(-CBH / 2), LBZ[0]], "radius": 0.035, "t": [0.3, 2.2], "view": [0.25, -1, 0.3]}]})
 DONE += LB
 
 # --- 11 riostras: el ojo contra el cruce de cada pata, perno por dentro y tuerca de manguito por fuera
