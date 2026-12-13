@@ -1458,10 +1458,12 @@
       ],
       "state": {
         "frame-l": {
-          "visible": true
+          "visible": true,
+          "pos": [-0.6025, 0, 0]
         },
         "frame-r": {
-          "visible": true
+          "visible": true,
+          "pos": [0.6025, 0, 0]
         },
         "shelf": {
           "visible": true
@@ -1522,11 +1524,7 @@
           "visible": true
         },
         "base": {
-          "pos": [0, -0.15, 0]
-        },
-        "shelfset": {
-          "visible": true,
-          "pos": [0, 0.41, 0]
+          "pos": [0, 0.028, 0]
         },
         "cm-l1": {
           "visible": true,
@@ -1554,13 +1552,24 @@
       "actions": [
         {
           "do": "insert",
-          "part": "shelfset",
-          "to": [0, 0.66, 0],
+          "part": "frame-l",
+          "to": [-0.3525, 0, 0],
           "t": [0.3, 1.5]
         },
         {
           "do": "highlight",
-          "part": "shelfset",
+          "part": "frame-l",
+          "t": [0.1, 1.8]
+        },
+        {
+          "do": "insert",
+          "part": "frame-r",
+          "to": [0.3525, 0, 0],
+          "t": [0.3, 1.5]
+        },
+        {
+          "do": "highlight",
+          "part": "frame-r",
           "t": [0.1, 1.8]
         },
         {
@@ -1776,7 +1785,7 @@
           "visible": true
         },
         "base": {
-          "pos": [0, -0.15, 0]
+          "pos": [0, 0.028, 0]
         },
         "sc-l": {
           "visible": false,

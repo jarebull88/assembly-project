@@ -248,8 +248,10 @@ DONE += BO
 
 # --- 5 boca abajo: el estante entre las dos patas y cuatro excéntricas (las cortas, 102509)
 LIFT = {"base": {"pos": [0, -0.15, 0]}}       # el conjunto levantado sobre la manta (en el marco boca abajo, −y es arriba)
-st = build(["frame-l", "frame-r", "shelf", "rail"], DONE); st.update(INV); st.update(LIFT); acts = []
-s_, a_ = insert_from("shelfset", "y", -0.25, 0.3, 1.2); st.update(s_); acts += a_
+REST = {"base": {"pos": [0, TT, 0]}}          # sin el tablero: los travesaños apoyan en la manta
+st = build(["frame-l", "frame-r", "shelf", "rail"], DONE); st.update(INV); st.update(REST); acts = []
+for f, e in (("frame-l", -1), ("frame-r", 1)):                   # las patas llegan desde los lados: espigas y pernos entran en las testas
+    s_, a_ = insert_from(f, "x", e * 0.25, 0.3, 1.2); st.update(s_); acts += a_
 CM = pick("cm-")
 s_, a_ = turn_seq(CM, "y", -0.03, 1.9); st.update(s_); acts += a_
 acts.append(tool("screwdriver-flat", [0.15, 0.62, 0.25], [1.8, None], tilt=160, size=0.16))
@@ -263,7 +265,7 @@ BASE = ["frame-l", "frame-r", "shelf", "rail"]
 
 # --- 6 dos tornillos 100212 por fuera de los travesaños hasta la trasera (llave en Z)
 SC = pick("sc-")
-st = build(BASE, DONE); st.update(INV); st.update(LIFT)
+st = build(BASE, DONE); st.update(INV); st.update(REST)
 acts = []
 for k, i in enumerate(SC):                                       # entran desde fuera, en su eje (x del padre)
     p = find(i)["pos"]; e = -1 if i.endswith("l") else 1; a = 0.4 + k * 1.2

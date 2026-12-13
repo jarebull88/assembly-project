@@ -211,7 +211,7 @@ MEMORY = {
 "Atornilla la pletina de cada riostra bajo el estante con 2 tornillos.": "Vissez la platine de chaque entretoise sous l’étagère avec 2 vis.",
 "Atornilla los 6 pernos largos hasta el tablero con la llave en Z: cuatro por los travesaños y dos por el estante.": "Vissez les 6 boulons longs jusqu’au plateau avec la clé en Z : quatre par les traverses et deux par l’étagère.",
 "Baja las patas y el estante sobre el tablero. Mete 4 excéntricas largas en los travesaños y gíralas.": "Posez les pieds et l’étagère sur le plateau. Placez 4 excentriques longs dans les traverses et tournez-les.",
-"Boca abajo, encaja el estante entre las dos patas. Mete 4 excéntricas en el estante y gíralas con el destornillador plano.": "À l’envers, emboîtez l’étagère entre les deux pieds. Placez 4 excentriques dans l’étagère et tournez-les avec le tournevis plat.",
+"Boca abajo, encaja las dos patas en los extremos del estante. Mete 4 excéntricas en el estante y gíralas con el destornillador plano.": "À l’envers, emboîtez les deux pieds aux extrémités de l’étagère. Placez 4 excentriques dans l’étagère et tournez-les avec le tournevis plat.",
 "Deja los pernos sin apretar hasta que la pletina esté atornillada.": "Ne serrez pas les boulons avant d’avoir vissé la platine.",
 "Encaja la trasera en el estante.": "Emboîtez la traverse arrière sur l’étagère.",
 "Escritorio, pino/blanco, 90x55 cm": "Bureau, pin/blanc, 90x55 cm",

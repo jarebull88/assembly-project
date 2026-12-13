@@ -212,7 +212,7 @@ MEMORY = {
 "Atornilla la pletina de cada riostra bajo el estante con 2 tornillos.": "Avvita la piastrina di ogni tirante sotto il ripiano con 2 viti.",
 "Atornilla los 6 pernos largos hasta el tablero con la llave en Z: cuatro por los travesaños y dos por el estante.": "Avvita i 6 bulloni lunghi fino al piano con la chiave a Z: quattro attraverso le traverse e due attraverso il ripiano.",
 "Baja las patas y el estante sobre el tablero. Mete 4 excéntricas largas en los travesaños y gíralas.": "Abbassa le gambe e il ripiano sul piano. Inserisci 4 eccentrici lunghi nelle traverse e girali.",
-"Boca abajo, encaja el estante entre las dos patas. Mete 4 excéntricas en el estante y gíralas con el destornillador plano.": "A testa in giù, incastra il ripiano tra le due gambe. Inserisci 4 eccentrici nel ripiano e girali con il cacciavite a taglio.",
+"Boca abajo, encaja las dos patas en los extremos del estante. Mete 4 excéntricas en el estante y gíralas con el destornillador plano.": "A testa in giù, incastra le due gambe alle estremità del ripiano. Inserisci 4 eccentrici nel ripiano e girali con il cacciavite a taglio.",
 "Deja los pernos sin apretar hasta que la pletina esté atornillada.": "Non stringere i bulloni finché la piastrina non è avvitata.",
 "Encaja la trasera en el estante.": "Incastra la traversa posteriore sul ripiano.",
 "Escritorio, pino/blanco, 90x55 cm": "Scrivania, pino/bianco, 90x55 cm",

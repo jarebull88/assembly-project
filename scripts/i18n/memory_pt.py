@@ -221,7 +221,7 @@ MEMORY = {
 "Atornilla la pletina de cada riostra bajo el estante con 2 tornillos.": "Aparafusa a chapa de cada tirante por baixo da prateleira com 2 parafusos.",
 "Atornilla los 6 pernos largos hasta el tablero con la llave en Z: cuatro por los travesaños y dos por el estante.": "Aparafusa os 6 pernos longos até ao tampo com a chave em Z: quatro pelas travessas e dois pela prateleira.",
 "Baja las patas y el estante sobre el tablero. Mete 4 excéntricas largas en los travesaños y gíralas.": "Baixa as pernas e a prateleira sobre o tampo. Mete 4 excêntricos longos nas travessas e roda-os.",
-"Boca abajo, encaja el estante entre las dos patas. Mete 4 excéntricas en el estante y gíralas con el destornillador plano.": "Ao contrário, encaixa a prateleira entre as duas pernas. Mete 4 excêntricos na prateleira e roda-os com a chave de fendas.",
+"Boca abajo, encaja las dos patas en los extremos del estante. Mete 4 excéntricas en el estante y gíralas con el destornillador plano.": "Ao contrário, encaixa as duas pernas nas extremidades da prateleira. Mete 4 excêntricos na prateleira e roda-os com a chave de fendas.",
 "Deja los pernos sin apretar hasta que la pletina esté atornillada.": "Não apertes os pernos até a chapa estar aparafusada.",
 "Encaja la trasera en el estante.": "Encaixa a travessa traseira na prateleira.",
 "Escritorio, pino/blanco, 90x55 cm": "Secretária, pinho/branco, 90x55 cm",

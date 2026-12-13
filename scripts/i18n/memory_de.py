@@ -212,7 +212,7 @@ MEMORY = {
 "Atornilla la pletina de cada riostra bajo el estante con 2 tornillos.": "Schraube die Platte jeder Strebe mit 2 Schrauben unter den Boden.",
 "Atornilla los 6 pernos largos hasta el tablero con la llave en Z: cuatro por los travesaños y dos por el estante.": "Schraube die 6 langen Bolzen mit dem Z-Schlüssel bis in die Tischplatte: vier durch die Querriegel und zwei durch den Boden.",
 "Baja las patas y el estante sobre el tablero. Mete 4 excéntricas largas en los travesaños y gíralas.": "Setz die Beine und den Boden auf die Tischplatte. Setze 4 lange Exzenter in die Querriegel ein und dreh sie.",
-"Boca abajo, encaja el estante entre las dos patas. Mete 4 excéntricas en el estante y gíralas con el destornillador plano.": "Kopfüber: Setz den Boden zwischen die beiden Beine. Setze 4 Exzenter in den Boden ein und dreh sie mit dem Schlitzschraubendreher.",
+"Boca abajo, encaja las dos patas en los extremos del estante. Mete 4 excéntricas en el estante y gíralas con el destornillador plano.": "Kopfüber: Steck die beiden Beine an die Enden des Bodens. Setze 4 Exzenter in den Boden ein und dreh sie mit dem Schlitzschraubendreher.",
 "Deja los pernos sin apretar hasta que la pletina esté atornillada.": "Zieh die Bolzen erst fest, wenn die Platte angeschraubt ist.",
 "Encaja la trasera en el estante.": "Steck die Rückleiste auf den Boden.",
 "Escritorio, pino/blanco, 90x55 cm": "Schreibtisch, Kiefer/weiß, 90x55 cm",
