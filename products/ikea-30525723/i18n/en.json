@@ -1,0 +1,76 @@
+{
+  "subtitle": "Top unit, white, 80x39x35 cm",
+  "parts": {
+    "side-l": "Side",
+    "side-r": "Side",
+    "back": "Back",
+    "top": "Top board"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat screwdriver, a cross-head screwdriver and a hammer (not included).",
+    "dowels": "Use the spiral-fluted dowels (101351) here; the straight ones (101345) are for the top board.",
+    "bolts": "These are the 118331 bolts (with the grey sleeve), not the 108001.",
+    "manual-cams": "Turn the cam locks with the flat screwdriver until the bolt is held.",
+    "wall-fix": "Fix the unit to the wall so it cannot tip over. Wall screws and plugs are not included.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice."
+  },
+  "tools": {
+    "screwdriver-flat": "flat screwdriver",
+    "screwdriver": "cross-head screwdriver",
+    "hammer": "hammer"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "Put 4 fluted dowels in the ends of the back."
+    },
+    "paso-2": {
+      "title": "Put 4 straight dowels in the ends of the top board."
+    },
+    "paso-3": {
+      "title": "Screw 6 bolts into the sides, three in each."
+    },
+    "paso-4": {
+      "title": "With one side lying down, fit the back and the top board onto their dowels and bolts."
+    },
+    "paso-5": {
+      "title": "Fit the other side on top."
+    },
+    "paso-6": {
+      "title": "Insert the 2 cross-head cam locks in the top face of the top board and turn them with the cross-head screwdriver."
+    },
+    "paso-7": {
+      "title": "Insert the 4 cam locks in the back face of the back and turn them with the flat screwdriver."
+    },
+    "paso-8": {
+      "title": "Screw 1 screw into the side and stand the unit up."
+    },
+    "paso-9": {
+      "title": "Screw the 2 brackets onto the top board, with a washer each."
+    },
+    "paso-10": {
+      "title": "On top of the bookcase, screw in 2 connecting bolts."
+    },
+    "paso-11": {
+      "title": "Lower the unit onto the bookcase and insert 2 cam locks in the sides to hold the bolts."
+    },
+    "paso-12": {
+      "title": "Screw the brackets to the wall, with a washer each."
+    },
+    "fin": {
+      "title": "Done! The unit is assembled and fixed to the wall."
+    }
+  },
+  "variants": {
+    "30525723": {
+      "label": "white"
+    },
+    "70525721": {
+      "label": "black oak effect",
+      "subtitle": "Top unit, black oak effect, 80x39x35 cm"
+    }
+  }
+}
