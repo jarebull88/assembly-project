@@ -11,7 +11,10 @@
     "search": "Rechercher par nom ou référence",
     "searchLabel": "Rechercher un produit",
     "empty": "Aucun produit ne correspond.",
-    "count": "{n} guides"
+    "count": "{n} guides",
+    "latestTitle": "Derniers guides ajoutés",
+    "showAll": "Voir tous les guides ({n})",
+    "showLatest": "Voir seulement les derniers"
   },
   "categories": {
     "lighting": "Éclairage",

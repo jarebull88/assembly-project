@@ -179,6 +179,8 @@ export const product = z.object({
   name: z.string().min(1),
   /** referencia del artículo, solo dígitos (20611127); la UI la formatea */
   reference: z.string().regex(/^\d{8}$/, 'referencia de 8 dígitos sin puntos'),
+  /** cuándo se añadió la guía (ISO, UTC: 2026-12-11T11:31:09Z): la portada enseña las últimas añadidas. Obligatorio en productos nuevos (lo exige `npm run validate`) */
+  added: z.string().regex(/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}Z$/, 'fecha ISO en UTC, p. ej. 2026-12-11T11:31:09Z').optional(),
   category: z.string(),
   /**
    * Imágenes publicables, rutas relativas a products/<id>/media/.

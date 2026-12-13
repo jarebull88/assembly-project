@@ -432,7 +432,7 @@ wall_screw_sino(steps, model, node)
 hang_sino(steps, model, node, (W, H, T, t, D), rows=3)
 
 product = {
-    "id": "ikea-90522420", "brand": "IKEA", "name": "KALLAX", "reference": "90522420", "category": "storage",
+    "id": "ikea-90522420", "added": "2026-12-04T09:43:04Z", "brand": "IKEA", "name": "KALLAX", "reference": "90522420", "category": "storage",
     "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-90522420/",
     # va con la estructura inferior de 76 (y sus acabados): 77 de ancho, como la base

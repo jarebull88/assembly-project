@@ -279,7 +279,7 @@ for st_ in steps:
     if st_["id"] in ZOOM: st_["zoom"] = ZOOM[st_["id"]]
 
 product = {
-    "id": "ikea-20611127", "brand": "IKEA", "name": "RAGGBERG", "reference": "20611127", "category": "furniture",
+    "id": "ikea-20611127", "added": "2026-12-02T17:40:54Z", "brand": "IKEA", "name": "RAGGBERG", "reference": "20611127", "category": "furniture",
     "media": {"photo": "photo.jpg", "dimensions": "dimensions.jpg"},
     "officialUrl": "https://www.ikea.com/es/es/p/raggberg-banco-zapatero-pino-20611127/",
     "manual": "AA-2550268-2",

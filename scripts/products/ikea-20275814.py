@@ -403,7 +403,7 @@ first_divider_sino(P2, model, node, W, T, D, C, t, Y1 - Y0, when=[1.1, 5.4])
 P2["notes"] = P2.get("notes", []) + [{"type": "info", "text": "notes.d2-on-top"}]
 
 product = {
-    "id": "ikea-20275814", "brand": "IKEA", "name": "KALLAX", "reference": "20275814", "category": "storage",
+    "id": "ikea-20275814", "added": "2026-12-04T09:05:43Z", "brand": "IKEA", "name": "KALLAX", "reference": "20275814", "category": "storage",
     "media": {"photo": "photo.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-20275814/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco

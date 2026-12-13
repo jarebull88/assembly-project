@@ -349,7 +349,7 @@ for st_ in steps:
 wall_screw_sino(steps, model, node)
 
 product = {
-    "id": "ikea-90301555", "brand": "IKEA", "name": "KALLAX", "reference": "90301555", "category": "storage",
+    "id": "ikea-90301555", "added": "2026-12-10T12:02:49Z", "brand": "IKEA", "name": "KALLAX", "reference": "90301555", "category": "storage",
     "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-90301555/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco

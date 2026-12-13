@@ -349,7 +349,7 @@ END = dict(FIXED); END.update(vis(ids_of(PINS))); END.update({f"s{k+1}": {"visib
 steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "state": END, "actions": []})
 
 product = {
-    "id": "ikea-20522046", "brand": "IKEA", "name": "BILLY", "reference": "20522046", "category": "storage",
+    "id": "ikea-20522046", "added": "2026-12-13T12:39:07Z", "brand": "IKEA", "name": "BILLY", "reference": "20522046", "category": "storage",
     "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-blanco-20522046/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco

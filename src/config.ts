@@ -8,6 +8,9 @@ export type Lang = (typeof LANGS)[number];
 /** `og:locale` de cada idioma */
 export const LOCALE: Record<Lang, string> = { es: 'es_ES', en: 'en_GB', fr: 'fr_FR', de: 'de_DE', it: 'it_IT', pt: 'pt_PT' };
 
+/** guías que se enseñan en la portada («Últimas guías añadidas», las más recientes por `added`); las demás quedan tras «Ver todas» */
+export const HOME_LATEST = 12;
+
 /** velocidad de las animaciones (fija, no se muestra al usuario) */
 export const DEFAULT_SPEED = 1.5;
 

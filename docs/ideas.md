@@ -27,3 +27,7 @@ Hoy las peticiones se guardan en la base D1 `houssembly-requests` (función `fun
 - **Alternativas más sencillas** (por si se quiere algo rápido): bot de Telegram (aviso instantáneo al móvil; solo hace falta un token de bot guardado como secreto) o ntfy (notificación al móvil sin cuenta). No sirven para escribir a los usuarios.
 - **Privacidad al activarlo:** la política ya cubre el aviso al usuario (consentimiento y 12 meses como máximo). Si se añade Resend, nombrarlo como destinatario (encargado del tratamiento) en la política de privacidad de los seis idiomas.
 - **Posibles mejoras:** un resumen semanal de las peticiones, agrupar por producto o por enlace repetido para priorizar qué guía hacer primero, y borrar automáticamente las peticiones de más de 12 meses.
+
+## Orden de la portada
+
+Hoy: las 12 últimas añadidas (`added`). Aparcado por Jorge: ordenar por popularidad. Ideas para cuando haya datos: visitas de los últimos 30 días por guía (Cloudflare Web Analytics, que cuenta a todos; Google Analytics solo cuenta a quien acepta las cookies), peticiones del formulario y consultas de Search Console; lista fijada a mano (`featured`) con máximo 3 o 4 por familia para no llenar la portada de KALLAX. Advertencia: un orden por visitas se alimenta a sí mismo (lo que sale en portada recibe más visitas).

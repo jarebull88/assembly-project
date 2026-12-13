@@ -438,7 +438,7 @@ COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 7)]
 wall_screw_sino(steps, model, node)
 
 product = {
-    "id": "ikea-00275848", "brand": "IKEA", "name": "KALLAX", "reference": "00275848", "category": "storage",
+    "id": "ikea-00275848", "added": "2026-12-04T09:32:13Z", "brand": "IKEA", "name": "KALLAX", "reference": "00275848", "category": "storage",
     "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-00275848/",
     # va con la estructura inferior de 146 (y sus acabados): en horizontal mide 147 de ancho, como la base

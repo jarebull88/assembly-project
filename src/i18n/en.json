@@ -11,7 +11,10 @@
     "search": "Search by name or reference",
     "searchLabel": "Search product",
     "empty": "No product matches.",
-    "count": "{n} guides"
+    "count": "{n} guides",
+    "latestTitle": "Latest guides added",
+    "showAll": "See all guides ({n})",
+    "showLatest": "See only the latest"
   },
   "categories": {
     "lighting": "Lighting",

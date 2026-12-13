@@ -208,3 +208,8 @@ En desarrollo (`npm run dev`), desde la consola del navegador:
 ```js
 __stage.seek(3.2)   // salta al segundo 3,2 del paso actual y pausa
 ```
+
+
+## `added` (fecha de alta)
+
+Campo del producto, obligatorio (lo exige `npm run validate`): cuándo se añadió la guía, en ISO y UTC (`"added": "2026-12-11T11:31:09Z"`). La portada enseña las `HOME_LATEST` (12) guías con `added` más reciente y deja el resto tras «Ver todas las guías». Se escribe en el generador `scripts/products/<id>.py`, junto al `id`.

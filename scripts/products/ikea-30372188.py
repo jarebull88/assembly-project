@@ -476,7 +476,7 @@ COMMON = ["piezas"] + [f"paso-{k}" for k in range(1, 7)]
 wall_screw_sino(steps, model, node)
 
 product = {
-    "id": "ikea-30372188", "brand": "IKEA", "name": "KALLAX", "reference": "30372188", "category": "storage",
+    "id": "ikea-30372188", "added": "2026-12-08T16:37:34Z", "brand": "IKEA", "name": "KALLAX", "reference": "30372188", "category": "storage",
     "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-30372188/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco

@@ -3,7 +3,7 @@
  * publicar (lo que leen Google y las redes sociales) y el navegador en desarrollo
  * y en la vista previa. El reproductor 3D se carga aparte, solo al abrirlo.
  */
-import { BASE_LANG, GA_ID, INFO_PAGES, LANGS, LOCALE, SITE_NAME, type InfoPage, type Lang } from '../config';
+import { BASE_LANG, GA_ID, HOME_LATEST, INFO_PAGES, LANGS, LOCALE, SITE_NAME, type InfoPage, type Lang } from '../config';
 import { defaultMarket, flagUrl, storeSearchUrl } from '../markets';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
@@ -130,12 +130,14 @@ const requestBlock = (lang: Lang) => `
 
 export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
   const alternates = allLangs(homePath);
-  const entries = [...catalog.values()];
-  const cards = entries.map(e => {
+  // las más recientes primero (`added`); a igualdad, por referencia. Solo se enseñan las HOME_LATEST últimas; el resto va oculto en el HTML (buscador, enlaces y Google las ven) tras «Ver todas»
+  const entries = [...catalog.values()].sort((a, b) => (b.product.added ?? '').localeCompare(a.product.added ?? '') || b.product.reference.localeCompare(a.product.reference));
+  const more = Math.max(0, entries.length - HOME_LATEST);
+  const cards = entries.map((e, i) => {
     const refs = refsOf(e);
     const vtexts = e.product.variants.map(v => `${pt(e.texts, `variants.${v.reference}.subtitle`)} ${pt(e.texts, `variants.${v.reference}.label`)}`);
     const q = [fullName(e), pt(e.texts, 'subtitle'), ...vtexts, ...refs, ...refs.map(formatRef), t(`categories.${e.product.category}`)].join(' ');
-    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${refs.join(' ')}">${card(e, lang)}</li>`;
+    return `<li data-q="${esc(slugify(q).replace(/-/g, ' '))} ${refs.join(' ')}"${i >= HOME_LATEST ? ' class="more" hidden' : ''}>${card(e, lang)}</li>`;
   }).join('');
   const path = homePath(lang);
   return {
@@ -157,8 +159,9 @@ export function homePage(catalog: Map<string, Entry>, lang: Lang): Page {
         </label>
       </div></section>
       <main class="wrap home">
-        <div class="block-head"><h2>${esc(t('home.guidesTitle'))}</h2><span class="count mono">${esc(t('home.countRefs', { n: entries.length, r: entries.reduce((n, e) => n + refsOf(e).length, 0) }))}</span></div>
+        <div class="block-head"><h2 data-title-latest="${esc(t('home.latestTitle'))}" data-title-all="${esc(t('home.guidesTitle'))}">${esc(more ? t('home.latestTitle') : t('home.guidesTitle'))}</h2><span class="count mono">${esc(t('home.countRefs', { n: entries.length, r: entries.reduce((n, e) => n + refsOf(e).length, 0) }))}</span></div>
         <ul class="cards">${cards}</ul>
+        ${more ? `<p class="show-all"><button type="button" class="btn" data-show-all aria-expanded="false" data-less="${esc(t('home.showLatest'))}"><span>${esc(t('home.showAll', { n: entries.length }))}</span></button></p>` : ''}
         <p class="empty" hidden>${esc(t('home.empty'))} <button type="button" class="linkbtn" data-request-focus>${esc(t('request.cta'))}</button></p>
         ${requestBlock(lang)}
       </main>

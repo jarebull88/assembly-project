@@ -88,16 +88,31 @@ function bind() {
   const input = app.querySelector<HTMLInputElement>('.search input');
   if (input) {
     const norm = (s: string) => fold(s).replace(/[.\s-]+/g, ' ').trim();
-    input.addEventListener('input', () => {
+    const cards = [...app.querySelectorAll<HTMLElement>('.cards li')];
+    const showAll = app.querySelector<HTMLButtonElement>('[data-show-all]');
+    const title = app.querySelector<HTMLElement>('[data-title-latest]');
+    let expanded = false;
+    /** sin búsqueda: las últimas (o todas si se ha pulsado «Ver todas»); con búsqueda: las que coinciden, de todas */
+    const refresh = () => {
       const q = norm(input.value).split(' ').filter(Boolean);
       let n = 0;
-      app.querySelectorAll<HTMLElement>('.cards li').forEach(li => {
+      cards.forEach(li => {
         const hay = norm(li.dataset.q ?? '') + ' ' + (li.dataset.q ?? '').replace(/\D/g, '');
-        const ok = q.every(w => hay.includes(w.replace(/\./g, '')));
+        const ok = q.length ? q.every(w => hay.includes(w.replace(/\./g, ''))) : expanded || !li.classList.contains('more');
         li.hidden = !ok;
         if (ok) n++;
       });
       app.querySelector<HTMLElement>('.empty')!.hidden = n > 0;
+      if (showAll) showAll.parentElement!.hidden = q.length > 0;
+      if (title) title.textContent = (q.length || expanded ? title.dataset.titleAll : title.dataset.titleLatest) ?? '';
+    };
+    input.addEventListener('input', refresh);
+    showAll?.addEventListener('click', () => {
+      expanded = !expanded;
+      showAll.setAttribute('aria-expanded', String(expanded));
+      const label = showAll.querySelector('span')!;
+      [label.textContent, showAll.dataset.less] = [showAll.dataset.less ?? '', label.textContent ?? ''];
+      refresh();
     });
   }
   bindRequest();

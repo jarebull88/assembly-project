@@ -399,7 +399,7 @@ END = build(BASE + ["top"], DONE)
 steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "state": END, "actions": []})
 
 product = {
-    "id": "ikea-00591366", "brand": "IKEA", "name": "BOLLPOJKE", "reference": "00591366", "category": "furniture",
+    "id": "ikea-00591366", "added": "2026-12-13T20:12:02Z", "brand": "IKEA", "name": "BOLLPOJKE", "reference": "00591366", "category": "furniture",
     "media": {"photo": "photo.jpg", "dimensions": "dimensions.jpg"},
     "officialUrl": "https://www.ikea.com/es/es/p/bollpojke-escritorio-pino-blanco-00591366/",
     "manual": "AA-2571590-4",

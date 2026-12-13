@@ -254,7 +254,7 @@ for st_ in steps:
         st_["id"] = renum[st_["id"]]
 
 product = {
-    "id": "ikea-80458207", "brand": "IKEA", "name": "PAX", "reference": "80458207", "category": "furniture",
+    "id": "ikea-80458207", "added": "2026-12-12T13:46:59Z", "brand": "IKEA", "name": "PAX", "reference": "80458207", "category": "furniture",
     "media": {"photo": "photo.png", "dimensions": "dimensions.jpg"},
     "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-blanco-80458207/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco

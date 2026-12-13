@@ -148,6 +148,7 @@ for (const dir of dirs) {
   }
   // artículos relacionados: nunca a sí mismo; los que aún no tienen guía se avisan (aparecerán al publicarla)
   const known = new Set([...cat.values()].flatMap(refsOf));
+  for (const e of cat.values()) if (!e.product.added) err(`products/${e.product.id}`, 'falta `added` (fecha de alta ISO en UTC, p. ej. 2026-12-11T11:31:09Z): ordena «Últimas guías añadidas» en la portada');
   for (const e of cat.values()) for (const r of e.product.related) {
     if (refsOf(e).includes(r)) err(`products/${e.product.id}`, `related: ${r} es una referencia del propio producto`);
     else if (!known.has(r)) console.log(`· products/${e.product.id}: related ${r} aún no tiene guía (se mostrará cuando exista)`);

@@ -11,7 +11,10 @@
     "search": "Nach Name oder Artikelnummer suchen",
     "searchLabel": "Produkt suchen",
     "empty": "Kein Produkt gefunden.",
-    "count": "{n} Anleitungen"
+    "count": "{n} Anleitungen",
+    "latestTitle": "Zuletzt hinzugefügte Anleitungen",
+    "showAll": "Alle Anleitungen ansehen ({n})",
+    "showLatest": "Nur die neuesten zeigen"
   },
   "categories": {
     "lighting": "Beleuchtung",
