@@ -1,0 +1,99 @@
+{
+  "subtitle": "Bookcase, white, 80x28x202 cm",
+  "parts": {
+    "side-l": "Side panel",
+    "side-r": "Side panel",
+    "top": "Top panel",
+    "bottom": "Bottom panel",
+    "plinth": "Plinth",
+    "back": "Back panel",
+    "s1": "Shelf",
+    "s2": "Shelf",
+    "mid": "Middle board",
+    "s3": "Shelf",
+    "s4": "Shelf"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat screwdriver, a Phillips screwdriver, a pencil and a hammer (not included).",
+    "cam-holes": "The cam lock holes face the inside of the bookcase.",
+    "cams": "The arrow on each cam lock points towards the head of the bolt.",
+    "wall-fix": "Fix the bookcase to the wall so it cannot tip over. Wall screws and plugs are not included.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice."
+  },
+  "tools": {
+    "screwdriver-flat": "flat screwdriver",
+    "screwdriver": "Phillips screwdriver",
+    "pencil": "pencil",
+    "hammer": "hammer"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "Put 16 dowels in the ends of the four boards: two at each end.",
+      "detail": "If they are tight, tap gently with the hammer."
+    },
+    "paso-2": {
+      "title": "Screw 12 bolts into the inner face of the sides, six in each."
+    },
+    "paso-3": {
+      "title": "With one side lying down, fit the bottom board, the middle board and the plinth onto their dowels and bolts."
+    },
+    "paso-4": {
+      "title": "Put 4 cam locks in the panels and turn them with the flat screwdriver so they grip the bolts."
+    },
+    "paso-5": {
+      "title": "Fit the top board onto its dowels and insert its 2 cam locks."
+    },
+    "paso-6": {
+      "title": "Fit the other side panel on top."
+    },
+    "paso-7": {
+      "title": "Insert the 6 remaining cam locks and turn them."
+    },
+    "paso-8": {
+      "title": "Slide the back panel into the groove at the back and fix it with 18 plugs and their pins, 6 on each board.",
+      "detail": "Stand the bookcase up."
+    },
+    "paso-9": {
+      "title": "Put the bookcase against the wall and, under the top panel, mark with a pencil where the 2 brackets will go."
+    },
+    "paso-10": {
+      "title": "Move the bookcase away and screw the 2 brackets to the wall, each with a washer."
+    },
+    "paso-11": {
+      "title": "Push the bookcase back against the wall: the arm of each bracket goes under the top panel."
+    },
+    "paso-12": {
+      "title": "Screw each bracket to the top panel with a washer and a screw."
+    },
+    "paso-13": {
+      "title": "Put the 16 shelf supports in the holes of the sides, at the height you want."
+    },
+    "paso-14": {
+      "title": "Place the 4 shelves on the supports."
+    },
+    "fin": {
+      "title": "Done! The bookcase is assembled and fixed to the wall."
+    }
+  },
+  "variants": {
+    "20522046": {
+      "label": "white"
+    },
+    "10508932": {
+      "label": "oak effect",
+      "subtitle": "Bookcase, oak effect, 80x28x202 cm"
+    },
+    "50508652": {
+      "label": "brown walnut effect",
+      "subtitle": "Bookcase, brown walnut effect, 80x28x202 cm"
+    },
+    "40477340": {
+      "label": "black oak effect",
+      "subtitle": "Bookcase, black oak effect, 80x28x202 cm"
+    }
+  }
+}

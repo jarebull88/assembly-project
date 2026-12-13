@@ -1,0 +1,99 @@
+{
+  "subtitle": "Libreria, bianco, 80x28x202 cm",
+  "parts": {
+    "side-l": "Fianco",
+    "side-r": "Fianco",
+    "top": "Pannello superiore",
+    "bottom": "Pannello inferiore",
+    "plinth": "Zoccolo",
+    "back": "Fondo",
+    "s1": "Ripiano",
+    "s2": "Ripiano",
+    "mid": "Pannello centrale",
+    "s3": "Ripiano",
+    "s4": "Ripiano"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un cacciavite a taglio, un cacciavite a croce, una matita e un martello (non inclusi).",
+    "cam-holes": "I fori degli eccentrici sono rivolti verso l'interno del mobile.",
+    "cams": "La freccia di ogni eccentrico punta verso la testa del perno.",
+    "wall-fix": "Fissa la libreria alla parete perché non possa ribaltarsi. Le viti e i tasselli da parete non sono inclusi.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio",
+    "screwdriver": "cacciavite a croce",
+    "pencil": "matita",
+    "hammer": "martello"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Metti 16 tasselli nelle testate dei quattro pannelli: due per ogni estremità.",
+      "detail": "Se fanno resistenza, batti piano con il martello."
+    },
+    "paso-2": {
+      "title": "Avvita 12 perni sul lato interno dei fianchi, sei su ciascuno."
+    },
+    "paso-3": {
+      "title": "Con un fianco steso, incastra il pannello inferiore, quello centrale e lo zoccolo sui loro tasselli e perni."
+    },
+    "paso-4": {
+      "title": "Inserisci 4 eccentrici nei pannelli e girali con il cacciavite a taglio perché aggancino i perni."
+    },
+    "paso-5": {
+      "title": "Incastra il pannello superiore sui suoi tasselli e inserisci i suoi 2 eccentrici."
+    },
+    "paso-6": {
+      "title": "Incastra l'altro fianco sopra."
+    },
+    "paso-7": {
+      "title": "Inserisci i 6 eccentrici rimanenti e girali."
+    },
+    "paso-8": {
+      "title": "Fai scorrere il pannello posteriore nella scanalatura e fissalo con 18 fermi e i loro spinotti, 6 su ogni pannello.",
+      "detail": "Metti la libreria in piedi."
+    },
+    "paso-9": {
+      "title": "Metti la libreria contro la parete e segna con una matita, sotto il pannello superiore, dove andranno le 2 squadrette."
+    },
+    "paso-10": {
+      "title": "Allontana la libreria e avvita le 2 squadrette alla parete, ognuna con una rondella."
+    },
+    "paso-11": {
+      "title": "Riavvicina la libreria alla parete: il braccio di ogni squadretta entra sotto il pannello superiore."
+    },
+    "paso-12": {
+      "title": "Avvita ogni squadretta al pannello superiore con una rondella e una vite."
+    },
+    "paso-13": {
+      "title": "Inserisci i 16 reggiripiani nei fori dei fianchi, all'altezza che preferisci."
+    },
+    "paso-14": {
+      "title": "Appoggia i 4 ripiani sui reggiripiani."
+    },
+    "fin": {
+      "title": "Fatto! La libreria è montata e fissata alla parete."
+    }
+  },
+  "variants": {
+    "20522046": {
+      "label": "bianco"
+    },
+    "10508932": {
+      "label": "effetto rovere",
+      "subtitle": "Libreria, effetto rovere, 80x28x202 cm"
+    },
+    "50508652": {
+      "label": "marrone effetto noce",
+      "subtitle": "Libreria, marrone effetto noce, 80x28x202 cm"
+    },
+    "40477340": {
+      "label": "nero effetto rovere",
+      "subtitle": "Libreria, nero effetto rovere, 80x28x202 cm"
+    }
+  }
+}
