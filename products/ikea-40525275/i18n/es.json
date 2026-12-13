@@ -1,0 +1,84 @@
+{
+  "subtitle": "Altillo, blanco, 40x28x35 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "back": "Fondo",
+    "top": "Tablero de arriba"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas destornillador plano, destornillador de estrella y martillo (no incluidos).",
+    "dowels": "Usa aquí las espigas estriadas en hélice (101351); las rectas (101345) son para el tablero de arriba.",
+    "bolts": "Aquí van los pernos 118331 (con manguito gris), no los 108001.",
+    "manual-cams": "Gira las excéntricas con el destornillador plano hasta que el perno quede sujeto.",
+    "wall-fix": "Fija el altillo a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano",
+    "screwdriver": "destornillador de estrella",
+    "hammer": "martillo"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Pon 4 espigas estriadas en los extremos del fondo."
+    },
+    "paso-2": {
+      "title": "Pon 4 espigas rectas en los extremos del tablero de arriba."
+    },
+    "paso-3": {
+      "title": "Atornilla 6 pernos en los laterales, tres en cada uno."
+    },
+    "paso-4": {
+      "title": "Con un lateral tumbado, encaja el fondo y el tablero de arriba en sus espigas y pernos."
+    },
+    "paso-5": {
+      "title": "Encaja el otro lateral encima."
+    },
+    "paso-6": {
+      "title": "Mete las 2 excéntricas de cruz en la cara de arriba del tablero y gíralas con el destornillador de estrella."
+    },
+    "paso-7": {
+      "title": "Mete las 4 excéntricas en la cara de atrás del fondo y gíralas con el destornillador plano."
+    },
+    "paso-8": {
+      "title": "Atornilla 1 tornillo en el lateral y pon el altillo de pie."
+    },
+    "paso-9": {
+      "title": "Atornilla las 2 escuadras sobre el tablero de arriba, con una arandela cada una."
+    },
+    "paso-10": {
+      "title": "En la parte de arriba de la librería, atornilla 2 pernos de unión."
+    },
+    "paso-11": {
+      "title": "Baja el altillo sobre la librería y mete 2 excéntricas en los laterales para sujetar los pernos."
+    },
+    "paso-12": {
+      "title": "Atornilla las escuadras a la pared, con una arandela cada una."
+    },
+    "fin": {
+      "title": "¡Listo! El altillo está montado y fijado a la pared."
+    }
+  },
+  "variants": {
+    "40525275": {
+      "label": "blanco"
+    },
+    "80477395": {
+      "label": "efecto roble",
+      "subtitle": "Altillo, efecto roble, 40x28x35 cm"
+    },
+    "00508664": {
+      "label": "marrón efecto nogal",
+      "subtitle": "Altillo, marrón efecto nogal, 40x28x35 cm"
+    },
+    "60477358": {
+      "label": "negro efecto roble",
+      "subtitle": "Altillo, negro efecto roble, 40x28x35 cm"
+    }
+  }
+}
