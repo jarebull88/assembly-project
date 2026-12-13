@@ -1,0 +1,76 @@
+{
+  "subtitle": "Aufsatz, weiß, 40x39x35 cm",
+  "parts": {
+    "side-l": "Seitenteil",
+    "side-r": "Seitenteil",
+    "back": "Boden",
+    "top": "Obere Platte"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitz- und einen Kreuzschlitzschraubendreher sowie einen Hammer (nicht enthalten).",
+    "dowels": "Hier kommen die spiralgeriffelten Dübel (101351) hin; die geraden (101345) sind für die obere Platte.",
+    "bolts": "Hier kommen die Bolzen 118331 (mit grauer Hülse) hin, nicht die 108001.",
+    "manual-cams": "Dreh die Exzenter mit dem Schlitzschraubendreher, bis der Bolzen festsitzt.",
+    "wall-fix": "Befestige den Aufsatz an der Wand, damit er nicht umkippen kann. Wandschrauben und Dübel sind nicht enthalten.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "screwdriver": "Kreuzschlitz-Schraubendreher",
+    "hammer": "Hammer"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Setze 4 geriffelte Dübel in die Enden der Rückwand."
+    },
+    "paso-2": {
+      "title": "Setze 4 gerade Dübel in die Enden der oberen Platte."
+    },
+    "paso-3": {
+      "title": "Schraube 6 Bolzen in die Seitenteile, drei in jedes."
+    },
+    "paso-4": {
+      "title": "Leg ein Seitenteil flach hin und stecke die Rückwand und die obere Platte auf ihre Dübel und Bolzen."
+    },
+    "paso-5": {
+      "title": "Stecke das andere Seitenteil oben auf."
+    },
+    "paso-6": {
+      "title": "Setze die 2 Kreuzschlitz-Exzenter in die Oberseite der Platte ein und dreh sie mit dem Kreuzschlitzschraubendreher."
+    },
+    "paso-7": {
+      "title": "Setze die 4 Exzenter in die Rückseite der Rückwand ein und dreh sie mit dem Schlitzschraubendreher."
+    },
+    "paso-8": {
+      "title": "Schraube 1 Schraube in das Seitenteil und stell den Aufsatz auf."
+    },
+    "paso-9": {
+      "title": "Schraube die 2 Winkel mit je einer Unterlegscheibe auf die obere Platte."
+    },
+    "paso-10": {
+      "title": "Schraube oben auf das Bücherregal 2 Verbindungsbolzen ein."
+    },
+    "paso-11": {
+      "title": "Setz den Aufsatz auf das Bücherregal und setze 2 Exzenter in die Seitenteile ein, die die Bolzen festhalten."
+    },
+    "paso-12": {
+      "title": "Schraube die Winkel mit je einer Unterlegscheibe an die Wand."
+    },
+    "fin": {
+      "title": "Fertig! Der Aufsatz ist aufgebaut und an der Wand befestigt."
+    }
+  },
+  "variants": {
+    "90525720": {
+      "label": "weiß"
+    },
+    "30525718": {
+      "label": "schwarz Eichenachbildung",
+      "subtitle": "Aufsatz, schwarz Eichenachbildung, 40x39x35 cm"
+    }
+  }
+}

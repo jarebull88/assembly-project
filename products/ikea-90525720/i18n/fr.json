@@ -1,0 +1,76 @@
+{
+  "subtitle": "Rehausse, blanc, 40x39x35 cm",
+  "parts": {
+    "side-l": "Côté",
+    "side-r": "Côté",
+    "back": "Fond",
+    "top": "Panneau du haut"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Il vous faut un tournevis plat, un tournevis cruciforme et un marteau (non inclus).",
+    "dowels": "Utilisez ici les tourillons cannelés en hélice (101351) ; les droits (101345) sont pour le panneau du haut.",
+    "bolts": "Ce sont les boulons 118331 (avec douille grise) qui vont ici, pas les 108001.",
+    "manual-cams": "Tournez les excentriques avec le tournevis plat jusqu’à ce que le boulon soit retenu.",
+    "wall-fix": "Fixez la rehausse au mur pour qu’elle ne puisse pas basculer. Les vis et chevilles murales ne sont pas fournies.",
+    "wall-screws": "Utilisez des vis et des chevilles adaptées à votre mur et laissez la tête dépasser de quelques millimètres. En cas de doute, demandez conseil."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat",
+    "screwdriver": "tournevis cruciforme",
+    "hammer": "marteau"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Placez 4 tourillons cannelés dans les extrémités du fond."
+    },
+    "paso-2": {
+      "title": "Placez 4 tourillons droits dans les extrémités du panneau du haut."
+    },
+    "paso-3": {
+      "title": "Vissez 6 boulons dans les côtés, trois dans chacun."
+    },
+    "paso-4": {
+      "title": "Avec un côté posé à plat, emboîtez le fond et le panneau du haut sur leurs tourillons et leurs boulons."
+    },
+    "paso-5": {
+      "title": "Emboîtez l'autre côté par-dessus."
+    },
+    "paso-6": {
+      "title": "Placez les 2 excentriques à croix dans la face du dessus du panneau et tournez-les avec le tournevis cruciforme."
+    },
+    "paso-7": {
+      "title": "Placez les 4 excentriques dans la face arrière du fond et tournez-les avec le tournevis plat."
+    },
+    "paso-8": {
+      "title": "Vissez 1 vis dans le côté et mettez la rehausse debout."
+    },
+    "paso-9": {
+      "title": "Vissez les 2 équerres sur le panneau du haut, avec une rondelle chacune."
+    },
+    "paso-10": {
+      "title": "Sur le dessus de la bibliothèque, vissez 2 boulons de liaison."
+    },
+    "paso-11": {
+      "title": "Posez la rehausse sur la bibliothèque et placez 2 excentriques dans les côtés pour retenir les boulons."
+    },
+    "paso-12": {
+      "title": "Vissez les équerres au mur, avec une rondelle chacune."
+    },
+    "fin": {
+      "title": "Terminé ! La rehausse est montée et fixée au mur."
+    }
+  },
+  "variants": {
+    "90525720": {
+      "label": "blanc"
+    },
+    "30525718": {
+      "label": "noir effet chêne",
+      "subtitle": "Rehausse, noir effet chêne, 40x39x35 cm"
+    }
+  }
+}

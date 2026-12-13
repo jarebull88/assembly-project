@@ -1,0 +1,76 @@
+{
+  "subtitle": "Elemento sopraelevato, bianco, 40x39x35 cm",
+  "parts": {
+    "side-l": "Fianco",
+    "side-r": "Fianco",
+    "back": "Fondo",
+    "top": "Pannello superiore"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un cacciavite a taglio, uno a croce e un martello (non inclusi).",
+    "dowels": "Qui vanno i tasselli scanalati a elica (101351); quelli dritti (101345) sono per il pannello superiore.",
+    "bolts": "Qui vanno i perni 118331 (con bussola grigia), non i 108001.",
+    "manual-cams": "Gira gli eccentrici con il cacciavite a taglio finché il perno è bloccato.",
+    "wall-fix": "Fissa l’elemento alla parete perché non possa ribaltarsi. Viti e tasselli da parete non sono inclusi.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio",
+    "screwdriver": "cacciavite a croce",
+    "hammer": "martello"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Metti 4 tasselli scanalati alle estremità del fondo."
+    },
+    "paso-2": {
+      "title": "Metti 4 tasselli dritti alle estremità del pannello superiore."
+    },
+    "paso-3": {
+      "title": "Avvita 6 perni nei fianchi, tre in ciascuno."
+    },
+    "paso-4": {
+      "title": "Con un fianco steso, incastra il fondo e il pannello superiore sui loro tasselli e perni."
+    },
+    "paso-5": {
+      "title": "Incastra l'altro fianco sopra."
+    },
+    "paso-6": {
+      "title": "Inserisci i 2 eccentrici a croce nella faccia superiore del pannello e girali con il cacciavite a croce."
+    },
+    "paso-7": {
+      "title": "Inserisci i 4 eccentrici nella faccia posteriore del fondo e girali con il cacciavite a taglio."
+    },
+    "paso-8": {
+      "title": "Avvita 1 vite nel fianco e metti in piedi l’elemento."
+    },
+    "paso-9": {
+      "title": "Avvita le 2 staffe sul pannello superiore, con una rondella ciascuna."
+    },
+    "paso-10": {
+      "title": "Sulla parte superiore della libreria, avvita 2 perni di unione."
+    },
+    "paso-11": {
+      "title": "Appoggia l’elemento sulla libreria e inserisci 2 eccentrici nei fianchi per bloccare i perni."
+    },
+    "paso-12": {
+      "title": "Avvita le staffe alla parete, con una rondella ciascuna."
+    },
+    "fin": {
+      "title": "Fatto! L’elemento è montato e fissato alla parete."
+    }
+  },
+  "variants": {
+    "90525720": {
+      "label": "bianco"
+    },
+    "30525718": {
+      "label": "nero effetto rovere",
+      "subtitle": "Elemento sopraelevato, nero effetto rovere, 40x39x35 cm"
+    }
+  }
+}

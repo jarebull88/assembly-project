@@ -1,0 +1,76 @@
+{
+  "subtitle": "Elemento superior, branco, 40x39x35 cm",
+  "parts": {
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "back": "Fundo",
+    "top": "Painel de cima"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas, de uma chave de estrela e de um martelo (não incluídos).",
+    "dowels": "Aqui vão as cavilhas estriadas em hélice (101351); as retas (101345) são para o painel de cima.",
+    "bolts": "Aqui vão os pernos 118331 (com casquilho cinzento), não os 108001.",
+    "manual-cams": "Roda os excêntricos com a chave de fendas até o perno ficar preso.",
+    "wall-fix": "Fixa o elemento à parede para que não possa tombar. Os parafusos e as buchas de parede não estão incluídos.",
+    "wall-screws": "Usa parafusos e buchas adequados à tua parede e deixa a cabeça uns milímetros de fora. Em caso de dúvida, pede conselho."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas",
+    "screwdriver": "chave de fendas em cruz",
+    "hammer": "martelo"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Põe 4 cavilhas estriadas nas extremidades do fundo."
+    },
+    "paso-2": {
+      "title": "Põe 4 cavilhas retas nas extremidades do painel de cima."
+    },
+    "paso-3": {
+      "title": "Aparafusa 6 pernos nas laterais, três em cada uma."
+    },
+    "paso-4": {
+      "title": "Com uma lateral deitada, encaixa o fundo e o painel de cima nas suas cavilhas e pernos."
+    },
+    "paso-5": {
+      "title": "Encaixa a outra lateral por cima."
+    },
+    "paso-6": {
+      "title": "Mete os 2 excêntricos de cruz na face de cima do painel e roda-os com a chave de estrela."
+    },
+    "paso-7": {
+      "title": "Mete os 4 excêntricos na face de trás do fundo e roda-os com a chave de fendas."
+    },
+    "paso-8": {
+      "title": "Aparafusa 1 parafuso na lateral e põe o elemento de pé."
+    },
+    "paso-9": {
+      "title": "Aparafusa as 2 esquadras no painel de cima, com uma anilha cada uma."
+    },
+    "paso-10": {
+      "title": "Na parte de cima da estante, aparafusa 2 pernos de união."
+    },
+    "paso-11": {
+      "title": "Baixa o elemento sobre a estante e mete 2 excêntricos nas laterais para prender os pernos."
+    },
+    "paso-12": {
+      "title": "Aparafusa as esquadras à parede, com uma anilha cada uma."
+    },
+    "fin": {
+      "title": "Pronto! O elemento está montado e fixado à parede."
+    }
+  },
+  "variants": {
+    "90525720": {
+      "label": "branco"
+    },
+    "30525718": {
+      "label": "preto efeito carvalho",
+      "subtitle": "Elemento superior, preto efeito carvalho, 40x39x35 cm"
+    }
+  }
+}
