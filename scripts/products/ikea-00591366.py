@@ -37,14 +37,14 @@ Y_CB = r(Y_TB - CBH / 2)
 ZF, ZT = 0.243, 0.22                        # pie y cabeza de cada listón (centro, en z)
 WS = r(2 * (XF - CBW / 2))                  # estante y trasera: de travesaño a travesaño
 ST, SD, Y_SH = 0.016, 0.39, r(Y_TB - CBH + 0.008)   # estante (cara de abajo a 65 cm)
-RH, RT, Z_R = r(Y_TB - (Y_SH + ST / 2)), 0.016, r(-SD / 2 + 0.11)   # trasera sobre el estante, a 11 cm del borde de atrás (medido en el dibujo)
+RH, RT, Z_R = r(Y_TB - (Y_SH + ST / 2)), 0.016, r(-SD / 2 + 0.105)  # trasera sobre el estante, a 10,5 cm del borde de atrás (medido en el dibujo)
 NOTCH_X, NOTCH_H = (-0.22, -0.17), 0.016          # muesca para cables en el canto de arriba de la trasera
 Y_RL = r(ST / 2 + RH / 2)                   # centro de la trasera respecto al estante
 Y_X = r(Y_TB * ZF / (ZF + ZT))              # altura del cruce de los listones
 BZ = [0.09, -0.09]                          # pernos y excéntricas del estante
 DZ = [0.16, -0.16]                          # espigas en las testas del estante
 TZ = [0.12, -0.12]                          # pernos del tablero en los travesaños
-PL = (0.25, 0.14)                           # pletina de la riostra (x, z) bajo el estante
+PL = (0.26, 0.0)                            # pletina de la riostra (x, z) bajo el estante: a media profundidad (agujeros medidos en el dibujo del paso 10)
 
 def leg_pts(zf, zt):
     """perfil de un listón de la pata del pie (zf, 0) a la cabeza (zt, Y_TB), con los cortes horizontales"""
@@ -86,7 +86,7 @@ shelf = board("shelf", [0, 0, 0], WS, ST, SD, [
 ])
 shelfset = node("shelfset", "group", [0, Y_SH, 0], children=[shelf, rail])
 
-# riostras: ojo en la cara de dentro del cruce, pletina bajo el estante (simétricas respecto al centro)
+# riostras: ojo en la cara de dentro del cruce y pletina bajo el estante, en el plano del cruce (van hacia el centro)
 XI = r(XF - S / 2)
 dx, dy, dz = r(XI - PL[0]), r(Y_SH - ST / 2 - Y_X), PL[1]
 hz = (dx / math.hypot(dx, dz), dz / math.hypot(dx, dz))
