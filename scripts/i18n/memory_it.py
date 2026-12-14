@@ -567,4 +567,7 @@ MEMORY = {
 "Pon el nivel sobre la estantería, marca el agujero de la placa del otro extremo y atornilla otro tornillo de pared.": "Appoggia la livella sulla libreria, segna il foro della piastra all'altra estremità e avvita un'altra vite da parete.",
 "Marca el agujero de la placa del centro y atornilla el tercer tornillo de pared.": "Segna il foro della piastra al centro e avvita la terza vite da parete.",
 "¡Listo! La estantería está colgada.": "Fatto! La libreria è appesa.",
+"Con el fondo y los estantes de canto sobre la manta, atornilla con la llave en Z dos tornillos largos en cada estante, menos en el de arriba.": "Con il pannello posteriore e i ripiani di taglio sulla coperta, avvita con la chiave a Z due viti lunghe in ogni ripiano, tranne quello in alto.",
+"Gira la estantería con el fondo hacia arriba, pon la placa por detrás, arriba del todo, y atorníllala al estante de arriba con dos tornillos largos por sus ranuras.": "Gira la libreria con il pannello posteriore verso l'alto, metti la piastra dietro, in alto, e avvitala al ripiano in alto con due viti lunghe attraverso le sue fessure.",
+"Gira la estantería con el fondo hacia arriba, atornilla los dos tornillos largos del estante de arriba y pon una placa en cada uno de tres huecos, a 18 mm de los bordes, con tres tornillos cortos cada una.": "Gira la libreria con il pannello posteriore verso l'alto, avvita le due viti lunghe del ripiano in alto e metti una piastra in ciascuno di tre vani, a 18 mm dai bordi, con tre viti corte ciascuna.",
 }

@@ -567,4 +567,7 @@ MEMORY = {
 "Pon el nivel sobre la estantería, marca el agujero de la placa del otro extremo y atornilla otro tornillo de pared.": "Põe o nível sobre a estante, marca o furo da placa da outra ponta e aparafusa outro parafuso de parede.",
 "Marca el agujero de la placa del centro y atornilla el tercer tornillo de pared.": "Marca o furo da placa do centro e aparafusa o terceiro parafuso de parede.",
 "¡Listo! La estantería está colgada.": "Pronto! A estante está pendurada.",
+"Con el fondo y los estantes de canto sobre la manta, atornilla con la llave en Z dos tornillos largos en cada estante, menos en el de arriba.": "Com o painel traseiro e as prateleiras de lado sobre a manta, aparafusa com a chave em Z dois parafusos compridos em cada prateleira, menos na de cima.",
+"Gira la estantería con el fondo hacia arriba, pon la placa por detrás, arriba del todo, y atorníllala al estante de arriba con dos tornillos largos por sus ranuras.": "Vira a estante com o painel traseiro para cima, põe a placa por trás, mesmo em cima, e aparafusa-a à prateleira de cima com dois parafusos compridos pelas ranhuras.",
+"Gira la estantería con el fondo hacia arriba, atornilla los dos tornillos largos del estante de arriba y pon una placa en cada uno de tres huecos, a 18 mm de los bordes, con tres tornillos cortos cada una.": "Vira a estante com o painel traseiro para cima, aparafusa os dois parafusos compridos da prateleira de cima e põe uma placa em cada um de três vãos, a 18 mm dos bordos, com três parafusos curtos cada uma.",
 }

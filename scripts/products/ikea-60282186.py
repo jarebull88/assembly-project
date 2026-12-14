@@ -90,10 +90,13 @@ PLS = ["plate-top"] + [f"plate-{k}" for k in range(3)]
 SS = [n["id"] for n in shorts]
 HW = SL + PLS + SS + [w["id"] for w in VWS + HWS]
 states = {"bare": {"nodes": vis(HW, False)}, "wall": {"nodes": {"wall": {"visible": True}}}}
-LYING = {"pos": [0, 0.282, -0.95], "rot": [90, 0, 0]}          # tumbada sobre la manta con el fondo hacia arriba y los estantes colgando
+SIDE = {"pos": [-0.952, 0.152, 0.14], "rot": [180, 0, -90]}      # de canto sobre la manta, como el manual: el fondo de pie hacia nosotros y los estantes como aletas hacia atrás
+LYING = {"pos": [-0.952, 0.282, 0], "rot": [90, 0, -90]}         # tumbada con el fondo hacia arriba y los estantes colgando (un solo giro desde SIDE)
 HUNG_V = {"pos": [0, Y0, 0], "rot": [0, 0, 0]}
 HUNG_H = {"pos": [0.952, YH, 0], "rot": [0, 0, 90]}
 UNIT_LY = {"unit": LYING, "blanket": {"visible": True}}
+UNIT_SD = {"unit": SIDE, "blanket": {"visible": True}}
+TURN = {"do": "lay", "part": "unit", "to": LYING, "t": [0.0, 1.5], "ease": "linear"}     # se gira: de canto a boca abajo
 
 def screw_in(ids_, t0, gap=0.5, dist=0.012, turns=3, dur=0.7, axis_y=True):
     """tornillos que aparecen fuera de su agujero (por detrás) y entran girando"""
@@ -124,24 +127,25 @@ steps.append({"id": "piezas", "duration": 9, "camera": "parts", "inventory": Tru
     "notes": [{"type": "info", "text": "notes.need-tools"}, {"type": "warning", "text": "notes.wall-load"}]})
 
 # --- 1 doce tornillos largos con la llave en Z (dos por estante, menos el de arriba)
-st = dict(UNIT_LY); st.update(vis(SLN, False)); acts = []
+st = dict(UNIT_SD); st.update(vis(SLN, False)); acts = []
 s_, a_ = screw_in(SLN, 0.4, gap=0.55, turns=5, dur=0.55); st.update(s_); acts += a_
-acts.append(tool("allen-z", [0.5, 0.55, 0.0], [0.4, None], tilt=-20, size=0.16))
+acts.append(tool("allen-z", [0.4, 0.5, 0.45], [0.4, None], tilt=-20, size=0.16))
 steps.append({"id": "paso-1", "duration": r(0.4 + 12 * 0.55 + 0.6), "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
     "parts": [{"part": "show-sl", "qty": 12}, {"part": "show-key", "qty": 1}],
-    "zoom": [{"in": "sl-1-1", "at": [0, -0.01, 0.0], "radius": 0.05, "t": [0.4, 2.0], "view": [-0.4, -1, -0.5]}]})
+    "zoom": [{"in": "sl-1-1", "at": [0, 0, 0.02], "radius": 0.05, "t": [0.4, 2.0], "view": [0.3, -0.3, -1]}]})
 D1 = SLN
 
 # --- 2v la placa por detrás, arriba del todo, con dos tornillos largos por sus ranuras
-st = dict(UNIT_LY); st.update(vis(D1))
+st = dict(UNIT_SD); st.update(vis(D1))
 pp = find("plate-top")["pos"]
 st["plate-top"] = {"visible": False, "pos": [pp[0], pp[1], r(pp[2] - 0.08)]}
-acts = [{"do": "show", "part": "plate-top", "t": [0.4, 0.45]}, {"do": "move", "part": "plate-top", "to": pp, "t": [0.4, 1.2]}, {"do": "highlight", "part": "plate-top", "t": [0.4, 2.2]}]
-s_, a_ = screw_in(SL0, 1.5, gap=0.8, turns=5); st.update(s_); acts += a_
-acts.append(tool("allen-z", [0.5, 0.55, 0.9], [1.4, None], tilt=-20, size=0.16))
-steps.append({"id": "paso-2v", "duration": 4.4, "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
+T0 = 1.8        # tras el giro
+acts = [TURN, {"do": "show", "part": "plate-top", "t": [T0, T0 + 0.05]}, {"do": "move", "part": "plate-top", "to": pp, "t": [T0, T0 + 0.8]}, {"do": "highlight", "part": "plate-top", "t": [T0, T0 + 1.8]}]
+s_, a_ = screw_in(SL0, T0 + 1.1, gap=0.8, turns=5); st.update(s_); acts += a_
+acts.append(tool("allen-z", [0.9, 0.55, 0.0], [T0 + 1.0, None], tilt=-20, size=0.16))
+steps.append({"id": "paso-2v", "duration": 6.2, "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
     "parts": [{"part": "show-pl", "qty": 1}, {"part": "show-sl", "qty": 2}],
-    "zoom": [{"in": "plate-top", "at": [0, 0.003, 0], "radius": 0.07, "t": [0.4, 4.2], "view": [-0.3, -1, 0.3]}]})
+    "zoom": [{"in": "plate-top", "at": [0, 0.003, 0], "radius": 0.07, "t": [T0, 6.0], "view": [-0.3, -1, 0.3]}]})
 D2V = D1 + SL0 + ["plate-top"]
 
 # --- 3v se cuelga: nivel, lápiz por los agujeros de la placa y dos tornillos de pared
@@ -160,11 +164,11 @@ steps.append({"id": "paso-3v", "duration": 5.2, "camera": "wall-top", "use": ["b
     "notes": [{"type": "warning", "text": "notes.wall-screws"}]})
 
 # --- 2h tres placas por detrás (a 18 mm de los bordes) con tres tornillos cortos cada una
-st = dict(UNIT_LY); st.update(vis(D1)); acts = []
+st = dict(UNIT_SD); st.update(vis(D1)); acts = [TURN]
 D2H = list(D1)
-s_, a_ = screw_in(SL0, 0.2, gap=0.3, turns=5, dur=0.5); st.update(s_); acts += a_       # el estante de arriba (los dos que faltan)
+s_, a_ = screw_in(SL0, 1.7, gap=0.3, turns=5, dur=0.5); st.update(s_); acts += a_       # el estante de arriba (los dos que faltan)
 D2H += SL0
-t0 = 1.2
+t0 = 2.9
 for k in range(3):
     pk = f"plate-{k}"; pp = find(pk)["pos"]; a = t0 + k * 2.6
     st[pk] = {"visible": False, "pos": [pp[0], pp[1], r(pp[2] - 0.08)]}
@@ -173,7 +177,7 @@ for k in range(3):
 acts.append(tool("screwdriver-cross", [0.5, 0.55, 0.0], [1.2, None], tilt=-20, size=0.16))
 steps.append({"id": "paso-2h", "duration": r(t0 + 3 * 2.6 + 0.4), "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
     "parts": [{"part": "show-pl", "qty": 3}, {"part": "show-ss", "qty": 9}],
-    "zoom": [{"in": "plate-0", "at": [0, 0.003, 0], "radius": 0.08, "t": [1.2, 3.8], "view": [-0.3, -1, 0.3]}]})
+    "zoom": [{"in": "plate-0", "at": [0, 0.003, 0], "radius": 0.08, "t": [t0, t0 + 2.6], "view": [-0.3, -1, 0.3]}]})
 D2HALL = D2H + [f"plate-{k}" for k in range(3)] + SS
 
 def hang_h(sid, k, t_people, level=False):
@@ -213,7 +217,7 @@ product = {
     "model": model,
     "cameras": {
         "parts": {"pos": [0.2, 3.9, 1.7], "target": [0.2, 0, 0.1]},
-        "lie": {"pos": [1.7, 1.9, 1.9], "target": [0, 0.15, 0]},
+        "lie": {"pos": [0.9, 1.8, 2.7], "target": [0, 0.15, 0]},
         "wall-top": {"pos": [0.45, 2.45, 0.95], "target": [0, 1.98, 0.05]},
         "wall-h": {"pos": [0.0, 1.6, 3.9], "target": [0, 1.45, 0]},
         "done": {"pos": [1.6, 1.3, 2.6], "target": [0, 1.05, 0.1], "autoRotate": 12},

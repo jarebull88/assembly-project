@@ -566,4 +566,7 @@ MEMORY = {
 "Pon el nivel sobre la estantería, marca el agujero de la placa del otro extremo y atornilla otro tornillo de pared.": "Posez le niveau sur l'étagère, repérez le trou de la plaque de l'autre extrémité et vissez une autre vis murale.",
 "Marca el agujero de la placa del centro y atornilla el tercer tornillo de pared.": "Repérez le trou de la plaque du centre et vissez la troisième vis murale.",
 "¡Listo! La estantería está colgada.": "Terminé ! L'étagère est accrochée.",
+"Con el fondo y los estantes de canto sobre la manta, atornilla con la llave en Z dos tornillos largos en cada estante, menos en el de arriba.": "Le panneau arrière et les étagères sur la tranche sur la couverture, vissez avec la clé en Z deux vis longues dans chaque étagère, sauf celle du haut.",
+"Gira la estantería con el fondo hacia arriba, pon la placa por detrás, arriba del todo, y atorníllala al estante de arriba con dos tornillos largos por sus ranuras.": "Retournez l'étagère, panneau arrière vers le haut, placez la plaque à l'arrière, tout en haut, et vissez-la à l'étagère du haut avec deux vis longues par ses fentes.",
+"Gira la estantería con el fondo hacia arriba, atornilla los dos tornillos largos del estante de arriba y pon una placa en cada uno de tres huecos, a 18 mm de los bordes, con tres tornillos cortos cada una.": "Retournez l'étagère, panneau arrière vers le haut, vissez les deux vis longues de l'étagère du haut et placez une plaque dans chacun de trois compartiments, à 18 mm des bords, avec trois vis courtes chacune.",
 }

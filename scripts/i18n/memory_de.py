@@ -567,4 +567,7 @@ MEMORY = {
 "Pon el nivel sobre la estantería, marca el agujero de la placa del otro extremo y atornilla otro tornillo de pared.": "Lege die Wasserwaage auf das Regal, markiere das Loch der Platte am anderen Ende und schraube eine weitere Wandschraube ein.",
 "Marca el agujero de la placa del centro y atornilla el tercer tornillo de pared.": "Markiere das Loch der Platte in der Mitte und schraube die dritte Wandschraube ein.",
 "¡Listo! La estantería está colgada.": "Fertig! Das Regal hängt.",
+"Con el fondo y los estantes de canto sobre la manta, atornilla con la llave en Z dos tornillos largos en cada estante, menos en el de arriba.": "Stelle die Rückwand und die Böden hochkant auf die Decke und schraube mit dem Z-Schlüssel in jeden Boden zwei lange Schrauben, außer in den obersten.",
+"Gira la estantería con el fondo hacia arriba, pon la placa por detrás, arriba del todo, y atorníllala al estante de arriba con dos tornillos largos por sus ranuras.": "Drehe das Regal um, Rückwand nach oben, lege die Platte hinten ganz nach oben und schraube sie mit zwei langen Schrauben durch ihre Schlitze am obersten Boden fest.",
+"Gira la estantería con el fondo hacia arriba, atornilla los dos tornillos largos del estante de arriba y pon una placa en cada uno de tres huecos, a 18 mm de los bordes, con tres tornillos cortos cada una.": "Drehe das Regal um, Rückwand nach oben, schraube die zwei langen Schrauben des obersten Bodens ein und lege in drei Fächer je eine Platte, 18 mm von den Rändern, mit je drei kurzen Schrauben.",
 }

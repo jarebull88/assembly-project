@@ -6,6 +6,7 @@ import * as THREE from 'three';
 import { styledMesh } from '../../src/engine/style';
 import { define } from '../types';
 import { box, boxUnion, crossSlot, domeHead, lathe, screwThread, topMark } from '../shapes';
+import { ikeaHardware, camLock, camLockHoles } from './ikea-hardware';
 
 const mm = 0.001;
 
@@ -153,5 +154,14 @@ export const lack = [
       const x = crossSlot(10 * mm, 0.8 * mm); x.position.set(8 * mm, t, 0); x.rotation.y = Math.PI / 4; g.add(x);
       return g;
     },
+  }),
+  // perno con manguito de la excéntrica: misma forma que el 118331 (cabeza con estrella, garganta, manguito y rosca de madera)
+  ...(() => { const b = ikeaHardware.find(e => e.id === 'lib:ikea-118331'); return b ? [define({ ...b, id: 'lib:ikea-115312', ikeaCode: '115312', description: 'Perno con manguito de plástico para la excéntrica 130620 (mueble TV LACK 120 cm): misma forma que el 118331, cabeza con huella de estrella, rosca de madera en la punta. Origen en la valona, cuerpo hacia +Y' })] : []; })(),
+  // excéntrica de la misma forma que la 106720 (tapa con ranura plana)
+  define({
+    id: 'lib:ikea-130620', category: 'hardware', ikeaCode: '130620',
+    description: 'Excéntrica Ø15 mm con tapa de ranura plana (se gira con destornillador plano), igual que la 106720; la 130619 es la misma. Origen en la cara de la tapa (enrasada), cuerpo hacia −Y',
+    build: () => camLock('slot'),
+    holes: () => camLockHoles(),
   }),
 ];
