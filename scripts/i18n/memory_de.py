@@ -514,4 +514,7 @@ MEMORY = {
 "¡Listo! El mueble de TV está montado.": "Fertig! Das TV-Möbel ist aufgebaut.",
 "Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Schieb den Einlegeboden zwischen die Beine, aufliegend auf den Laschen der vier Winkel.",
 "Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Schraub den Einlegeboden von unten mit je einer kurzen Schraube an jedem Winkel fest.",
+"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador los dos puntos de la escuadra. Luego quita la plantilla.": "Leg das Möbel auf die Seite, häng die Schablone am Fuß der beiden oberen Beine ein und markier mit einem Schraubendreher die beiden Punkte für den Winkel. Nimm die Schablone dann ab.",
+"Atornilla una escuadra de plástico en cada marca, con la orejeta pegada a la pata y el soporte hacia dentro, con un tornillo largo cada una.": "Schraub an jeder Markierung einen Kunststoffwinkel fest, mit der Lasche an das Bein gelegt und der Auflage nach innen, mit je einer langen Schraube.",
+"Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Dreh das Möbel auf die andere Seite und markier mit der Schablone die Stellen für die Winkel an den anderen beiden Beinen.",
 }

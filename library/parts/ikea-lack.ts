@@ -37,26 +37,28 @@ export const lack = [
   }),
   define({
     id: 'lib:ikea-120298', category: 'hardware', ikeaCode: '120298',
-    description: 'Escuadra de plástico en L con la placa vertical ranurada (por la ranura entra el tornillo 108530) y la pestaña horizontal con un agujero (por el que entra el 109041); lleva dos refuerzos. Origen en el centro de la cara de la placa que apoya en la pata; la placa y el refuerzo salen hacia +Z; la pestaña, abajo, también hacia +Z',
+    description: 'Escuadra de plástico en L que sujeta la balda: una orejeta vertical (20 × 16 mm) con un agujero redondo, que va pegada a la cara de dentro de la pata (por él entra el tornillo largo 108530), y un soporte horizontal de 20 × 20 mm con una ranura y el extremo redondeado, que sale hacia dentro desde el borde de abajo de la orejeta: la balda descansa sobre él y el tornillo corto 109041 sube desde abajo por la ranura. Lleva dos refuerzos triangulares. Origen en el centro de la cara de la orejeta que apoya en la pata; la orejeta y el soporte salen hacia +Z; el soporte, abajo',
     build: () => {
-      const g = new THREE.Group(), t = 3 * mm, w = 20 * mm, h = 22 * mm, fl = 15 * mm;
-      // placa vertical con la ranura (vertical, de extremos redondos)
-      const s = new THREE.Shape([new THREE.Vector2(-w / 2, -h / 2), new THREE.Vector2(w / 2, -h / 2), new THREE.Vector2(w / 2, h / 2), new THREE.Vector2(-w / 2, h / 2)]);
-      const sl = new THREE.Path(), r = 2.2 * mm, l = 3 * mm;
-      sl.moveTo(-r, -l); sl.lineTo(-r, l); sl.absarc(0, l, r, Math.PI, 0, true); sl.lineTo(r, -l); sl.absarc(0, -l, r, 0, Math.PI, true);
-      s.holes.push(sl);
-      g.add(styledMesh(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false, curveSegments: 12 }), { tone: 'body', edges: 30 }));
-      // pestaña de abajo con su agujero
-      const f = new THREE.Shape([new THREE.Vector2(-w / 2, 0), new THREE.Vector2(w / 2, 0), new THREE.Vector2(w / 2, fl), new THREE.Vector2(-w / 2, fl)]);
-      f.holes.push(new THREE.Path().absarc(0, fl * 0.6, 2 * mm, 0, Math.PI * 2, true));
-      g.add(styledMesh(new THREE.ExtrudeGeometry(f, { depth: t, bevelEnabled: false, curveSegments: 12 }).rotateX(Math.PI / 2).translate(0, -h / 2 + t, 0), { tone: 'body', edges: 30 }));
+      const g = new THREE.Group(), t = 3 * mm, w = 20 * mm, h = 16 * mm, fl = 20 * mm;
+      // orejeta con el agujero redondo
+      const e = new THREE.Shape([new THREE.Vector2(-w / 2, -h / 2), new THREE.Vector2(w / 2, -h / 2), new THREE.Vector2(w / 2, h / 2), new THREE.Vector2(-w / 2, h / 2)]);
+      e.holes.push(new THREE.Path().absarc(0, 0.5 * mm, 2.2 * mm, 0, Math.PI * 2, true));
+      g.add(styledMesh(new THREE.ExtrudeGeometry(e, { depth: t, bevelEnabled: false, curveSegments: 16 }), { tone: 'body', edges: 30 }));
+      // soporte horizontal: la punta de fuera es redonda y tiene una ranura a lo largo
+      const f = new THREE.Shape();
+      f.moveTo(-w / 2, 0); f.lineTo(w / 2, 0); f.lineTo(w / 2, fl - w / 2); f.absarc(0, fl - w / 2, w / 2, 0, Math.PI, false); f.lineTo(-w / 2, 0);
+      const sl = new THREE.Path(), r = 2 * mm, a = 9 * mm, b = 15 * mm;
+      sl.moveTo(-r, a); sl.lineTo(-r, b); sl.absarc(0, b, r, Math.PI, 0, true); sl.lineTo(r, a); sl.absarc(0, a, r, 0, Math.PI, true);
+      f.holes.push(sl);
+      g.add(styledMesh(new THREE.ExtrudeGeometry(f, { depth: t, bevelEnabled: false, curveSegments: 16 }).rotateX(Math.PI / 2).translate(0, -h / 2 + t, 0), { tone: 'body', edges: 30 }));
       // refuerzos laterales
       for (const sx of [-1, 1]) {
-        const tri = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(fl, 0), new THREE.Vector2(0, 8 * mm)]);
+        const tri = new THREE.Shape([new THREE.Vector2(0, 0), new THREE.Vector2(12 * mm, 0), new THREE.Vector2(0, 9 * mm)]);
         g.add(styledMesh(new THREE.ExtrudeGeometry(tri, { depth: 2 * mm, bevelEnabled: false }).rotateY(-Math.PI / 2).translate(sx * (w / 2 - 1 * mm) + 1 * mm, -h / 2 + t, t), { tone: 'body', edges: 30 }));
       }
       return g;
     },
+    holes: () => [{ at: [0, 0.0005, 0.003], dir: [0, 0, -1], len: 0.003, r: 0.0022 }],
   }),
   define({
     id: 'lib:ikea-120938', category: 'tool', ikeaCode: '120938',

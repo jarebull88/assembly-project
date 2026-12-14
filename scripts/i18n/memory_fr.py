@@ -513,4 +513,7 @@ MEMORY = {
 "¡Listo! El mueble de TV está montado.": "Terminé ! Le meuble TV est monté.",
 "Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Glissez l'étagère entre les pieds, posée sur les languettes des quatre équerres.",
 "Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Vissez l'étagère à chaque équerre par en dessous avec une vis courte.",
+"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador los dos puntos de la escuadra. Luego quita la plantilla.": "Couchez le meuble sur le côté, accrochez le gabarit au pied des deux pieds du haut et repérez au tournevis les deux points de l'équerre. Retirez ensuite le gabarit.",
+"Atornilla una escuadra de plástico en cada marca, con la orejeta pegada a la pata y el soporte hacia dentro, con un tornillo largo cada una.": "Vissez une équerre en plastique sur chaque repère, languette contre le pied et support vers l'intérieur, avec une vis longue chacune.",
+"Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Tournez le meuble de l'autre côté et repérez avec le gabarit l'emplacement des équerres sur les deux autres pieds.",
 }

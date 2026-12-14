@@ -514,4 +514,7 @@ MEMORY = {
 "¡Listo! El mueble de TV está montado.": "Pronto! O móvel de TV está montado.",
 "Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Desliza a prateleira entre as pernas, apoiada nas abas das quatro cantoneiras.",
 "Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Aparafusa a prateleira a cada cantoneira por baixo com um parafuso curto.",
+"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador los dos puntos de la escuadra. Luego quita la plantilla.": "Deita o móvel de lado, engancha o gabarito no pé das duas pernas de cima e marca com uma chave os dois pontos da cantoneira. Depois tira o gabarito.",
+"Atornilla una escuadra de plástico en cada marca, con la orejeta pegada a la pata y el soporte hacia dentro, con un tornillo largo cada una.": "Aparafusa uma cantoneira de plástico em cada marca, com a aba contra a perna e o apoio para dentro, com um parafuso comprido cada uma.",
+"Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Vira o móvel para o outro lado e marca com o gabarito o sítio das cantoneiras nas outras duas pernas.",
 }

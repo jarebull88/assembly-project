@@ -14,7 +14,9 @@ Manual AA-2499216-1 (12 viñetas). Generador: `scripts/products/ikea-00625521.py
   por encima de las pestañas y atornillarla (8–9) y de pie junto a la pared (10–12). Los giros son de un solo movimiento.
 
 ## Dudas
-- **Dónde va la escuadra de plástico** sobre la pata: placa vertical contra la cara de dentro y pestaña hacia el centro por **debajo** de la balda (la
-  balda se apoya en ella). Deducido del dibujo y de lo que dijo Jorge.
-- La plantilla 120938 se enseña apoyada en la cara de dentro de la pata, enganchada en el pie; las marcas se resumen en un resalte.
+- **Escuadra de plástico 120298** (según el dibujo de las viñetas 5 y 9): orejeta pegada a la cara de dentro de la pata, con un agujero redondo
+  (tornillo largo 108530), y un soporte horizontal con ranura que sale hacia dentro; la balda descansa encima y el tornillo corto 109041 sube
+  desde abajo por la ranura. Las medidas (20 × 16 mm la orejeta, 20 × 20 mm el soporte) son a ojo.
+- La plantilla 120938 se engancha en el canto del pie de la pata y se desliza hasta su sitio; con un destornillador se marcan dos puntos por sus
+  ventanas (quedan dos marcas en la pata) y se retira. Es una interpretación del dibujo de las viñetas 4 y 6.
 - El tablero real es hueco (aquí macizo); la balda (2 cm) y las medidas de las escuadras, a ojo.

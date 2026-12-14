@@ -514,4 +514,7 @@ MEMORY = {
 "¡Listo! El mueble de TV está montado.": "Fatto! Il mobile TV è montato.",
 "Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Fai scorrere il ripiano tra le gambe, appoggiato sulle linguette delle quattro squadrette.",
 "Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Avvita il ripiano a ogni squadretta da sotto con una vite corta.",
+"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador los dos puntos de la escuadra. Luego quita la plantilla.": "Appoggia il mobile su un fianco, aggancia la dima al piede delle due gambe in alto e segna con un cacciavite i due punti della squadretta. Poi togli la dima.",
+"Atornilla una escuadra de plástico en cada marca, con la orejeta pegada a la pata y el soporte hacia dentro, con un tornillo largo cada una.": "Avvita una squadretta di plastica su ogni segno, con l'aletta contro la gamba e il supporto verso l'interno, con una vite lunga ciascuna.",
+"Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Gira il mobile sull'altro fianco e segna con la dima il punto delle squadrette sulle altre due gambe.",
 }

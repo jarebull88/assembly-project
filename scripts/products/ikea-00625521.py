@@ -34,7 +34,7 @@ LX, LZ = 0.4225, 0.1525                       # centro de las patas (el hueco en
 XIN = r(LX - LEGW / 2)                        # cara de dentro de las patas
 SW, ST, SD = 0.787, 0.02, 0.33                # balda (cabe entre las placas de las escuadras, 3 mm a cada lado)
 SH_Y = 0.21                                   # centro de la balda: abajo a 20 cm y encima 18 cm hasta el tablero
-BR_Y = r(SH_Y - ST / 2 + 0.011 - 0.003)       # centro de la placa de la escuadra: su pestaña queda DEBAJO de la balda y la sujeta
+BR_Y = r(SH_Y - ST / 2 + 0.008 - 0.003)       # centro de la orejeta de la escuadra: su soporte horizontal queda justo DEBAJO de la balda
 ZB = -D / 2                                   # la pared
 WB_X = -0.12                                  # escuadra de pared
 CORNERS = {"1": (-1, 1), "2": (1, 1), "3": (1, -1), "4": (-1, -1)}
@@ -45,7 +45,8 @@ def bracket_set(k, sx):
     yb = r(BR_Y - LEG_H)
     return [node(f"br-{k}", "lib:ikea-120298", [-sx * LEGW / 2, yb, 0], rot=[0, -90 * sx, 0]),
             node(f"bs-{k}", "lib:ikea-108530", [-sx * (LEGW / 2 + 0.003), yb, 0], rot=[0, 0, 90 * sx]),
-            node(f"tp-{k}", "lib:ikea-120938", [-sx * LEGW / 2, -LEG_H, 0], rot=[0, -90 * sx, 0])]
+            node(f"tp-{k}", "lib:ikea-120938", [-sx * LEGW / 2, -LEG_H, 0], rot=[0, -90 * sx, 0])] + \
+           [node(f"mk-{k}-{j}", "gen:disc", [-sx * (LEGW / 2 + 0.0004), r(yb + dy), 0], rot=[0, -90 * sx, 0], params={"r": 0.0025}, visible=False) for j, dy in ((1, 0.009), (2, -0.009))]
 
 top_kids = [node("top-board", "gen:box", params={"w": W, "h": TH, "d": D})]
 top_kids += [node(f"sc-{k}", "lib:ikea-115980", [sx * LX, -TH / 2, sz * LZ]) for k, (sx, sz) in CORNERS.items()]
@@ -56,7 +57,7 @@ legs = [node(f"leg-{k}", "group", [sx * LX, LEG_H, sz * LZ],
              children=[node(f"leg-{k}-body", "gen:box", [0, r(-LEG_H / 2), 0], params={"w": LEGW, "h": LEG_H, "d": LEGW})] + bracket_set(k, sx))
         for k, (sx, sz) in CORNERS.items()]
 shelf = node("shelf", "group", [0, SH_Y, 0], children=[node("shelf-board", "gen:box", params={"w": SW, "h": ST, "d": SD})]
-             + [node(f"ss-{k}", "lib:ikea-109041", [sx * r(XIN - 0.009), r(SH_Y - ST / 2 - 0.003 - SH_Y), sz * LZ], rot=[0, 0, 180]) for k, (sx, sz) in CORNERS.items()])
+             + [node(f"ss-{k}", "lib:ikea-109041", [sx * r(XIN - 0.012), r(SH_Y - ST / 2 - 0.003 - SH_Y), sz * LZ], rot=[0, 0, 180]) for k, (sx, sz) in CORNERS.items()])
 tv = node("tv", "group", children=[top, *legs, shelf])
 
 HOLE_Y = r(LEG_H - 0.002 - 0.021)                 # centro del agujero de la escuadra de pared
@@ -94,9 +95,11 @@ def walk(n):
     yield n
     for c in n.get("children", []): yield from walk(c)
 SC = [f"sc-{k}" for k in CORNERS]; LG = [f"leg-{k}" for k in CORNERS]
+MK = [f"mk-{k}-{j}" for k in CORNERS for j in (1, 2)]
+MKF = [m for m in MK if m.split("-")[1] in FRONT]; MKB = [m for m in MK if m.split("-")[1] in BACK]
 BR = [f"br-{k}" for k in CORNERS]; BS = [f"bs-{k}" for k in CORNERS]; TP = [f"tp-{k}" for k in CORNERS]
 SS = [f"ss-{k}" for k in CORNERS]; WBS = ["wbs-1", "wbs-2"]
-HW = ["wb"] + WBS + SC + LG + BR + BS + TP + SS + ids_of(WALL_HW) + ["shelf"]
+HW = ["wb"] + WBS + SC + LG + BR + BS + TP + MK + SS + ids_of(WALL_HW) + ["shelf"]
 vis = lambda ids, v=True: {i: {"visible": v} for i in ids}
 states = {"bare": {"nodes": vis(HW, False)}, "wall": {"nodes": {"wall": {"visible": True}}}}
 
@@ -203,21 +206,24 @@ steps.append({"id": "paso-3", "duration": r(0.4 + 4 * 1.7 + 0.4), "camera": "wor
 D3 = D2 + LG
 
 def mark_step(sid, ks, pose, end_pose, prev, via=None):
-    """la plantilla se engancha en el pie de la pata, se marca con un destornillador y se quita (2 patas)"""
+    """la plantilla se engancha en el pie de la pata (la pestaña, en el canto del pie), un destornillador marca dos puntos por sus ventanas y se quita"""
     st = dict(pose); st.update(build(prev)); acts = []; zooms = []
     for n, k in enumerate(ks):
-        tp = f"tp-{k}"; a = 0.4 + n * 2.2; sx = CORNERS[k][0]
-        p = list(find(tp)["pos"]); q = [r(p[0] - sx * 0.08), p[1], p[2]]       # la plantilla llega y se retira por el lado del centro
+        tp = f"tp-{k}"; a = 0.4 + n * 3.0; sx, sz = CORNERS[k]
+        p = list(find(tp)["pos"]); q = [p[0], r(p[1] - 0.14), p[2]]               # la plantilla llega y se retira a lo largo de la pata, por el lado del pie
         st[tp] = {"visible": False, "pos": q}
         acts += [{"do": "show", "part": tp, "t": [r(a), r(a + 0.05)]},
-                 {"do": "move", "part": tp, "to": p, "t": [r(a), r(a + 0.5)]},
-                 {"do": "highlight", "part": tp, "t": [r(a), r(a + 1.5)]},
-                 {"do": "move", "part": tp, "to": q, "t": [r(a + 1.5), r(a + 2.0)]},
-                 {"do": "hide", "part": tp, "t": [r(a + 2.0), r(a + 2.1)]}]
-        acts.append(tool("screwdriver-cross", [r(sx * 0.46), r(0.16), r(CORNERS[k][1] * 0.2)], [r(a + 0.5), r(a + 1.5)], tilt=-20, size=0.14))
-        # la plantilla va en la cara de dentro de la pata: el círculo la mira desde el centro del mueble
-        zooms.append({"in": tp, "at": [0, 0.17, 0], "radius": 0.06, "t": [r(a), r(a + 2.0)], "view": [sx, -0.35, -0.15]})
-    dur = r(0.4 + len(ks) * 2.2 + 0.4)
+                 {"do": "move", "part": tp, "to": p, "t": [r(a), r(a + 0.7)]},
+                 {"do": "highlight", "part": tp, "t": [r(a), r(a + 2.2)]}]
+        # el destornillador marca los dos puntos por las ventanas
+        for j in (1, 2):
+            mk = f"mk-{k}-{j}"; ta = a + 0.9 + (j - 1) * 0.5
+            acts += [{"do": "show", "part": mk, "t": [r(ta), r(ta + 0.05)]}, {"do": "highlight", "part": mk, "t": [r(ta), r(ta + 0.8)]}]
+        acts.append(tool("screwdriver-cross", [r(sx * 0.46), r(0.17), r(sz * 0.2)], [r(a + 0.8), r(a + 2.0)], tilt=-20, size=0.14))
+        acts += [{"do": "move", "part": tp, "to": q, "t": [r(a + 2.1), r(a + 2.7)]}, {"do": "hide", "part": tp, "t": [r(a + 2.7), r(a + 2.8)]}]
+        # las marcas y la plantilla están en la cara de dentro de la pata: el círculo las mira desde el centro del mueble
+        zooms.append({"in": tp, "at": [0, 0.16, 0], "radius": 0.07, "t": [r(a), r(a + 2.8)], "view": [sx, -0.35, -0.15]})
+    dur = r(0.4 + len(ks) * 3.0 + 0.4)
     if end_pose:
         acts += turn(dur, end_pose, 1.6, via); dur = r(dur + 1.8)
     return {"id": sid, "duration": dur, "camera": "side", "use": ["bare"], "state": st, "actions": acts, "zoom": zooms,
@@ -250,13 +256,13 @@ st = s["state"]; st.update(FLIPPED)
 s["actions"] += [{"do": "lay", "part": "tv", "to": POSE_A["tv"], "t": [0.0, 1.2], "ease": "linear"}]
 steps.append(s)
 # --- 5 escuadras de plástico en las marcas
-steps.append(bracket_step("paso-5", FRONT, POSE_A, D3, POSE_B))
-D5 = D3 + BR[:2] + BS[:2]
+steps.append(bracket_step("paso-5", FRONT, POSE_A, D3 + MKF, POSE_B))
+D5 = D3 + MKF + BR[:2] + BS[:2]
 # --- 6 al otro lado: las otras dos patas
 steps.append(mark_step("paso-6", BACK, POSE_B, None, D5))
 # --- 7 escuadras de las otras dos patas, y se pone boca abajo
-steps.append(bracket_step("paso-7", BACK, POSE_B, D5))
-D7 = D3 + BR + BS
+steps.append(bracket_step("paso-7", BACK, POSE_B, D5 + MKB))
+D7 = D3 + MK + BR + BS
 
 # --- 8 la balda se desliza entre las patas, por encima de las pestañas de las cuatro escuadras (el mueble sigue de lado)
 st = dict(POSE_B); st.update(build(D7)); st["shelf"] = {"visible": True}
