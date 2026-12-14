@@ -130,7 +130,7 @@ def screw_in(ids_, t0, gap=0.5, dist=0.012, turns=3, dur=0.7):
 SIDE_L = {"knarr": {"pos": [r(H / 2), r(W / 2 + 0.002), 0], "rot": [0, 0, 90]}, "blanket": {"visible": True}}      # apoyada en el lado de la izquierda
 SIDE_R = {"knarr": {"pos": [r(-H / 2), r(W / 2 + 0.002), 0], "rot": [0, 0, -90]}, "blanket": {"visible": True}}    # apoyada en el de la derecha
 LYING_Z = {"knarr": {"pos": [0, r(D / 2 + 0.002), r(-H / 2)], "rot": [90, 0, 0]}, "blanket": {"visible": True}}   # apoyada en el lado de atrás (z+ abajo)
-STAND_UP = {"pos": [0, 0.002, 0], "rot": [0, 0, 0]}
+TURN_UP = {"pos": [0, 0.16, 0], "rot": [0, 0, 0]}   # a medio giro: derecha y levantada
 UPRIGHT = {"knarr": {"pos": [0, 0, 0], "rot": [0, 0, 0]}}
 FLIPPED = {"knarr": {"pos": [0, r(H + 0.002), 0], "rot": [180, 0, 0]}, "blanket": {"visible": True}}
 steps = []
@@ -150,21 +150,15 @@ steps.append({"id": "piezas", "duration": 7, "camera": "parts", "inventory": Tru
     "parts": [{"part": "top", "qty": 1}, {"part": "shelf", "qty": 1}, {"part": "leg-1", "qty": 4}, {"part": "show-sc", "qty": 16}, {"part": "show-key", "qty": 1}],
     "notes": [{"type": "info", "text": "notes.need-tools"}]})
 
-def leg_step(sid, legs_, top_level, t_extra="", notes=None, cam="work"):
-    """patas encajadas en las esquinas boca abajo y atornilladas al faldón de arriba (t) o de la balda (s)"""
-    done_legs = [l for l in LEGS if l in legs_]
-    return done_legs
-
-DONE_T = []     # tornillos ya puestos
-
 def leg_screws(legs_, lv):
     return [i for l in legs_ for i in SCREWS[l] if i.split("-")[-1][0] == lv]
 
 # --- 1–3 primero la balda y las cuatro patas, por fuera y de una en una, girando el conjunto como en el manual
 def flip_to(t0, pose):
-    """el conjunto se levanta y cae sobre la otra posición (por la vertical, para no atravesar la manta)"""
-    return [{"do": "lay", "part": "knarr", "to": STAND_UP, "t": [r(t0), r(t0 + 0.7)]},
-            {"do": "lay", "part": "knarr", "to": pose["knarr"], "t": [r(t0 + 0.7), r(t0 + 1.4)]}]
+    """el conjunto se levanta un poco y gira de una vez hasta la otra posición: velocidad de giro constante (sin parada a
+    medio camino) y siempre por encima de la manta"""
+    return [{"do": "lay", "part": "knarr", "to": TURN_UP, "t": [r(t0), r(t0 + 0.8)], "ease": "linear"},
+            {"do": "lay", "part": "knarr", "to": pose["knarr"], "t": [r(t0 + 0.8), r(t0 + 1.6)], "ease": "linear"}]
 
 def leg_step(sid, new, placed, screwed, pose, end_pose=None, boards=("shelf",), tray=None, level="s", hand=None):
     """new: patas que se atornillan en este paso; tray: tablero que entra por los extremos de las patas"""
@@ -203,8 +197,10 @@ b = leg_step("paso-5", ["leg-1", "leg-4"], list(LEGS), SH_DONE + T_DONE, SIDE_R,
 b["actions"] = [x for x in b["actions"] if x.get("do") != "insert"]
 for l in ("leg-1", "leg-4"): b["state"][l] = {"visible": True, "pos": find(l)["pos"]}
 b["state"]["top"] = {"visible": True}
-b["actions"] += [{"do": "lay", "part": "knarr", "to": UPRIGHT["knarr"], "t": [r(b["duration"]), r(b["duration"] + 1.4)]}]
-b["duration"] = r(b["duration"] + 1.8)
+d0 = b["duration"]
+b["actions"] += [{"do": "lay", "part": "knarr", "to": {"pos": [-0.11, 0.16, 0], "rot": [0, 0, -45]}, "t": [r(d0), r(d0 + 0.7)], "ease": "linear"},
+                 {"do": "lay", "part": "knarr", "to": UPRIGHT["knarr"], "t": [r(d0 + 0.7), r(d0 + 1.4)], "ease": "linear"}]
+b["duration"] = r(d0 + 1.8)
 steps.append(b)
 ALL_DONE = ALL_SC
 
