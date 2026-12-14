@@ -36,7 +36,7 @@ SW, ST, SD = 0.793, 0.02, 0.33                # balda: sus extremos llegan hasta
 SH_Y = 0.21                                   # centro de la balda: abajo a 20 cm y encima 18 cm hasta el tablero
 BR_Y = r(SH_Y - ST / 2 - 0.008)               # centro de la orejeta de la escuadra: la cara de arriba de su soporte (8 mm más arriba) es donde apoya la balda
 ZB = -D / 2                                   # la pared
-WB_X = -0.12                                  # escuadra de pared
+WB_X = 0.0                                    # escuadra de pared, en el centro del borde de atrás
 CORNERS = {"1": (-1, 1), "2": (1, 1), "3": (1, -1), "4": (-1, -1)}
 FRONT, BACK = ["1", "2"], ["3", "4"]
 
@@ -63,7 +63,7 @@ tv = node("tv", "group", children=[top, *legs, shelf])
 HOLE_Y = r(LEG_H - 0.002 - 0.021)                 # centro del agujero de la escuadra de pared
 WALL_HW = [node("pl", "lib:ikea-103693", [WB_X, HOLE_Y, r(ZB + 0.002)]),
            node("ws", "lib:wall-screw", [WB_X, r(HOLE_Y + 0.005), r(ZB + 0.004)], rot=[90, 0, 0]),
-           node("cov", "lib:ikea-115754", [WB_X, r(LEG_H - 0.002), ZB], rot=[0, 0, 90])]
+           node("cov", "lib:ikea-115754", [WB_X, r(LEG_H - 0.0485), ZB], rot=[0, 0, -90])]   # girada 180° respecto a la escuadra: su ala corta queda arriba, bajo el ala de fijación
 
 SHOW = [  # herrajes de muestra para comprobar la caja, a escala real
     ("show-ds", "lib:ikea-115980", [-0.62, 0.006, 0.4], [0, 0, 90]),
@@ -321,6 +321,13 @@ steps.append({"id": "paso-12", "duration": 5.6, "camera": "wall", "use": ["bare"
 END = {"tv": UPRIGHT}; END.update(vis(["tv", "top"] + D9 + ["ws", "pl", "cov"]))
 steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare", "wall"], "state": END, "actions": []})
 
+# con el mueble de lado y la trasera hacia arriba (pasos 6 a 9) la cámara mira desde el otro lado, donde están las patas
+for s_ in steps:
+    if s_["id"] in ("paso-6", "paso-7", "paso-8", "paso-9"):
+        s_["camera"] = "side2"
+        for z in s_.get("zoom", []):
+            if z["view"][2] < 0: z["view"] = [z["view"][0], z["view"][1], -z["view"][2]]
+
 product = {
     "id": "ikea-00625521", "added": "2026-12-14T11:26:55Z", "brand": "IKEA", "name": "LACK", "reference": "00625521", "category": "furniture",
     "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
@@ -333,7 +340,8 @@ product = {
         "parts": {"pos": [0.0, 1.5, 1.1], "target": [-0.05, 0, 0.0]},
         "work": {"pos": [0.9, 0.9, 1.2], "target": [0, 0.15, 0]},
         "side": {"pos": [1.0, 0.7, 1.0], "target": [0.2, 0.15, 0]},
-        "wall": {"pos": [0.32, 0.31, 0.7], "target": [-0.12, 0.375, -0.17]},
+        "wall": {"pos": [0.2, 0.31, 0.7], "target": [-0.1, 0.375, -0.17]},
+        "side2": {"pos": [1.0, 0.7, -1.0], "target": [0.2, 0.15, 0]},
         "done": {"pos": [1.2, 0.7, 1.4], "target": [0, 0.22, 0], "autoRotate": 12},
     },
     "states": states,

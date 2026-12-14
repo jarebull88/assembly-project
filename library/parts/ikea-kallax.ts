@@ -160,15 +160,14 @@ export const kallax = [
   }),
   define({
     id: 'lib:ikea-115754', category: 'hardware', ikeaCode: '115754',
-    description: 'Tapa de la escuadra de pared (encaja con un clic y la cubre del lado del mueble): perfil en L de dos alas del mismo grosor (3 mm): el ala corta tapa el ala de fijación (junto al pliegue) y la ancha queda delante del ala de pared y de la placa; abierta por el extremo libre del ala de pared y por los dos lados (entra deslizándose de lado), con la esquina exterior redondeada. Mismo origen y orientación que la escuadra 115753. Variantes 118673, 118225, 119509, 118814, 121184, 123773',
+    description: 'Tapa de la escuadra de pared (encaja con un clic y la cubre del lado del mueble): perfil en L de dos alas del mismo grosor (3 mm), abierto arriba y abajo, con la esquina exterior redondeada. Mismo origen y orientación que la escuadra 115753. Variantes 118673, 118225, 119509, 118814, 121184, 123773',
     build: (_p, c) => {
       const tone = c.tone ?? 'body', t = 0.003, rr = 0.002, { wall, h } = BR, d = BR.fix + 0.004;
-      const x0 = -wall - 0.002, xs = -0.0035, z0 = 0.0025;
-      // ala corta junto al pliegue (bajo el ala de fijación y sus tornillos, en x = xs) y ala ancha delante del ala de pared
-      // (en z = d); abierta por el extremo libre del ala de pared (x0), como en el dibujo del manual; esquina exterior redondeada
+      const x0 = -wall - 0.003, x1 = 0.0005, z0 = 0.0025;
+      // ala corta a lo largo de Z (en x0) y ala ancha a lo largo de X (en z = d); esquina exterior redondeada
       const L = new THREE.Shape();
-      L.moveTo(x0, d - t); L.lineTo(xs - t, d - t); L.lineTo(xs - t, z0); L.lineTo(xs, z0);
-      L.lineTo(xs, d - rr); L.absarc(xs - rr, d - rr, rr, 0, Math.PI / 2, false); L.lineTo(x0, d); L.lineTo(x0, d - t);
+      L.moveTo(x0, z0); L.lineTo(x0 + t, z0); L.lineTo(x0 + t, d - t); L.lineTo(x1, d - t); L.lineTo(x1, d);
+      L.lineTo(x0 + rr, d); L.absarc(x0 + rr, d - rr, rr, Math.PI / 2, Math.PI, false); L.lineTo(x0, z0);
       const geo = new THREE.ExtrudeGeometry(L, { depth: h + 0.004, bevelEnabled: false, curveSegments: 8 }).rotateX(Math.PI / 2).translate(0, h / 2 + 0.002, 0);
       return styledMesh(geo, { tone, edges: 30 });
     },
@@ -178,12 +177,11 @@ export const kallax = [
     description: 'Tapa de la escuadra de pared 102591 de la BILLY con mesa (misma forma que la 115754): perfil en L de dos alas de 3 mm, abierto arriba y abajo. Mismo origen y orientación que la escuadra 102591',
     build: (_p, c) => {
       const tone = c.tone ?? 'body', t = 0.003, rr = 0.002, { wall, h } = BR, d = BR.fix + 0.004;
-      const x0 = -wall - 0.002, xs = -0.0035, z0 = 0.0025;
-      // ala corta junto al pliegue (bajo el ala de fijación y sus tornillos, en x = xs) y ala ancha delante del ala de pared
-      // (en z = d); abierta por el extremo libre del ala de pared (x0), como en el dibujo del manual; esquina exterior redondeada
+      const x0 = -wall - 0.003, x1 = 0.0005, z0 = 0.0025;
+      // ala corta a lo largo de Z (en x0) y ala ancha a lo largo de X (en z = d); esquina exterior redondeada
       const L = new THREE.Shape();
-      L.moveTo(x0, d - t); L.lineTo(xs - t, d - t); L.lineTo(xs - t, z0); L.lineTo(xs, z0);
-      L.lineTo(xs, d - rr); L.absarc(xs - rr, d - rr, rr, 0, Math.PI / 2, false); L.lineTo(x0, d); L.lineTo(x0, d - t);
+      L.moveTo(x0, z0); L.lineTo(x0 + t, z0); L.lineTo(x0 + t, d - t); L.lineTo(x1, d - t); L.lineTo(x1, d);
+      L.lineTo(x0 + rr, d); L.absarc(x0 + rr, d - rr, rr, Math.PI / 2, Math.PI, false); L.lineTo(x0, z0);
       const geo = new THREE.ExtrudeGeometry(L, { depth: h + 0.004, bevelEnabled: false, curveSegments: 8 }).rotateX(Math.PI / 2).translate(0, h / 2 + 0.002, 0);
       return styledMesh(geo, { tone, edges: 30 });
     },

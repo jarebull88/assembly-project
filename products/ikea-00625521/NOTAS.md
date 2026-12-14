@@ -24,5 +24,6 @@ Manual AA-2499216-1 (12 viñetas). Generador: `scripts/products/ikea-00625521.py
   por la ranura.
 - El tablero real es hueco (aquí macizo); la balda (2 cm) y las medidas de las escuadras, a ojo.
 
-- Tapa 115754 (corregida, dic. 2026; la misma pieza de las KALLAX): el ala corta tapa el ala de fijación junto al pliegue y la ancha va delante
-  del ala de pared; abierta por abajo (extremo libre del ala de pared). Entra deslizándose de lado.
+- Tapa 115754: la pieza de la biblioteca no cambia (es la de las KALLAX); aquí va girada 180° respecto a la escuadra, con el ala corta
+  arriba, bajo el ala de fijación (como el dibujo del manual). Entra deslizándose de lado.
+- Escuadra de pared 115753 en el centro del borde de atrás. Pasos 6 a 9 (mueble de lado, trasera arriba) con la cámara «side2», del lado de las patas.
