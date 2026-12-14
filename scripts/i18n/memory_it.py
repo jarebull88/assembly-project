@@ -584,4 +584,6 @@ MEMORY = {
 "Pon el mueble de pie junto a la pared y marca con un lápiz el centro de los dos agujeros de las escuadras de pared.": "Metti il mobile in piedi contro la parete e segna con una matita il centro dei due fori delle squadrette da parete.",
 "Aparta el mueble y atornilla un tornillo de pared en cada marca.": "Sposta il mobile e avvita una vite da parete su ogni segno.",
 "Acerca el mueble, cuelga las placas de los tornillos, apriétalos y encaja las tapas en las escuadras.": "Riavvicina il mobile, appendi le piastre alle viti, stringile e incastra i coperchi sulle squadrette.",
+"Sujeta la estantería en la pared, nivélala con el nivel en vertical y marca con un lápiz los dos agujeros de arriba de la placa.": "Tieni la libreria contro la parete, mettila in bolla con la livella in verticale e segna con una matita i due fori in alto della piastra.",
+"Atornilla un tornillo de pared en cada marca, por los agujeros de la placa.": "Avvita una vite da parete su ogni segno, attraverso i fori della piastra.",
 }

@@ -583,4 +583,6 @@ MEMORY = {
 "Pon el mueble de pie junto a la pared y marca con un lápiz el centro de los dos agujeros de las escuadras de pared.": "Mettez le meuble debout contre le mur et repérez au crayon le centre des deux trous des équerres murales.",
 "Aparta el mueble y atornilla un tornillo de pared en cada marca.": "Écartez le meuble et vissez une vis murale sur chaque repère.",
 "Acerca el mueble, cuelga las placas de los tornillos, apriétalos y encaja las tapas en las escuadras.": "Rapprochez le meuble, accrochez les plaques aux vis, serrez-les et clipsez les caches sur les équerres.",
+"Sujeta la estantería en la pared, nivélala con el nivel en vertical y marca con un lápiz los dos agujeros de arriba de la placa.": "Maintenez l'étagère contre le mur, mettez-la d'aplomb avec le niveau tenu à la verticale et repérez au crayon les deux trous du haut de la plaque.",
+"Atornilla un tornillo de pared en cada marca, por los agujeros de la placa.": "Vissez une vis murale sur chaque repère, par les trous de la plaque.",
 }

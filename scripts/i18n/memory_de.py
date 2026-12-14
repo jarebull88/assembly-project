@@ -584,4 +584,6 @@ MEMORY = {
 "Pon el mueble de pie junto a la pared y marca con un lápiz el centro de los dos agujeros de las escuadras de pared.": "Stelle das Möbel an die Wand und markiere mit einem Bleistift die Mitte der beiden Löcher der Wandwinkel.",
 "Aparta el mueble y atornilla un tornillo de pared en cada marca.": "Rücke das Möbel beiseite und schraube in jede Markierung eine Wandschraube.",
 "Acerca el mueble, cuelga las placas de los tornillos, apriétalos y encaja las tapas en las escuadras.": "Schiebe das Möbel wieder heran, hänge die Platten an die Schrauben, ziehe sie fest und klicke die Abdeckungen auf die Winkel.",
+"Sujeta la estantería en la pared, nivélala con el nivel en vertical y marca con un lápiz los dos agujeros de arriba de la placa.": "Halte das Regal an die Wand, richte es mit der senkrecht gehaltenen Wasserwaage aus und markiere mit einem Bleistift die beiden oberen Löcher der Platte.",
+"Atornilla un tornillo de pared en cada marca, por los agujeros de la placa.": "Schraube in jede Markierung eine Wandschraube, durch die Löcher der Platte.",
 }

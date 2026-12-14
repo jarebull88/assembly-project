@@ -584,4 +584,6 @@ MEMORY = {
 "Pon el mueble de pie junto a la pared y marca con un lápiz el centro de los dos agujeros de las escuadras de pared.": "Põe o móvel de pé junto à parede e marca a lápis o centro dos dois furos dos esquadros de parede.",
 "Aparta el mueble y atornilla un tornillo de pared en cada marca.": "Afasta o móvel e aparafusa um parafuso de parede em cada marca.",
 "Acerca el mueble, cuelga las placas de los tornillos, apriétalos y encaja las tapas en las escuadras.": "Aproxima o móvel, pendura as placas nos parafusos, aperta-os e encaixa as tampas nos esquadros.",
+"Sujeta la estantería en la pared, nivélala con el nivel en vertical y marca con un lápiz los dos agujeros de arriba de la placa.": "Segura a estante contra a parede, nivela-a com o nível na vertical e marca a lápis os dois furos de cima da placa.",
+"Atornilla un tornillo de pared en cada marca, por los agujeros de la placa.": "Aparafusa um parafuso de parede em cada marca, pelos furos da placa.",
 }

@@ -12,6 +12,8 @@ dos tutoriales (`vertical`, `horizontal`) con los pasos 1 y 2 comunes (comprobar
 - En horizontal, tres placas por detrás en tres huecos entre estantes (a 18 mm de los bordes) con tres tornillos cortos cada una.
 
 ## Dudas (hecho a ojo desde los dibujos; Jorge puede corregir)
+- **Placa 120942 (corregida con el dibujo isométrico de Jorge, dic. 2026):** dos ranuras en los extremos, cinco agujeros redondos simétricos respecto al centro (dos junto a cada ranura, uno por lado, y uno en el centro) y la cruz en el centro, al otro lado del agujero central.
+- **Vertical:** paso 3 = sujetar, nivelar (nivel en vertical sobre el lateral) y marcar; paso 4 = atornillar. Este manual no trae el aviso del tornillo sin apretar del todo ni el sí/no de la cabeza (eso es del manual del estante pequeño), así que no se pone.
 - **Vertical, paso 2:** la placa va por detrás, arriba del todo, y sobresale ~15 mm por encima del fondo: así los dos agujeros de arriba quedan accesibles por
   delante para los tornillos de pared (en el manual el dibujo de la placa se ve plano sobre el extremo).
 - **Horizontal, pasos 3–5:** el tornillo de pared se mete por el hueco entre estantes, atravesando el fondo y la placa. Es una interpretación.

@@ -56,7 +56,7 @@
       "title": "Gira la estantería con el fondo hacia arriba, pon la placa por detrás, arriba del todo, y atorníllala al estante de arriba con dos tornillos largos por sus ranuras."
     },
     "paso-3v": {
-      "title": "Sujeta la estantería en la pared con el nivel, marca con un lápiz los dos agujeros de arriba de la placa y atornilla un tornillo de pared en cada marca."
+      "title": "Sujeta la estantería en la pared, nivélala con el nivel en vertical y marca con un lápiz los dos agujeros de arriba de la placa."
     },
     "paso-2h": {
       "title": "Gira la estantería con el fondo hacia arriba, atornilla los dos tornillos largos del estante de arriba y pon una placa en cada uno de tres huecos, a 18 mm de los bordes, con tres tornillos cortos cada una."
@@ -75,6 +75,9 @@
     },
     "fin-h": {
       "title": "¡Listo! La estantería está colgada."
+    },
+    "paso-4v": {
+      "title": "Atornilla un tornillo de pared en cada marca, por los agujeros de la placa."
     }
   }
 }

@@ -56,7 +56,7 @@
       "title": "Drehe das Regal um, Rückwand nach oben, lege die Platte hinten ganz nach oben und schraube sie mit zwei langen Schrauben durch ihre Schlitze am obersten Boden fest."
     },
     "paso-3v": {
-      "title": "Halte das Regal mit der Wasserwaage an die Wand, markiere mit einem Bleistift die beiden oberen Löcher der Platte und schraube in jede Markierung eine Wandschraube."
+      "title": "Halte das Regal an die Wand, richte es mit der senkrecht gehaltenen Wasserwaage aus und markiere mit einem Bleistift die beiden oberen Löcher der Platte."
     },
     "paso-2h": {
       "title": "Drehe das Regal um, Rückwand nach oben, schraube die zwei langen Schrauben des obersten Bodens ein und lege in drei Fächer je eine Platte, 18 mm von den Rändern, mit je drei kurzen Schrauben."
@@ -75,6 +75,9 @@
     },
     "fin-h": {
       "title": "Fertig! Das Regal hängt."
+    },
+    "paso-4v": {
+      "title": "Schraube in jede Markierung eine Wandschraube, durch die Löcher der Platte."
     }
   }
 }

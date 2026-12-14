@@ -12,7 +12,6 @@ Dudas del montaje (la placa, el tornillo de pared) en NOTAS.md.
 """
 import json, math, re, sys
 from flat_tools import tool, people, fit_tools
-from sino import wall_screw_sino
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -35,7 +34,8 @@ SC = [r(H - ST / 2 - PITCH * i) for i in range(7)]       # centro de cada estant
 COMP = [r(SC[i] - PITCH / 2) for i in range(6)]          # centro de cada hueco entre estantes
 SX = 0.105                                      # los dos tornillos de cada estante
 TOPY = 1.899                                    # el estante de arriba se atornilla por la placa, 5 mm por debajo de su canto
-PL_HOLES = [(-0.07, 0.009), (-0.025, -0.009), (0.04, 0.009), (0.085, -0.009)]   # (x, y de la forma): en el mundo la y sale invertida
+# agujeros redondos de la placa (x, y de la forma; en el mundo la y sale invertida): simétricos respecto al centro, con la cruz en (0, +13)
+PH = {"A": (-0.082, 0.013), "B": (-0.098, -0.013), "C": (0.0, -0.013), "D": (0.098, 0.013), "E": (0.082, -0.013)}
 Y0 = 0.1                                        # altura del suelo a la estantería colgada en vertical
 YH = 1.45                                       # altura del centro en horizontal
 PLH = [0, 3, 5]                                 # huecos donde van las tres placas en horizontal
@@ -50,18 +50,18 @@ plates = [node("plate-top", "lib:ikea-120942", [0, TOPY, 0], rot=[-90, 0, 0], vi
 plates += [node(f"plate-{k}", "lib:ikea-120942", [0, COMP[c], 0], rot=[-90, 0, 0], visible=False) for k, c in enumerate(PLH)]
 shorts = []
 for k, c in enumerate(PLH):
-    for j, (hx, hy) in enumerate((PL_HOLES[0], PL_HOLES[2], PL_HOLES[1])):
+    for j, (hx, hy) in enumerate((PH["A"], PH["C"], PH["D"])):
         shorts.append(node(f"ss-{k}-{j}", "lib:ikea-109053", [hx, r(COMP[c] - hy), -0.002], rot=[-90, 0, 0], visible=False))
 unit = node("unit", "group", children=[back, *shelves, *plates, *shorts])
 
 # tornillos de pared (en el mundo): arriba, vertical y en horizontal
 def wall_screw(id_, x, y, z): return node(id_, "lib:wall-screw", [x, y, z], rot=[90, 0, 0], visible=False)
-VX = [-0.025, 0.085]                            # los dos agujeros de arriba, accesibles por encima del estante
-VWS = [wall_screw(f"ws-v{j+1}", x, r(Y0 + TOPY + 0.009), 0.0) for j, x in enumerate(VX)]
+VX = [PH["B"][0], PH["E"][0]]                    # los dos agujeros de arriba, accesibles por encima del estante
+VWS = [wall_screw(f"ws-v{j+1}", x, r(Y0 + TOPY - PH["B"][1]), 0.0) for j, x in enumerate(VX)]
 def h_world(local_x, local_y): return [r(0.952 - local_y), r(YH + local_x)]
 HWS = []
 for k, c in enumerate(PLH):
-    x, y = h_world(PL_HOLES[3][0], COMP[c] - PL_HOLES[3][1])
+    x, y = h_world(PH["E"][0], COMP[c] - PH["E"][1])
     HWS.append(wall_screw(f"ws-h{k+1}", x, y, BT))
 SHOW = [
     ("show-sl", "lib:ikea-104323", [-0.3, 0.004, 0.72], [0, 0, 90]),
@@ -148,20 +148,26 @@ steps.append({"id": "paso-2v", "duration": 6.2, "camera": "lie", "use": ["bare"]
     "zoom": [{"in": "plate-top", "at": [0, 0.003, 0], "radius": 0.07, "t": [T0, 6.0], "view": [-0.3, -1, 0.3]}]})
 D2V = D1 + SL0 + ["plate-top"]
 
-# --- 3v se cuelga: nivel, lápiz por los agujeros de la placa y dos tornillos de pared
+# --- 3v se sujeta en la pared, se nivela con el nivel puesto en vertical sobre el lateral y se marcan con lápiz los dos agujeros de arriba de la placa
 st = {"unit": HUNG_V, "blanket": {"visible": False}}; st.update(vis(D2V)); acts = []
 for j, ws in enumerate([w["id"] for w in VWS]):
-    p = find(ws)["pos"]; a = 1.6 + j * 1.5
+    p = find(ws)["pos"]; a = 1.8 + j * 1.2
+    acts += [tool("pencil", [p[0] + 0.1, p[1] - 0.05, 0.14], [r(a - 0.4), r(a + 0.9)], tilt=150, size=0.14),
+             {"do": "click", "at": [p[0], p[1], -0.0015], "t": [r(a), r(a + 0.8)]}]
+acts += [tool("tape", [-0.3, r(Y0 + 1.2), 0.2], [0.0, 0.9], size=0.34),
+         tool("level", [-0.2, r(Y0 + 0.95), 0.2], [0.5, None], tilt=90, size=0.5)]
+steps.append({"id": "paso-3v", "duration": 4.6, "camera": "wall-v", "use": ["bare", "wall"], "state": st, "actions": acts})
+
+# --- 4v dos tornillos de pared, uno en cada marca, por los agujeros de la placa
+st = {"unit": HUNG_V, "blanket": {"visible": False}}; st.update(vis(D2V)); acts = []
+for j, ws in enumerate([w["id"] for w in VWS]):
+    p = find(ws)["pos"]; a = 0.4 + j * 1.5
     st[ws] = {"visible": False, "pos": [p[0], p[1], r(p[2] + 0.04)]}
-    acts += [{"do": "click", "at": [p[0], p[1], -0.0015], "t": [r(a - 0.6), r(a)]},
-             {"do": "show", "part": ws, "t": [r(a), r(a + 0.05)]}, {"do": "move", "part": ws, "to": p, "t": [r(a), r(a + 0.9)]},
+    acts += [{"do": "show", "part": ws, "t": [r(a), r(a + 0.05)]}, {"do": "move", "part": ws, "to": p, "t": [r(a), r(a + 0.9)]},
              {"do": "screw", "part": ws, "axis": "y", "turns": 4, "t": [r(a), r(a + 0.9)]}, {"do": "highlight", "part": ws, "t": [r(a), r(a + 1.0)]}]
-acts += [tool("tape", [-0.28, r(Y0 + 1.2), 0.2], [0.0, 1.0], size=0.34),
-         tool("level", [0.16, r(Y0 + 1.5), 0.16], [0.2, 1.0], size=0.32),
-         tool("pencil", [0.12, r(Y0 + TOPY - 0.1), 0.14], [0.5, 2.6], tilt=150, size=0.14),
-         tool("screwdriver-flat", [0.25, r(Y0 + TOPY + 0.08), 0.14], [1.6, None], tilt=60, size=0.16)]
-steps.append({"id": "paso-3v", "duration": 5.2, "camera": "wall-top", "use": ["bare", "wall"], "state": st, "actions": acts,
-    "notes": [{"type": "warning", "text": "notes.wall-screws"}]})
+acts.append(tool("screwdriver-flat", [0.25, r(Y0 + TOPY + 0.08), 0.14], [0.3, None], tilt=60, size=0.16))
+steps.append({"id": "paso-4v", "duration": 3.6, "camera": "wall-top", "use": ["bare", "wall"], "state": st, "actions": acts,
+    "zoom": [{"in": VWS[1]["id"], "at": [0, 0, 0.004], "radius": 0.04, "t": [1.8, 3.6], "view": [0.3, -0.3, -1]}]})
 
 # --- 2h tres placas por detrás (a 18 mm de los bordes) con tres tornillos cortos cada una
 st = dict(UNIT_SD); st.update(vis(D1)); acts = [TURN]
@@ -190,9 +196,9 @@ def hang_h(sid, k, t_people, level=False):
              {"do": "screw", "part": ws, "axis": "y", "turns": 4, "t": [1.3, 2.2]}, {"do": "highlight", "part": ws, "t": [1.3, 2.3]},
              tool("pencil", [p[0] + 0.1, p[1] - 0.06, 0.4], [0.3, 1.3], tilt=150, size=0.14),
              tool("screwdriver-flat", [p[0] + 0.15, p[1] + 0.12, 0.4], [1.3, None], tilt=60, size=0.16)]
-    if level: acts.append(tool("level", [p[0], r(YH + 0.26), 0.3], [0.1, 1.2], size=0.42))
+    if level: acts.append(tool("level", [p[0] - 0.25, r(YH + 0.28), 0.3], [0.1, None], size=0.5))
     z = {"id": sid, "duration": 3.4, "camera": "wall-h", "use": ["bare", "wall"], "state": st, "actions": acts,
-         "notes": [{"type": "warning", "text": "notes.wall-screws"}]}
+         }
     return z
 steps.append(hang_h("paso-3h", 0, 0))
 steps.append(hang_h("paso-4h", 2, 0, level=True))
@@ -219,6 +225,7 @@ product = {
         "parts": {"pos": [0.2, 3.9, 1.7], "target": [0.2, 0, 0.1]},
         "lie": {"pos": [0.9, 1.8, 2.7], "target": [0, 0.15, 0]},
         "wall-top": {"pos": [0.45, 2.45, 0.95], "target": [0, 1.98, 0.05]},
+        "wall-v": {"pos": [0.9, 1.3, 3.9], "target": [0, 1.05, 0.0]},
         "wall-h": {"pos": [0.0, 1.6, 3.9], "target": [0, 1.45, 0]},
         "done": {"pos": [1.6, 1.3, 2.6], "target": [0, 1.05, 0.1], "autoRotate": 12},
         "done-h": {"pos": [1.2, 1.5, 3.0], "target": [0, 1.45, 0.1], "autoRotate": 12},
@@ -226,11 +233,10 @@ product = {
     "states": states,
     "steps": steps,
     "tutorials": [
-        {"id": "vertical", "steps": COMMON + ["paso-2v", "paso-3v", "fin"]},
+        {"id": "vertical", "steps": COMMON + ["paso-2v", "paso-3v", "paso-4v", "fin"]},
         {"id": "horizontal", "steps": COMMON + ["paso-2h", "paso-3h", "paso-4h", "paso-5h", "fin-h"]},
     ],
 }
-wall_screw_sino(product["steps"], model, node)
 fit_tools(product["steps"])
 out = json.dumps(product, ensure_ascii=False, indent=2)
 out = re.sub(r'\[\s+([-\d.,\s]+?)\s+\]', lambda m: '[' + ', '.join(x.strip() for x in m.group(1).split(',')) + ']', out)

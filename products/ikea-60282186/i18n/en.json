@@ -56,7 +56,7 @@
       "title": "Turn the shelving unit over with the back panel facing up, place the plate at the back, right at the top, and screw it to the top shelf with two long screws through its slots."
     },
     "paso-3v": {
-      "title": "Hold the shelving unit against the wall with the spirit level, mark the two upper holes of the plate with a pencil and screw a wall screw into each mark."
+      "title": "Hold the shelving unit against the wall, level it with the spirit level held vertically and mark the two upper holes of the plate with a pencil."
     },
     "paso-2h": {
       "title": "Turn the shelving unit over with the back panel facing up, screw in the two long screws of the top shelf and put a plate in each of three gaps, 18 mm from the edges, with three short screws each."
@@ -75,6 +75,9 @@
     },
     "fin-h": {
       "title": "Done! The shelving unit is hung."
+    },
+    "paso-4v": {
+      "title": "Screw a wall screw into each mark, through the holes of the plate."
     }
   }
 }

@@ -143,15 +143,16 @@ export const lack = [
   }),
   define({
     id: 'lib:ikea-120942', category: 'hardware', ikeaCode: '120942',
-    description: 'Placa de chapa para colgar la estantería de pared LACK (las 120943, 120944 y 10212440 son iguales): 264 × 40 × 2 mm, con una ranura alargada en cada extremo (por ellas pasan los tornillos largos), cuatro agujeros redondos repartidos en zigzag (los de la pared y los tornillos cortos) y una cruz en el centro. Plana, centrada, el grosor hacia +Y',
+    description: 'Placa de chapa para colgar la estantería de pared LACK (las 120943, 120944 y 10212440 son iguales): 264 × 40 × 2 mm, con una ranura alargada en cada extremo (por ellas pasan los tornillos largos), cinco agujeros redondos repartidos en zigzag y simétricos respecto al centro (los de la pared y los tornillos cortos) y una cruz en el centro, del lado opuesto al agujero central. Plana, centrada, el grosor hacia +Y',
     build: () => {
       const g = new THREE.Group(), L = 264 * mm, Wd = 40 * mm, t = 2 * mm;
       const s = new THREE.Shape([new THREE.Vector2(-L / 2, -Wd / 2), new THREE.Vector2(L / 2, -Wd / 2), new THREE.Vector2(L / 2, Wd / 2), new THREE.Vector2(-L / 2, Wd / 2)]);
       const slot = (cx: number) => { const p = new THREE.Path(), r = 5 * mm, l = 6 * mm; p.moveTo(cx - l, -r); p.lineTo(cx + l, -r); p.absarc(cx + l, 0, r, -Math.PI / 2, Math.PI / 2, false); p.lineTo(cx - l, r); p.absarc(cx - l, 0, r, Math.PI / 2, 3 * Math.PI / 2, false); return p; };
       s.holes.push(slot(-105 * mm), slot(105 * mm));
-      for (const [x, y] of [[-70, 9], [-25, -9], [40, 9], [85, -9]]) s.holes.push(new THREE.Path().absarc(x * mm, y * mm, 3 * mm, 0, Math.PI * 2, true));
+      // cinco agujeros redondos, simétricos respecto al centro con la cruz: dos junto a cada ranura (uno por lado) y uno en el centro, en el lado contrario a la cruz
+      for (const [x, y] of [[-82, 13], [-98, -13], [0, -13], [98, 13], [82, -13]]) s.holes.push(new THREE.Path().absarc(x * mm, y * mm, 3 * mm, 0, Math.PI * 2, true));
       g.add(styledMesh(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false, curveSegments: 14 }).rotateX(-Math.PI / 2).translate(0, 0, 0), { tone: 'metal', edges: 30 }));
-      const x = crossSlot(10 * mm, 0.8 * mm); x.position.set(8 * mm, t, 0); x.rotation.y = Math.PI / 4; g.add(x);
+      const x = crossSlot(10 * mm, 0.8 * mm); x.position.set(0, t, -13 * mm); x.rotation.y = Math.PI / 4; g.add(x);   // la cruz, en el centro y al otro lado del agujero central
       return g;
     },
   }),
