@@ -42,20 +42,20 @@ CORNERS = {"1": (-1, 1), "2": (1, 1), "3": (1, -1), "4": (-1, -1)}
 # base: tablero de abajo + patas + espigas + tornillos
 legs = [node(f"leg-{k}", "group", [sx * LX, LEG_H, sz * LZ], children=[
             node(f"leg-{k}-body", "gen:box", [0, -LEG_H / 2, 0], params={"w": 0.05, "h": LEG_H, "d": 0.05}),
-            node(f"dw-{k}", "lib:ikea-101343", [-sx * 0.012, 0, 0], visible=False)]) for k, (sx, sz) in CORNERS.items()]
-leg_sc = [node(f"sl-{k}", "lib:ikea-104323", [sx * (LX + 0.012), LEG_H + AT, sz * LZ], visible=False) for k, (sx, sz) in CORNERS.items()]
-side_sc = [node(f"sb-{k}", "lib:ikea-104323", [sx * LX, LEG_H, sz * 0.07], rot=[0, 0, 180], visible=False) for k, (sx, sz) in CORNERS.items()]
+            node(f"dw-{k}", "lib:ikea-101343", [-sx * 0.012, 0, 0])]) for k, (sx, sz) in CORNERS.items()]
+leg_sc = [node(f"sl-{k}", "lib:ikea-104323", [sx * (LX + 0.012), LEG_H + AT, sz * LZ]) for k, (sx, sz) in CORNERS.items()]
+side_sc = [node(f"sb-{k}", "lib:ikea-104323", [sx * LX, LEG_H, sz * 0.07], rot=[0, 0, 180]) for k, (sx, sz) in CORNERS.items()]
 base = node("base", "group", children=[node("a-board", "gen:box", [0, YA, 0], params={"w": W, "h": AT, "d": D}), *legs, *leg_sc, *side_sc])
 
 sides = []
 for k, sx in (("l", -1), ("r", 1)):
-    cams = [node(f"cm-{k}-{j}", "lib:ikea-130620", [-sx * (SW / 2), r(Y_UNDER - 0.034 - YS), z], rot=[0, 0, -90 * sx], visible=False) for j, z in ((1, -0.1), (2, 0.1))]
+    cams = [node(f"cm-{k}-{j}", "lib:ikea-130620", [-sx * (SW / 2), r(Y_UNDER - 0.034 - YS), z], rot=[0, 0, -90 * sx]) for j, z in ((1, -0.1), (2, 0.1))]
     sides.append(node(f"side-{k}", "group", [sx * LX, YS, 0], children=[node(f"side-{k}-body", "gen:box", params={"w": SW, "h": SIDE_H, "d": D})] + cams))
 
 tkids = [node("top-board", "gen:box", params={"w": W, "h": BT, "d": D})]
-tkids += [node(f"cb-{k}-{j}", "lib:ikea-115312", [sx * LX, -BT / 2, z], rot=[0, 0, 180], visible=False) for k, sx in (("l", -1), ("r", 1)) for j, z in ((1, -0.1), (2, 0.1))]
+tkids += [node(f"cb-{k}-{j}", "lib:ikea-115312", [sx * LX, -BT / 2, z], rot=[0, 0, 180]) for k, sx in (("l", -1), ("r", 1)) for j, z in ((1, -0.1), (2, 0.1))]
 tkids += [node(f"wb-{k}", "lib:ikea-115753", [sx * BX, r(-BT / 2 - 0.002), ZB], rot=[0, 0, 90], visible=False) for k, sx in (("l", -1), ("r", 1))]
-tkids += [node(f"wbs-{k}-{i+1}", "lib:ikea-100372", [r(sx * BX + dx), r(-BT / 2 - 0.002), r(ZB + 0.023)], rot=[0, 0, 180], visible=False)
+tkids += [node(f"wbs-{k}-{i+1}", "lib:ikea-100372", [r(sx * BX + dx), r(-BT / 2 - 0.002), r(ZB + 0.023)], rot=[0, 0, 180])
           for k, sx in (("l", -1), ("r", 1)) for i, dx in enumerate((-0.018, 0.018))]
 top = node("top", "group", [0, YB, 0], children=tkids)
 tv = node("tv", "group", children=[base, *sides, top])

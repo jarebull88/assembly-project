@@ -43,7 +43,7 @@ PLH = [0, 3, 5]                                 # huecos donde van las tres plac
 shelves = []
 for i in range(7):
     sy = SC[i]; z = BT + SD / 2
-    kids = [node(f"sl-{i}-{j}", "lib:ikea-104323", [sx * SX, 0 if i else r(TOPY - sy), r(-z)], rot=[-90, 0, 0], visible=False) for j, sx in ((1, -1), (2, 1))]
+    kids = [node(f"sl-{i}-{j}", "lib:ikea-104323", [sx * SX, 0 if i else r(TOPY - sy), r(-z)], rot=[-90, 0, 0]) for j, sx in ((1, -1), (2, 1))]
     shelves.append(node(f"shelf-{i}", "gen:box", [0, sy, z], params={"w": BW, "h": ST, "d": SD}, children=kids))
 back = node("back", "gen:box", [0, H / 2, BT / 2], params={"w": BW, "h": H, "d": BT})
 plates = [node("plate-top", "lib:ikea-120942", [0, TOPY, 0], rot=[-90, 0, 0], visible=False)]
@@ -51,7 +51,7 @@ plates += [node(f"plate-{k}", "lib:ikea-120942", [0, COMP[c], 0], rot=[-90, 0, 0
 shorts = []
 for k, c in enumerate(PLH):
     for j, (hx, hy) in enumerate((PH["A"], PH["C"], PH["D"])):
-        shorts.append(node(f"ss-{k}-{j}", "lib:ikea-109053", [hx, r(COMP[c] - hy), -0.002], rot=[-90, 0, 0], visible=False))
+        shorts.append(node(f"ss-{k}-{j}", "lib:ikea-109053", [hx, r(COMP[c] - hy), -0.002], rot=[-90, 0, 0]))
 unit = node("unit", "group", children=[back, *shelves, *plates, *shorts])
 
 # tornillos de pared (en el mundo): arriba, vertical y en horizontal
