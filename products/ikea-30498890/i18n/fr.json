@@ -1,0 +1,71 @@
+{
+  "subtitle": "Meuble TV, blanc, 120x35x36 cm",
+  "parts": {
+    "top": "Panneau du haut",
+    "a-board": "Plateau du bas",
+    "side-l": "Côté",
+    "side-r": "Côté",
+    "leg-1": "Pied",
+    "leg-2": "Pied",
+    "leg-3": "Pied",
+    "leg-4": "Pied"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Il vous faut un tournevis cruciforme, un tournevis plat et un crayon (non fournis). La clé Allen est dans le carton.",
+    "wall-fix": "Fixez le meuble au mur pour qu'il ne puisse pas basculer. Les vis et chevilles murales ne sont pas fournies.",
+    "wall-screws": "Utilisez des vis et des chevilles adaptées à votre mur et laissez la tête dépasser de quelques millimètres. En cas de doute, demandez conseil."
+  },
+  "tools": {
+    "screwdriver": "tournevis cruciforme",
+    "screwdriver-flat": "tournevis plat",
+    "pencil": "crayon"
+  },
+  "variants": {
+    "30498890": {
+      "label": "blanc"
+    },
+    "20498937": {
+      "label": "noir-brun",
+      "subtitle": "Meuble TV, noir-brun, 120x35x36 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Placez un tourillon dans le trou du haut de chaque pied."
+    },
+    "paso-2": {
+      "title": "Posez le plateau du bas sur les quatre pieds et vissez-le avec quatre vis longues et la clé Allen."
+    },
+    "paso-3": {
+      "title": "Le plateau du haut face vers le bas sur la couverture, vissez un boulon dans chacun des quatre trous."
+    },
+    "paso-4": {
+      "title": "Descendez les deux côtés sur les boulons."
+    },
+    "paso-5": {
+      "title": "Placez un excentrique dans chaque trou des faces intérieures des côtés et tournez-le avec un tournevis plat."
+    },
+    "paso-6": {
+      "title": "Vissez deux équerres murales sous le plateau du haut, chacune avec deux vis."
+    },
+    "paso-7": {
+      "title": "Posez la base à l'envers sur les côtés et vissez-la avec quatre vis longues et la clé Allen."
+    },
+    "paso-8": {
+      "title": "Mettez le meuble debout contre le mur et repérez au crayon le centre des deux trous des équerres murales."
+    },
+    "paso-9": {
+      "title": "Écartez le meuble et vissez une vis murale sur chaque repère."
+    },
+    "paso-10": {
+      "title": "Rapprochez le meuble, accrochez les plaques aux vis, serrez-les et clipsez les caches sur les équerres."
+    },
+    "fin": {
+      "title": "Terminé ! Le meuble TV est monté."
+    }
+  }
+}

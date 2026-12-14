@@ -1,0 +1,71 @@
+{
+  "subtitle": "TV-Bank, weiß, 120x35x36 cm",
+  "parts": {
+    "top": "Obere Platte",
+    "a-board": "Untere Platte",
+    "side-l": "Seitenteil",
+    "side-r": "Seitenteil",
+    "leg-1": "Bein",
+    "leg-2": "Bein",
+    "leg-3": "Bein",
+    "leg-4": "Bein"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Kreuzschlitz-Schraubendreher, einen Schlitzschraubendreher und einen Bleistift (nicht enthalten). Der Inbusschlüssel liegt bei.",
+    "wall-fix": "Befestige das Möbel an der Wand, damit es nicht umkippen kann. Wandschrauben und Dübel sind nicht enthalten.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach."
+  },
+  "tools": {
+    "screwdriver": "Kreuzschlitz-Schraubendreher",
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "pencil": "Bleistift"
+  },
+  "variants": {
+    "30498890": {
+      "label": "weiß"
+    },
+    "20498937": {
+      "label": "schwarzbraun",
+      "subtitle": "TV-Bank, schwarzbraun, 120x35x36 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Stecke in das obere Loch jedes Beins einen Dübel."
+    },
+    "paso-2": {
+      "title": "Setze die untere Platte auf die vier Beine und schraube sie mit vier langen Schrauben und dem Inbusschlüssel fest."
+    },
+    "paso-3": {
+      "title": "Lege die obere Platte mit der Unterseite nach oben auf die Decke und schraube in jedes der vier Löcher einen Bolzen."
+    },
+    "paso-4": {
+      "title": "Setze die beiden Seitenteile auf die Bolzen."
+    },
+    "paso-5": {
+      "title": "Setze in jedes Loch an den Innenseiten der Seitenteile einen Exzenter ein und drehe ihn mit einem Schlitzschraubendreher."
+    },
+    "paso-6": {
+      "title": "Schraube zwei Wandwinkel unter die obere Platte, jeden mit zwei Schrauben."
+    },
+    "paso-7": {
+      "title": "Setze den Unterbau umgedreht auf die Seitenteile und schraube ihn mit vier langen Schrauben und dem Inbusschlüssel fest."
+    },
+    "paso-8": {
+      "title": "Stelle das Möbel an die Wand und markiere mit einem Bleistift die Mitte der beiden Löcher der Wandwinkel."
+    },
+    "paso-9": {
+      "title": "Rücke das Möbel beiseite und schraube in jede Markierung eine Wandschraube."
+    },
+    "paso-10": {
+      "title": "Schiebe das Möbel wieder heran, hänge die Platten an die Schrauben, ziehe sie fest und klicke die Abdeckungen auf die Winkel."
+    },
+    "fin": {
+      "title": "Fertig! Das TV-Möbel ist aufgebaut."
+    }
+  }
+}

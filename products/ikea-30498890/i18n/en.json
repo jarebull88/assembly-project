@@ -1,0 +1,71 @@
+{
+  "subtitle": "TV unit, white, 120x35x36 cm",
+  "parts": {
+    "top": "Top panel",
+    "a-board": "Bottom panel",
+    "side-l": "Side panel",
+    "side-r": "Side panel",
+    "leg-1": "Leg",
+    "leg-2": "Leg",
+    "leg-3": "Leg",
+    "leg-4": "Leg"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a Phillips screwdriver, a flat screwdriver and a pencil (not included). The Allen key comes in the box.",
+    "wall-fix": "Fix the unit to the wall so it cannot tip over. Wall screws and plugs are not included.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice."
+  },
+  "tools": {
+    "screwdriver": "Phillips screwdriver",
+    "screwdriver-flat": "flat screwdriver",
+    "pencil": "pencil"
+  },
+  "variants": {
+    "30498890": {
+      "label": "white"
+    },
+    "20498937": {
+      "label": "black-brown",
+      "subtitle": "TV unit, black-brown, 120x35x36 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "Put a dowel in the hole at the top of each leg."
+    },
+    "paso-2": {
+      "title": "Put the bottom panel on the four legs and screw it down with four long screws and the Allen key."
+    },
+    "paso-3": {
+      "title": "With the top panel face down on the blanket, screw a bolt into each of the four holes."
+    },
+    "paso-4": {
+      "title": "Lower the two side panels onto the bolts."
+    },
+    "paso-5": {
+      "title": "Put a cam lock into each hole on the inner faces of the side panels and turn it with a flat screwdriver."
+    },
+    "paso-6": {
+      "title": "Screw two wall brackets under the top panel, each with two screws."
+    },
+    "paso-7": {
+      "title": "Put the base upside down on the side panels and screw it on with four long screws and the Allen key."
+    },
+    "paso-8": {
+      "title": "Stand the unit against the wall and mark the centre of the two holes of the wall brackets with a pencil."
+    },
+    "paso-9": {
+      "title": "Move the unit aside and screw a wall screw into each mark."
+    },
+    "paso-10": {
+      "title": "Bring the unit back, hang the plates on the screws, tighten them and clip the covers onto the brackets."
+    },
+    "fin": {
+      "title": "Done! The TV unit is assembled."
+    }
+  }
+}

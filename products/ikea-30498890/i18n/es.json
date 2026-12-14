@@ -1,0 +1,71 @@
+{
+  "subtitle": "Mueble TV, blanco, 120x35x36 cm",
+  "parts": {
+    "top": "Tablero de arriba",
+    "a-board": "Tablero de abajo",
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "leg-1": "Pata",
+    "leg-2": "Pata",
+    "leg-3": "Pata",
+    "leg-4": "Pata"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas un destornillador de estrella, un destornillador plano y un lápiz (no incluidos). La llave Allen viene en la caja.",
+    "wall-fix": "Fija el mueble a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo."
+  },
+  "tools": {
+    "screwdriver": "destornillador de estrella",
+    "screwdriver-flat": "destornillador plano",
+    "pencil": "lápiz"
+  },
+  "variants": {
+    "30498890": {
+      "label": "blanco"
+    },
+    "20498937": {
+      "label": "negro-marrón",
+      "subtitle": "Mueble TV, negro-marrón, 120x35x36 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Mete una espiga en el agujero de arriba de cada pata."
+    },
+    "paso-2": {
+      "title": "Pon el tablero de abajo sobre las cuatro patas y atorníllalo con cuatro tornillos largos y la llave Allen."
+    },
+    "paso-3": {
+      "title": "Con el tablero de arriba boca abajo sobre la manta, atornilla un perno en cada uno de los cuatro agujeros."
+    },
+    "paso-4": {
+      "title": "Baja los dos laterales sobre los pernos."
+    },
+    "paso-5": {
+      "title": "Mete una excéntrica en cada agujero de las caras de dentro de los laterales y gírala con un destornillador plano."
+    },
+    "paso-6": {
+      "title": "Atornilla dos escuadras de pared bajo el tablero de arriba, cada una con dos tornillos."
+    },
+    "paso-7": {
+      "title": "Pon la base boca abajo sobre los laterales y atorníllala con cuatro tornillos largos y la llave Allen."
+    },
+    "paso-8": {
+      "title": "Pon el mueble de pie junto a la pared y marca con un lápiz el centro de los dos agujeros de las escuadras de pared."
+    },
+    "paso-9": {
+      "title": "Aparta el mueble y atornilla un tornillo de pared en cada marca."
+    },
+    "paso-10": {
+      "title": "Acerca el mueble, cuelga las placas de los tornillos, apriétalos y encaja las tapas en las escuadras."
+    },
+    "fin": {
+      "title": "¡Listo! El mueble de TV está montado."
+    }
+  }
+}

@@ -1,0 +1,71 @@
+{
+  "subtitle": "Móvel de TV, branco, 120x35x36 cm",
+  "parts": {
+    "top": "Painel de cima",
+    "a-board": "Tampo de baixo",
+    "side-l": "Lateral",
+    "side-r": "Lateral",
+    "leg-1": "Perna",
+    "leg-2": "Perna",
+    "leg-3": "Perna",
+    "leg-4": "Perna"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas Phillips, uma chave de fendas plana e um lápis (não incluídos). A chave Allen vem na caixa.",
+    "wall-fix": "Fixa o móvel à parede para que não possa tombar. Os parafusos e as buchas de parede não estão incluídos.",
+    "wall-screws": "Usa parafusos e buchas adequados à tua parede e deixa a cabeça uns milímetros de fora. Em caso de dúvida, pede conselho."
+  },
+  "tools": {
+    "screwdriver": "chave de fendas em cruz",
+    "screwdriver-flat": "chave de fendas",
+    "pencil": "lápis"
+  },
+  "variants": {
+    "30498890": {
+      "label": "branco"
+    },
+    "20498937": {
+      "label": "preto-castanho",
+      "subtitle": "Móvel de TV, preto-castanho, 120x35x36 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Põe uma cavilha no furo de cima de cada perna."
+    },
+    "paso-2": {
+      "title": "Põe o tampo de baixo sobre as quatro pernas e aparafusa-o com quatro parafusos compridos e a chave Allen."
+    },
+    "paso-3": {
+      "title": "Com o tampo de cima virado para baixo sobre a manta, aparafusa um perno em cada um dos quatro furos."
+    },
+    "paso-4": {
+      "title": "Desce as duas laterais sobre os pernos."
+    },
+    "paso-5": {
+      "title": "Mete uma excêntrica em cada furo das faces de dentro das laterais e roda-a com uma chave de fendas plana."
+    },
+    "paso-6": {
+      "title": "Aparafusa dois esquadros de parede por baixo do tampo de cima, cada um com dois parafusos."
+    },
+    "paso-7": {
+      "title": "Põe a base virada ao contrário sobre as laterais e aparafusa-a com quatro parafusos compridos e a chave Allen."
+    },
+    "paso-8": {
+      "title": "Põe o móvel de pé junto à parede e marca a lápis o centro dos dois furos dos esquadros de parede."
+    },
+    "paso-9": {
+      "title": "Afasta o móvel e aparafusa um parafuso de parede em cada marca."
+    },
+    "paso-10": {
+      "title": "Aproxima o móvel, pendura as placas nos parafusos, aperta-os e encaixa as tampas nos esquadros."
+    },
+    "fin": {
+      "title": "Pronto! O móvel de TV está montado."
+    }
+  }
+}

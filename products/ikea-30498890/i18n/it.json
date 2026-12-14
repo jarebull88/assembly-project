@@ -1,0 +1,71 @@
+{
+  "subtitle": "Mobile TV, bianco, 120x35x36 cm",
+  "parts": {
+    "top": "Pannello superiore",
+    "a-board": "Piano inferiore",
+    "side-l": "Fianco",
+    "side-r": "Fianco",
+    "leg-1": "Gamba",
+    "leg-2": "Gamba",
+    "leg-3": "Gamba",
+    "leg-4": "Gamba"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un cacciavite a croce, un cacciavite a taglio e una matita (non inclusi). La chiave a brugola è nella confezione.",
+    "wall-fix": "Fissa il mobile alla parete perché non possa ribaltarsi. Viti e tasselli da parete non sono inclusi.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio."
+  },
+  "tools": {
+    "screwdriver": "cacciavite a croce",
+    "screwdriver-flat": "cacciavite a taglio",
+    "pencil": "matita"
+  },
+  "variants": {
+    "30498890": {
+      "label": "bianco"
+    },
+    "20498937": {
+      "label": "nero-marrone",
+      "subtitle": "Mobile TV, nero-marrone, 120x35x36 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Inserisci un tassello di legno nel foro in alto di ogni gamba."
+    },
+    "paso-2": {
+      "title": "Appoggia il piano inferiore sulle quattro gambe e fissalo con quattro viti lunghe e la chiave a brugola."
+    },
+    "paso-3": {
+      "title": "Con il piano superiore a faccia in giù sulla coperta, avvita un perno in ciascuno dei quattro fori."
+    },
+    "paso-4": {
+      "title": "Abbassa i due fianchi sui perni."
+    },
+    "paso-5": {
+      "title": "Inserisci un eccentrico in ogni foro delle facce interne dei fianchi e girolo con un cacciavite a taglio."
+    },
+    "paso-6": {
+      "title": "Avvita due squadrette da parete sotto il piano superiore, ciascuna con due viti."
+    },
+    "paso-7": {
+      "title": "Metti la base capovolta sui fianchi e fissala con quattro viti lunghe e la chiave a brugola."
+    },
+    "paso-8": {
+      "title": "Metti il mobile in piedi contro la parete e segna con una matita il centro dei due fori delle squadrette da parete."
+    },
+    "paso-9": {
+      "title": "Sposta il mobile e avvita una vite da parete su ogni segno."
+    },
+    "paso-10": {
+      "title": "Riavvicina il mobile, appendi le piastre alle viti, stringile e incastra i coperchi sulle squadrette."
+    },
+    "fin": {
+      "title": "Fatto! Il mobile TV è montato."
+    }
+  }
+}
