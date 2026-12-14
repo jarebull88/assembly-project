@@ -512,4 +512,6 @@ MEMORY = {
 "Aparta el mueble y atornilla en la marca un tornillo de pared.": "Sposta il mobile e avvita una vite da parete sul segno.",
 "Acerca el mueble, cuelga la placa del tornillo, apriétalo y encaja la tapa en la escuadra.": "Riavvicina il mobile, appendi la piastra alla vite, stringila e incastra il coperchio sulla squadretta.",
 "¡Listo! El mueble de TV está montado.": "Fatto! Il mobile TV è montato.",
+"Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Fai scorrere il ripiano tra le gambe, appoggiato sulle linguette delle quattro squadrette.",
+"Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Avvita il ripiano a ogni squadretta da sotto con una vite corta.",
 }

@@ -511,4 +511,6 @@ MEMORY = {
 "Aparta el mueble y atornilla en la marca un tornillo de pared.": "Écartez le meuble et vissez une vis murale sur le repère.",
 "Acerca el mueble, cuelga la placa del tornillo, apriétalo y encaja la tapa en la escuadra.": "Rapprochez le meuble, accrochez la plaque à la vis, serrez-la et clipsez le cache sur l'équerre.",
 "¡Listo! El mueble de TV está montado.": "Terminé ! Le meuble TV est monté.",
+"Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Glissez l'étagère entre les pieds, posée sur les languettes des quatre équerres.",
+"Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Vissez l'étagère à chaque équerre par en dessous avec une vis courte.",
 }

@@ -512,4 +512,6 @@ MEMORY = {
 "Aparta el mueble y atornilla en la marca un tornillo de pared.": "Rück das Möbel weg und schraub an der Markierung eine Wandschraube ein.",
 "Acerca el mueble, cuelga la placa del tornillo, apriétalo y encaja la tapa en la escuadra.": "Schieb das Möbel heran, häng die Platte an die Schraube, zieh sie fest und steck die Abdeckung auf den Winkel.",
 "¡Listo! El mueble de TV está montado.": "Fertig! Das TV-Möbel ist aufgebaut.",
+"Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Schieb den Einlegeboden zwischen die Beine, aufliegend auf den Laschen der vier Winkel.",
+"Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Schraub den Einlegeboden von unten mit je einer kurzen Schraube an jedem Winkel fest.",
 }

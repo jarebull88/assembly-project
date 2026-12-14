@@ -32,9 +32,9 @@ W, D, TH, LEG_H, LEGW = 0.90, 0.36, 0.05, 0.40, 0.05
 H = LEG_H + TH
 LX, LZ = 0.4225, 0.1525                       # centro de las patas (el hueco entre las de los dos lados mide 79,5 cm)
 XIN = r(LX - LEGW / 2)                        # cara de dentro de las patas
-SW, ST, SD = 0.793, 0.02, 0.33                # balda
+SW, ST, SD = 0.787, 0.02, 0.33                # balda (cabe entre las placas de las escuadras, 3 mm a cada lado)
 SH_Y = 0.21                                   # centro de la balda: abajo a 20 cm y encima 18 cm hasta el tablero
-BR_Y = r(SH_Y + ST / 2 + 0.011)              # centro de la placa de la escuadra de plástico (la pestaña apoya en la balda)
+BR_Y = r(SH_Y - ST / 2 + 0.011 - 0.003)       # centro de la placa de la escuadra: su pestaña queda DEBAJO de la balda y la sujeta
 ZB = -D / 2                                   # la pared
 WB_X = -0.12                                  # escuadra de pared
 CORNERS = {"1": (-1, 1), "2": (1, 1), "3": (1, -1), "4": (-1, -1)}
@@ -56,7 +56,7 @@ legs = [node(f"leg-{k}", "group", [sx * LX, LEG_H, sz * LZ],
              children=[node(f"leg-{k}-body", "gen:box", [0, r(-LEG_H / 2), 0], params={"w": LEGW, "h": LEG_H, "d": LEGW})] + bracket_set(k, sx))
         for k, (sx, sz) in CORNERS.items()]
 shelf = node("shelf", "group", [0, SH_Y, 0], children=[node("shelf-board", "gen:box", params={"w": SW, "h": ST, "d": SD})]
-             + [node(f"ss-{k}", "lib:ikea-109041", [sx * r(XIN - 0.009), r(BR_Y - 0.011 + 0.003 - SH_Y + 0.0), sz * LZ]) for k, (sx, sz) in CORNERS.items()])
+             + [node(f"ss-{k}", "lib:ikea-109041", [sx * r(XIN - 0.009), r(SH_Y - ST / 2 - 0.003 - SH_Y), sz * LZ], rot=[0, 0, 180]) for k, (sx, sz) in CORNERS.items()])
 tv = node("tv", "group", children=[top, *legs, shelf])
 
 HOLE_Y = r(LEG_H - 0.002 - 0.021)                 # centro del agujero de la escuadra de pared
@@ -255,30 +255,33 @@ D5 = D3 + BR[:2] + BS[:2]
 # --- 6 al otro lado: las otras dos patas
 steps.append(mark_step("paso-6", BACK, POSE_B, None, D5))
 # --- 7 escuadras de las otras dos patas, y se pone boca abajo
-steps.append(bracket_step("paso-7", BACK, POSE_B, D5, FLIPPED, via=MID_B_TO_F))
+steps.append(bracket_step("paso-7", BACK, POSE_B, D5))
 D7 = D3 + BR + BS
 
-# --- 8 la balda baja por las patas hasta las escuadras
-st = dict(FLIPPED); st.update(build(D7)); st["shelf"] = {"visible": True}
-s_, a_ = insert_from("shelf", "y", -0.3, 0.4, 1.4); st.update(s_)
-steps.append({"id": "paso-8", "duration": 3.0, "camera": "work", "use": ["bare"], "state": st, "actions": a_,
-    "parts": [{"part": "shelf", "qty": 1}]})
+# --- 8 la balda se desliza entre las patas, por encima de las pestañas de las cuatro escuadras (el mueble sigue de lado)
+st = dict(POSE_B); st.update(build(D7)); st["shelf"] = {"visible": True}
+s_, a_ = insert_from("shelf", "z", -0.55, 0.4, 1.6); st.update(s_)
+steps.append({"id": "paso-8", "duration": 3.2, "camera": "side", "use": ["bare"], "state": st, "actions": a_,
+    "parts": [{"part": "shelf", "qty": 1}],
+    "zoom": [{"in": "br-4", "at": [0, 0, 0.008], "radius": 0.05, "t": [0.4, 3.0], "view": [-1, -0.35, -0.15]}]})
 D8 = D7 + ["shelf"]
 
-# --- 9 cuatro tornillos cortos de la balda a las escuadras
-st = dict(FLIPPED); st.update(build(D8)); acts = []
-s_, a_ = screw_in(SS, 0.4, gap=0.5, turns=4); st.update(s_); acts += a_
-acts.append(tool("screwdriver-cross", [0.2, 0.28, 0.1], [0.4, None], tilt=-20, size=0.14))
-steps.append({"id": "paso-9", "duration": 3.4, "camera": "work", "use": ["bare"], "state": st, "actions": acts,
+# --- 9 cuatro tornillos cortos, de la pestaña de cada escuadra hacia arriba, a la balda
+st = dict(POSE_B); st.update(build(D8)); acts = []; zooms = []
+s_, a_ = screw_in(SS, 0.4, gap=0.9, turns=4, dist=0.015); st.update(s_); acts += a_
+for n, k in enumerate("1234"):
+    sx = CORNERS[k][0]
+    zooms.append({"in": f"ss-{k}", "at": [0, -0.004, 0], "radius": 0.035, "t": [r(0.4 + n * 0.9 - 0.2), r(0.4 + n * 0.9 + 1.1)], "view": [sx * 0.5, -0.2, 1]})
+acts.append(tool("screwdriver-cross", [0.2, 0.28, 0.4], [0.4, None], tilt=-20, size=0.14))
+steps.append({"id": "paso-9", "duration": 4.6, "camera": "side", "use": ["bare"], "state": st, "actions": acts, "zoom": zooms,
     "parts": [{"part": "show-s3", "qty": 4}],
-    "notes": [{"type": "info", "text": "notes.short-screw"}],
-    "zoom": [{"in": "ss-2", "at": [0, 0.004, 0], "radius": 0.03, "t": [0.4, 3.4], "view": [-0.4, -0.7, -1]}]})
+    "notes": [{"type": "info", "text": "notes.short-screw"}]})
 D9 = D8 + SS
 
 # --- 10 de pie junto a la pared: marca con lápiz el agujero de la escuadra
-st = dict(); st.update(build(D9)); st["tv"] = {"pos": [0, 0, 0], "rot": [0, 0, 0]}
-acts = [{"do": "lay", "part": "tv", "to": UPRIGHT, "t": [0.0, 1.8], "ease": "linear"}]
-st.update(FLIPPED)
+st = dict(); st.update(build(D9)); st.update(POSE_B)
+acts = [{"do": "lay", "part": "tv", "to": {"pos": [0, 0.2, -0.1], "rot": [45, 0, 0]}, "t": [0.0, 0.9], "ease": "linear"},
+        {"do": "lay", "part": "tv", "to": UPRIGHT, "t": [0.9, 1.8], "ease": "linear"}]
 acts += [tool("pencil", [r(WB_X + 0.1), r(HOLE_Y - 0.03), r(ZB + 0.12)], [2.2, 3.5], tilt=150, size=0.14),
          {"do": "click", "at": [WB_X, HOLE_Y, r(ZB - 0.001)], "t": [2.7, 3.5]}]
 st["blanket"] = {"visible": False}

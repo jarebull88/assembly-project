@@ -512,4 +512,6 @@ MEMORY = {
 "Aparta el mueble y atornilla en la marca un tornillo de pared.": "Afasta o móvel e aparafusa um parafuso de parede na marca.",
 "Acerca el mueble, cuelga la placa del tornillo, apriétalo y encaja la tapa en la escuadra.": "Aproxima o móvel, pendura a placa no parafuso, aperta-o e encaixa a tampa na cantoneira.",
 "¡Listo! El mueble de TV está montado.": "Pronto! O móvel de TV está montado.",
+"Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Desliza a prateleira entre as pernas, apoiada nas abas das quatro cantoneiras.",
+"Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Aparafusa a prateleira a cada cantoneira por baixo com um parafuso curto.",
 }
