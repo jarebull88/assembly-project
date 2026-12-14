@@ -27,25 +27,49 @@ function hexShape(r: number, cx = 0, cy = 0) {
 // y la cara z = 0, en la pared.
 const BR = { T: 0.002, wall: 0.042, fix: 0.032, h: 0.055, hole: [-0.021, 0] as [number, number], holeR: 0.006 };
 
-/** Perfil de la tapa de la escuadra de pared (plano XZ de la escuadra): una L paralela a la escuadra y montada encima de ella,
- *  con la esquina junto al pliegue. Un ala tapa el ala de pared (con la placa y el tornillo) y la otra el ala de fijación
- *  (con sus tornillos); hueca por detrás y con un borde en cada extremo que llega a la pared y al mueble. */
-function coverProfile(t: number, wall: number, d: number) {
-  const x0 = -wall - 0.003, xi = -0.0045, xo = xi - t, zi = 0.011, zo = zi + t, z0 = 0.0025;
-  const L = new THREE.Shape();
-  L.moveTo(x0, z0); L.lineTo(x0 + t, z0); L.lineTo(x0 + t, zi); L.lineTo(xi, zi); L.lineTo(xi, d - t);
-  L.lineTo(0.0015, d - t); L.lineTo(0.0015, d); L.lineTo(xo, d); L.lineTo(xo, zo); L.lineTo(x0, zo); L.lineTo(x0, z0);
-  return L;
+/** Unión de cajas alineadas con los ejes como una sola superficie: se reparten en una rejilla común y solo se emiten las caras
+ *  que dan al exterior, así las caras que siguen en el mismo plano comparten aristas y no salen líneas de unión */
+function boxUnion(boxes: [number, number, number, number, number, number][]) {
+  const axes = [0, 1, 2].map(a => [...new Set(boxes.flatMap(b => [b[2 * a], b[2 * a + 1]]))].sort((p, q) => p - q));
+  const n = axes.map(c => c.length - 1);
+  const mid = (a: number, i: number) => (axes[a][i] + axes[a][i + 1]) / 2;
+  const full = (i: number, j: number, k: number) => i >= 0 && j >= 0 && k >= 0 && i < n[0] && j < n[1] && k < n[2] &&
+    boxes.some(b => mid(0, i) > b[0] && mid(0, i) < b[1] && mid(1, j) > b[2] && mid(1, j) < b[3] && mid(2, k) > b[4] && mid(2, k) < b[5]);
+  const pos: number[] = [];
+  const quad = (a: number, at: number, u0: number, u1: number, v0: number, v1: number, sgn: number) => {
+    const u = (a + 1) % 3, v = (a + 2) % 3, pt = (pu: number, pv: number) => { const q = [0, 0, 0]; q[a] = at; q[u] = pu; q[v] = pv; return q; };
+    let c = [pt(u0, v0), pt(u1, v0), pt(u1, v1), pt(u0, v1)];
+    if (sgn < 0) c = [c[0], c[3], c[2], c[1]];
+    pos.push(...c[0], ...c[1], ...c[2], ...c[0], ...c[2], ...c[3]);
+  };
+  for (let i = 0; i < n[0]; i++) for (let j = 0; j < n[1]; j++) for (let k = 0; k < n[2]; k++) {
+    if (!full(i, j, k)) continue;
+    const id = [i, j, k];
+    for (let a = 0; a < 3; a++) for (const sgn of [1, -1]) {
+      const nb = [...id]; nb[a] += sgn;
+      if (full(nb[0], nb[1], nb[2])) continue;
+      const u = (a + 1) % 3, v = (a + 2) % 3;
+      quad(a, axes[a][id[a] + (sgn > 0 ? 1 : 0)], axes[u][id[u]], axes[u][id[u] + 1], axes[v][id[v]], axes[v][id[v] + 1], sgn);
+    }
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3));
+  g.computeVertexNormals();
+  return g;
 }
 
-/** La tapa entera: las dos alas en L y una cara a cada lado que la cierra; hueca por detrás (pared) y por arriba (mueble),
- *  que es por donde encaja sobre la escuadra */
+/** La tapa entera, de una pieza: las dos alas en L con su borde en cada extremo y una cara a cada lado que la cierra;
+ *  hueca por detrás (pared) y por arriba (mueble), que es por donde encaja sobre la escuadra */
 function coverMesh(tone: Tone, t: number, wall: number, h: number, d: number) {
-  const g = new THREE.Group(), x0 = -wall - 0.003, xo = -0.0045 - t, zo = 0.011 + t, z0 = 0.0025, y1 = h / 2 + 0.002;
-  g.add(styledMesh(new THREE.ExtrudeGeometry(coverProfile(t, wall, d), { depth: 2 * y1, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, y1, 0), { tone, edges: 30 }));
-  const cap = new THREE.Shape([V2(x0, z0), V2(0.0015, z0), V2(0.0015, d), V2(xo, d), V2(xo, zo), V2(x0, zo)]);
-  for (const y of [y1 + t, -y1]) g.add(styledMesh(new THREE.ExtrudeGeometry(cap, { depth: t, bevelEnabled: false }).rotateX(Math.PI / 2).translate(0, y, 0), { tone, edges: 30 }));
-  return g;
+  const x0 = -wall - 0.003, xi = -0.0045, xo = xi - t, zi = 0.011, zo = zi + t, z0 = 0.0025, x1 = 0.0015, y1 = h / 2 + 0.002, Y = y1 + t;
+  return styledMesh(boxUnion([
+    [x0, xi, -Y, Y, zi, zo],          // ala delante del ala de pared
+    [x0, x0 + t, -Y, Y, z0, zi],      // borde de esa ala hasta la pared
+    [xo, xi, -Y, Y, zo, d],           // ala bajo el ala de fijación
+    [xi, x1, -Y, Y, d - t, d],        // borde de esa ala hasta el mueble
+    [x0, x1, y1, Y, z0, zo], [xo, x1, y1, Y, zo, d],        // los dos lados
+    [x0, x1, -Y, -y1, z0, zo], [xo, x1, -Y, -y1, zo, d],
+  ]), { tone, edges: 30 });
 }
 
 function wallBracket(tone: Tone) {
