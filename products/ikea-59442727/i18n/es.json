@@ -1,0 +1,40 @@
+{
+  "subtitle": "Mesa nido, j2, blanco",
+  "parts": {
+    "top-b": "Tablero grande",
+    "top-s": "Tablero pequeño",
+    "leg-b-1": "Pata grande",
+    "leg-b-2": "Pata grande",
+    "leg-b-3": "Pata grande",
+    "leg-b-4": "Pata grande",
+    "leg-s-1": "Pata pequeña",
+    "leg-s-2": "Pata pequeña",
+    "leg-s-3": "Pata pequeña",
+    "leg-s-4": "Pata pequeña"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "No necesitas herramientas: se monta a mano."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Con los dos tableros boca abajo sobre la manta, enrosca a mano un tornillo doble en cada esquina."
+    },
+    "paso-2": {
+      "title": "Enrosca una pata en cada tornillo, girándola a mano hasta el fondo."
+    },
+    "paso-3": {
+      "title": "Dale la vuelta a las dos mesas y ponlas de pie."
+    },
+    "paso-4": {
+      "title": "Mete la mesa pequeña bajo la grande."
+    },
+    "fin": {
+      "title": "¡Listo! Las dos mesas están montadas."
+    }
+  }
+}

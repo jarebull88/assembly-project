@@ -1,0 +1,40 @@
+{
+  "subtitle": "Beistelltische, 2er-Set, weiß",
+  "parts": {
+    "top-b": "Große Tischplatte",
+    "top-s": "Kleine Tischplatte",
+    "leg-b-1": "Großes Bein",
+    "leg-b-2": "Großes Bein",
+    "leg-b-3": "Großes Bein",
+    "leg-b-4": "Großes Bein",
+    "leg-s-1": "Kleines Bein",
+    "leg-s-2": "Kleines Bein",
+    "leg-s-3": "Kleines Bein",
+    "leg-s-4": "Kleines Bein"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst kein Werkzeug: Der Tisch wird von Hand montiert."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Lege beide Tischplatten mit der Unterseite nach oben auf die Decke und drehe in jede Ecke von Hand eine Doppelschraube."
+    },
+    "paso-2": {
+      "title": "Dreh auf jede Schraube ein Bein, von Hand bis zum Anschlag."
+    },
+    "paso-3": {
+      "title": "Drehe beide Tische um und stelle sie auf."
+    },
+    "paso-4": {
+      "title": "Schiebe den kleinen Tisch unter den großen."
+    },
+    "fin": {
+      "title": "Fertig! Beide Tische sind aufgebaut."
+    }
+  }
+}

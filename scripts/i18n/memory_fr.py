@@ -516,4 +516,13 @@ MEMORY = {
 "Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador el punto por el agujerito de su extremo. Luego quita la plantilla.": "Couchez le meuble sur le côté, accrochez le gabarit au pied des deux pieds du haut et repérez au tournevis le point par le petit trou à son extrémité. Retirez ensuite le gabarit.",
 "Atornilla una escuadra de plástico en cada marca con un tornillo largo: la orejeta abajo, pegada a la pata, y el soporte arriba, hacia dentro.": "Vissez une équerre en plastique sur chaque repère avec une vis longue : la languette en bas, contre le pied, et le support en haut, vers l'intérieur.",
 "Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Tournez le meuble de l'autre côté et repérez avec le gabarit l'emplacement des équerres sur les deux autres pieds.",
+"Mesa nido, j2, blanco": "Tables gigognes, lot de 2, blanc",
+"Tablero grande": "Grand plateau",
+"Tablero pequeño": "Petit plateau",
+"Pata grande": "Grand pied",
+"Pata pequeña": "Petit pied",
+"Con los dos tableros boca abajo sobre la manta, enrosca a mano un tornillo doble en cada esquina.": "Les deux plateaux face vers le bas sur la couverture, vissez à la main une vis double dans chaque coin.",
+"Dale la vuelta a las dos mesas y ponlas de pie.": "Retournez les deux tables et mettez-les debout.",
+"Mete la mesa pequeña bajo la grande.": "Glissez la petite table sous la grande.",
+"¡Listo! Las dos mesas están montadas.": "Terminé ! Les deux tables sont montées.",
 }

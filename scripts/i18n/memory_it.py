@@ -517,4 +517,13 @@ MEMORY = {
 "Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador el punto por el agujerito de su extremo. Luego quita la plantilla.": "Metti il mobile su un fianco, aggancia la dima al piede delle due gambe in alto e segna con un cacciavite il punto attraverso il forellino all'estremità. Poi togli la dima.",
 "Atornilla una escuadra de plástico en cada marca con un tornillo largo: la orejeta abajo, pegada a la pata, y el soporte arriba, hacia dentro.": "Avvita una squadretta di plastica su ogni segno con una vite lunga: la linguetta in basso, contro la gamba, e il supporto in alto, verso l'interno.",
 "Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Gira il mobile sull'altro fianco e segna con la dima il punto delle squadrette sulle altre due gambe.",
+"Mesa nido, j2, blanco": "Tavolini sovrapponibili, set di 2, bianco",
+"Tablero grande": "Piano grande",
+"Tablero pequeño": "Piano piccolo",
+"Pata grande": "Gamba grande",
+"Pata pequeña": "Gamba piccola",
+"Con los dos tableros boca abajo sobre la manta, enrosca a mano un tornillo doble en cada esquina.": "Con i due piani a faccia in giù sulla coperta, avvita a mano una vite doppia in ogni angolo.",
+"Dale la vuelta a las dos mesas y ponlas de pie.": "Rigira i due tavolini e mettili in piedi.",
+"Mete la mesa pequeña bajo la grande.": "Infila il tavolino piccolo sotto quello grande.",
+"¡Listo! Las dos mesas están montadas.": "Fatto! I due tavolini sono montati.",
 }

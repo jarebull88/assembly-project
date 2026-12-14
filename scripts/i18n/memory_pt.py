@@ -517,4 +517,13 @@ MEMORY = {
 "Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador el punto por el agujerito de su extremo. Luego quita la plantilla.": "Deita o móvel de lado, encaixa o molde no pé das duas pernas de cima e marca com uma chave de fendas o ponto pelo furinho da ponta. Depois retira o molde.",
 "Atornilla una escuadra de plástico en cada marca con un tornillo largo: la orejeta abajo, pegada a la pata, y el soporte arriba, hacia dentro.": "Aparafusa um esquadro de plástico em cada marca com um parafuso comprido: a aba em baixo, encostada à perna, e o suporte em cima, virado para dentro.",
 "Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Vira o móvel para o outro lado e marca com o gabarito o sítio das cantoneiras nas outras duas pernas.",
+"Mesa nido, j2, blanco": "Mesas de encaixe, conjunto de 2, branco",
+"Tablero grande": "Tampo grande",
+"Tablero pequeño": "Tampo pequeno",
+"Pata grande": "Perna grande",
+"Pata pequeña": "Perna pequena",
+"Con los dos tableros boca abajo sobre la manta, enrosca a mano un tornillo doble en cada esquina.": "Com os dois tampos virados para baixo sobre a manta, enrosca à mão um parafuso duplo em cada canto.",
+"Dale la vuelta a las dos mesas y ponlas de pie.": "Vira as duas mesas e põe-nas de pé.",
+"Mete la mesa pequeña bajo la grande.": "Mete a mesa pequena por baixo da grande.",
+"¡Listo! Las dos mesas están montadas.": "Pronto! As duas mesas estão montadas.",
 }

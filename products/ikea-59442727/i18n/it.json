@@ -1,0 +1,40 @@
+{
+  "subtitle": "Tavolini sovrapponibili, set di 2, bianco",
+  "parts": {
+    "top-b": "Piano grande",
+    "top-s": "Piano piccolo",
+    "leg-b-1": "Gamba grande",
+    "leg-b-2": "Gamba grande",
+    "leg-b-3": "Gamba grande",
+    "leg-b-4": "Gamba grande",
+    "leg-s-1": "Gamba piccola",
+    "leg-s-2": "Gamba piccola",
+    "leg-s-3": "Gamba piccola",
+    "leg-s-4": "Gamba piccola"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Non servono attrezzi: si monta a mano."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Con i due piani a faccia in giù sulla coperta, avvita a mano una vite doppia in ogni angolo."
+    },
+    "paso-2": {
+      "title": "Avvita una gamba su ogni vite, ruotandola a mano fino in fondo."
+    },
+    "paso-3": {
+      "title": "Rigira i due tavolini e mettili in piedi."
+    },
+    "paso-4": {
+      "title": "Infila il tavolino piccolo sotto quello grande."
+    },
+    "fin": {
+      "title": "Fatto! I due tavolini sono montati."
+    }
+  }
+}

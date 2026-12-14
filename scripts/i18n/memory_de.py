@@ -517,4 +517,13 @@ MEMORY = {
 "Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador el punto por el agujerito de su extremo. Luego quita la plantilla.": "Lege das Möbel auf die Seite, hake die Schablone am Fuß der beiden oberen Beine ein und markiere mit einem Schraubendreher den Punkt durch das kleine Loch an ihrem Ende. Nimm die Schablone dann ab.",
 "Atornilla una escuadra de plástico en cada marca con un tornillo largo: la orejeta abajo, pegada a la pata, y el soporte arriba, hacia dentro.": "Schraube auf jede Markierung einen Kunststoffwinkel mit einer langen Schraube: die Lasche unten, flach am Bein, und die Auflage oben, nach innen.",
 "Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Dreh das Möbel auf die andere Seite und markier mit der Schablone die Stellen für die Winkel an den anderen beiden Beinen.",
+"Mesa nido, j2, blanco": "Beistelltische, 2er-Set, weiß",
+"Tablero grande": "Große Tischplatte",
+"Tablero pequeño": "Kleine Tischplatte",
+"Pata grande": "Großes Bein",
+"Pata pequeña": "Kleines Bein",
+"Con los dos tableros boca abajo sobre la manta, enrosca a mano un tornillo doble en cada esquina.": "Lege beide Tischplatten mit der Unterseite nach oben auf die Decke und drehe in jede Ecke von Hand eine Doppelschraube.",
+"Dale la vuelta a las dos mesas y ponlas de pie.": "Drehe beide Tische um und stelle sie auf.",
+"Mete la mesa pequeña bajo la grande.": "Schiebe den kleinen Tisch unter den großen.",
+"¡Listo! Las dos mesas están montadas.": "Fertig! Beide Tische sind aufgebaut.",
 }

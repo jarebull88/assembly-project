@@ -1,0 +1,40 @@
+{
+  "subtitle": "Tables gigognes, lot de 2, blanc",
+  "parts": {
+    "top-b": "Grand plateau",
+    "top-s": "Petit plateau",
+    "leg-b-1": "Grand pied",
+    "leg-b-2": "Grand pied",
+    "leg-b-3": "Grand pied",
+    "leg-b-4": "Grand pied",
+    "leg-s-1": "Petit pied",
+    "leg-s-2": "Petit pied",
+    "leg-s-3": "Petit pied",
+    "leg-s-4": "Petit pied"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Pas besoin d'outils : il se monte à la main."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Les deux plateaux face vers le bas sur la couverture, vissez à la main une vis double dans chaque coin."
+    },
+    "paso-2": {
+      "title": "Vissez un pied sur chaque vis, en le tournant à la main jusqu'au fond."
+    },
+    "paso-3": {
+      "title": "Retournez les deux tables et mettez-les debout."
+    },
+    "paso-4": {
+      "title": "Glissez la petite table sous la grande."
+    },
+    "fin": {
+      "title": "Terminé ! Les deux tables sont montées."
+    }
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "subtitle": "Nesting tables, set of 2, white",
+  "parts": {
+    "top-b": "Large table top",
+    "top-s": "Small table top",
+    "leg-b-1": "Large leg",
+    "leg-b-2": "Large leg",
+    "leg-b-3": "Large leg",
+    "leg-b-4": "Large leg",
+    "leg-s-1": "Small leg",
+    "leg-s-2": "Small leg",
+    "leg-s-3": "Small leg",
+    "leg-s-4": "Small leg"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You don't need any tools: it is assembled by hand."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "With both table tops face down on the blanket, screw a double-ended screw into each corner by hand."
+    },
+    "paso-2": {
+      "title": "Screw a leg onto each screw, turning it by hand all the way in."
+    },
+    "paso-3": {
+      "title": "Turn both tables over and stand them up."
+    },
+    "paso-4": {
+      "title": "Slide the small table under the large one."
+    },
+    "fin": {
+      "title": "Done! Both tables are assembled."
+    }
+  }
+}

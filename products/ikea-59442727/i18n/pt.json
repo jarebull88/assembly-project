@@ -1,0 +1,40 @@
+{
+  "subtitle": "Mesas de encaixe, conjunto de 2, branco",
+  "parts": {
+    "top-b": "Tampo grande",
+    "top-s": "Tampo pequeno",
+    "leg-b-1": "Perna grande",
+    "leg-b-2": "Perna grande",
+    "leg-b-3": "Perna grande",
+    "leg-b-4": "Perna grande",
+    "leg-s-1": "Perna pequena",
+    "leg-s-2": "Perna pequena",
+    "leg-s-3": "Perna pequena",
+    "leg-s-4": "Perna pequena"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Não precisas de ferramentas: monta-se à mão."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Com os dois tampos virados para baixo sobre a manta, enrosca à mão um parafuso duplo em cada canto."
+    },
+    "paso-2": {
+      "title": "Enrosca uma perna em cada parafuso, rodando-a à mão até ao fim."
+    },
+    "paso-3": {
+      "title": "Vira as duas mesas e põe-nas de pé."
+    },
+    "paso-4": {
+      "title": "Mete a mesa pequena por baixo da grande."
+    },
+    "fin": {
+      "title": "Pronto! As duas mesas estão montadas."
+    }
+  }
+}
