@@ -1,0 +1,45 @@
+{
+  "subtitle": "Side table, white, 55x55 cm",
+  "parts": {
+    "top": "Table top",
+    "leg-1": "Leg",
+    "leg-2": "Leg",
+    "leg-3": "Leg",
+    "leg-4": "Leg"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You don't need any tools: it is assembled by hand."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "With the table top face down on the blanket, screw a double-ended screw into each corner by hand."
+    },
+    "paso-2": {
+      "title": "Screw a leg onto each screw, turning it by hand as far as it will go."
+    },
+    "paso-3": {
+      "title": "Turn the table over and stand it up."
+    },
+    "fin": {
+      "title": "Done! The table is assembled."
+    }
+  },
+  "variants": {
+    "30449908": {
+      "label": "white"
+    },
+    "70319028": {
+      "label": "white stained oak effect",
+      "subtitle": "Side table, white stained oak effect, 55x55 cm"
+    },
+    "80104268": {
+      "label": "black-brown",
+      "subtitle": "Side table, black-brown, 55x55 cm"
+    }
+  }
+}

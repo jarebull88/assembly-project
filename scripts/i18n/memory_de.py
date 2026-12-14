@@ -546,4 +546,7 @@ MEMORY = {
 "Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Drehe den Tisch und markiere mit der Schablone die Stellen für die Winkel an den anderen beiden Beinen.",
 "Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Schraube den Boden mit einer kurzen Schraube durch den Schlitz der Auflage an jeden Winkel.",
 "Mesa de centro, blanco, 118x78 cm": "Couchtisch, weiß, 118x78 cm",
+"Mesa auxiliar, blanco, 55x55 cm": "Beistelltisch, weiß, 55x55 cm",
+"Mesa auxiliar, efecto roble tinte blanco, 55x55 cm": "Beistelltisch, Eichenachbildung weiß lasiert, 55x55 cm",
+"Mesa auxiliar, negro-marrón, 55x55 cm": "Beistelltisch, schwarzbraun, 55x55 cm",
 }

@@ -1,0 +1,45 @@
+{
+  "subtitle": "Mesa auxiliar, blanco, 55x55 cm",
+  "parts": {
+    "top": "Tablero",
+    "leg-1": "Pata",
+    "leg-2": "Pata",
+    "leg-3": "Pata",
+    "leg-4": "Pata"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "No necesitas herramientas: se monta a mano."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Con el tablero boca abajo sobre la manta, enrosca a mano un tornillo doble en cada esquina."
+    },
+    "paso-2": {
+      "title": "Enrosca una pata en cada tornillo, girándola a mano hasta el fondo."
+    },
+    "paso-3": {
+      "title": "Dale la vuelta a la mesa y ponla de pie."
+    },
+    "fin": {
+      "title": "¡Listo! La mesa está montada."
+    }
+  },
+  "variants": {
+    "30449908": {
+      "label": "blanco"
+    },
+    "70319028": {
+      "label": "efecto roble tinte blanco",
+      "subtitle": "Mesa auxiliar, efecto roble tinte blanco, 55x55 cm"
+    },
+    "80104268": {
+      "label": "negro-marrón",
+      "subtitle": "Mesa auxiliar, negro-marrón, 55x55 cm"
+    }
+  }
+}

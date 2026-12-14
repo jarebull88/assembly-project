@@ -545,4 +545,7 @@ MEMORY = {
 "Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Tournez la table et repérez avec le gabarit l'emplacement des équerres sur les deux autres pieds.",
 "Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Vissez l'étagère à chaque équerre avec une vis courte qui traverse la fente du support.",
 "Mesa de centro, blanco, 118x78 cm": "Table basse, blanc, 118x78 cm",
+"Mesa auxiliar, blanco, 55x55 cm": "Table d'appoint, blanc, 55x55 cm",
+"Mesa auxiliar, efecto roble tinte blanco, 55x55 cm": "Table d'appoint, effet chêne teinté blanc, 55x55 cm",
+"Mesa auxiliar, negro-marrón, 55x55 cm": "Table d'appoint, noir-brun, 55x55 cm",
 }

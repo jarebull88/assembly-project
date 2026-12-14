@@ -1,0 +1,45 @@
+{
+  "subtitle": "Beistelltisch, weiß, 55x55 cm",
+  "parts": {
+    "top": "Tischplatte",
+    "leg-1": "Bein",
+    "leg-2": "Bein",
+    "leg-3": "Bein",
+    "leg-4": "Bein"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst kein Werkzeug: Der Tisch wird von Hand montiert."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Leg die Tischplatte umgedreht auf die Decke und dreh in jede Ecke von Hand eine Doppelgewindeschraube ein."
+    },
+    "paso-2": {
+      "title": "Dreh auf jede Schraube ein Bein, von Hand bis zum Anschlag."
+    },
+    "paso-3": {
+      "title": "Dreh den Tisch um und stell ihn auf."
+    },
+    "fin": {
+      "title": "Fertig! Der Tisch ist aufgebaut."
+    }
+  },
+  "variants": {
+    "30449908": {
+      "label": "weiß"
+    },
+    "70319028": {
+      "label": "Eichenachbildung weiß lasiert",
+      "subtitle": "Beistelltisch, Eichenachbildung weiß lasiert, 55x55 cm"
+    },
+    "80104268": {
+      "label": "schwarzbraun",
+      "subtitle": "Beistelltisch, schwarzbraun, 55x55 cm"
+    }
+  }
+}

@@ -546,4 +546,7 @@ MEMORY = {
 "Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Vira a mesa e marca com o molde o sítio dos esquadros nas outras duas pernas.",
 "Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Aparafusa a prateleira a cada esquadro com um parafuso curto que atravesse a ranhura do suporte.",
 "Mesa de centro, blanco, 118x78 cm": "Mesa de centro, branco, 118x78 cm",
+"Mesa auxiliar, blanco, 55x55 cm": "Mesa de apoio, branco, 55x55 cm",
+"Mesa auxiliar, efecto roble tinte blanco, 55x55 cm": "Mesa de apoio, efeito carvalho pigmentado branco, 55x55 cm",
+"Mesa auxiliar, negro-marrón, 55x55 cm": "Mesa de apoio, preto-castanho, 55x55 cm",
 }

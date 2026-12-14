@@ -546,4 +546,7 @@ MEMORY = {
 "Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Gira il tavolino e segna con la dima la posizione delle squadrette sulle altre due gambe.",
 "Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Avvita il ripiano a ogni squadretta con una vite corta che attraversi la fessura del supporto.",
 "Mesa de centro, blanco, 118x78 cm": "Tavolino da salotto, bianco, 118x78 cm",
+"Mesa auxiliar, blanco, 55x55 cm": "Tavolino, bianco, 55x55 cm",
+"Mesa auxiliar, efecto roble tinte blanco, 55x55 cm": "Tavolino, effetto rovere tinto bianco, 55x55 cm",
+"Mesa auxiliar, negro-marrón, 55x55 cm": "Tavolino, nero-marrone, 55x55 cm",
 }

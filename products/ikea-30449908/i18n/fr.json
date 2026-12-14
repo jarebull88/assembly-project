@@ -1,0 +1,45 @@
+{
+  "subtitle": "Table d'appoint, blanc, 55x55 cm",
+  "parts": {
+    "top": "Plateau",
+    "leg-1": "Pied",
+    "leg-2": "Pied",
+    "leg-3": "Pied",
+    "leg-4": "Pied"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Pas besoin d'outils : il se monte à la main."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Plateau retourné sur la couverture, vissez à la main une vis double dans chaque coin."
+    },
+    "paso-2": {
+      "title": "Vissez un pied sur chaque vis, en le tournant à la main jusqu'au fond."
+    },
+    "paso-3": {
+      "title": "Retournez la table et mettez-la debout."
+    },
+    "fin": {
+      "title": "Terminé ! La table est montée."
+    }
+  },
+  "variants": {
+    "30449908": {
+      "label": "blanc"
+    },
+    "70319028": {
+      "label": "effet chêne teinté blanc",
+      "subtitle": "Table d'appoint, effet chêne teinté blanc, 55x55 cm"
+    },
+    "80104268": {
+      "label": "noir-brun",
+      "subtitle": "Table d'appoint, noir-brun, 55x55 cm"
+    }
+  }
+}
