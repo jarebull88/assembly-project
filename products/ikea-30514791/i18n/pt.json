@@ -1,0 +1,32 @@
+{
+  "subtitle": "Mesa de apoio, branco, 35x35 cm",
+  "parts": {
+    "top": "Tampo",
+    "leg-1": "Perna",
+    "leg-2": "Perna",
+    "leg-3": "Perna",
+    "leg-4": "Perna"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Não precisas de ferramentas: monta-se à mão."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Com o tampo virado para baixo sobre a manta, enrosca à mão um parafuso de rosca dupla em cada canto."
+    },
+    "paso-2": {
+      "title": "Enrosca uma perna em cada parafuso, rodando-a à mão até ao fim."
+    },
+    "paso-3": {
+      "title": "Vira a mesa e põe-na de pé."
+    },
+    "fin": {
+      "title": "Pronto! A mesa está montada."
+    }
+  }
+}

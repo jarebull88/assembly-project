@@ -489,4 +489,10 @@ MEMORY = {
 "Con las cuatro patas puestas, mete el tablero de arriba por los extremos de las patas y atornilla dos de ellas, con dos tornillos cada una.": "Mit allen vier Beinen: Schieb die obere Platte über die Beinenden und schraub zwei der Beine daran fest, mit je zwei Schrauben.",
 "Gira el conjunto y atornilla las otras dos patas al tablero de arriba, con dos tornillos cada una. Después pon la mesa de pie.": "Dreh das Ganze um und schraub die anderen zwei Beine an der oberen Platte fest, mit je zwei Schrauben. Stell den Tisch dann auf.",
 "Aprieta los 16 tornillos con la llave Allen.": "Zieh die 16 Schrauben mit dem Inbusschlüssel fest.",
+"Mesa auxiliar, blanco, 35x35 cm": "Beistelltisch, weiß, 35x35 cm",
+"No necesitas herramientas: se monta a mano.": "Du brauchst kein Werkzeug: Der Tisch wird von Hand montiert.",
+"Con el tablero boca abajo sobre la manta, enrosca a mano un tornillo doble en cada esquina.": "Leg die Tischplatte umgedreht auf die Decke und dreh in jede Ecke von Hand eine Doppelgewindeschraube ein.",
+"Enrosca una pata en cada tornillo, girándola a mano hasta el fondo.": "Dreh auf jede Schraube ein Bein, von Hand bis zum Anschlag.",
+"Dale la vuelta a la mesa y ponla de pie.": "Dreh den Tisch um und stell ihn auf.",
+"¡Listo! La mesa está montada.": "Fertig! Der Tisch ist aufgebaut.",
 }

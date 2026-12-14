@@ -489,4 +489,10 @@ MEMORY = {
 "Con las cuatro patas puestas, mete el tablero de arriba por los extremos de las patas y atornilla dos de ellas, con dos tornillos cada una.": "Con le quattro gambe montate, infila il piano superiore sulle estremità delle gambe e avvita due gambe, con due viti ciascuna.",
 "Gira el conjunto y atornilla las otras dos patas al tablero de arriba, con dos tornillos cada una. Después pon la mesa de pie.": "Gira l'insieme e avvita le altre due gambe al piano superiore, con due viti ciascuna. Poi metti il tavolo in piedi.",
 "Aprieta los 16 tornillos con la llave Allen.": "Stringi le 16 viti con la chiave a brugola.",
+"Mesa auxiliar, blanco, 35x35 cm": "Tavolino, bianco, 35x35 cm",
+"No necesitas herramientas: se monta a mano.": "Non servono attrezzi: si monta a mano.",
+"Con el tablero boca abajo sobre la manta, enrosca a mano un tornillo doble en cada esquina.": "Con il piano capovolto sulla coperta, avvita a mano una vite a doppio filetto in ogni angolo.",
+"Enrosca una pata en cada tornillo, girándola a mano hasta el fondo.": "Avvita una gamba su ogni vite, ruotandola a mano fino in fondo.",
+"Dale la vuelta a la mesa y ponla de pie.": "Gira il tavolo e mettilo in piedi.",
+"¡Listo! La mesa está montada.": "Fatto! Il tavolo è montato.",
 }

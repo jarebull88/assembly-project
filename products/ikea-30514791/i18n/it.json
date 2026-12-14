@@ -1,0 +1,32 @@
+{
+  "subtitle": "Tavolino, bianco, 35x35 cm",
+  "parts": {
+    "top": "Piano",
+    "leg-1": "Gamba",
+    "leg-2": "Gamba",
+    "leg-3": "Gamba",
+    "leg-4": "Gamba"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Non servono attrezzi: si monta a mano."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Con il piano capovolto sulla coperta, avvita a mano una vite a doppio filetto in ogni angolo."
+    },
+    "paso-2": {
+      "title": "Avvita una gamba su ogni vite, ruotandola a mano fino in fondo."
+    },
+    "paso-3": {
+      "title": "Gira il tavolo e mettilo in piedi."
+    },
+    "fin": {
+      "title": "Fatto! Il tavolo è montato."
+    }
+  }
+}

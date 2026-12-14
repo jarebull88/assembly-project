@@ -489,4 +489,10 @@ MEMORY = {
 "Con las cuatro patas puestas, mete el tablero de arriba por los extremos de las patas y atornilla dos de ellas, con dos tornillos cada una.": "Com as quatro pernas colocadas, enfia o tampo de cima pelas pontas das pernas e aparafusa duas delas, com dois parafusos cada uma.",
 "Gira el conjunto y atornilla las otras dos patas al tablero de arriba, con dos tornillos cada una. Después pon la mesa de pie.": "Vira o conjunto e aparafusa as outras duas pernas ao tampo de cima, com dois parafusos cada uma. Depois põe a mesa de pé.",
 "Aprieta los 16 tornillos con la llave Allen.": "Aperta os 16 parafusos com a chave Allen.",
+"Mesa auxiliar, blanco, 35x35 cm": "Mesa de apoio, branco, 35x35 cm",
+"No necesitas herramientas: se monta a mano.": "Não precisas de ferramentas: monta-se à mão.",
+"Con el tablero boca abajo sobre la manta, enrosca a mano un tornillo doble en cada esquina.": "Com o tampo virado para baixo sobre a manta, enrosca à mão um parafuso de rosca dupla em cada canto.",
+"Enrosca una pata en cada tornillo, girándola a mano hasta el fondo.": "Enrosca uma perna em cada parafuso, rodando-a à mão até ao fim.",
+"Dale la vuelta a la mesa y ponla de pie.": "Vira a mesa e põe-na de pé.",
+"¡Listo! La mesa está montada.": "Pronto! A mesa está montada.",
 }

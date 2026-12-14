@@ -1,0 +1,32 @@
+{
+  "subtitle": "Side table, white, 35x35 cm",
+  "parts": {
+    "top": "Table top",
+    "leg-1": "Leg",
+    "leg-2": "Leg",
+    "leg-3": "Leg",
+    "leg-4": "Leg"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You don't need any tools: it is assembled by hand."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "With the table top face down on the blanket, screw a double-ended screw into each corner by hand."
+    },
+    "paso-2": {
+      "title": "Screw a leg onto each screw, turning it by hand as far as it will go."
+    },
+    "paso-3": {
+      "title": "Turn the table over and stand it up."
+    },
+    "fin": {
+      "title": "Done! The table is assembled."
+    }
+  }
+}
