@@ -475,4 +475,8 @@ MEMORY = {
 "Atornilla las otras dos patas a la balda, con dos tornillos cada una.": "Vissez les deux autres pieds à l'étagère, avec deux vis chacun.",
 "Dale la vuelta a la mesa y aprieta los 16 tornillos con la llave Allen.": "Retournez la table et serrez les 16 vis avec la clé Allen.",
 "¡Listo! La mesita está montada.": "Terminé ! La table de chevet est montée.",
+"Con el tablero de arriba y la balda tumbados de lado sobre la manta, pon una pata en una esquina y atorníllala al tablero con dos tornillos.": "Plateau du haut et étagère posés sur le côté sur la couverture, placez un pied dans un coin et vissez-le au plateau avec deux vis.",
+"Apoya la mesa en el otro lado, pon la segunda pata y atorníllala al tablero con dos tornillos.": "Posez la table sur l'autre côté, placez le deuxième pied et vissez-le au plateau avec deux vis.",
+"Pon la mesa boca abajo, mete las dos patas que faltan y atorníllalas al tablero con dos tornillos cada una.": "Retournez la table, placez les deux pieds restants et vissez-les au plateau avec deux vis chacun.",
+"Atornilla dos de las patas a la balda, con dos tornillos cada una.": "Vissez deux des pieds à l'étagère, avec deux vis chacun.",
 }

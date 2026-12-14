@@ -476,4 +476,8 @@ MEMORY = {
 "Atornilla las otras dos patas a la balda, con dos tornillos cada una.": "Avvita le altre due gambe al ripiano, con due viti ciascuna.",
 "Dale la vuelta a la mesa y aprieta los 16 tornillos con la llave Allen.": "Gira il tavolo e stringi le 16 viti con la chiave a brugola.",
 "¡Listo! La mesita está montada.": "Fatto! Il comodino è montato.",
+"Con el tablero de arriba y la balda tumbados de lado sobre la manta, pon una pata en una esquina y atorníllala al tablero con dos tornillos.": "Con il piano superiore e il ripiano appoggiati su un fianco sulla coperta, metti una gamba in un angolo e avvitala al piano con due viti.",
+"Apoya la mesa en el otro lado, pon la segunda pata y atorníllala al tablero con dos tornillos.": "Appoggia il tavolo sull'altro fianco, metti la seconda gamba e avvitala al piano con due viti.",
+"Pon la mesa boca abajo, mete las dos patas que faltan y atorníllalas al tablero con dos tornillos cada una.": "Capovolgi il tavolo, metti le due gambe rimanenti e avvitale al piano con due viti ciascuna.",
+"Atornilla dos de las patas a la balda, con dos tornillos cada una.": "Avvita due delle gambe al ripiano, con due viti ciascuna.",
 }

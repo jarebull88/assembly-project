@@ -46,11 +46,13 @@ def tray(id, y):
     return node(id, "group", [0, y, 0], children=kids)
 
 def leg(id, sx, sz):
-    kids = [node(f"{id}-tube", "gen:box", [0, r(LEG_Y - 0), 0], params={"w": LW, "h": r(H - T - FOOT), "d": LW}),
-            node(f"{id}-foot", "gen:box", [0, r(FOOT / 2), 0], params={"w": r(LW + 0.002), "h": FOOT, "d": r(LW + 0.002), "tone": "dark"})]
+    """pata de ángulo (media tubo cuadrado): dos chapas en L, abierta hacia dentro de la mesa"""
+    h = r(H - T)
+    kids = [node(f"{id}-pa", "gen:box", [r(sx * (LW / 2 - T / 2)), r(h / 2), 0], params={"w": T, "h": h, "d": LW}),
+            node(f"{id}-pb", "gen:box", [0, r(h / 2), r(sz * (LW / 2 - T / 2))], params={"w": LW, "h": h, "d": T})]
     # dos tornillos (uno por cada cara de fuera, hacia los dos faldones) en el tablero (t) y en la balda (s)
     for lv in ("t", "s"):
-        y = r(Y_SCR[lv] - 0)
+        y = Y_SCR[lv]
         kids.append(node(f"{id}-{lv}x", "lib:ikea-10118490", [sx * (LW / 2 + T), y, 0], rot=[0, 0, -90 * sx], visible=True))
         kids.append(node(f"{id}-{lv}z", "lib:ikea-10118490", [0, y, sz * (LW / 2 + T)], rot=[90 * sz, 0, 0], visible=True))
     return node(id, "group", [sx * LX, 0, sz * LZ], children=kids)
@@ -120,6 +122,9 @@ def screw_in(ids_, t0, gap=0.5, dist=0.012, turns=3, dur=0.7):
         acts.append({"do": "highlight", "part": i, "t": [r(a), r(a + dur + 0.1)]})
     return st, acts
 
+SIDE_L = {"knarr": {"pos": [r(H / 2), r(W / 2 + 0.002), 0], "rot": [0, 0, 90]}, "blanket": {"visible": True}}      # apoyada en el lado de la izquierda
+SIDE_R = {"knarr": {"pos": [r(-H / 2), r(W / 2 + 0.002), 0], "rot": [0, 0, -90]}, "blanket": {"visible": True}}    # apoyada en el de la derecha
+STAND_UP = {"pos": [0, 0.002, 0], "rot": [0, 0, 0]}
 FLIPPED = {"knarr": {"pos": [0, r(H + 0.002), 0], "rot": [180, 0, 0]}, "blanket": {"visible": True}}
 steps = []
 
@@ -148,32 +153,38 @@ DONE_T = []     # tornillos ya puestos
 def leg_screws(legs_, lv):
     return [i for l in legs_ for i in SCREWS[l] if i.split("-")[-1][0] == lv]
 
-# --- 1–3 las patas, una a una, en las esquinas del tablero boca abajo (2 tornillos cada una)
-def add_leg_step(sid, new, placed, screwed):
+# --- 1–3 las patas. 1 y 2: la mesa tumbada de lado como en el manual (primero un lado, luego el otro); 3: boca abajo
+def flip_to(frm, t0, pose):
+    """la mesa se levanta y cae sobre la otra posición (por la vertical, para no atravesar la manta)"""
+    return [{"do": "lay", "part": "knarr", "to": STAND_UP, "t": [r(t0), r(t0 + 0.7)]},
+            {"do": "lay", "part": "knarr", "to": pose["knarr"], "t": [r(t0 + 0.7), r(t0 + 1.4)]}]
+
+def add_leg_step(sid, new, placed, screwed, pose, end_pose=None):
     """new: patas que llegan en este paso; placed: ya puestas; screwed: tornillos ya puestos"""
-    st = build(["top"] + placed + new, screwed); st.update(FLIPPED); acts = []
+    st = build(["top", "shelf"] + placed + new, screwed); st.update(pose); acts = []
     for k, l in enumerate(new):
         s_, a_ = insert_from(l, "y", -0.3, 0.4 + k * 2.6, 0.8); st.update(s_); acts += a_
         s_, a_ = screw_in(leg_screws([l], "t"), 1.4 + k * 2.6, gap=0.5); st.update(s_); acts += a_
     dur = r(0.4 + len(new) * 2.6 + 0.6)
     acts.append(tool("allen", [0.17, 0.42, 0.22], [1.3, None], tilt=-30, size=0.14))
+    if end_pose:
+        acts += flip_to(None, dur, end_pose); dur = r(dur + 1.6)
     return {"id": sid, "duration": dur, "camera": "work", "use": ["bare"], "state": st, "actions": acts,
             "parts": [{"part": "leg-1", "qty": len(new)}, {"part": "show-sc", "qty": 2 * len(new)}, {"part": "show-key", "qty": 1}]}
 
-s = add_leg_step("paso-1", ["leg-1"], [], [])
-s["zoom"] = [{"in": "leg-1-tx", "at": [0, 0.002, 0], "radius": 0.025, "t": [1.6, s["duration"]], "view": [1, -0.5, -0.3]}]
-steps.append(s)
-steps.append(add_leg_step("paso-2", ["leg-2"], ["leg-1"], leg_screws(["leg-1"], "t")))
-steps.append(add_leg_step("paso-3", ["leg-3", "leg-4"], ["leg-1", "leg-2"], leg_screws(["leg-1", "leg-2"], "t")))
+s_ = add_leg_step("paso-1", ["leg-2"], [], [], SIDE_L, SIDE_R)
+s_["zoom"] = [{"in": "leg-2-tx", "at": [0, 0.002, 0], "radius": 0.025, "t": [1.6, 3.0], "view": [0.2, -1, -0.5]}]
+steps.append(s_)
+steps.append(add_leg_step("paso-2", ["leg-1"], ["leg-2"], leg_screws(["leg-2"], "t"), SIDE_R, FLIPPED))
+steps.append(add_leg_step("paso-3", ["leg-3", "leg-4"], ["leg-1", "leg-2"], leg_screws(["leg-1", "leg-2"], "t"), FLIPPED))
 TOP_DONE = leg_screws(list(LEGS), "t")
 
-# --- 4 la balda baja por las patas y se atornillan dos de ellas
-st = build(["top", "shelf", *LEGS], TOP_DONE); st.update(FLIPPED); acts = []
-s_, a_ = insert_from("shelf", "y", -0.3, 0.4, 1.2); st.update(s_); acts += a_
-s_, a_ = screw_in(leg_screws(["leg-1", "leg-2"], "s"), 1.9, gap=0.5); st.update(s_); acts += a_
-acts.append(tool("allen", [0.17, 0.3, 0.22], [1.8, None], tilt=-30, size=0.14))
-steps.append({"id": "paso-4", "duration": 4.6, "camera": "work", "use": ["bare"], "state": st, "actions": acts,
-    "parts": [{"part": "shelf", "qty": 1}, {"part": "show-sc", "qty": 4}, {"part": "show-key", "qty": 1}]})
+# --- 4 dos patas se atornillan a la balda
+st = build(["top", "shelf", *LEGS], TOP_DONE); st.update(FLIPPED)
+s_, a_ = screw_in(leg_screws(["leg-1", "leg-2"], "s"), 0.4, gap=0.5); st.update(s_)
+a_.append(tool("allen", [0.17, 0.3, 0.22], [0.3, None], tilt=-30, size=0.14))
+steps.append({"id": "paso-4", "duration": 3.4, "camera": "work", "use": ["bare"], "state": st, "actions": a_,
+    "parts": [{"part": "show-sc", "qty": 4}, {"part": "show-key", "qty": 1}]})
 SH_DONE = leg_screws(["leg-1", "leg-2"], "s")
 
 # --- 5 las otras dos patas a la balda

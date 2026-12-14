@@ -476,4 +476,8 @@ MEMORY = {
 "Atornilla las otras dos patas a la balda, con dos tornillos cada una.": "Aparafusa as outras duas pernas à prateleira, com dois parafusos cada uma.",
 "Dale la vuelta a la mesa y aprieta los 16 tornillos con la llave Allen.": "Vira a mesa e aperta os 16 parafusos com a chave Allen.",
 "¡Listo! La mesita está montada.": "Pronto! A mesa de cabeceira está montada.",
+"Con el tablero de arriba y la balda tumbados de lado sobre la manta, pon una pata en una esquina y atorníllala al tablero con dos tornillos.": "Com o tampo de cima e a prateleira deitados de lado sobre a manta, coloca uma perna num canto e aparafusa-a ao tampo com dois parafusos.",
+"Apoya la mesa en el otro lado, pon la segunda pata y atorníllala al tablero con dos tornillos.": "Apoia a mesa no outro lado, coloca a segunda perna e aparafusa-a ao tampo com dois parafusos.",
+"Pon la mesa boca abajo, mete las dos patas que faltan y atorníllalas al tablero con dos tornillos cada una.": "Vira a mesa ao contrário, coloca as duas pernas que faltam e aparafusa-as ao tampo com dois parafusos cada uma.",
+"Atornilla dos de las patas a la balda, con dos tornillos cada una.": "Aparafusa duas das pernas à prateleira, com dois parafusos cada uma.",
 }

@@ -476,4 +476,8 @@ MEMORY = {
 "Atornilla las otras dos patas a la balda, con dos tornillos cada una.": "Schraub die anderen zwei Beine am Einlegeboden fest, mit je zwei Schrauben.",
 "Dale la vuelta a la mesa y aprieta los 16 tornillos con la llave Allen.": "Dreh den Tisch um und zieh die 16 Schrauben mit dem Inbusschlüssel fest.",
 "¡Listo! La mesita está montada.": "Fertig! Der Nachttisch ist aufgebaut.",
+"Con el tablero de arriba y la balda tumbados de lado sobre la manta, pon una pata en una esquina y atorníllala al tablero con dos tornillos.": "Leg die obere Platte und den Einlegeboden seitlich auf die Decke, setz ein Bein in eine Ecke und schraub es mit zwei Schrauben an der Platte fest.",
+"Apoya la mesa en el otro lado, pon la segunda pata y atorníllala al tablero con dos tornillos.": "Stell den Tisch auf die andere Seite, setz das zweite Bein ein und schraub es mit zwei Schrauben an der Platte fest.",
+"Pon la mesa boca abajo, mete las dos patas que faltan y atorníllalas al tablero con dos tornillos cada una.": "Dreh den Tisch auf den Kopf, setz die zwei übrigen Beine ein und schraub sie mit je zwei Schrauben an der Platte fest.",
+"Atornilla dos de las patas a la balda, con dos tornillos cada una.": "Schraub zwei der Beine am Einlegeboden fest, mit je zwei Schrauben.",
 }
