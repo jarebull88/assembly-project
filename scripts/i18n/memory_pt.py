@@ -545,4 +545,5 @@ MEMORY = {
 "Atornilla una escuadra de plástico en cada marca con un tornillo largo, con la orejeta pegada a la pata y el soporte hacia dentro.": "Aparafusa um esquadro de plástico em cada marca com um parafuso comprido, com a aba encostada à perna e o suporte virado para dentro.",
 "Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Vira a mesa e marca com o molde o sítio dos esquadros nas outras duas pernas.",
 "Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Aparafusa a prateleira a cada esquadro com um parafuso curto que atravesse a ranhura do suporte.",
+"Mesa de centro, blanco, 118x78 cm": "Mesa de centro, branco, 118x78 cm",
 }

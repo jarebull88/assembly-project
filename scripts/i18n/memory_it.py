@@ -545,4 +545,5 @@ MEMORY = {
 "Atornilla una escuadra de plástico en cada marca con un tornillo largo, con la orejeta pegada a la pata y el soporte hacia dentro.": "Avvita una squadretta di plastica su ogni segno con una vite lunga, con la linguetta contro la gamba e il supporto verso l'interno.",
 "Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Gira il tavolino e segna con la dima la posizione delle squadrette sulle altre due gambe.",
 "Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Avvita il ripiano a ogni squadretta con una vite corta che attraversi la fessura del supporto.",
+"Mesa de centro, blanco, 118x78 cm": "Tavolino da salotto, bianco, 118x78 cm",
 }

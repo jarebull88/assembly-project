@@ -544,4 +544,5 @@ MEMORY = {
 "Atornilla una escuadra de plástico en cada marca con un tornillo largo, con la orejeta pegada a la pata y el soporte hacia dentro.": "Vissez une équerre en plastique sur chaque repère avec une vis longue, languette contre le pied et support vers l'intérieur.",
 "Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Tournez la table et repérez avec le gabarit l'emplacement des équerres sur les deux autres pieds.",
 "Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Vissez l'étagère à chaque équerre avec une vis courte qui traverse la fente du support.",
+"Mesa de centro, blanco, 118x78 cm": "Table basse, blanc, 118x78 cm",
 }

@@ -1,0 +1,55 @@
+{
+  "subtitle": "Couchtisch, weiß, 118x78 cm",
+  "parts": {
+    "top": "Tischplatte",
+    "shelf": "Einlegeboden",
+    "leg-1": "Bein",
+    "leg-2": "Bein",
+    "leg-3": "Bein",
+    "leg-4": "Bein"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Kreuzschlitz-Schraubendreher und eine Ahle oder einen Nagel zum Markieren (nicht enthalten).",
+    "long-screw": "Nimm die lange Schraube (108530); die kurze (109041) ist nicht für die Beine.",
+    "short-screw": "Hier kommen die kurzen Schrauben (109041) hinein, nicht die langen."
+  },
+  "tools": {
+    "screwdriver": "Kreuzschlitz-Schraubendreher"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Leg die Tischplatte umgedreht auf die Decke und dreh in jede Ecke von Hand eine Doppelgewindeschraube ein."
+    },
+    "paso-2": {
+      "title": "Dreh auf jede Schraube ein Bein, von Hand bis zum Anschlag."
+    },
+    "paso-3": {
+      "title": "Hake die Schablone am Fuß der beiden nächstgelegenen Beine ein und markiere mit einer Ahle den Punkt durch das kleine Loch an ihrem Ende. Nimm die Schablone dann ab."
+    },
+    "paso-4": {
+      "title": "Schraube auf jede Markierung einen Kunststoffwinkel mit einer langen Schraube: die Lasche am Bein, die Auflage nach innen."
+    },
+    "paso-5": {
+      "title": "Drehe den Tisch und markiere mit der Schablone die Stellen für die Winkel an den anderen beiden Beinen."
+    },
+    "paso-6": {
+      "title": "Schraub an jeder Markierung einen Kunststoffwinkel fest, mit je einer langen Schraube."
+    },
+    "paso-7": {
+      "title": "Schiebe den Boden zwischen die Beine, aufgelegt auf die Auflagen der vier Winkel."
+    },
+    "paso-8": {
+      "title": "Schraube den Boden mit einer kurzen Schraube durch den Schlitz der Auflage an jeden Winkel."
+    },
+    "paso-9": {
+      "title": "Dreh den Tisch um und stell ihn auf."
+    },
+    "fin": {
+      "title": "Fertig! Der Tisch ist aufgebaut."
+    }
+  }
+}
