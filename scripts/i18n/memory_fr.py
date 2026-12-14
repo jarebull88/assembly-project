@@ -479,4 +479,13 @@ MEMORY = {
 "Apoya la mesa en el otro lado, pon la segunda pata y atorníllala al tablero con dos tornillos.": "Posez la table sur l'autre côté, placez le deuxième pied et vissez-le au plateau avec deux vis.",
 "Pon la mesa boca abajo, mete las dos patas que faltan y atorníllalas al tablero con dos tornillos cada una.": "Retournez la table, placez les deux pieds restants et vissez-les au plateau avec deux vis chacun.",
 "Atornilla dos de las patas a la balda, con dos tornillos cada una.": "Vissez deux des pieds à l'étagère, avec deux vis chacun.",
+"Con el tablero de arriba tumbado de lado sobre la manta, pon una pata por fuera en una esquina y atorníllala con dos tornillos.": "Plateau du haut posé sur le côté sur la couverture, placez un pied à l'extérieur d'un coin et vissez-le avec deux vis.",
+"Apoya el tablero en el otro lado, pon la segunda pata por fuera y atorníllala con dos tornillos.": "Posez le plateau sur l'autre côté, placez le deuxième pied à l'extérieur et vissez-le avec deux vis.",
+"Pon el tablero boca abajo, mete por fuera las dos patas que faltan y atorníllalas con dos tornillos cada una.": "Retournez le plateau, placez à l'extérieur les deux pieds restants et vissez chacun avec deux vis.",
+"Con la balda tumbada de lado sobre la manta, pon una pata por fuera en una esquina y atorníllala con dos tornillos.": "Avec l'étagère posée sur le côté sur la couverture, placez un pied à l'extérieur d'un coin et vissez-le avec deux vis.",
+"Gira la balda al otro lado, pon la segunda pata por fuera y atorníllala con dos tornillos.": "Tournez l'étagère sur l'autre côté, placez le deuxième pied à l'extérieur et vissez-le avec deux vis.",
+"Pon las dos patas que faltan por fuera, con la balda apoyada en otro lado, y atorníllalas con dos tornillos cada una.": "Placez à l'extérieur les deux pieds restants, avec l'étagère posée sur un autre côté, et vissez chacun avec deux vis.",
+"Con las cuatro patas puestas, mete el tablero de arriba por los extremos de las patas y atornilla dos de ellas, con dos tornillos cada una.": "Les quatre pieds en place, glissez le plateau du haut sur les extrémités des pieds et vissez-y deux pieds, avec deux vis chacun.",
+"Gira el conjunto y atornilla las otras dos patas al tablero de arriba, con dos tornillos cada una. Después pon la mesa de pie.": "Retournez l'ensemble et vissez les deux autres pieds au plateau du haut, avec deux vis chacun. Mettez ensuite la table debout.",
+"Aprieta los 16 tornillos con la llave Allen.": "Serrez les 16 vis avec la clé Allen.",
 }

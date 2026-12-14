@@ -480,4 +480,13 @@ MEMORY = {
 "Apoya la mesa en el otro lado, pon la segunda pata y atorníllala al tablero con dos tornillos.": "Apoia a mesa no outro lado, coloca a segunda perna e aparafusa-a ao tampo com dois parafusos.",
 "Pon la mesa boca abajo, mete las dos patas que faltan y atorníllalas al tablero con dos tornillos cada una.": "Vira a mesa ao contrário, coloca as duas pernas que faltam e aparafusa-as ao tampo com dois parafusos cada uma.",
 "Atornilla dos de las patas a la balda, con dos tornillos cada una.": "Aparafusa duas das pernas à prateleira, com dois parafusos cada uma.",
+"Con el tablero de arriba tumbado de lado sobre la manta, pon una pata por fuera en una esquina y atorníllala con dos tornillos.": "Com o tampo de cima deitado de lado sobre a manta, coloca uma perna por fora num canto e aparafusa-a com dois parafusos.",
+"Apoya el tablero en el otro lado, pon la segunda pata por fuera y atorníllala con dos tornillos.": "Apoia o tampo no outro lado, coloca a segunda perna por fora e aparafusa-a com dois parafusos.",
+"Pon el tablero boca abajo, mete por fuera las dos patas que faltan y atorníllalas con dos tornillos cada una.": "Vira o tampo ao contrário, coloca por fora as duas pernas que faltam e aparafusa cada uma com dois parafusos.",
+"Con la balda tumbada de lado sobre la manta, pon una pata por fuera en una esquina y atorníllala con dos tornillos.": "Com a prateleira deitada de lado sobre a manta, coloca uma perna por fora num canto e aparafusa-a com dois parafusos.",
+"Gira la balda al otro lado, pon la segunda pata por fuera y atorníllala con dos tornillos.": "Vira a prateleira para o outro lado, coloca a segunda perna por fora e aparafusa-a com dois parafusos.",
+"Pon las dos patas que faltan por fuera, con la balda apoyada en otro lado, y atorníllalas con dos tornillos cada una.": "Coloca por fora as duas pernas que faltam, com a prateleira apoiada noutro lado, e aparafusa cada uma com dois parafusos.",
+"Con las cuatro patas puestas, mete el tablero de arriba por los extremos de las patas y atornilla dos de ellas, con dos tornillos cada una.": "Com as quatro pernas colocadas, enfia o tampo de cima pelas pontas das pernas e aparafusa duas delas, com dois parafusos cada uma.",
+"Gira el conjunto y atornilla las otras dos patas al tablero de arriba, con dos tornillos cada una. Después pon la mesa de pie.": "Vira o conjunto e aparafusa as outras duas pernas ao tampo de cima, com dois parafusos cada uma. Depois põe a mesa de pé.",
+"Aprieta los 16 tornillos con la llave Allen.": "Aperta os 16 parafusos com a chave Allen.",
 }

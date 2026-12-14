@@ -480,4 +480,13 @@ MEMORY = {
 "Apoya la mesa en el otro lado, pon la segunda pata y atorníllala al tablero con dos tornillos.": "Appoggia il tavolo sull'altro fianco, metti la seconda gamba e avvitala al piano con due viti.",
 "Pon la mesa boca abajo, mete las dos patas que faltan y atorníllalas al tablero con dos tornillos cada una.": "Capovolgi il tavolo, metti le due gambe rimanenti e avvitale al piano con due viti ciascuna.",
 "Atornilla dos de las patas a la balda, con dos tornillos cada una.": "Avvita due delle gambe al ripiano, con due viti ciascuna.",
+"Con el tablero de arriba tumbado de lado sobre la manta, pon una pata por fuera en una esquina y atorníllala con dos tornillos.": "Con il piano superiore appoggiato su un fianco sulla coperta, metti una gamba all'esterno di un angolo e avvitala con due viti.",
+"Apoya el tablero en el otro lado, pon la segunda pata por fuera y atorníllala con dos tornillos.": "Appoggia il piano sull'altro fianco, metti la seconda gamba all'esterno e avvitala con due viti.",
+"Pon el tablero boca abajo, mete por fuera las dos patas que faltan y atorníllalas con dos tornillos cada una.": "Capovolgi il piano, metti all'esterno le due gambe rimanenti e avvitale con due viti ciascuna.",
+"Con la balda tumbada de lado sobre la manta, pon una pata por fuera en una esquina y atorníllala con dos tornillos.": "Con il ripiano appoggiato su un fianco sulla coperta, metti una gamba all'esterno di un angolo e avvitala con due viti.",
+"Gira la balda al otro lado, pon la segunda pata por fuera y atorníllala con dos tornillos.": "Gira il ripiano sull'altro fianco, metti la seconda gamba all'esterno e avvitala con due viti.",
+"Pon las dos patas que faltan por fuera, con la balda apoyada en otro lado, y atorníllalas con dos tornillos cada una.": "Metti all'esterno le due gambe rimanenti, con il ripiano appoggiato su un altro fianco, e avvitale con due viti ciascuna.",
+"Con las cuatro patas puestas, mete el tablero de arriba por los extremos de las patas y atornilla dos de ellas, con dos tornillos cada una.": "Con le quattro gambe montate, infila il piano superiore sulle estremità delle gambe e avvita due gambe, con due viti ciascuna.",
+"Gira el conjunto y atornilla las otras dos patas al tablero de arriba, con dos tornillos cada una. Después pon la mesa de pie.": "Gira l'insieme e avvita le altre due gambe al piano superiore, con due viti ciascuna. Poi metti il tavolo in piedi.",
+"Aprieta los 16 tornillos con la llave Allen.": "Stringi le 16 viti con la chiave a brugola.",
 }

@@ -480,4 +480,13 @@ MEMORY = {
 "Apoya la mesa en el otro lado, pon la segunda pata y atorníllala al tablero con dos tornillos.": "Stell den Tisch auf die andere Seite, setz das zweite Bein ein und schraub es mit zwei Schrauben an der Platte fest.",
 "Pon la mesa boca abajo, mete las dos patas que faltan y atorníllalas al tablero con dos tornillos cada una.": "Dreh den Tisch auf den Kopf, setz die zwei übrigen Beine ein und schraub sie mit je zwei Schrauben an der Platte fest.",
 "Atornilla dos de las patas a la balda, con dos tornillos cada una.": "Schraub zwei der Beine am Einlegeboden fest, mit je zwei Schrauben.",
+"Con el tablero de arriba tumbado de lado sobre la manta, pon una pata por fuera en una esquina y atorníllala con dos tornillos.": "Leg die obere Platte seitlich auf die Decke, setz ein Bein außen an eine Ecke und schraub es mit zwei Schrauben fest.",
+"Apoya el tablero en el otro lado, pon la segunda pata por fuera y atorníllala con dos tornillos.": "Stell die Platte auf die andere Seite, setz das zweite Bein außen an und schraub es mit zwei Schrauben fest.",
+"Pon el tablero boca abajo, mete por fuera las dos patas que faltan y atorníllalas con dos tornillos cada una.": "Dreh die Platte um, setz die zwei übrigen Beine außen an und schraub jedes mit zwei Schrauben fest.",
+"Con la balda tumbada de lado sobre la manta, pon una pata por fuera en una esquina y atorníllala con dos tornillos.": "Leg den Einlegeboden seitlich auf die Decke, setz ein Bein außen an eine Ecke und schraub es mit zwei Schrauben fest.",
+"Gira la balda al otro lado, pon la segunda pata por fuera y atorníllala con dos tornillos.": "Dreh den Einlegeboden auf die andere Seite, setz das zweite Bein außen an und schraub es mit zwei Schrauben fest.",
+"Pon las dos patas que faltan por fuera, con la balda apoyada en otro lado, y atorníllalas con dos tornillos cada una.": "Setz die zwei übrigen Beine außen an, mit dem Einlegeboden auf einer anderen Seite, und schraub jedes mit zwei Schrauben fest.",
+"Con las cuatro patas puestas, mete el tablero de arriba por los extremos de las patas y atornilla dos de ellas, con dos tornillos cada una.": "Mit allen vier Beinen: Schieb die obere Platte über die Beinenden und schraub zwei der Beine daran fest, mit je zwei Schrauben.",
+"Gira el conjunto y atornilla las otras dos patas al tablero de arriba, con dos tornillos cada una. Después pon la mesa de pie.": "Dreh das Ganze um und schraub die anderen zwei Beine an der oberen Platte fest, mit je zwei Schrauben. Stell den Tisch dann auf.",
+"Aprieta los 16 tornillos con la llave Allen.": "Zieh die 16 Schrauben mit dem Inbusschlüssel fest.",
 }

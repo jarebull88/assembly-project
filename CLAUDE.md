@@ -16,7 +16,7 @@ Web de tutoriales interactivos para montar productos que requieren ensamblaje. C
 - **Identidad de cada producto:** nombre, subtítulo y referencia, tal y como figuran en la ficha de la tienda (Jorge los aporta). Ej.: `RAGGBERG` · `Banco zapatero, pino, 60x35x45 cm` · `20611127` (se muestra `206.111.27`). El subtítulo va en los textos por idioma.
 - **Una carpeta por producto: `products/<tienda>-<referencia>/`** (p. ej. `ikea-20611127`). Dentro: datos, textos, `media/` (foto sobre fondo blanco para portada y buscador; plano de medidas opcional) y `source/` (manual PDF y originales).
 - **Variantes de color o acabado = una sola guía** (`variants` en el producto, ver `docs/formato-producto.md`): mismo manual y mismo modelo, varias referencias. Cada referencia tiene su dirección (canonical a la principal), su foto en color y su enlace a la tienda; el 3D sigue blanco. Una variante nunca duplica carpeta, datos ni manual. Si un acabado cambia el montaje, es otro producto.
-- **El manual PDF es material de trabajo temporal:** se usa para hacer la guía y después se borra. Nunca se sube (`source/` está en `.gitignore`: el repositorio es público y el manual no debe poder descargarse). Si hace falta revisar una guía más adelante, Jorge lo vuelve a aportar.
+- **El manual PDF es material de trabajo temporal:** se usa para hacer la guía y se borra **solo cuando Jorge dice «publica»** (hasta entonces puede haber ajustes y hay que poder volver a mirarlo; si ya se borró, Jorge lo vuelve a aportar). Nunca se sube (`source/` está en `.gitignore`: el repositorio es público y el manual no debe poder descargarse). Si hace falta revisar una guía más adelante, Jorge lo vuelve a aportar.
 
 ## Arquitectura (4 capas)
 
