@@ -204,7 +204,7 @@ D3 = D2 + LG
 
 def mark_step(sid, ks, pose, end_pose, prev, via=None):
     """la plantilla se engancha en el pie de la pata, se marca con un destornillador y se quita (2 patas)"""
-    st = dict(pose); st.update(build(prev)); acts = []
+    st = dict(pose); st.update(build(prev)); acts = []; zooms = []
     for n, k in enumerate(ks):
         tp = f"tp-{k}"; a = 0.4 + n * 2.2; sx = CORNERS[k][0]
         p = list(find(tp)["pos"]); q = [r(p[0] - sx * 0.08), p[1], p[2]]       # la plantilla llega y se retira por el lado del centro
@@ -215,23 +215,31 @@ def mark_step(sid, ks, pose, end_pose, prev, via=None):
                  {"do": "move", "part": tp, "to": q, "t": [r(a + 1.5), r(a + 2.0)]},
                  {"do": "hide", "part": tp, "t": [r(a + 2.0), r(a + 2.1)]}]
         acts.append(tool("screwdriver-cross", [r(sx * 0.46), r(0.16), r(CORNERS[k][1] * 0.2)], [r(a + 0.5), r(a + 1.5)], tilt=-20, size=0.14))
+        # la plantilla va en la cara de dentro de la pata: el círculo la mira desde el centro del mueble
+        zooms.append({"in": tp, "at": [0, 0.17, 0], "radius": 0.06, "t": [r(a), r(a + 2.0)], "view": [sx, -0.35, -0.15]})
     dur = r(0.4 + len(ks) * 2.2 + 0.4)
     if end_pose:
         acts += turn(dur, end_pose, 1.6, via); dur = r(dur + 1.8)
-    return {"id": sid, "duration": dur, "camera": "side", "use": ["bare"], "state": st, "actions": acts,
+    return {"id": sid, "duration": dur, "camera": "side", "use": ["bare"], "state": st, "actions": acts, "zoom": zooms,
             "parts": [{"part": "show-tp", "qty": 1}]}
 
 def bracket_step(sid, ks, pose, prev, end_pose=None, via=None):
-    st = dict(pose); st.update(build(prev)); acts = []
+    st = dict(pose); st.update(build(prev)); acts = []; zooms = []
     for n, k in enumerate(ks):
         sx = CORNERS[k][0]; a = 0.4 + n * 2.6
-        s_, a_ = insert_from(f"br-{k}", "x", -sx * 0.06, a, 0.6); st.update(s_); acts += a_
+        br = f"br-{k}"; p = list(find(br)["pos"])
+        st[br] = {"visible": False, "pos": [r(p[0] - sx * 0.06), p[1], p[2]]}         # llega desde el centro del mueble
+        acts += [{"do": "show", "part": br, "t": [r(a), r(a + 0.05)]},
+                 {"do": "move", "part": br, "to": p, "t": [r(a), r(a + 0.6)]},
+                 {"do": "highlight", "part": br, "t": [r(a), r(a + 2.0)]}]
         s_, a_ = screw_in([f"bs-{k}"], a + 0.8, turns=5, dist=0.015); st.update(s_); acts += a_
         acts.append(tool("screwdriver-cross", [r(sx * 0.46), r(0.16), r(CORNERS[k][1] * 0.2)], [r(a + 0.8), r(a + 1.9)], tilt=-20, size=0.14))
+        # las escuadras van en la cara de dentro de la pata: el círculo las mira desde el centro del mueble
+        zooms.append({"in": br, "at": [0, 0, 0.008], "radius": 0.05, "t": [r(a), r(a + 2.2)], "view": [sx, -0.35, -0.15]})
     dur = r(0.4 + len(ks) * 2.6 + 0.4)
     if end_pose:
         acts += turn(dur, end_pose, 1.6, via); dur = r(dur + 1.8)
-    return {"id": sid, "duration": dur, "camera": "side", "use": ["bare"], "state": st, "actions": acts,
+    return {"id": sid, "duration": dur, "camera": "side", "use": ["bare"], "state": st, "actions": acts, "zoom": zooms,
             "parts": [{"part": "show-br", "qty": len(ks)}, {"part": "show-s1", "qty": len(ks)}],
             "notes": [{"type": "info", "text": "notes.long-screw"}]}
 
