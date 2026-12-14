@@ -1,0 +1,233 @@
+"""Genera products/ikea-60282186/product.json (LACK estantería de pared 30x190: modelo, cámaras y pasos).
+
+Uso: python3 scripts/products/ikea-60282186.py products/ikea-60282186/product.json
+Editar este script y regenerar; no editar el JSON a mano. Los textos (i18n) no se tocan aquí.
+
+Manual AA-2699147-2: un fondo de 30 × 190 cm con siete estantes de 5 cm (hueco de 25,9 cm entre ellos) que se fijan por detrás con
+dos tornillos largos 104323 cada uno (llave en Z 100001). Dos montajes: vertical (placa 120942 arriba, por detrás, atornillada al estante de
+arriba con dos tornillos largos y dos tornillos de pared) y horizontal (tres placas con tres tornillos cortos 109053 cada una y un tornillo
+de pared por placa, entre dos personas).
+Coordenadas: la pared es el plano z = 0 (el cuarto delante, z > 0), y arriba. La estantería (grupo `unit`) cuelga con su fondo en z = 0.
+Dudas del montaje (la placa, el tornillo de pared) en NOTAS.md.
+"""
+import json, math, re, sys
+from flat_tools import tool, people, fit_tools
+from sino import wall_screw_sino
+r = lambda v: round(v, 4)
+
+def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
+    n = {"id": id, "use": use}
+    if params: n["params"] = params
+    if material: n["material"] = material
+    if pos: n["pos"] = [r(x) for x in pos]
+    if rot: n["rot"] = rot
+    if scale: n["scale"] = scale
+    if visible is not None: n["visible"] = visible
+    if children: n["children"] = children
+    return n
+
+# ---------------- medidas ----------------
+BW, BT, ST, SD = 0.30, 0.019, 0.05, 0.261       # fondo (ancho, grosor), grosor y fondo de los estantes
+GAP = 0.259                                     # hueco entre estantes
+PITCH = ST + GAP
+H = 7 * ST + 6 * GAP                            # 1,904 m
+SC = [r(H - ST / 2 - PITCH * i) for i in range(7)]       # centro de cada estante (0 = el de arriba)
+COMP = [r(SC[i] - PITCH / 2) for i in range(6)]          # centro de cada hueco entre estantes
+SX = 0.105                                      # los dos tornillos de cada estante
+TOPY = 1.899                                    # el estante de arriba se atornilla por la placa, 5 mm por debajo de su canto
+PL_HOLES = [(-0.07, 0.009), (-0.025, -0.009), (0.04, 0.009), (0.085, -0.009)]   # (x, y de la forma): en el mundo la y sale invertida
+Y0 = 0.1                                        # altura del suelo a la estantería colgada en vertical
+YH = 1.45                                       # altura del centro en horizontal
+PLH = [0, 3, 5]                                 # huecos donde van las tres placas en horizontal
+
+shelves = []
+for i in range(7):
+    sy = SC[i]; z = BT + SD / 2
+    kids = [node(f"sl-{i}-{j}", "lib:ikea-104323", [sx * SX, 0 if i else r(TOPY - sy), r(-z)], rot=[-90, 0, 0], visible=False) for j, sx in ((1, -1), (2, 1))]
+    shelves.append(node(f"shelf-{i}", "gen:box", [0, sy, z], params={"w": BW, "h": ST, "d": SD}, children=kids))
+back = node("back", "gen:box", [0, H / 2, BT / 2], params={"w": BW, "h": H, "d": BT})
+plates = [node("plate-top", "lib:ikea-120942", [0, TOPY, 0], rot=[-90, 0, 0], visible=False)]
+plates += [node(f"plate-{k}", "lib:ikea-120942", [0, COMP[c], 0], rot=[-90, 0, 0], visible=False) for k, c in enumerate(PLH)]
+shorts = []
+for k, c in enumerate(PLH):
+    for j, (hx, hy) in enumerate((PL_HOLES[0], PL_HOLES[2], PL_HOLES[1])):
+        shorts.append(node(f"ss-{k}-{j}", "lib:ikea-109053", [hx, r(COMP[c] - hy), -0.002], rot=[-90, 0, 0], visible=False))
+unit = node("unit", "group", children=[back, *shelves, *plates, *shorts])
+
+# tornillos de pared (en el mundo): arriba, vertical y en horizontal
+def wall_screw(id_, x, y, z): return node(id_, "lib:wall-screw", [x, y, z], rot=[90, 0, 0], visible=False)
+VX = [-0.025, 0.085]                            # los dos agujeros de arriba, accesibles por encima del estante
+VWS = [wall_screw(f"ws-v{j+1}", x, r(Y0 + TOPY + 0.009), 0.0) for j, x in enumerate(VX)]
+def h_world(local_x, local_y): return [r(0.952 - local_y), r(YH + local_x)]
+HWS = []
+for k, c in enumerate(PLH):
+    x, y = h_world(PL_HOLES[3][0], COMP[c] - PL_HOLES[3][1])
+    HWS.append(wall_screw(f"ws-h{k+1}", x, y, BT))
+SHOW = [
+    ("show-sl", "lib:ikea-104323", [-0.3, 0.004, 0.72], [0, 0, 90]),
+    ("show-ss", "lib:ikea-109053", [-0.18, 0.004, 0.72], [0, 0, 90]),
+    ("show-key", "lib:ikea-100001", [-0.08, 0.003, 0.72], [-90, 0, 0]),
+    ("show-pl", "lib:ikea-120942", [0.25, 0.002, 0.72], [0, 0, 0]),
+]
+model = [
+    node("blanket", "gen:box", [0, 0.001, 0], params={"w": 2.1, "h": 0.002, "d": 2.2, "outline": False}, material="soft", visible=False),
+    node("wall", "gen:box", [0, 1.4, -0.012], params={"w": 5.0, "h": 2.8, "d": 0.02, "outline": False}, material="soft", visible=False),
+    unit, *VWS, *HWS,
+    *[node(i, u, p, rot=rt, visible=False) for i, u, p, rt in SHOW],
+]
+
+def find(id_, nodes=None):
+    for n in (nodes if nodes is not None else model):
+        if n["id"] == id_: return n
+        c = find(id_, n.get("children", [])) if n.get("children") else None
+        if c: return c
+    return None
+vis = lambda ids, v=True: {i: {"visible": v} for i in ids}
+SH = [f"shelf-{i}" for i in range(7)]
+SL = [f"sl-{i}-{j}" for i in range(7) for j in (1, 2)]
+SLN = [f"sl-{i}-{j}" for i in range(1, 7) for j in (1, 2)]; SL0 = ["sl-0-1", "sl-0-2"]
+PLS = ["plate-top"] + [f"plate-{k}" for k in range(3)]
+SS = [n["id"] for n in shorts]
+HW = SL + PLS + SS + [w["id"] for w in VWS + HWS]
+states = {"bare": {"nodes": vis(HW, False)}, "wall": {"nodes": {"wall": {"visible": True}}}}
+LYING = {"pos": [0, 0.282, -0.95], "rot": [90, 0, 0]}          # tumbada sobre la manta con el fondo hacia arriba y los estantes colgando
+HUNG_V = {"pos": [0, Y0, 0], "rot": [0, 0, 0]}
+HUNG_H = {"pos": [0.952, YH, 0], "rot": [0, 0, 90]}
+UNIT_LY = {"unit": LYING, "blanket": {"visible": True}}
+
+def screw_in(ids_, t0, gap=0.5, dist=0.012, turns=3, dur=0.7, axis_y=True):
+    """tornillos que aparecen fuera de su agujero (por detrás) y entran girando"""
+    st, acts = {}, []
+    for k, i in enumerate(ids_):
+        p = find(i)["pos"]; q = [p[0], p[1], r(p[2] - dist)]
+        st[i] = {"visible": False, "pos": q}
+        a = t0 + k * gap
+        acts += [{"do": "show", "part": i, "t": [r(a), r(a + 0.05)]},
+                 {"do": "move", "part": i, "to": p, "t": [r(a), r(a + dur)]},
+                 {"do": "screw", "part": i, "axis": "y", "turns": turns, "t": [r(a), r(a + dur)]},
+                 {"do": "highlight", "part": i, "t": [r(a), r(a + dur + 0.1)]}]
+    return st, acts
+
+steps = []
+# --- comprobar piezas
+st = {"blanket": {"visible": True}, "unit": {"pos": [0, 0, 0], "rot": [0, 0, 0]}, "back": {"pos": [-0.6, 0.012, 0], "rot": [90, 0, 0]}}
+for i in range(7):
+    st[f"shelf-{i}"] = {"pos": [r(-0.1 + 0.34 * (i % 4)), 0.027, -0.5 if i < 4 else -0.1], "rot": [0, 0, 0]}
+st.update(vis(PLS[:0]))
+for k in range(3): st[f"plate-{k}"] = {"visible": True, "pos": [r(-0.1 + 0.34 * k), 0.004, 0.45], "rot": [0, 0, 0]}
+st.update(vis([s[0] for s in SHOW]))
+steps.append({"id": "piezas", "duration": 9, "camera": "parts", "inventory": True, "use": ["bare"], "state": st,
+    "actions": [{"do": "highlight", "part": "back", "t": [0.3, 1.5]}, {"do": "highlight", "part": SH, "t": [1.5, 2.8]},
+                {"do": "highlight", "part": ["plate-0", "plate-1", "plate-2"], "t": [2.8, 3.9]}, {"do": "highlight", "part": ["show-sl", "show-ss", "show-key"], "t": [3.9, 5.2]}],
+    "parts": [{"part": "back", "qty": 1}, {"part": "shelf-0", "qty": 7}, {"part": "show-pl", "qty": 3}, {"part": "show-sl", "qty": 14},
+              {"part": "show-ss", "qty": 9}, {"part": "show-key", "qty": 1}],
+    "notes": [{"type": "info", "text": "notes.need-tools"}, {"type": "warning", "text": "notes.wall-load"}]})
+
+# --- 1 doce tornillos largos con la llave en Z (dos por estante, menos el de arriba)
+st = dict(UNIT_LY); st.update(vis(SLN, False)); acts = []
+s_, a_ = screw_in(SLN, 0.4, gap=0.55, turns=5, dur=0.55); st.update(s_); acts += a_
+acts.append(tool("allen-z", [0.5, 0.55, 0.0], [0.4, None], tilt=-20, size=0.16))
+steps.append({"id": "paso-1", "duration": r(0.4 + 12 * 0.55 + 0.6), "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
+    "parts": [{"part": "show-sl", "qty": 12}, {"part": "show-key", "qty": 1}],
+    "zoom": [{"in": "sl-1-1", "at": [0, -0.01, 0.0], "radius": 0.05, "t": [0.4, 2.0], "view": [-0.4, -1, -0.5]}]})
+D1 = SLN
+
+# --- 2v la placa por detrás, arriba del todo, con dos tornillos largos por sus ranuras
+st = dict(UNIT_LY); st.update(vis(D1))
+pp = find("plate-top")["pos"]
+st["plate-top"] = {"visible": False, "pos": [pp[0], pp[1], r(pp[2] - 0.08)]}
+acts = [{"do": "show", "part": "plate-top", "t": [0.4, 0.45]}, {"do": "move", "part": "plate-top", "to": pp, "t": [0.4, 1.2]}, {"do": "highlight", "part": "plate-top", "t": [0.4, 2.2]}]
+s_, a_ = screw_in(SL0, 1.5, gap=0.8, turns=5); st.update(s_); acts += a_
+acts.append(tool("allen-z", [0.5, 0.55, 0.9], [1.4, None], tilt=-20, size=0.16))
+steps.append({"id": "paso-2v", "duration": 4.4, "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
+    "parts": [{"part": "show-pl", "qty": 1}, {"part": "show-sl", "qty": 2}],
+    "zoom": [{"in": "plate-top", "at": [0, 0.003, 0], "radius": 0.07, "t": [0.4, 4.2], "view": [-0.3, -1, 0.3]}]})
+D2V = D1 + SL0 + ["plate-top"]
+
+# --- 3v se cuelga: nivel, lápiz por los agujeros de la placa y dos tornillos de pared
+st = {"unit": HUNG_V, "blanket": {"visible": False}}; st.update(vis(D2V)); acts = []
+for j, ws in enumerate([w["id"] for w in VWS]):
+    p = find(ws)["pos"]; a = 1.6 + j * 1.5
+    st[ws] = {"visible": False, "pos": [p[0], p[1], r(p[2] + 0.04)]}
+    acts += [{"do": "click", "at": [p[0], p[1], -0.0015], "t": [r(a - 0.6), r(a)]},
+             {"do": "show", "part": ws, "t": [r(a), r(a + 0.05)]}, {"do": "move", "part": ws, "to": p, "t": [r(a), r(a + 0.9)]},
+             {"do": "screw", "part": ws, "axis": "y", "turns": 4, "t": [r(a), r(a + 0.9)]}, {"do": "highlight", "part": ws, "t": [r(a), r(a + 1.0)]}]
+acts += [tool("tape", [-0.28, r(Y0 + 1.2), 0.2], [0.0, 1.0], size=0.34),
+         tool("level", [0.16, r(Y0 + 1.5), 0.16], [0.2, 1.0], size=0.32),
+         tool("pencil", [0.12, r(Y0 + TOPY - 0.1), 0.14], [0.5, 2.6], tilt=150, size=0.14),
+         tool("screwdriver-flat", [0.25, r(Y0 + TOPY + 0.08), 0.14], [1.6, None], tilt=60, size=0.16)]
+steps.append({"id": "paso-3v", "duration": 5.2, "camera": "wall-top", "use": ["bare", "wall"], "state": st, "actions": acts,
+    "notes": [{"type": "warning", "text": "notes.wall-screws"}]})
+
+# --- 2h tres placas por detrás (a 18 mm de los bordes) con tres tornillos cortos cada una
+st = dict(UNIT_LY); st.update(vis(D1)); acts = []
+D2H = list(D1)
+s_, a_ = screw_in(SL0, 0.2, gap=0.3, turns=5, dur=0.5); st.update(s_); acts += a_       # el estante de arriba (los dos que faltan)
+D2H += SL0
+t0 = 1.2
+for k in range(3):
+    pk = f"plate-{k}"; pp = find(pk)["pos"]; a = t0 + k * 2.6
+    st[pk] = {"visible": False, "pos": [pp[0], pp[1], r(pp[2] - 0.08)]}
+    acts += [{"do": "show", "part": pk, "t": [r(a), r(a + 0.05)]}, {"do": "move", "part": pk, "to": pp, "t": [r(a), r(a + 0.7)]}, {"do": "highlight", "part": pk, "t": [r(a), r(a + 2.0)]}]
+    s_, a_ = screw_in([f"ss-{k}-{j}" for j in range(3)], a + 0.8, gap=0.35, turns=4, dur=0.5); st.update(s_); acts += a_
+acts.append(tool("screwdriver-cross", [0.5, 0.55, 0.0], [1.2, None], tilt=-20, size=0.16))
+steps.append({"id": "paso-2h", "duration": r(t0 + 3 * 2.6 + 0.4), "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
+    "parts": [{"part": "show-pl", "qty": 3}, {"part": "show-ss", "qty": 9}],
+    "zoom": [{"in": "plate-0", "at": [0, 0.003, 0], "radius": 0.08, "t": [1.2, 3.8], "view": [-0.3, -1, 0.3]}]})
+D2HALL = D2H + [f"plate-{k}" for k in range(3)] + SS
+
+def hang_h(sid, k, t_people, level=False):
+    ws = f"ws-h{k+1}"; st = {"unit": HUNG_H, "blanket": {"visible": False}}; st.update(vis(D2HALL))
+    for j in range(k): st[f"ws-h{j+1}"] = {"visible": True}
+    p = find(ws)["pos"]; st[ws] = {"visible": False, "pos": [p[0], p[1], r(p[2] + 0.04)]}
+    acts = people(-0.95, 0.95, 0.1, YH, 0.0, None, reach=0.3, pose="wall")
+    acts += [{"do": "click", "at": [p[0], p[1], 0.0], "t": [0.6, 1.2]},
+             {"do": "show", "part": ws, "t": [1.3, 1.35]}, {"do": "move", "part": ws, "to": p, "t": [1.3, 2.2]},
+             {"do": "screw", "part": ws, "axis": "y", "turns": 4, "t": [1.3, 2.2]}, {"do": "highlight", "part": ws, "t": [1.3, 2.3]},
+             tool("pencil", [p[0] + 0.1, p[1] - 0.06, 0.4], [0.3, 1.3], tilt=150, size=0.14),
+             tool("screwdriver-flat", [p[0] + 0.15, p[1] + 0.12, 0.4], [1.3, None], tilt=60, size=0.16)]
+    if level: acts.append(tool("level", [p[0], r(YH + 0.26), 0.3], [0.1, 1.2], size=0.42))
+    z = {"id": sid, "duration": 3.4, "camera": "wall-h", "use": ["bare", "wall"], "state": st, "actions": acts,
+         "notes": [{"type": "warning", "text": "notes.wall-screws"}]}
+    return z
+steps.append(hang_h("paso-3h", 0, 0))
+steps.append(hang_h("paso-4h", 2, 0, level=True))
+steps.append(hang_h("paso-5h", 1, 0))
+
+steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare", "wall"], "state": {"unit": HUNG_V, "blanket": {"visible": False}, **vis(D2V), **vis([w["id"] for w in VWS])}, "actions": []})
+steps.append({"id": "fin-h", "duration": 14, "camera": "done-h", "use": ["bare", "wall"], "state": {"unit": HUNG_H, "blanket": {"visible": False}, **vis(D2HALL), **vis([w["id"] for w in HWS])}, "actions": []})
+
+COMMON = ["piezas", "paso-1"]
+product = {
+    "id": "ikea-60282186", "added": "2026-12-14T17:00:00Z", "brand": "IKEA", "name": "LACK", "reference": "60282186", "category": "furniture",
+    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-blanco-60282186/",
+    "variants": [
+        {"reference": "60430592", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-efecto-roble-tinte-blanco-60430592/"},
+        {"reference": "00592870", "photo": "photo-negro-azul.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-negro-azul-00592870/"},
+        {"reference": "80430591", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-negro-marron-80430591/"},
+    ],
+    "manual": "AA-2699147-2",
+    "dimensions": {"width_cm": 30, "depth_cm": 28, "height_cm": 190},
+    "assembly": {"people": 2, "wallFix": True, "tools": ["tools.screwdriver", "tools.allen-z", "tools.pencil", "tools.level", "tools.tape"], "difficulty": 3},
+    "model": model,
+    "cameras": {
+        "parts": {"pos": [0.2, 3.9, 1.7], "target": [0.2, 0, 0.1]},
+        "lie": {"pos": [1.7, 1.9, 1.9], "target": [0, 0.15, 0]},
+        "wall-top": {"pos": [0.45, 2.45, 0.95], "target": [0, 1.98, 0.05]},
+        "wall-h": {"pos": [0.0, 1.6, 3.9], "target": [0, 1.45, 0]},
+        "done": {"pos": [1.6, 1.3, 2.6], "target": [0, 1.05, 0.1], "autoRotate": 12},
+        "done-h": {"pos": [1.2, 1.5, 3.0], "target": [0, 1.45, 0.1], "autoRotate": 12},
+    },
+    "states": states,
+    "steps": steps,
+    "tutorials": [
+        {"id": "vertical", "steps": COMMON + ["paso-2v", "paso-3v", "fin"]},
+        {"id": "horizontal", "steps": COMMON + ["paso-2h", "paso-3h", "paso-4h", "paso-5h", "fin-h"]},
+    ],
+}
+wall_screw_sino(product["steps"], model, node)
+fit_tools(product["steps"])
+out = json.dumps(product, ensure_ascii=False, indent=2)
+out = re.sub(r'\[\s+([-\d.,\s]+?)\s+\]', lambda m: '[' + ', '.join(x.strip() for x in m.group(1).split(',')) + ']', out)
+open(sys.argv[1], 'w').write(out + '\n')

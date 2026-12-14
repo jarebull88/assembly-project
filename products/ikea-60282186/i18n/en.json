@@ -1,0 +1,80 @@
+{
+  "subtitle": "Wall shelving unit, white, 30x190 cm",
+  "parts": {
+    "back": "Back panel",
+    "shelf-0": "Shelf",
+    "shelf-1": "Shelf",
+    "shelf-2": "Shelf",
+    "shelf-3": "Shelf",
+    "shelf-4": "Shelf",
+    "shelf-5": "Shelf",
+    "shelf-6": "Shelf"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a Phillips screwdriver, a flat screwdriver, a pencil, a spirit level and a tape measure (not included). The Z-shaped key comes in the box.",
+    "wall-load": "Wall screws and plugs are not included. Check that your wall can hold the weight of the shelving unit and of whatever you put on it.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, ask for advice."
+  },
+  "tools": {
+    "screwdriver": "Phillips screwdriver",
+    "screwdriver-flat": "flat screwdriver",
+    "allen-z": "Z-shaped key",
+    "pencil": "pencil",
+    "level": "spirit level",
+    "tape": "tape measure"
+  },
+  "tutorials": {
+    "vertical": "Vertical",
+    "horizontal": "Horizontal"
+  },
+  "variants": {
+    "60282186": {
+      "label": "white"
+    },
+    "60430592": {
+      "label": "white stained oak effect",
+      "subtitle": "Wall shelving unit, white stained oak effect, 30x190 cm"
+    },
+    "00592870": {
+      "label": "black-blue",
+      "subtitle": "Wall shelving unit, black-blue, 30x190 cm"
+    },
+    "80430591": {
+      "label": "black-brown",
+      "subtitle": "Wall shelving unit, black-brown, 30x190 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "With the back panel lying on the blanket and the shelves underneath, screw two long screws into each shelf with the Z-shaped key, except the top one."
+    },
+    "paso-2v": {
+      "title": "Place the plate at the back, right at the top, and screw it to the top shelf with two long screws through its slots."
+    },
+    "paso-3v": {
+      "title": "Hold the shelving unit against the wall with the spirit level, mark the two upper holes of the plate with a pencil and screw a wall screw into each mark."
+    },
+    "paso-2h": {
+      "title": "Screw in the two long screws of the top shelf and put a plate in each of three gaps, 18 mm from the edges, with three short screws each."
+    },
+    "paso-3h": {
+      "title": "Two people hold the shelving unit against the wall; mark the hole of the plate at one end with a pencil and screw a wall screw into the mark."
+    },
+    "paso-4h": {
+      "title": "Put the spirit level on the shelving unit, mark the hole of the plate at the other end and screw in another wall screw."
+    },
+    "paso-5h": {
+      "title": "Mark the hole of the centre plate and screw in the third wall screw."
+    },
+    "fin": {
+      "title": "Done! The shelving unit is hung."
+    },
+    "fin-h": {
+      "title": "Done! The shelving unit is hung."
+    }
+  }
+}

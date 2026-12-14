@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { styledMesh } from '../../src/engine/style';
 import { define } from '../types';
-import { box, boxUnion, crossSlot, domeHead, lathe, screwThread } from '../shapes';
+import { box, boxUnion, crossSlot, domeHead, lathe, screwThread, topMark } from '../shapes';
 
 const mm = 0.001;
 
@@ -113,6 +113,44 @@ export const lack = [
         const plate = styledMesh(new THREE.ExtrudeGeometry(s, { depth: 1.2 * mm, bevelEnabled: false, curveSegments: 20 }).translate(sx * px, 0, bz), { tone: 'metal', edges: 30 });
         g.add(plate);
       }
+      return g;
+    },
+  }),
+  define({
+    id: 'lib:ikea-104323', category: 'hardware', ikeaCode: '104323',
+    description: 'Tornillo largo de cabeza avellanada con hueco hexagonal (se aprieta con la llave en Z 100001): 70 mm, rosca gruesa en casi todo el vástago (la 104325 es igual). Une cada estante al fondo de la estantería de pared LACK. Origen en la cara de la cabeza, vástago hacia −Y',
+    build: () => {
+      const g = new THREE.Group();
+      g.add(styledMesh(lathe([[0, 0], [4.8 * mm, 0], [4.8 * mm, -0.6 * mm], [2.6 * mm, -3.6 * mm], [0, -3.6 * mm]], 28), { tone: 'metal', edges: 40 }));
+      g.add(topMark(new THREE.CircleGeometry(2.4 * mm, 6), 0.2 * mm));
+      g.add(screwThread(2.4 * mm, 3.9 * mm, -70 * mm, -3.6 * mm, 3.4 * mm, 'metal', 8 * mm));
+      return g;
+    },
+    holes: () => [{ at: [0, -70 * mm, 0], dir: [0, 1, 0], len: 70.5 * mm, r: 2.6 * mm }],
+  }),
+  define({
+    id: 'lib:ikea-109053', category: 'hardware', ikeaCode: '109053',
+    description: 'Tornillo corto de cabeza avellanada con huella de estrella, 4 × 25 mm (sujeta las placas de la estantería de pared LACK en horizontal). Origen en la cara de la cabeza, vástago hacia −Y',
+    build: () => {
+      const g = new THREE.Group();
+      g.add(styledMesh(lathe([[0, 0], [4 * mm, 0], [4 * mm, -0.4 * mm], [2 * mm, -2.4 * mm], [0, -2.4 * mm]], 24), { tone: 'metal', edges: 40 }));
+      g.add(crossSlot(4.2 * mm, 0.8 * mm));
+      g.add(screwThread(1.5 * mm, 2.4 * mm, -25 * mm, -2.4 * mm, 2.1 * mm, 'metal', 4 * mm));
+      return g;
+    },
+    holes: () => [{ at: [0, -25 * mm, 0], dir: [0, 1, 0], len: 25.5 * mm, r: 1.7 * mm }],
+  }),
+  define({
+    id: 'lib:ikea-120942', category: 'hardware', ikeaCode: '120942',
+    description: 'Placa de chapa para colgar la estantería de pared LACK (las 120943, 120944 y 10212440 son iguales): 264 × 40 × 2 mm, con una ranura alargada en cada extremo (por ellas pasan los tornillos largos), cuatro agujeros redondos repartidos en zigzag (los de la pared y los tornillos cortos) y una cruz en el centro. Plana, centrada, el grosor hacia +Y',
+    build: () => {
+      const g = new THREE.Group(), L = 264 * mm, Wd = 40 * mm, t = 2 * mm;
+      const s = new THREE.Shape([new THREE.Vector2(-L / 2, -Wd / 2), new THREE.Vector2(L / 2, -Wd / 2), new THREE.Vector2(L / 2, Wd / 2), new THREE.Vector2(-L / 2, Wd / 2)]);
+      const slot = (cx: number) => { const p = new THREE.Path(), r = 5 * mm, l = 6 * mm; p.moveTo(cx - l, -r); p.lineTo(cx + l, -r); p.absarc(cx + l, 0, r, -Math.PI / 2, Math.PI / 2, false); p.lineTo(cx - l, r); p.absarc(cx - l, 0, r, Math.PI / 2, 3 * Math.PI / 2, false); return p; };
+      s.holes.push(slot(-105 * mm), slot(105 * mm));
+      for (const [x, y] of [[-70, 9], [-25, -9], [40, 9], [85, -9]]) s.holes.push(new THREE.Path().absarc(x * mm, y * mm, 3 * mm, 0, Math.PI * 2, true));
+      g.add(styledMesh(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false, curveSegments: 14 }).rotateX(-Math.PI / 2).translate(0, 0, 0), { tone: 'metal', edges: 30 }));
+      const x = crossSlot(10 * mm, 0.8 * mm); x.position.set(8 * mm, t, 0); x.rotation.y = Math.PI / 4; g.add(x);
       return g;
     },
   }),

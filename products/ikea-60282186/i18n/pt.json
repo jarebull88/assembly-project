@@ -1,0 +1,80 @@
+{
+  "subtitle": "Estante de parede, branco, 30x190 cm",
+  "parts": {
+    "back": "Fundo",
+    "shelf-0": "Prateleira",
+    "shelf-1": "Prateleira",
+    "shelf-2": "Prateleira",
+    "shelf-3": "Prateleira",
+    "shelf-4": "Prateleira",
+    "shelf-5": "Prateleira",
+    "shelf-6": "Prateleira"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas Phillips, uma chave de fendas plana, um lápis, um nível e uma fita métrica (não incluídos). A chave em Z vem na caixa.",
+    "wall-load": "Os parafusos e as buchas para a parede não estão incluídos. Verifica se a parede aguenta o peso da estante e do que lá puseres.",
+    "wall-screws": "Usa parafusos e buchas adequados à tua parede e deixa a cabeça uns milímetros de fora. Em caso de dúvida, pede conselho."
+  },
+  "tools": {
+    "screwdriver": "chave de fendas em cruz",
+    "screwdriver-flat": "chave de fendas",
+    "allen-z": "chave em Z",
+    "pencil": "lápis",
+    "level": "nível de bolha",
+    "tape": "fita métrica"
+  },
+  "tutorials": {
+    "vertical": "Na vertical",
+    "horizontal": "Na horizontal"
+  },
+  "variants": {
+    "60282186": {
+      "label": "branco"
+    },
+    "60430592": {
+      "label": "efeito carvalho pigmentado branco",
+      "subtitle": "Estante de parede, efeito carvalho pigmentado branco, 30x190 cm"
+    },
+    "00592870": {
+      "label": "preto-azul",
+      "subtitle": "Estante de parede, preto-azul, 30x190 cm"
+    },
+    "80430591": {
+      "label": "preto-castanho",
+      "subtitle": "Estante de parede, preto-castanho, 30x190 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Com o painel traseiro deitado sobre a manta e as prateleiras por baixo, aparafusa com a chave em Z dois parafusos compridos em cada prateleira, menos na de cima."
+    },
+    "paso-2v": {
+      "title": "Põe a placa por trás, mesmo em cima, e aparafusa-a à prateleira de cima com dois parafusos compridos pelas ranhuras."
+    },
+    "paso-3v": {
+      "title": "Segura a estante contra a parede com o nível, marca a lápis os dois furos de cima da placa e aparafusa um parafuso de parede em cada marca."
+    },
+    "paso-2h": {
+      "title": "Aparafusa os dois parafusos compridos da prateleira de cima e põe uma placa em cada um de três vãos, a 18 mm dos bordos, com três parafusos curtos cada uma."
+    },
+    "paso-3h": {
+      "title": "Entre dois, segurem a estante contra a parede, marca a lápis o furo da placa de uma ponta e aparafusa um parafuso de parede na marca."
+    },
+    "paso-4h": {
+      "title": "Põe o nível sobre a estante, marca o furo da placa da outra ponta e aparafusa outro parafuso de parede."
+    },
+    "paso-5h": {
+      "title": "Marca o furo da placa do centro e aparafusa o terceiro parafuso de parede."
+    },
+    "fin": {
+      "title": "Pronto! A estante está pendurada."
+    },
+    "fin-h": {
+      "title": "Pronto! A estante está pendurada."
+    }
+  }
+}

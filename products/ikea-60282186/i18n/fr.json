@@ -1,0 +1,80 @@
+{
+  "subtitle": "Étagère murale, blanc, 30x190 cm",
+  "parts": {
+    "back": "Fond",
+    "shelf-0": "Étagère",
+    "shelf-1": "Étagère",
+    "shelf-2": "Étagère",
+    "shelf-3": "Étagère",
+    "shelf-4": "Étagère",
+    "shelf-5": "Étagère",
+    "shelf-6": "Étagère"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Il vous faut un tournevis cruciforme, un tournevis plat, un crayon, un niveau et un mètre ruban (non fournis). La clé en Z est dans le carton.",
+    "wall-load": "Les vis et les chevilles pour le mur ne sont pas fournies. Vérifiez que votre mur supporte le poids de l'étagère et de ce que vous y poserez.",
+    "wall-screws": "Utilisez des vis et des chevilles adaptées à votre mur et laissez la tête dépasser de quelques millimètres. En cas de doute, demandez conseil."
+  },
+  "tools": {
+    "screwdriver": "tournevis cruciforme",
+    "screwdriver-flat": "tournevis plat",
+    "allen-z": "clé en Z",
+    "pencil": "crayon",
+    "level": "niveau à bulle",
+    "tape": "mètre ruban"
+  },
+  "tutorials": {
+    "vertical": "À la verticale",
+    "horizontal": "À l'horizontale"
+  },
+  "variants": {
+    "60282186": {
+      "label": "blanc"
+    },
+    "60430592": {
+      "label": "effet chêne teinté blanc",
+      "subtitle": "Étagère murale, effet chêne teinté blanc, 30x190 cm"
+    },
+    "00592870": {
+      "label": "noir-bleu",
+      "subtitle": "Étagère murale, noir-bleu, 30x190 cm"
+    },
+    "80430591": {
+      "label": "noir-brun",
+      "subtitle": "Étagère murale, noir-brun, 30x190 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Le panneau arrière posé sur la couverture et les étagères dessous, vissez avec la clé en Z deux vis longues dans chaque étagère, sauf celle du haut."
+    },
+    "paso-2v": {
+      "title": "Placez la plaque à l'arrière, tout en haut, et vissez-la à l'étagère du haut avec deux vis longues par ses fentes."
+    },
+    "paso-3v": {
+      "title": "Maintenez l'étagère contre le mur avec le niveau, repérez au crayon les deux trous du haut de la plaque et vissez une vis murale sur chaque repère."
+    },
+    "paso-2h": {
+      "title": "Vissez les deux vis longues de l'étagère du haut et placez une plaque dans chacun de trois compartiments, à 18 mm des bords, avec trois vis courtes chacune."
+    },
+    "paso-3h": {
+      "title": "À deux, maintenez l'étagère contre le mur, repérez au crayon le trou de la plaque d'une extrémité et vissez une vis murale sur le repère."
+    },
+    "paso-4h": {
+      "title": "Posez le niveau sur l'étagère, repérez le trou de la plaque de l'autre extrémité et vissez une autre vis murale."
+    },
+    "paso-5h": {
+      "title": "Repérez le trou de la plaque du centre et vissez la troisième vis murale."
+    },
+    "fin": {
+      "title": "Terminé ! L'étagère est accrochée."
+    },
+    "fin-h": {
+      "title": "Terminé ! L'étagère est accrochée."
+    }
+  }
+}
