@@ -16,6 +16,8 @@ type ToolAction = Extract<Action, { do: 'tool' }>;
 
 /** pausa al final de cada paso en modo secuencia (s) */
 const SEQ_HOLD = 0.6;
+/** segundos (reales) que el paso se queda quieto en su posición final antes de reiniciar el bucle */
+const LOOP_HOLD = 2;
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export class Stage {
@@ -241,7 +243,7 @@ export class Stage {
     if (this.playing) {
       const d = this.product.steps[this.cur].duration;
       this.t += dt * this.speed;
-      if (!this.sequence) this.t %= d;
+      if (!this.sequence) this.t %= d + LOOP_HOLD * this.speed;
       else if (this.t >= d + SEQ_HOLD) { this.t = d + SEQ_HOLD; this.onStepEnd?.(); }
     }
     // tras onStepEnd el paso puede haber cambiado: se lee de nuevo
