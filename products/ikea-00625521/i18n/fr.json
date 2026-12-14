@@ -1,0 +1,68 @@
+{
+  "subtitle": "Meuble TV, blanc, 90x36x45 cm",
+  "parts": {
+    "top": "Plateau",
+    "shelf": "Étagère",
+    "leg-1": "Pied",
+    "leg-2": "Pied",
+    "leg-3": "Pied",
+    "leg-4": "Pied"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Vous avez besoin d'un tournevis cruciforme, d'un tournevis plat et d'un crayon (non fournis).",
+    "long-screw": "Utilisez la vis longue (108530) ; la courte (109041) ne convient pas pour les pieds.",
+    "short-screw": "Ici, ce sont les vis courtes (109041), pas les longues.",
+    "wall-fix": "Fixez le meuble au mur pour qu'il ne puisse pas basculer. Les vis et chevilles murales ne sont pas fournies.",
+    "wall-screws": "Utilisez des vis et des chevilles adaptées à votre mur et laissez la tête dépasser de quelques millimètres. En cas de doute, demandez conseil."
+  },
+  "tools": {
+    "screwdriver": "tournevis cruciforme",
+    "screwdriver-flat": "tournevis plat",
+    "pencil": "crayon"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Plateau retourné sur la couverture, vissez l'équerre murale près du bord arrière avec deux vis."
+    },
+    "paso-2": {
+      "title": "Vissez à la main une vis double dans chaque coin du plateau."
+    },
+    "paso-3": {
+      "title": "Vissez un pied sur chaque vis, en le tournant à la main jusqu'au fond."
+    },
+    "paso-4": {
+      "title": "Couchez le meuble sur le côté et repérez, avec le gabarit et un tournevis, l'emplacement des équerres sur les deux pieds du haut. Retirez ensuite le gabarit."
+    },
+    "paso-5": {
+      "title": "Vissez une équerre en plastique sur chaque repère, avec une vis longue chacune."
+    },
+    "paso-6": {
+      "title": "Tournez le meuble de l'autre côté et repérez l'emplacement des équerres sur les deux autres pieds."
+    },
+    "paso-7": {
+      "title": "Vissez une équerre en plastique sur chaque repère, avec une vis longue chacune. Mettez ensuite le meuble à l'envers."
+    },
+    "paso-8": {
+      "title": "Descendez l'étagère le long des pieds jusqu'à ce qu'elle repose sur les quatre équerres."
+    },
+    "paso-9": {
+      "title": "Vissez l'étagère à chaque équerre avec une vis courte."
+    },
+    "paso-10": {
+      "title": "Mettez le meuble debout contre le mur et marquez au crayon le centre du trou de l'équerre murale."
+    },
+    "paso-11": {
+      "title": "Écartez le meuble et vissez une vis murale sur le repère."
+    },
+    "paso-12": {
+      "title": "Rapprochez le meuble, accrochez la plaque à la vis, serrez-la et clipsez le cache sur l'équerre."
+    },
+    "fin": {
+      "title": "Terminé ! Le meuble TV est monté."
+    }
+  }
+}

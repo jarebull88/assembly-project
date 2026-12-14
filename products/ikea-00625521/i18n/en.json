@@ -1,0 +1,68 @@
+{
+  "subtitle": "TV unit, white, 90x36x45 cm",
+  "parts": {
+    "top": "Table top",
+    "shelf": "Shelf",
+    "leg-1": "Leg",
+    "leg-2": "Leg",
+    "leg-3": "Leg",
+    "leg-4": "Leg"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a Phillips screwdriver, a flat screwdriver and a pencil (not included).",
+    "long-screw": "Use the long screw (108530); the short one (109041) is not for the legs.",
+    "short-screw": "The short screws (109041) go here, not the long ones.",
+    "wall-fix": "Fix the unit to the wall so it cannot tip over. Wall screws and plugs are not included.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, seek advice."
+  },
+  "tools": {
+    "screwdriver": "Phillips screwdriver",
+    "screwdriver-flat": "flat screwdriver",
+    "pencil": "pencil"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "With the top face down on the blanket, screw the wall bracket next to the back edge with two screws."
+    },
+    "paso-2": {
+      "title": "Screw a double-ended screw into each corner of the top by hand."
+    },
+    "paso-3": {
+      "title": "Screw a leg onto each screw, turning it by hand as far as it will go."
+    },
+    "paso-4": {
+      "title": "Lay the unit on its side and mark, with the template and a screwdriver, where the brackets go on the two upper legs. Then remove the template."
+    },
+    "paso-5": {
+      "title": "Screw a plastic bracket onto each mark, with one long screw each."
+    },
+    "paso-6": {
+      "title": "Turn the unit onto its other side and mark the brackets on the other two legs."
+    },
+    "paso-7": {
+      "title": "Screw a plastic bracket onto each mark, with one long screw each. Then put the unit upside down."
+    },
+    "paso-8": {
+      "title": "Lower the shelf down the legs until it rests on the four brackets."
+    },
+    "paso-9": {
+      "title": "Screw the shelf to each bracket with a short screw."
+    },
+    "paso-10": {
+      "title": "Stand the unit up next to the wall and mark the centre of the wall bracket's hole with a pencil."
+    },
+    "paso-11": {
+      "title": "Move the unit away and screw a wall screw into the mark."
+    },
+    "paso-12": {
+      "title": "Bring the unit back, hang the plate on the screw, tighten it and click the cover onto the bracket."
+    },
+    "fin": {
+      "title": "Done! The TV unit is assembled."
+    }
+  }
+}

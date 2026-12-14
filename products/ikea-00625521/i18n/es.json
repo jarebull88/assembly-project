@@ -1,0 +1,68 @@
+{
+  "subtitle": "Mueble TV, blanco, 90x36x45 cm",
+  "parts": {
+    "top": "Tablero",
+    "shelf": "Balda",
+    "leg-1": "Pata",
+    "leg-2": "Pata",
+    "leg-3": "Pata",
+    "leg-4": "Pata"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas destornillador de estrella, destornillador plano y lápiz (no incluidos).",
+    "long-screw": "Usa el tornillo largo (108530); el corto (109041) no vale para las patas.",
+    "short-screw": "Aquí van los tornillos cortos (109041), no los largos.",
+    "wall-fix": "Fija el mueble a la pared para que no pueda volcar. Los tornillos y tacos de pared no vienen incluidos.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo."
+  },
+  "tools": {
+    "screwdriver": "destornillador de estrella",
+    "screwdriver-flat": "destornillador plano",
+    "pencil": "lápiz"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Con el tablero boca abajo sobre la manta, atornilla la escuadra de pared junto al borde de atrás con dos tornillos."
+    },
+    "paso-2": {
+      "title": "Enrosca a mano un tornillo doble en cada esquina del tablero."
+    },
+    "paso-3": {
+      "title": "Enrosca una pata en cada tornillo, girándola a mano hasta el fondo."
+    },
+    "paso-4": {
+      "title": "Tumba el mueble de lado y marca, con la plantilla y un destornillador, el sitio de las escuadras en las dos patas de arriba. Luego quita la plantilla."
+    },
+    "paso-5": {
+      "title": "Atornilla una escuadra de plástico en cada marca, con un tornillo largo cada una."
+    },
+    "paso-6": {
+      "title": "Gira el mueble al otro lado y marca el sitio de las escuadras en las otras dos patas."
+    },
+    "paso-7": {
+      "title": "Atornilla una escuadra de plástico en cada marca, con un tornillo largo cada una. Después pon el mueble boca abajo."
+    },
+    "paso-8": {
+      "title": "Baja la balda por las patas hasta que apoye en las cuatro escuadras."
+    },
+    "paso-9": {
+      "title": "Atornilla la balda a cada escuadra con un tornillo corto."
+    },
+    "paso-10": {
+      "title": "Pon el mueble de pie junto a la pared y marca con un lápiz el centro del agujero de la escuadra de pared."
+    },
+    "paso-11": {
+      "title": "Aparta el mueble y atornilla en la marca un tornillo de pared."
+    },
+    "paso-12": {
+      "title": "Acerca el mueble, cuelga la placa del tornillo, apriétalo y encaja la tapa en la escuadra."
+    },
+    "fin": {
+      "title": "¡Listo! El mueble de TV está montado."
+    }
+  }
+}

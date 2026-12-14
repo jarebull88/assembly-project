@@ -1,0 +1,68 @@
+{
+  "subtitle": "Mobile TV, bianco, 90x36x45 cm",
+  "parts": {
+    "top": "Piano",
+    "shelf": "Ripiano",
+    "leg-1": "Gamba",
+    "leg-2": "Gamba",
+    "leg-3": "Gamba",
+    "leg-4": "Gamba"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un cacciavite a croce, un cacciavite a taglio e una matita (non inclusi).",
+    "long-screw": "Usa la vite lunga (108530); quella corta (109041) non va bene per le gambe.",
+    "short-screw": "Qui vanno le viti corte (109041), non quelle lunghe.",
+    "wall-fix": "Fissa il mobile alla parete perché non possa ribaltarsi. Viti e tasselli da parete non sono inclusi.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio."
+  },
+  "tools": {
+    "screwdriver": "cacciavite a croce",
+    "screwdriver-flat": "cacciavite a taglio",
+    "pencil": "matita"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Con il piano capovolto sulla coperta, avvita la squadretta a parete vicino al bordo posteriore con due viti."
+    },
+    "paso-2": {
+      "title": "Avvita a mano una vite a doppio filetto in ogni angolo del piano."
+    },
+    "paso-3": {
+      "title": "Avvita una gamba su ogni vite, ruotandola a mano fino in fondo."
+    },
+    "paso-4": {
+      "title": "Appoggia il mobile su un fianco e segna, con la dima e un cacciavite, il punto delle squadrette sulle due gambe in alto. Poi togli la dima."
+    },
+    "paso-5": {
+      "title": "Avvita una squadretta di plastica su ogni segno, con una vite lunga ciascuna."
+    },
+    "paso-6": {
+      "title": "Gira il mobile sull'altro fianco e segna il punto delle squadrette sulle altre due gambe."
+    },
+    "paso-7": {
+      "title": "Avvita una squadretta di plastica su ogni segno, con una vite lunga ciascuna. Poi capovolgi il mobile."
+    },
+    "paso-8": {
+      "title": "Abbassa il ripiano lungo le gambe finché non poggia sulle quattro squadrette."
+    },
+    "paso-9": {
+      "title": "Avvita il ripiano a ogni squadretta con una vite corta."
+    },
+    "paso-10": {
+      "title": "Metti il mobile in piedi vicino alla parete e segna con una matita il centro del foro della squadretta a parete."
+    },
+    "paso-11": {
+      "title": "Sposta il mobile e avvita una vite da parete sul segno."
+    },
+    "paso-12": {
+      "title": "Riavvicina il mobile, appendi la piastra alla vite, stringila e incastra il coperchio sulla squadretta."
+    },
+    "fin": {
+      "title": "Fatto! Il mobile TV è montato."
+    }
+  }
+}

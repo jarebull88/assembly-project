@@ -1,0 +1,68 @@
+{
+  "subtitle": "TV-Möbel, weiß, 90x36x45 cm",
+  "parts": {
+    "top": "Tischplatte",
+    "shelf": "Einlegeboden",
+    "leg-1": "Bein",
+    "leg-2": "Bein",
+    "leg-3": "Bein",
+    "leg-4": "Bein"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Kreuzschlitz- und einen Schlitzschraubendreher sowie einen Bleistift (nicht enthalten).",
+    "long-screw": "Nimm die lange Schraube (108530); die kurze (109041) ist nicht für die Beine.",
+    "short-screw": "Hier kommen die kurzen Schrauben (109041) hinein, nicht die langen.",
+    "wall-fix": "Befestige das Möbel an der Wand, damit es nicht umkippen kann. Wandschrauben und Dübel sind nicht enthalten.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach."
+  },
+  "tools": {
+    "screwdriver": "Kreuzschlitz-Schraubendreher",
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "pencil": "Bleistift"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Leg die Platte umgedreht auf die Decke und schraub den Wandwinkel mit zwei Schrauben nahe der hinteren Kante fest."
+    },
+    "paso-2": {
+      "title": "Dreh von Hand in jede Ecke der Platte eine Doppelgewindeschraube ein."
+    },
+    "paso-3": {
+      "title": "Dreh auf jede Schraube ein Bein, von Hand bis zum Anschlag."
+    },
+    "paso-4": {
+      "title": "Leg das Möbel auf die Seite und markier mit der Schablone und einem Schraubendreher die Stellen für die Winkel an den beiden oberen Beinen. Nimm die Schablone dann ab."
+    },
+    "paso-5": {
+      "title": "Schraub an jeder Markierung einen Kunststoffwinkel fest, mit je einer langen Schraube."
+    },
+    "paso-6": {
+      "title": "Dreh das Möbel auf die andere Seite und markier die Stellen für die Winkel an den anderen beiden Beinen."
+    },
+    "paso-7": {
+      "title": "Schraub an jeder Markierung einen Kunststoffwinkel fest, mit je einer langen Schraube. Dreh das Möbel dann auf den Kopf."
+    },
+    "paso-8": {
+      "title": "Senk den Einlegeboden an den Beinen entlang, bis er auf den vier Winkeln aufliegt."
+    },
+    "paso-9": {
+      "title": "Schraub den Einlegeboden mit je einer kurzen Schraube an jedem Winkel fest."
+    },
+    "paso-10": {
+      "title": "Stell das Möbel an die Wand und markier mit einem Bleistift die Mitte des Lochs im Wandwinkel."
+    },
+    "paso-11": {
+      "title": "Rück das Möbel weg und schraub an der Markierung eine Wandschraube ein."
+    },
+    "paso-12": {
+      "title": "Schieb das Möbel heran, häng die Platte an die Schraube, zieh sie fest und steck die Abdeckung auf den Winkel."
+    },
+    "fin": {
+      "title": "Fertig! Das TV-Möbel ist aufgebaut."
+    }
+  }
+}
