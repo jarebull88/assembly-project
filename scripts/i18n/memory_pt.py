@@ -512,9 +512,9 @@ MEMORY = {
 "Aparta el mueble y atornilla en la marca un tornillo de pared.": "Afasta o móvel e aparafusa um parafuso de parede na marca.",
 "Acerca el mueble, cuelga la placa del tornillo, apriétalo y encaja la tapa en la escuadra.": "Aproxima o móvel, pendura a placa no parafuso, aperta-o e encaixa a tampa na cantoneira.",
 "¡Listo! El mueble de TV está montado.": "Pronto! O móvel de TV está montado.",
-"Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Desliza a prateleira entre as pernas, apoiada nas abas das quatro cantoneiras.",
-"Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Aparafusa a prateleira a cada cantoneira por baixo com um parafuso curto.",
-"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador los dos puntos de la escuadra. Luego quita la plantilla.": "Deita o móvel de lado, engancha o gabarito no pé das duas pernas de cima e marca com uma chave os dois pontos da cantoneira. Depois tira o gabarito.",
-"Atornilla una escuadra de plástico en cada marca, con la orejeta pegada a la pata y el soporte hacia dentro, con un tornillo largo cada una.": "Aparafusa uma cantoneira de plástico em cada marca, com a aba contra a perna e o apoio para dentro, com um parafuso comprido cada uma.",
+"Desliza la balda entre las patas, apoyada sobre los soportes de las cuatro escuadras.": "Desliza a prateleira entre as pernas, apoiada nos suportes dos quatro esquadros.",
+"Atornilla la balda desde abajo a cada escuadra con un tornillo corto, por la ranura del soporte.": "Aparafusa a prateleira a cada esquadro por baixo com um parafuso curto, pela ranhura do suporte.",
+"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador el punto por el agujerito de su extremo. Luego quita la plantilla.": "Deita o móvel de lado, encaixa o molde no pé das duas pernas de cima e marca com uma chave de fendas o ponto pelo furinho da ponta. Depois retira o molde.",
+"Atornilla una escuadra de plástico en cada marca con un tornillo largo: la orejeta abajo, pegada a la pata, y el soporte arriba, hacia dentro.": "Aparafusa um esquadro de plástico em cada marca com um parafuso comprido: a aba em baixo, encostada à perna, e o suporte em cima, virado para dentro.",
 "Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Vira o móvel para o outro lado e marca com o gabarito o sítio das cantoneiras nas outras duas pernas.",
 }

@@ -32,9 +32,9 @@ W, D, TH, LEG_H, LEGW = 0.90, 0.36, 0.05, 0.40, 0.05
 H = LEG_H + TH
 LX, LZ = 0.4225, 0.1525                       # centro de las patas (el hueco entre las de los dos lados mide 79,5 cm)
 XIN = r(LX - LEGW / 2)                        # cara de dentro de las patas
-SW, ST, SD = 0.787, 0.02, 0.33                # balda (cabe entre las placas de las escuadras, 3 mm a cada lado)
+SW, ST, SD = 0.793, 0.02, 0.33                # balda: sus extremos llegan hasta las patas (la orejeta de la escuadra queda por debajo)
 SH_Y = 0.21                                   # centro de la balda: abajo a 20 cm y encima 18 cm hasta el tablero
-BR_Y = r(SH_Y - ST / 2 + 0.008 - 0.003)       # centro de la orejeta de la escuadra: su soporte horizontal queda justo DEBAJO de la balda
+BR_Y = r(SH_Y - ST / 2 - 0.008)               # centro de la orejeta de la escuadra: la cara de arriba de su soporte (8 mm más arriba) es donde apoya la balda
 ZB = -D / 2                                   # la pared
 WB_X = -0.12                                  # escuadra de pared
 CORNERS = {"1": (-1, 1), "2": (1, 1), "3": (1, -1), "4": (-1, -1)}
@@ -44,9 +44,9 @@ def bracket_set(k, sx):
     """escuadra de plástico, su tornillo largo y la plantilla, colgados de la pata k (origen de la pata: arriba, y = 0,40)"""
     yb = r(BR_Y - LEG_H)
     return [node(f"br-{k}", "lib:ikea-120298", [-sx * LEGW / 2, yb, 0], rot=[0, -90 * sx, 0]),
-            node(f"bs-{k}", "lib:ikea-108530", [-sx * (LEGW / 2 + 0.003), yb, 0], rot=[0, 0, 90 * sx]),
-            node(f"tp-{k}", "lib:ikea-120938", [-sx * LEGW / 2, -LEG_H, 0], rot=[0, -90 * sx, 0])] + \
-           [node(f"mk-{k}-{j}", "gen:disc", [-sx * (LEGW / 2 + 0.0004), r(yb + dy), 0], rot=[0, -90 * sx, 0], params={"r": 0.0025}, visible=False) for j, dy in ((1, 0.009), (2, -0.009))]
+            node(f"bs-{k}", "lib:ikea-108530", [-sx * (LEGW / 2 + 0.003), r(yb - 0.002), 0], rot=[0, 0, 90 * sx]),
+            node(f"tp-{k}", "lib:ikea-120938", [-sx * LEGW / 2, r(-LEG_H - 0.001), 0], rot=[0, -90 * sx, 0])] + \
+           [node(f"mk-{k}", "gen:disc", [-sx * (LEGW / 2 + 0.0004), r(yb - 0.002), 0], rot=[0, -90 * sx, 0], params={"r": 0.002}, visible=False)]   # el punto marcado por el agujerito de la plantilla = el agujero de la escuadra
 
 top_kids = [node("top-board", "gen:box", params={"w": W, "h": TH, "d": D})]
 top_kids += [node(f"sc-{k}", "lib:ikea-115980", [sx * LX, -TH / 2, sz * LZ]) for k, (sx, sz) in CORNERS.items()]
@@ -95,7 +95,7 @@ def walk(n):
     yield n
     for c in n.get("children", []): yield from walk(c)
 SC = [f"sc-{k}" for k in CORNERS]; LG = [f"leg-{k}" for k in CORNERS]
-MK = [f"mk-{k}-{j}" for k in CORNERS for j in (1, 2)]
+MK = [f"mk-{k}" for k in CORNERS]
 MKF = [m for m in MK if m.split("-")[1] in FRONT]; MKB = [m for m in MK if m.split("-")[1] in BACK]
 BR = [f"br-{k}" for k in CORNERS]; BS = [f"bs-{k}" for k in CORNERS]; TP = [f"tp-{k}" for k in CORNERS]
 SS = [f"ss-{k}" for k in CORNERS]; WBS = ["wbs-1", "wbs-2"]
@@ -206,7 +206,7 @@ steps.append({"id": "paso-3", "duration": r(0.4 + 4 * 1.7 + 0.4), "camera": "wor
 D3 = D2 + LG
 
 def mark_step(sid, ks, pose, end_pose, prev, via=None):
-    """la plantilla se engancha en el pie de la pata (la pestaña, en el canto del pie), un destornillador marca dos puntos por sus ventanas y se quita"""
+    """la plantilla se engancha en el pie de la pata (la pestaña, en el canto del pie), un destornillador marca un punto por su agujerito y se quita"""
     st = dict(pose); st.update(build(prev)); acts = []; zooms = []
     for n, k in enumerate(ks):
         tp = f"tp-{k}"; a = 0.4 + n * 3.0; sx, sz = CORNERS[k]
@@ -215,14 +215,13 @@ def mark_step(sid, ks, pose, end_pose, prev, via=None):
         acts += [{"do": "show", "part": tp, "t": [r(a), r(a + 0.05)]},
                  {"do": "move", "part": tp, "to": p, "t": [r(a), r(a + 0.7)]},
                  {"do": "highlight", "part": tp, "t": [r(a), r(a + 2.2)]}]
-        # el destornillador marca los dos puntos por las ventanas
-        for j in (1, 2):
-            mk = f"mk-{k}-{j}"; ta = a + 0.9 + (j - 1) * 0.5
-            acts += [{"do": "show", "part": mk, "t": [r(ta), r(ta + 0.05)]}, {"do": "highlight", "part": mk, "t": [r(ta), r(ta + 0.8)]}]
+        # el destornillador marca el punto por el agujerito del extremo de la plantilla
+        mk = f"mk-{k}"; ta = a + 1.0
+        acts += [{"do": "show", "part": mk, "t": [r(ta), r(ta + 0.05)]}, {"do": "highlight", "part": mk, "t": [r(ta), r(a + 2.8)]}]
         acts.append(tool("screwdriver-cross", [r(sx * 0.46), r(0.17), r(sz * 0.2)], [r(a + 0.8), r(a + 2.0)], tilt=-20, size=0.14))
         acts += [{"do": "move", "part": tp, "to": q, "t": [r(a + 2.1), r(a + 2.7)]}, {"do": "hide", "part": tp, "t": [r(a + 2.7), r(a + 2.8)]}]
         # las marcas y la plantilla están en la cara de dentro de la pata: el círculo las mira desde el centro del mueble
-        zooms.append({"in": tp, "at": [0, 0.16, 0], "radius": 0.07, "t": [r(a), r(a + 2.8)], "view": [sx, -0.35, -0.15]})
+        zooms.append({"in": tp, "at": [0, 0.175, 0], "radius": 0.05, "t": [r(a), r(a + 2.8)], "view": [sx, -0.35, -0.15]})
     dur = r(0.4 + len(ks) * 3.0 + 0.4)
     if end_pose:
         acts += turn(dur, end_pose, 1.6, via); dur = r(dur + 1.8)
@@ -264,7 +263,7 @@ steps.append(mark_step("paso-6", BACK, POSE_B, None, D5))
 steps.append(bracket_step("paso-7", BACK, POSE_B, D5 + MKB))
 D7 = D3 + MK + BR + BS
 
-# --- 8 la balda se desliza entre las patas, por encima de las pestañas de las cuatro escuadras (el mueble sigue de lado)
+# --- 8 la balda se desliza entre las patas, apoyada en los soportes de las cuatro escuadras (el mueble sigue de lado)
 st = dict(POSE_B); st.update(build(D7)); st["shelf"] = {"visible": True}
 s_, a_ = insert_from("shelf", "z", -0.55, 0.4, 1.6); st.update(s_)
 steps.append({"id": "paso-8", "duration": 3.2, "camera": "side", "use": ["bare"], "state": st, "actions": a_,
@@ -272,7 +271,7 @@ steps.append({"id": "paso-8", "duration": 3.2, "camera": "side", "use": ["bare"]
     "zoom": [{"in": "br-4", "at": [0, 0, 0.008], "radius": 0.05, "t": [0.4, 3.0], "view": [-1, -0.35, -0.15]}]})
 D8 = D7 + ["shelf"]
 
-# --- 9 cuatro tornillos cortos, de la pestaña de cada escuadra hacia arriba, a la balda
+# --- 9 cuatro tornillos cortos, desde abajo, por la ranura del soporte de cada escuadra, a la balda
 st = dict(POSE_B); st.update(build(D8)); acts = []; zooms = []
 s_, a_ = screw_in(SS, 0.4, gap=0.9, turns=4, dist=0.015); st.update(s_); acts += a_
 for n, k in enumerate("1234"):

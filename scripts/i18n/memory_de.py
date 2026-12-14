@@ -512,9 +512,9 @@ MEMORY = {
 "Aparta el mueble y atornilla en la marca un tornillo de pared.": "Rück das Möbel weg und schraub an der Markierung eine Wandschraube ein.",
 "Acerca el mueble, cuelga la placa del tornillo, apriétalo y encaja la tapa en la escuadra.": "Schieb das Möbel heran, häng die Platte an die Schraube, zieh sie fest und steck die Abdeckung auf den Winkel.",
 "¡Listo! El mueble de TV está montado.": "Fertig! Das TV-Möbel ist aufgebaut.",
-"Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Schieb den Einlegeboden zwischen die Beine, aufliegend auf den Laschen der vier Winkel.",
-"Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Schraub den Einlegeboden von unten mit je einer kurzen Schraube an jedem Winkel fest.",
-"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador los dos puntos de la escuadra. Luego quita la plantilla.": "Leg das Möbel auf die Seite, häng die Schablone am Fuß der beiden oberen Beine ein und markier mit einem Schraubendreher die beiden Punkte für den Winkel. Nimm die Schablone dann ab.",
-"Atornilla una escuadra de plástico en cada marca, con la orejeta pegada a la pata y el soporte hacia dentro, con un tornillo largo cada una.": "Schraub an jeder Markierung einen Kunststoffwinkel fest, mit der Lasche an das Bein gelegt und der Auflage nach innen, mit je einer langen Schraube.",
+"Desliza la balda entre las patas, apoyada sobre los soportes de las cuatro escuadras.": "Schiebe den Boden zwischen die Beine, aufgelegt auf die Auflagen der vier Winkel.",
+"Atornilla la balda desde abajo a cada escuadra con un tornillo corto, por la ranura del soporte.": "Schraube den Boden von unten mit einer kurzen Schraube an jeden Winkel, durch den Schlitz der Auflage.",
+"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador el punto por el agujerito de su extremo. Luego quita la plantilla.": "Lege das Möbel auf die Seite, hake die Schablone am Fuß der beiden oberen Beine ein und markiere mit einem Schraubendreher den Punkt durch das kleine Loch an ihrem Ende. Nimm die Schablone dann ab.",
+"Atornilla una escuadra de plástico en cada marca con un tornillo largo: la orejeta abajo, pegada a la pata, y el soporte arriba, hacia dentro.": "Schraube auf jede Markierung einen Kunststoffwinkel mit einer langen Schraube: die Lasche unten, flach am Bein, und die Auflage oben, nach innen.",
 "Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Dreh das Möbel auf die andere Seite und markier mit der Schablone die Stellen für die Winkel an den anderen beiden Beinen.",
 }

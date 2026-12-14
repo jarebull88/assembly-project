@@ -5,7 +5,7 @@ Manual AA-2499216-1 (12 viñetas). Generador: `scripts/products/ikea-00625521.py
 ## Cómo está modelada
 - Tablero 90 × 36 × 5 cm (macizo en el modelo; el real es hueco) y cuatro patas de 5 × 5 × 40 cm que se enroscan en tornillos dobles 115980
   (los de la LACK mesa auxiliar). Balda de 2 cm, con su cara de abajo a 20 cm del suelo y 18 cm hasta el tablero.
-- La balda descansa sobre las pestañas de cuatro escuadras de plástico 120298 (pieza nueva) sujetas a la cara de dentro de cada pata con un
+- La balda descansa sobre el soporte de cuatro escuadras de plástico 120298 (pieza nueva) sujetas a la cara de dentro de cada pata con un
   tornillo largo 108530 (nuevo); la plantilla de chapa 120938 (nueva) marca dónde van. Después, cuatro tornillos cortos 109041 suben desde la
   pestaña y la sujetan a la balda desde abajo.
 - Fijación a la pared: escuadra 115753 bajo el borde de atrás del tablero (dos 100372), tornillo de pared (no incluido) en la marca del
@@ -17,6 +17,9 @@ Manual AA-2499216-1 (12 viñetas). Generador: `scripts/products/ikea-00625521.py
 - **Escuadra de plástico 120298** (según el dibujo de las viñetas 5 y 9): orejeta pegada a la cara de dentro de la pata, con un agujero redondo
   (tornillo largo 108530), y un soporte horizontal con ranura que sale hacia dentro; la balda descansa encima y el tornillo corto 109041 sube
   desde abajo por la ranura. Las medidas (20 × 16 mm la orejeta, 20 × 20 mm el soporte) son a ojo.
-- La plantilla 120938 se engancha en el canto del pie de la pata y se desliza hasta su sitio; con un destornillador se marcan dos puntos por sus
-  ventanas (quedan dos marcas en la pata) y se retira. Es una interpretación del dibujo de las viñetas 4 y 6.
+- La plantilla 120938 (tira de chapa con dos ventanas en flecha, una ventana larga y un agujerito a 191 mm de la pestaña) se engancha en
+  el canto del pie de la pata; con un destornillador se marca UN punto por el agujerito, que es donde va el tornillo largo de la escuadra.
+- Escuadra 120298 (corregida con los dibujos de Jorge, dic. 2026): la orejeta con el agujero redondo va ABAJO, pegada a la pata, y el
+  soporte con la ranura ARRIBA, hacia dentro; la balda apoya encima del soporte y llega hasta las patas, y el 109041 sube desde abajo
+  por la ranura.
 - El tablero real es hueco (aquí macizo); la balda (2 cm) y las medidas de las escuadras, a ojo.

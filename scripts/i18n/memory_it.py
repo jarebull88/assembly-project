@@ -512,9 +512,9 @@ MEMORY = {
 "Aparta el mueble y atornilla en la marca un tornillo de pared.": "Sposta il mobile e avvita una vite da parete sul segno.",
 "Acerca el mueble, cuelga la placa del tornillo, apriétalo y encaja la tapa en la escuadra.": "Riavvicina il mobile, appendi la piastra alla vite, stringila e incastra il coperchio sulla squadretta.",
 "¡Listo! El mueble de TV está montado.": "Fatto! Il mobile TV è montato.",
-"Desliza la balda entre las patas, apoyada sobre las pestañas de las cuatro escuadras.": "Fai scorrere il ripiano tra le gambe, appoggiato sulle linguette delle quattro squadrette.",
-"Atornilla la balda desde abajo a cada escuadra con un tornillo corto.": "Avvita il ripiano a ogni squadretta da sotto con una vite corta.",
-"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador los dos puntos de la escuadra. Luego quita la plantilla.": "Appoggia il mobile su un fianco, aggancia la dima al piede delle due gambe in alto e segna con un cacciavite i due punti della squadretta. Poi togli la dima.",
-"Atornilla una escuadra de plástico en cada marca, con la orejeta pegada a la pata y el soporte hacia dentro, con un tornillo largo cada una.": "Avvita una squadretta di plastica su ogni segno, con l'aletta contro la gamba e il supporto verso l'interno, con una vite lunga ciascuna.",
+"Desliza la balda entre las patas, apoyada sobre los soportes de las cuatro escuadras.": "Fai scorrere il ripiano tra le gambe, appoggiato sui supporti delle quattro squadrette.",
+"Atornilla la balda desde abajo a cada escuadra con un tornillo corto, por la ranura del soporte.": "Avvita il ripiano a ogni squadretta da sotto con una vite corta, attraverso la fessura del supporto.",
+"Tumba el mueble de lado, engancha la plantilla en el pie de las dos patas de arriba y marca con un destornillador el punto por el agujerito de su extremo. Luego quita la plantilla.": "Metti il mobile su un fianco, aggancia la dima al piede delle due gambe in alto e segna con un cacciavite il punto attraverso il forellino all'estremità. Poi togli la dima.",
+"Atornilla una escuadra de plástico en cada marca con un tornillo largo: la orejeta abajo, pegada a la pata, y el soporte arriba, hacia dentro.": "Avvita una squadretta di plastica su ogni segno con una vite lunga: la linguetta in basso, contro la gamba, e il supporto in alto, verso l'interno.",
 "Gira el mueble al otro lado y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Gira il mobile sull'altro fianco e segna con la dima il punto delle squadrette sulle altre due gambe.",
 }
