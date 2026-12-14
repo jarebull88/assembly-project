@@ -17,9 +17,12 @@ Manual AA-2499216-1 (12 viñetas). Generador: `scripts/products/ikea-00625521.py
 - **Escuadra de plástico 120298** (según el dibujo de las viñetas 5 y 9): orejeta pegada a la cara de dentro de la pata, con un agujero redondo
   (tornillo largo 108530), y un soporte horizontal con ranura que sale hacia dentro; la balda descansa encima y el tornillo corto 109041 sube
   desde abajo por la ranura. Las medidas (20 × 16 mm la orejeta, 20 × 20 mm el soporte) son a ojo.
-- La plantilla 120938 (tira de chapa con dos ventanas en flecha, una ventana larga y un agujerito a 191 mm de la pestaña) se engancha en
+- La plantilla 120938 (rehecha con los dibujos de Jorge: tira de 34 mm con flechas a lo largo y de través, ventanas con extremos en uve y curvos y un agujerito a 191 mm de la pestaña) se engancha en
   el canto del pie de la pata; con un destornillador se marca UN punto por el agujerito, que es donde va el tornillo largo de la escuadra.
 - Escuadra 120298 (corregida con los dibujos de Jorge, dic. 2026): la orejeta con el agujero redondo va ABAJO, pegada a la pata, y el
   soporte con la ranura ARRIBA, hacia dentro; la balda apoya encima del soporte y llega hasta las patas, y el 109041 sube desde abajo
   por la ranura.
 - El tablero real es hueco (aquí macizo); la balda (2 cm) y las medidas de las escuadras, a ojo.
+
+- Tapa 115754 (corregida, dic. 2026; la misma pieza de las KALLAX): el ala corta tapa el ala de fijación junto al pliegue y la ancha va delante
+  del ala de pared; abierta por abajo (extremo libre del ala de pared). Entra deslizándose de lado.

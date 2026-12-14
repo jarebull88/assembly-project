@@ -61,22 +61,28 @@ export const lack = [
   }),
   define({
     id: 'lib:ikea-120938', category: 'tool', ikeaCode: '120938',
-    description: 'Plantilla de chapa para marcar dónde va cada escuadra (no se queda en el mueble): tira de 205 × 24 mm con una pestaña doblada en un extremo, que se engancha en el canto del pie de la pata, dos ventanas en forma de flecha que apuntan hacia esa pestaña, una ventana larga en medio y, cerca del otro extremo, un agujerito por el que se marca el punto con un destornillador (a 191 mm de la pestaña). Origen en la pestaña, la tira hacia +Y apoyada en el plano z = 0 y la pestaña hacia −Z',
+    description: 'Plantilla de chapa para marcar dónde va cada escuadra (no se queda en el mueble), según los dibujos del manual: tira de 205 × 34 mm con una pestaña doblada en un extremo, que se engancha en el canto del pie de la pata. Caladas, desde la pestaña: una flecha a lo largo de la tira que apunta al otro extremo, una ventana con el lado en uve, una flecha que apunta de través, dos ventanas grandes cuyos extremos enfrentados se curvan (un puente estrecho en medio), otra flecha de través y una última ventana; en el extremo, un agujerito por el que se marca el punto con un destornillador (a 191 mm de la pestaña). Origen en la pestaña, la tira hacia +Y apoyada en el plano z = 0 y la pestaña hacia −Z',
     build: () => {
-      const g = new THREE.Group(), t = 1 * mm, w = 24 * mm, len = 205 * mm;
+      const g = new THREE.Group(), t = 1 * mm, w = 34 * mm, len = 205 * mm, rr = 5 * mm, V = (u: number, v: number) => new THREE.Vector2(v * mm, u * mm);
       const s = new THREE.Shape();
-      s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, len - 4 * mm); s.quadraticCurveTo(w / 2, len, w / 2 - 4 * mm, len);
-      s.lineTo(-w / 2 + 4 * mm, len); s.quadraticCurveTo(-w / 2, len, -w / 2, len - 4 * mm); s.lineTo(-w / 2, 0);
-      // ventana en forma de flecha (punta hacia la pestaña, en y = y0)
-      const arrow = (y0: number, y1: number) => {
-        const p = new THREE.Path(), hw = 6.5 * mm, sw = 3 * mm, head = 12 * mm;
-        p.moveTo(0, y0); p.lineTo(hw, y0 + head); p.lineTo(sw, y0 + head); p.lineTo(sw, y1); p.lineTo(-sw, y1); p.lineTo(-sw, y0 + head); p.lineTo(-hw, y0 + head); p.lineTo(0, y0);
-        return p;
-      };
-      s.holes.push(arrow(12 * mm, 62 * mm), arrow(122 * mm, 168 * mm));
-      const win = new THREE.Path();
-      win.moveTo(-5 * mm, 72 * mm); win.lineTo(-5 * mm, 112 * mm); win.absarc(0, 112 * mm, 5 * mm, Math.PI, 0, true); win.lineTo(5 * mm, 72 * mm); win.absarc(0, 72 * mm, 5 * mm, 0, Math.PI, true);
-      s.holes.push(win);
+      s.moveTo(-w / 2, 0); s.lineTo(w / 2, 0); s.lineTo(w / 2, len - rr); s.quadraticCurveTo(w / 2, len, w / 2 - rr, len);
+      s.lineTo(-w / 2 + rr, len); s.quadraticCurveTo(-w / 2, len, -w / 2, len - rr); s.lineTo(-w / 2, 0);
+      const poly = (pts: [number, number][]) => new THREE.Path(pts.map(([u, v]) => V(u, v)));
+      const H = 11;                                                                       // media altura de las ventanas
+      // flecha a lo largo de la tira, apuntando al otro extremo
+      s.holes.push(poly([[5, -3], [18, -3], [18, -7], [27, 0], [18, 7], [18, 3], [5, 3]]));
+      // ventana con el lado de la pestaña en uve (abraza la punta de la flecha)
+      s.holes.push(poly([[29, -H], [46, -H], [46, H], [29, H], [37, 0]]));
+      // flechas de través (apuntan a un canto)
+      const cross = (u0: number) => poly([[u0 + 4, -H], [u0 + 10, -H], [u0 + 10, 2], [u0 + 14, 2], [u0 + 7, H], [u0, 2], [u0 + 4, 2]]);
+      s.holes.push(cross(49), cross(153));
+      // dos ventanas grandes con los extremos enfrentados curvos (puente estrecho entre ellas)
+      const w2 = new THREE.Path(); w2.moveTo(0 * mm - H * mm, 66 * mm);
+      w2.lineTo(H * mm, 66 * mm); w2.lineTo(H * mm, 104 * mm); w2.quadraticCurveTo(0, 116 * mm, -H * mm, 104 * mm); w2.lineTo(-H * mm, 66 * mm);
+      const w3 = new THREE.Path(); w3.moveTo(-H * mm, 128 * mm);
+      w3.quadraticCurveTo(0, 116 * mm, H * mm, 128 * mm); w3.lineTo(H * mm, 150 * mm); w3.lineTo(-H * mm, 150 * mm); w3.lineTo(-H * mm, 128 * mm);
+      s.holes.push(w2, w3);
+      s.holes.push(poly([[169, -H], [185, -H], [185, H], [169, H]]));
       s.holes.push(new THREE.Path().absarc(0, 191 * mm, 1.2 * mm, 0, Math.PI * 2, true));     // el agujerito para marcar
       g.add(styledMesh(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false, curveSegments: 12 }), { tone: 'metal', edges: 30 }));
       // pestaña doblada que se engancha en el canto del pie
