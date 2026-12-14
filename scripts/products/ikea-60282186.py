@@ -33,7 +33,7 @@ H = 7 * ST + 6 * GAP                            # 1,904 m
 SC = [r(H - ST / 2 - PITCH * i) for i in range(7)]       # centro de cada estante (0 = el de arriba)
 COMP = [r(SC[i] - PITCH / 2) for i in range(6)]          # centro de cada hueco entre estantes
 SX = 0.105                                      # los dos tornillos de cada estante
-TOPY = 1.899                                    # el estante de arriba se atornilla por la placa, 5 mm por debajo de su canto
+TOPY = 1.889                                    # el estante de arriba se atornilla por la placa, 15 mm por debajo de su canto (la placa sobresale 5 mm)
 # agujeros redondos de la placa (x, y de la forma; en el mundo la y sale invertida): simétricos respecto al centro, con la cruz en (0, +13)
 PH = {"A": (-0.082, 0.013), "B": (-0.098, -0.013), "C": (0.0, -0.013), "D": (0.098, 0.013), "E": (0.082, -0.013)}
 Y0 = 0.1                                        # altura del suelo a la estantería colgada en vertical
@@ -51,7 +51,7 @@ plates += [node(f"plate-{k}", "lib:ikea-120942", [0, COMP[c], 0], rot=[-90, 0, 0
 shorts = []
 for k, c in enumerate(PLH):
     for j, (hx, hy) in enumerate((PH["A"], PH["C"], PH["D"])):
-        shorts.append(node(f"ss-{k}-{j}", "lib:ikea-109053", [hx, r(COMP[c] - hy), -0.002], rot=[-90, 0, 0]))
+        shorts.append(node(f"ss-{k}-{j}", "lib:ikea-109053", [hx, r(COMP[c] - hy), -0.002], rot=[-90, 0, 0], visible=False))   # sin agujeros en el fondo hasta que entran: el manual solo dibuja los 14 de los tornillos largos
 unit = node("unit", "group", children=[back, *shelves, *plates, *shorts])
 
 # tornillos de pared (en el mundo): arriba, vertical y en horizontal
