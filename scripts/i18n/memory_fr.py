@@ -585,4 +585,8 @@ MEMORY = {
 "Acerca el mueble, cuelga las placas de los tornillos, apriétalos y encaja las tapas en las escuadras.": "Rapprochez le meuble, accrochez les plaques aux vis, serrez-les et clipsez les caches sur les équerres.",
 "Sujeta la estantería en la pared, nivélala con el nivel en vertical y marca con un lápiz los dos agujeros de arriba de la placa.": "Maintenez l'étagère contre le mur, mettez-la d'aplomb avec le niveau tenu à la verticale et repérez au crayon les deux trous du haut de la plaque.",
 "Atornilla un tornillo de pared en cada marca, por los agujeros de la placa.": "Vissez une vis murale sur chaque repère, par les trous de la plaque.",
+"Con el fondo y los estantes de canto sobre la manta, atornilla con la llave en Z dos tornillos largos en cada estante.": "Le panneau arrière et les étagères posés sur la tranche sur la couverture, vissez deux vis longues dans chaque étagère avec la clé en Z.",
+"Pon una placa sobre el canto de los estantes de los extremos y del medio y atorníllala con tres tornillos cortos.": "Posez une plaque sur la tranche des deux étagères des extrémités et de celle du milieu, et vissez-la avec trois vis courtes.",
+"Entre dos, sujeta la estantería en la pared con el fondo abajo, pon el nivel encima y marca con un lápiz, por los agujeros de los estantes, dónde va cada tornillo de pared.": "À deux, tenez l'étagère contre le mur, panneau arrière en bas, posez le niveau dessus et marquez au crayon, par les trous des étagères, l'emplacement de chaque vis murale.",
+"Atornilla un tornillo de pared en cada marca, a través del estante y de la placa.": "Vissez une vis murale sur chaque repère, à travers l'étagère et la plaque.",
 }

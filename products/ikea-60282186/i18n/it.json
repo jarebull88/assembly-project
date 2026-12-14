@@ -59,16 +59,13 @@
       "title": "Tieni la libreria contro la parete, mettila in bolla con la livella in verticale e segna con una matita i due fori in alto della piastra."
     },
     "paso-2h": {
-      "title": "Gira la libreria con il pannello posteriore verso l'alto, avvita le due viti lunghe del ripiano in alto e metti una piastra in ciascuno di tre vani, a 18 mm dai bordi, con tre viti corte ciascuna."
+      "title": "Metti una piastra sul bordo dei due ripiani alle estremità e di quello centrale e avvitala con tre viti corte."
     },
     "paso-3h": {
-      "title": "In due, tenete la libreria contro la parete, segna con una matita il foro della piastra a un'estremità e avvita una vite da parete sul segno."
+      "title": "In due, tieni la libreria contro la parete con il fondo in basso, appoggia la livella sopra e segna con una matita, attraverso i fori dei ripiani, dove va ogni vite da parete."
     },
     "paso-4h": {
-      "title": "Appoggia la livella sulla libreria, segna il foro della piastra all'altra estremità e avvita un'altra vite da parete."
-    },
-    "paso-5h": {
-      "title": "Segna il foro della piastra al centro e avvita la terza vite da parete."
+      "title": "Avvita una vite da parete in ogni segno, attraverso il ripiano e la piastra."
     },
     "fin": {
       "title": "Fatto! La libreria è appesa."
@@ -78,6 +75,9 @@
     },
     "paso-4v": {
       "title": "Avvita una vite da parete su ogni segno, attraverso i fori della piastra."
+    },
+    "paso-1h": {
+      "title": "Con il fondo e i ripiani appoggiati di taglio sulla coperta, avvita due viti lunghe in ogni ripiano con la chiave a Z."
     }
   }
 }

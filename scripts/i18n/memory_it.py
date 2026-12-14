@@ -586,4 +586,8 @@ MEMORY = {
 "Acerca el mueble, cuelga las placas de los tornillos, apriétalos y encaja las tapas en las escuadras.": "Riavvicina il mobile, appendi le piastre alle viti, stringile e incastra i coperchi sulle squadrette.",
 "Sujeta la estantería en la pared, nivélala con el nivel en vertical y marca con un lápiz los dos agujeros de arriba de la placa.": "Tieni la libreria contro la parete, mettila in bolla con la livella in verticale e segna con una matita i due fori in alto della piastra.",
 "Atornilla un tornillo de pared en cada marca, por los agujeros de la placa.": "Avvita una vite da parete su ogni segno, attraverso i fori della piastra.",
+"Con el fondo y los estantes de canto sobre la manta, atornilla con la llave en Z dos tornillos largos en cada estante.": "Con il fondo e i ripiani appoggiati di taglio sulla coperta, avvita due viti lunghe in ogni ripiano con la chiave a Z.",
+"Pon una placa sobre el canto de los estantes de los extremos y del medio y atorníllala con tres tornillos cortos.": "Metti una piastra sul bordo dei due ripiani alle estremità e di quello centrale e avvitala con tre viti corte.",
+"Entre dos, sujeta la estantería en la pared con el fondo abajo, pon el nivel encima y marca con un lápiz, por los agujeros de los estantes, dónde va cada tornillo de pared.": "In due, tieni la libreria contro la parete con il fondo in basso, appoggia la livella sopra e segna con una matita, attraverso i fori dei ripiani, dove va ogni vite da parete.",
+"Atornilla un tornillo de pared en cada marca, a través del estante y de la placa.": "Avvita una vite da parete in ogni segno, attraverso il ripiano e la piastra.",
 }

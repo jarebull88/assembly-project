@@ -19,3 +19,8 @@ dos tutoriales (`vertical`, `horizontal`) con los pasos 1 y 2 comunes (comprobar
 - **Horizontal, pasos 3–5:** el tornillo de pared se mete por el hueco entre estantes, atravesando el fondo y la placa. Es una interpretación.
 - **Horizontal:** el manual dice 12 tornillos largos; el estante del extremo (el 7.º) lleva sus dos tornillos largos en el paso 2 (se han puesto ahí).
 - Altura de colgado, posición de los tres huecos con placa y largo de los tornillos (70 mm), a ojo.
+
+
+## Montaje horizontal (dic. 2026, según las viñetas de Jorge)
+- Los 14 tornillos largos van al principio (paso 1h). Las tres placas van sobre el canto de los estantes de los dos extremos y del medio (sin girar la estantería), con tres tornillos cortos cada una.
+- Se cuelga con el fondo abajo; se marca a través de los agujeros de los estantes y se atornilla un tornillo de pared por placa. Duda: cómo llega físicamente el tornillo a la pared a través del estante; se enseña solo la cabeza en el borde exterior.

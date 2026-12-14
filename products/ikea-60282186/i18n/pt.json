@@ -59,16 +59,13 @@
       "title": "Segura a estante contra a parede, nivela-a com o nível na vertical e marca a lápis os dois furos de cima da placa."
     },
     "paso-2h": {
-      "title": "Vira a estante com o painel traseiro para cima, aparafusa os dois parafusos compridos da prateleira de cima e põe uma placa em cada um de três vãos, a 18 mm dos bordos, com três parafusos curtos cada uma."
+      "title": "Coloca uma placa sobre o topo das duas prateleiras das pontas e da do meio e aparafusa-a com três parafusos curtos."
     },
     "paso-3h": {
-      "title": "Entre dois, segurem a estante contra a parede, marca a lápis o furo da placa de uma ponta e aparafusa um parafuso de parede na marca."
+      "title": "Em dois, segura a estante contra a parede com o fundo em baixo, pousa o nível em cima e marca a lápis, pelos furos das prateleiras, onde vai cada parafuso de parede."
     },
     "paso-4h": {
-      "title": "Põe o nível sobre a estante, marca o furo da placa da outra ponta e aparafusa outro parafuso de parede."
-    },
-    "paso-5h": {
-      "title": "Marca o furo da placa do centro e aparafusa o terceiro parafuso de parede."
+      "title": "Aparafusa um parafuso de parede em cada marca, através da prateleira e da placa."
     },
     "fin": {
       "title": "Pronto! A estante está pendurada."
@@ -78,6 +75,9 @@
     },
     "paso-4v": {
       "title": "Aparafusa um parafuso de parede em cada marca, pelos furos da placa."
+    },
+    "paso-1h": {
+      "title": "Com o fundo e as prateleiras de lado sobre a manta, aparafuse com a chave em Z dois parafusos compridos em cada prateleira."
     }
   }
 }

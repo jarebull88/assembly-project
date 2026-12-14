@@ -586,4 +586,8 @@ MEMORY = {
 "Acerca el mueble, cuelga las placas de los tornillos, apriétalos y encaja las tapas en las escuadras.": "Schiebe das Möbel wieder heran, hänge die Platten an die Schrauben, ziehe sie fest und klicke die Abdeckungen auf die Winkel.",
 "Sujeta la estantería en la pared, nivélala con el nivel en vertical y marca con un lápiz los dos agujeros de arriba de la placa.": "Halte das Regal an die Wand, richte es mit der senkrecht gehaltenen Wasserwaage aus und markiere mit einem Bleistift die beiden oberen Löcher der Platte.",
 "Atornilla un tornillo de pared en cada marca, por los agujeros de la placa.": "Schraube in jede Markierung eine Wandschraube, durch die Löcher der Platte.",
+"Con el fondo y los estantes de canto sobre la manta, atornilla con la llave en Z dos tornillos largos en cada estante.": "Mit der Rückwand und den Regalböden hochkant auf der Decke jeweils zwei lange Schrauben mit dem Z-Schlüssel in jeden Regalboden schrauben.",
+"Pon una placa sobre el canto de los estantes de los extremos y del medio y atorníllala con tres tornillos cortos.": "Setze auf die Kante der beiden äußeren und des mittleren Regalbodens je eine Platte und schraube sie mit drei kurzen Schrauben fest.",
+"Entre dos, sujeta la estantería en la pared con el fondo abajo, pon el nivel encima y marca con un lápiz, por los agujeros de los estantes, dónde va cada tornillo de pared.": "Haltet zu zweit das Regal mit der Rückwand unten an die Wand, legt die Wasserwaage obendrauf und markiert mit einem Bleistift durch die Löcher der Regalböden, wo jede Wandschraube hinkommt.",
+"Atornilla un tornillo de pared en cada marca, a través del estante y de la placa.": "Schraube in jede Markierung eine Wandschraube, durch den Regalboden und die Platte.",
 }

@@ -59,16 +59,13 @@
       "title": "Hold the shelving unit against the wall, level it with the spirit level held vertically and mark the two upper holes of the plate with a pencil."
     },
     "paso-2h": {
-      "title": "Turn the shelving unit over with the back panel facing up, screw in the two long screws of the top shelf and put a plate in each of three gaps, 18 mm from the edges, with three short screws each."
+      "title": "Put a plate on the edge of the two end shelves and the middle one and screw it down with three short screws."
     },
     "paso-3h": {
-      "title": "Two people hold the shelving unit against the wall; mark the hole of the plate at one end with a pencil and screw a wall screw into the mark."
+      "title": "With a second person, hold the shelving unit against the wall with the back panel at the bottom, put the level on top and mark with a pencil, through the holes in the shelves, where each wall screw goes."
     },
     "paso-4h": {
-      "title": "Put the spirit level on the shelving unit, mark the hole of the plate at the other end and screw in another wall screw."
-    },
-    "paso-5h": {
-      "title": "Mark the hole of the centre plate and screw in the third wall screw."
+      "title": "Screw a wall screw into each mark, through the shelf and the plate."
     },
     "fin": {
       "title": "Done! The shelving unit is hung."
@@ -78,6 +75,9 @@
     },
     "paso-4v": {
       "title": "Screw a wall screw into each mark, through the holes of the plate."
+    },
+    "paso-1h": {
+      "title": "With the back panel and the shelves on their edge on the blanket, screw two long screws into each shelf with the Z-shaped key."
     }
   }
 }

@@ -59,16 +59,13 @@
       "title": "Maintenez l'étagère contre le mur, mettez-la d'aplomb avec le niveau tenu à la verticale et repérez au crayon les deux trous du haut de la plaque."
     },
     "paso-2h": {
-      "title": "Retournez l'étagère, panneau arrière vers le haut, vissez les deux vis longues de l'étagère du haut et placez une plaque dans chacun de trois compartiments, à 18 mm des bords, avec trois vis courtes chacune."
+      "title": "Posez une plaque sur la tranche des deux étagères des extrémités et de celle du milieu, et vissez-la avec trois vis courtes."
     },
     "paso-3h": {
-      "title": "À deux, maintenez l'étagère contre le mur, repérez au crayon le trou de la plaque d'une extrémité et vissez une vis murale sur le repère."
+      "title": "À deux, tenez l'étagère contre le mur, panneau arrière en bas, posez le niveau dessus et marquez au crayon, par les trous des étagères, l'emplacement de chaque vis murale."
     },
     "paso-4h": {
-      "title": "Posez le niveau sur l'étagère, repérez le trou de la plaque de l'autre extrémité et vissez une autre vis murale."
-    },
-    "paso-5h": {
-      "title": "Repérez le trou de la plaque du centre et vissez la troisième vis murale."
+      "title": "Vissez une vis murale sur chaque repère, à travers l'étagère et la plaque."
     },
     "fin": {
       "title": "Terminé ! L'étagère est accrochée."
@@ -78,6 +75,9 @@
     },
     "paso-4v": {
       "title": "Vissez une vis murale sur chaque repère, par les trous de la plaque."
+    },
+    "paso-1h": {
+      "title": "Le panneau arrière et les étagères posés sur la tranche sur la couverture, vissez deux vis longues dans chaque étagère avec la clé en Z."
     }
   }
 }

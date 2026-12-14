@@ -586,4 +586,8 @@ MEMORY = {
 "Acerca el mueble, cuelga las placas de los tornillos, apriétalos y encaja las tapas en las escuadras.": "Aproxima o móvel, pendura as placas nos parafusos, aperta-os e encaixa as tampas nos esquadros.",
 "Sujeta la estantería en la pared, nivélala con el nivel en vertical y marca con un lápiz los dos agujeros de arriba de la placa.": "Segura a estante contra a parede, nivela-a com o nível na vertical e marca a lápis os dois furos de cima da placa.",
 "Atornilla un tornillo de pared en cada marca, por los agujeros de la placa.": "Aparafusa um parafuso de parede em cada marca, pelos furos da placa.",
+"Con el fondo y los estantes de canto sobre la manta, atornilla con la llave en Z dos tornillos largos en cada estante.": "Com o fundo e as prateleiras de lado sobre a manta, aparafuse com a chave em Z dois parafusos compridos em cada prateleira.",
+"Pon una placa sobre el canto de los estantes de los extremos y del medio y atorníllala con tres tornillos cortos.": "Coloca uma placa sobre o topo das duas prateleiras das pontas e da do meio e aparafusa-a com três parafusos curtos.",
+"Entre dos, sujeta la estantería en la pared con el fondo abajo, pon el nivel encima y marca con un lápiz, por los agujeros de los estantes, dónde va cada tornillo de pared.": "Em dois, segura a estante contra a parede com o fundo em baixo, pousa o nível em cima e marca a lápis, pelos furos das prateleiras, onde vai cada parafuso de parede.",
+"Atornilla un tornillo de pared en cada marca, a través del estante y de la placa.": "Aparafusa um parafuso de parede em cada marca, através da prateleira e da placa.",
 }
