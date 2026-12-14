@@ -23,4 +23,4 @@ dos tutoriales (`vertical`, `horizontal`) con los pasos 1 y 2 comunes (comprobar
 
 ## Montaje horizontal (dic. 2026, según las viñetas de Jorge)
 - Los 14 tornillos largos van al principio (paso 1h). Las tres placas van sobre el canto de los estantes de los dos extremos y del medio (sin girar la estantería), con tres tornillos cortos cada una.
-- Se cuelga con el fondo abajo; se marca a través de los agujeros de los estantes y se atornilla un tornillo de pared por placa. Duda: cómo llega físicamente el tornillo a la pared a través del estante; se enseña solo la cabeza en el borde exterior.
+- Las placas sobresalen 45 mm del fondo (pág. 11: la ranura y un agujero quedan fuera; el tornillo corto A entra en el canto del fondo). Se cuelga con el fondo abajo y las placas contra la pared, asomando por debajo: se marca por la ranura de cada placa y se atornilla un tornillo de pared en cada una. Los 45 mm son estimados del dibujo.
