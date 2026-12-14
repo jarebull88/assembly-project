@@ -63,7 +63,7 @@ tv = node("tv", "group", children=[top, *legs, shelf])
 HOLE_Y = r(LEG_H - 0.002 - 0.021)                 # centro del agujero de la escuadra de pared
 WALL_HW = [node("pl", "lib:ikea-103693", [WB_X, HOLE_Y, r(ZB + 0.002)]),
            node("ws", "lib:wall-screw", [WB_X, r(HOLE_Y + 0.005), r(ZB + 0.004)], rot=[90, 0, 0]),
-           node("cov", "lib:ikea-115754", [WB_X, r(LEG_H - 0.0485), ZB], rot=[0, 0, -90])]   # girada 180° respecto a la escuadra: su ala corta queda arriba, bajo el ala de fijación
+           node("cov", "lib:ikea-115754", [WB_X, r(LEG_H - 0.002), ZB], rot=[0, 0, 90])]   # mismo origen y giro que la escuadra: encaja encima de ella
 
 SHOW = [  # herrajes de muestra para comprobar la caja, a escala real
     ("show-ds", "lib:ikea-115980", [-0.62, 0.006, 0.4], [0, 0, 90]),
@@ -312,7 +312,7 @@ acts += [{"do": "move", "part": "pl", "to": [pp[0], r(pp[1] + 0.005), pp[2]], "t
          {"do": "screw", "part": "ws", "axis": "y", "turns": 1, "t": [3.0, 3.6]},
          tool("screwdriver-flat", [r(WB_X + 0.2), r(HOLE_Y + 0.05), r(ZB + 0.1)], [3.0, 3.8], tilt=60, size=0.16)]
 cp = find("cov")["pos"]
-st["cov"] = {"visible": True, "pos": [r(cp[0] + 0.08), cp[1], cp[2]]}
+st["cov"] = {"visible": True, "pos": [cp[0], r(cp[1] - 0.03), r(cp[2] + 0.08)]}   # llega desde delante y abajo y encaja encima de la escuadra
 acts += [{"do": "move", "part": "cov", "to": cp, "t": [4.0, 4.7]}, {"do": "highlight", "part": "cov", "t": [3.9, 5.0]}]
 steps.append({"id": "paso-12", "duration": 5.6, "camera": "wall", "use": ["bare", "wall"], "state": st, "actions": acts,
     "parts": [{"part": "show-pl", "qty": 1}, {"part": "show-cv", "qty": 1}],
