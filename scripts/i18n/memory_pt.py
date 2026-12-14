@@ -537,4 +537,12 @@ MEMORY = {
 "Atornilla un tornillo de pared en cada marca y deja la cabeza unos milímetros fuera.": "Aparafusa um parafuso de parede em cada marca e deixa a cabeça uns milímetros de fora.",
 "Cuelga el estante: mete las cabezas de los tornillos por los agujeros grandes de atrás y baja el estante hasta que quede sujeto.": "Pendura a prateleira: mete as cabeças dos parafusos nos furos grandes de trás e desce a prateleira até ficar presa.",
 "¡Listo! El estante está colgado.": "Pronto! A prateleira está pendurada.",
+"Mesa de centro, blanco, 90x55 cm": "Mesa de centro, branco, 90x55 cm",
+"Mesa de centro, efecto roble tinte blanco, 90x55 cm": "Mesa de centro, efeito carvalho pigmentado branco, 90x55 cm",
+"Mesa de centro, negro-marrón, 90x55 cm": "Mesa de centro, preto-castanho, 90x55 cm",
+"Necesitas un destornillador de estrella y un punzón o clavo para marcar (no incluidos).": "Precisas de uma chave de fendas Phillips e de um furador ou prego para marcar (não incluídos).",
+"Engancha la plantilla en el pie de las dos patas más cercanas y marca con un punzón el punto por el agujerito de su extremo. Luego quita la plantilla.": "Encaixa o molde no pé das duas pernas mais próximas e marca com um furador o ponto pelo furinho da ponta. Depois retira o molde.",
+"Atornilla una escuadra de plástico en cada marca con un tornillo largo, con la orejeta pegada a la pata y el soporte hacia dentro.": "Aparafusa um esquadro de plástico em cada marca com um parafuso comprido, com a aba encostada à perna e o suporte virado para dentro.",
+"Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Vira a mesa e marca com o molde o sítio dos esquadros nas outras duas pernas.",
+"Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Aparafusa a prateleira a cada esquadro com um parafuso curto que atravesse a ranhura do suporte.",
 }

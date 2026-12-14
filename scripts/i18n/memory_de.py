@@ -537,4 +537,12 @@ MEMORY = {
 "Atornilla un tornillo de pared en cada marca y deja la cabeza unos milímetros fuera.": "Schraube in jede Markierung eine Wandschraube und lass den Kopf einige Millimeter überstehen.",
 "Cuelga el estante: mete las cabezas de los tornillos por los agujeros grandes de atrás y baja el estante hasta que quede sujeto.": "Hänge das Wandboard auf: Schiebe die Schraubenköpfe durch die großen Löcher an der Rückseite und senke das Wandboard ab, bis es fest sitzt.",
 "¡Listo! El estante está colgado.": "Fertig! Das Wandboard hängt.",
+"Mesa de centro, blanco, 90x55 cm": "Couchtisch, weiß, 90x55 cm",
+"Mesa de centro, efecto roble tinte blanco, 90x55 cm": "Couchtisch, Eichenachbildung weiß lasiert, 90x55 cm",
+"Mesa de centro, negro-marrón, 90x55 cm": "Couchtisch, schwarzbraun, 90x55 cm",
+"Necesitas un destornillador de estrella y un punzón o clavo para marcar (no incluidos).": "Du brauchst einen Kreuzschlitz-Schraubendreher und eine Ahle oder einen Nagel zum Markieren (nicht enthalten).",
+"Engancha la plantilla en el pie de las dos patas más cercanas y marca con un punzón el punto por el agujerito de su extremo. Luego quita la plantilla.": "Hake die Schablone am Fuß der beiden nächstgelegenen Beine ein und markiere mit einer Ahle den Punkt durch das kleine Loch an ihrem Ende. Nimm die Schablone dann ab.",
+"Atornilla una escuadra de plástico en cada marca con un tornillo largo, con la orejeta pegada a la pata y el soporte hacia dentro.": "Schraube auf jede Markierung einen Kunststoffwinkel mit einer langen Schraube: die Lasche am Bein, die Auflage nach innen.",
+"Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Drehe den Tisch und markiere mit der Schablone die Stellen für die Winkel an den anderen beiden Beinen.",
+"Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Schraube den Boden mit einer kurzen Schraube durch den Schlitz der Auflage an jeden Winkel.",
 }

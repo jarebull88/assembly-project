@@ -1,0 +1,68 @@
+{
+  "subtitle": "Mesa de centro, branco, 90x55 cm",
+  "parts": {
+    "top": "Tampo",
+    "shelf": "Prateleira",
+    "leg-1": "Perna",
+    "leg-2": "Perna",
+    "leg-3": "Perna",
+    "leg-4": "Perna"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas Phillips e de um furador ou prego para marcar (não incluídos).",
+    "long-screw": "Usa o parafuso comprido (108530); o curto (109041) não serve para as pernas.",
+    "short-screw": "Aqui vão os parafusos curtos (109041), não os compridos."
+  },
+  "tools": {
+    "screwdriver": "chave de fendas em cruz"
+  },
+  "variants": {
+    "90449905": {
+      "label": "branco"
+    },
+    "50319029": {
+      "label": "efeito carvalho pigmentado branco",
+      "subtitle": "Mesa de centro, efeito carvalho pigmentado branco, 90x55 cm"
+    },
+    "40104294": {
+      "label": "preto-castanho",
+      "subtitle": "Mesa de centro, preto-castanho, 90x55 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Com o tampo virado para baixo sobre a manta, enrosca à mão um parafuso de rosca dupla em cada canto."
+    },
+    "paso-2": {
+      "title": "Enrosca uma perna em cada parafuso, rodando-a à mão até ao fim."
+    },
+    "paso-3": {
+      "title": "Encaixa o molde no pé das duas pernas mais próximas e marca com um furador o ponto pelo furinho da ponta. Depois retira o molde."
+    },
+    "paso-4": {
+      "title": "Aparafusa um esquadro de plástico em cada marca com um parafuso comprido, com a aba encostada à perna e o suporte virado para dentro."
+    },
+    "paso-5": {
+      "title": "Vira a mesa e marca com o molde o sítio dos esquadros nas outras duas pernas."
+    },
+    "paso-6": {
+      "title": "Aparafusa uma cantoneira de plástico em cada marca, com um parafuso comprido cada uma."
+    },
+    "paso-7": {
+      "title": "Desliza a prateleira entre as pernas, apoiada nos suportes dos quatro esquadros."
+    },
+    "paso-8": {
+      "title": "Aparafusa a prateleira a cada esquadro com um parafuso curto que atravesse a ranhura do suporte."
+    },
+    "paso-9": {
+      "title": "Vira a mesa e põe-na de pé."
+    },
+    "fin": {
+      "title": "Pronto! A mesa está montada."
+    }
+  }
+}

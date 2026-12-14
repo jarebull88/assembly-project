@@ -1,0 +1,68 @@
+{
+  "subtitle": "Tavolino da salotto, bianco, 90x55 cm",
+  "parts": {
+    "top": "Piano",
+    "shelf": "Ripiano",
+    "leg-1": "Gamba",
+    "leg-2": "Gamba",
+    "leg-3": "Gamba",
+    "leg-4": "Gamba"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un cacciavite a croce e un punteruolo o un chiodo per segnare (non inclusi).",
+    "long-screw": "Usa la vite lunga (108530); quella corta (109041) non va bene per le gambe.",
+    "short-screw": "Qui vanno le viti corte (109041), non quelle lunghe."
+  },
+  "tools": {
+    "screwdriver": "cacciavite a croce"
+  },
+  "variants": {
+    "90449905": {
+      "label": "bianco"
+    },
+    "50319029": {
+      "label": "effetto rovere tinto bianco",
+      "subtitle": "Tavolino da salotto, effetto rovere tinto bianco, 90x55 cm"
+    },
+    "40104294": {
+      "label": "nero-marrone",
+      "subtitle": "Tavolino da salotto, nero-marrone, 90x55 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Con il piano capovolto sulla coperta, avvita a mano una vite a doppio filetto in ogni angolo."
+    },
+    "paso-2": {
+      "title": "Avvita una gamba su ogni vite, ruotandola a mano fino in fondo."
+    },
+    "paso-3": {
+      "title": "Aggancia la dima al piede delle due gambe più vicine e segna con un punteruolo il punto attraverso il forellino all'estremità. Poi togli la dima."
+    },
+    "paso-4": {
+      "title": "Avvita una squadretta di plastica su ogni segno con una vite lunga, con la linguetta contro la gamba e il supporto verso l'interno."
+    },
+    "paso-5": {
+      "title": "Gira il tavolino e segna con la dima la posizione delle squadrette sulle altre due gambe."
+    },
+    "paso-6": {
+      "title": "Avvita una squadretta di plastica su ogni segno, con una vite lunga ciascuna."
+    },
+    "paso-7": {
+      "title": "Fai scorrere il ripiano tra le gambe, appoggiato sui supporti delle quattro squadrette."
+    },
+    "paso-8": {
+      "title": "Avvita il ripiano a ogni squadretta con una vite corta che attraversi la fessura del supporto."
+    },
+    "paso-9": {
+      "title": "Gira il tavolo e mettilo in piedi."
+    },
+    "fin": {
+      "title": "Fatto! Il tavolo è montato."
+    }
+  }
+}

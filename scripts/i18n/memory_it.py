@@ -537,4 +537,12 @@ MEMORY = {
 "Atornilla un tornillo de pared en cada marca y deja la cabeza unos milímetros fuera.": "Avvita una vite da parete su ogni segno e lascia la testa sporgere di qualche millimetro.",
 "Cuelga el estante: mete las cabezas de los tornillos por los agujeros grandes de atrás y baja el estante hasta que quede sujeto.": "Appendi la mensola: infila le teste delle viti nei fori grandi sul retro e abbassa la mensola finché non è ben agganciata.",
 "¡Listo! El estante está colgado.": "Fatto! La mensola è appesa.",
+"Mesa de centro, blanco, 90x55 cm": "Tavolino da salotto, bianco, 90x55 cm",
+"Mesa de centro, efecto roble tinte blanco, 90x55 cm": "Tavolino da salotto, effetto rovere tinto bianco, 90x55 cm",
+"Mesa de centro, negro-marrón, 90x55 cm": "Tavolino da salotto, nero-marrone, 90x55 cm",
+"Necesitas un destornillador de estrella y un punzón o clavo para marcar (no incluidos).": "Ti servono un cacciavite a croce e un punteruolo o un chiodo per segnare (non inclusi).",
+"Engancha la plantilla en el pie de las dos patas más cercanas y marca con un punzón el punto por el agujerito de su extremo. Luego quita la plantilla.": "Aggancia la dima al piede delle due gambe più vicine e segna con un punteruolo il punto attraverso il forellino all'estremità. Poi togli la dima.",
+"Atornilla una escuadra de plástico en cada marca con un tornillo largo, con la orejeta pegada a la pata y el soporte hacia dentro.": "Avvita una squadretta di plastica su ogni segno con una vite lunga, con la linguetta contro la gamba e il supporto verso l'interno.",
+"Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Gira il tavolino e segna con la dima la posizione delle squadrette sulle altre due gambe.",
+"Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Avvita il ripiano a ogni squadretta con una vite corta che attraversi la fessura del supporto.",
 }

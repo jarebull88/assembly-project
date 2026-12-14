@@ -536,4 +536,12 @@ MEMORY = {
 "Atornilla un tornillo de pared en cada marca y deja la cabeza unos milímetros fuera.": "Vissez une vis murale sur chaque repère en laissant la tête dépasser de quelques millimètres.",
 "Cuelga el estante: mete las cabezas de los tornillos por los agujeros grandes de atrás y baja el estante hasta que quede sujeto.": "Accrochez l'étagère : passez les têtes de vis dans les grands trous à l'arrière, puis descendez l'étagère jusqu'à ce qu'elle soit bien retenue.",
 "¡Listo! El estante está colgado.": "Terminé ! L'étagère est accrochée.",
+"Mesa de centro, blanco, 90x55 cm": "Table basse, blanc, 90x55 cm",
+"Mesa de centro, efecto roble tinte blanco, 90x55 cm": "Table basse, effet chêne teinté blanc, 90x55 cm",
+"Mesa de centro, negro-marrón, 90x55 cm": "Table basse, noir-brun, 90x55 cm",
+"Necesitas un destornillador de estrella y un punzón o clavo para marcar (no incluidos).": "Il vous faut un tournevis cruciforme et un poinçon ou un clou pour repérer (non fournis).",
+"Engancha la plantilla en el pie de las dos patas más cercanas y marca con un punzón el punto por el agujerito de su extremo. Luego quita la plantilla.": "Accrochez le gabarit au pied des deux pieds les plus proches et repérez au poinçon le point par le petit trou à son extrémité. Retirez ensuite le gabarit.",
+"Atornilla una escuadra de plástico en cada marca con un tornillo largo, con la orejeta pegada a la pata y el soporte hacia dentro.": "Vissez une équerre en plastique sur chaque repère avec une vis longue, languette contre le pied et support vers l'intérieur.",
+"Gira la mesa y marca con la plantilla el sitio de las escuadras en las otras dos patas.": "Tournez la table et repérez avec le gabarit l'emplacement des équerres sur les deux autres pieds.",
+"Atornilla la balda a cada escuadra con un tornillo corto que atraviese la ranura del soporte.": "Vissez l'étagère à chaque équerre avec une vis courte qui traverse la fente du support.",
 }

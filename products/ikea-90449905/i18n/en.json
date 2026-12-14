@@ -1,0 +1,68 @@
+{
+  "subtitle": "Coffee table, white, 90x55 cm",
+  "parts": {
+    "top": "Table top",
+    "shelf": "Shelf",
+    "leg-1": "Leg",
+    "leg-2": "Leg",
+    "leg-3": "Leg",
+    "leg-4": "Leg"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a Phillips screwdriver and an awl or nail for marking (not included).",
+    "long-screw": "Use the long screw (108530); the short one (109041) is not suitable for the legs.",
+    "short-screw": "These are the short screws (109041), not the long ones."
+  },
+  "tools": {
+    "screwdriver": "Phillips screwdriver"
+  },
+  "variants": {
+    "90449905": {
+      "label": "white"
+    },
+    "50319029": {
+      "label": "white stained oak effect",
+      "subtitle": "Coffee table, white stained oak effect, 90x55 cm"
+    },
+    "40104294": {
+      "label": "black-brown",
+      "subtitle": "Coffee table, black-brown, 90x55 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "With the table top face down on the blanket, screw a double-ended screw into each corner by hand."
+    },
+    "paso-2": {
+      "title": "Screw a leg onto each screw, turning it by hand all the way in."
+    },
+    "paso-3": {
+      "title": "Hook the template onto the foot of the two nearest legs and mark the point through the small hole at its end with an awl. Then remove the template."
+    },
+    "paso-4": {
+      "title": "Screw a plastic bracket onto each mark with one long screw, with the tab flat against the leg and the support pointing inwards."
+    },
+    "paso-5": {
+      "title": "Turn the table around and mark the bracket positions on the other two legs with the template."
+    },
+    "paso-6": {
+      "title": "Screw a plastic bracket onto each mark, one long screw each."
+    },
+    "paso-7": {
+      "title": "Slide the shelf between the legs, resting on the supports of the four brackets."
+    },
+    "paso-8": {
+      "title": "Screw the shelf to each bracket with a short screw through the slot in the support."
+    },
+    "paso-9": {
+      "title": "Turn the table over and stand it up."
+    },
+    "fin": {
+      "title": "Done! The table is assembled."
+    }
+  }
+}
