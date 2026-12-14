@@ -126,13 +126,21 @@ steps.append({"id": "piezas", "duration": 9, "camera": "parts", "inventory": Tru
               {"part": "show-ss", "qty": 9}, {"part": "show-key", "qty": 1}],
     "notes": [{"type": "info", "text": "notes.need-tools"}, {"type": "warning", "text": "notes.wall-load"}]})
 
-# --- 1 doce tornillos largos con la llave en Z (dos por estante, menos el de arriba)
+# --- 1 los estantes se acercan al fondo y se atornillan, de dos en dos, con la llave en Z (el de arriba lleva sus tornillos en el paso siguiente, con la placa)
 st = dict(UNIT_SD); st.update(vis(SLN, False)); acts = []
-s_, a_ = screw_in(SLN, 0.4, gap=0.55, turns=5, dur=0.55); st.update(s_); acts += a_
-acts.append(tool("allen-z", [0.4, 0.5, 0.45], [0.4, None], tilt=-20, size=0.16))
-steps.append({"id": "paso-1", "duration": r(0.4 + 12 * 0.55 + 0.6), "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
-    "parts": [{"part": "show-sl", "qty": 12}, {"part": "show-key", "qty": 1}],
-    "zoom": [{"in": "sl-1-1", "at": [0, 0, 0.02], "radius": 0.05, "t": [0.4, 2.0], "view": [0.3, -0.3, -1]}]})
+for i in range(7):
+    sh = f"shelf-{i}"; pp = find(sh)["pos"]; a = 0.3 + i * 0.4
+    st[sh] = {"pos": [pp[0], pp[1], r(pp[2] + 0.14)]}
+    acts += [{"do": "move", "part": sh, "to": pp, "t": [r(a), r(a + 0.8)]}, {"do": "highlight", "part": sh, "t": [r(a), r(a + 1.0)]}]
+T1 = 3.8
+zooms = []
+for n, i in enumerate(range(1, 7)):
+    ids = [f"sl-{i}-1", f"sl-{i}-2"]; a = T1 + n * 1.5
+    s_, a_ = screw_in(ids, a, gap=0.0, turns=6, dist=0.025, dur=1.1); st.update(s_); acts += a_
+    zooms.append({"in": f"shelf-{i}", "at": [0, 0, r(-(BT + SD / 2))], "radius": 0.09, "t": [r(a - 0.2), r(a + 1.3)], "view": [0.2, -0.3, -1]})
+acts.append(tool("allen-z", [0.4, 0.5, 0.45], [T1 - 0.2, None], tilt=-20, size=0.16))
+steps.append({"id": "paso-1", "duration": r(T1 + 6 * 1.5 + 0.6), "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
+    "parts": [{"part": "show-sl", "qty": 12}, {"part": "show-key", "qty": 1}]})
 D1 = SLN
 
 # --- 2v la placa por detrás, arriba del todo, con dos tornillos largos por sus ranuras
@@ -156,7 +164,8 @@ for j, ws in enumerate([w["id"] for w in VWS]):
              {"do": "click", "at": [p[0], p[1], -0.0015], "t": [r(a), r(a + 0.8)]}]
 acts += [tool("tape", [-0.3, r(Y0 + 1.2), 0.2], [0.0, 0.9], size=0.34),
          tool("level", [-0.2, r(Y0 + 0.95), 0.2], [0.5, None], tilt=90, size=0.5)]
-steps.append({"id": "paso-3v", "duration": 4.6, "camera": "wall-v", "use": ["bare", "wall"], "state": st, "actions": acts})
+zooms = [{"in": w["id"], "at": [0, 0, 0.004], "radius": 0.05, "t": [r(1.4 + j * 1.2), r(2.8 + j * 1.2)], "view": [0.2, -0.4, -1]} for j, w in enumerate(VWS)]
+steps.append({"id": "paso-3v", "duration": 4.6, "camera": "wall-v", "use": ["bare", "wall"], "state": st, "actions": acts, "zoom": zooms})
 
 # --- 4v dos tornillos de pared, uno en cada marca, por los agujeros de la placa
 st = {"unit": HUNG_V, "blanket": {"visible": False}}; st.update(vis(D2V)); acts = []
