@@ -68,14 +68,15 @@ export const generators = [
   }),
   define({
     id: 'gen:prism', category: 'generator',
-    description: 'Prisma recto: perfil pts y grosor w (centrado). Con axis "x" (por defecto) el perfil es [[z, y], …] en el plano YZ y el grosor va en x (listones con los extremos cortados en ángulo: patas en X que apoyan planas en el suelo); con axis "z", el perfil es [[x, y], …] en el plano XY y el grosor va en z (tablas con una muesca en un canto)',
+    description: 'Prisma recto: perfil pts y grosor w (centrado). Con axis "x" (por defecto) el perfil es [[z, y], …] en el plano YZ y el grosor va en x (listones con los extremos cortados en ángulo: patas en X que apoyan planas en el suelo); con axis "z", el perfil es [[x, y], …] en el plano XY y el grosor va en z (tablas con una muesca en un canto); con axis "y", el perfil es [[x, z], …] en el plano XZ y el grosor va en y (tacos y pies con forma en planta)',
     defaults: { w: 0.03 },
     build: (p, c) => {
       const pts = (p.pts ?? [[0, 0], [0.1, 0], [0, 0.1]]) as number[][];
-      const alongZ = p.axis === 'z';
-      const shape = new THREE.Shape(pts.map(([u, y]) => new THREE.Vector2(alongZ ? u : -u, y)));
+      const alongZ = p.axis === 'z', alongY = p.axis === 'y';
+      const shape = new THREE.Shape(pts.map(([u, y]) => new THREE.Vector2(alongZ ? u : alongY ? u : -u, alongY ? -y : y)));
       const geo = new THREE.ExtrudeGeometry(shape, { depth: p.w, bevelEnabled: false }).translate(0, 0, -p.w / 2);
-      if (!alongZ) geo.rotateY(Math.PI / 2);
+      if (alongY) geo.rotateX(-Math.PI / 2);
+      else if (!alongZ) geo.rotateY(Math.PI / 2);
       return styledMesh(geo, opts(p, c.tone));
     },
   }),

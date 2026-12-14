@@ -50,6 +50,10 @@ def leg(id, sx, sz):
     h = r(H - T)
     kids = [node(f"{id}-pa", "gen:box", [r(sx * (LW / 2 - T / 2)), r(h / 2), 0], params={"w": T, "h": h, "d": LW}),
             node(f"{id}-pb", "gen:box", [0, r(h / 2), r(sz * (LW / 2 - T / 2))], params={"w": LW, "h": h, "d": T})]
+    # pie: un triángulo macizo (taco de plástico) que cierra el ángulo por abajo
+    h2 = LW / 2
+    kids.append(node(f"{id}-foot", "gen:prism", [0, 0.006, 0], params={"axis": "y", "w": 0.012, "tone": "dark",
+        "pts": [[sx * h2, sz * h2], [-sx * h2, sz * h2], [sx * h2, -sz * h2]]}))
     # dos tornillos (uno por cada cara de fuera, hacia los dos faldones) en el tablero (t) y en la balda (s)
     for lv in ("t", "s"):
         y = Y_SCR[lv]
