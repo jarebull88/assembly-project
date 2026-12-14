@@ -41,8 +41,8 @@ YH = 1.45                                       # altura de las manos de las dos
 YB = 1.3                                        # altura del fondo (el tablero de abajo) al colgarla en horizontal
 PLH = [0, 3, 6]                                 # estantes con placa en horizontal: los dos de los extremos y el del medio
 ZC = BT + SD / 2
-OV = 0.045                                      # en horizontal la placa sobresale del fondo (hacia abajo al colgarla) para dejar a la vista la ranura y un agujero
-PZ = r(-OV + 0.132)                             # centro de la placa a lo largo del estante
+PD = [-1, -1, 1]                                # hacia dónde sobresale cada placa de su estante (en y local): las de los extremos, hacia dentro; la del medio, como la del estante de arriba
+PO = 0.013                                      # la placa (40 mm) deja 18 mm del canto del estante (50 mm) al descubierto y sobresale 8 mm por el otro lado: su fila de agujeros A-D queda justo fuera, junto al lateral
 
 shelves = []
 for i in range(7):
@@ -52,11 +52,15 @@ for i in range(7):
 back = node("back", "gen:box", [0, H / 2, BT / 2], params={"w": BW, "h": H, "d": BT})
 plates = [node("plate-top", "lib:ikea-120942", [0, TOPY, 0], rot=[-90, 0, 0], visible=False)]
 # en horizontal las placas van sobre el canto de los estantes (x = +0,15), a lo largo de su fondo, y los tornillos cortos entran en el canto
-plates += [node(f"plate-{k}", "lib:ikea-120942", [0.15, SC[c], PZ], rot=[-90, 0, -90], visible=False) for k, c in enumerate(PLH)]
+def plate_pt(k, hx, hy):
+    """punto (y, z) local de un agujero de la placa k: con d = -1 la fila A-D (hy = +13) queda en -y; con d = +1 se gira la placa"""
+    d = PD[k]; py = SC[PLH[k]] + d * PO
+    return (r(py - hy), r(ZC + hx)) if d < 0 else (r(py + hy), r(ZC - hx))
+plates += [node(f"plate-{k}", "lib:ikea-120942", [0.15, r(SC[c] + PD[k] * PO), r(ZC)], rot=[-90 if PD[k] < 0 else 90, 0, -90], visible=False) for k, c in enumerate(PLH)]
 shorts = []
 for k, c in enumerate(PLH):
-    for j, (hx, hy) in enumerate((PH["A"], PH["C"], PH["D"])):     # A entra en el canto del fondo; C y D, en el del estante
-        shorts.append(node(f"ss-{k}-{j}", "lib:ikea-109053", [0.152, r(SC[c] - hy), r(PZ + hx)], rot=[0, 0, -90], visible=False))
+    for j, (hx, hy) in enumerate((PH["B"], PH["C"], PH["E"])):     # los tres de la fila que queda sobre el canto del estante
+        y, z = plate_pt(k, hx, hy); shorts.append(node(f"ss-{k}-{j}", "lib:ikea-109053", [0.152, y, z], rot=[0, 0, -90], visible=False))
 unit = node("unit", "group", children=[back, *shelves, *plates, *shorts])
 
 # tornillos de pared (en el mundo): arriba, vertical y en horizontal
@@ -65,8 +69,8 @@ VX = [PH["B"][0], PH["E"][0]]                    # los dos agujeros de arriba, a
 VWS = [wall_screw(f"ws-v{j+1}", x, r(Y0 + TOPY - PH["B"][1]), 0.0) for j, x in enumerate(VX)]
 HWS = []
 for k, c in enumerate(PLH):
-    # por la ranura de la parte de la placa que sobresale por debajo del fondo
-    HWS.append(wall_screw(f"ws-h{k+1}", r(0.952 - SC[c]), r(YB + PZ - 0.105), 0.0))
+    # por el agujero A, que asoma junto al lateral del estante, por dentro del hueco
+    y, z = plate_pt(k, *PH["A"]); HWS.append(wall_screw(f"ws-h{k+1}", r(0.952 - y), r(YB + z), 0.0))
 SHOW = [
     ("show-sl", "lib:ikea-104323", [-0.3, 0.004, 0.72], [0, 0, 90]),
     ("show-ss", "lib:ikea-109053", [-0.18, 0.004, 0.72], [0, 0, 90]),
@@ -199,7 +203,7 @@ for k in range(3):
 acts.append(tool("screwdriver-cross", [0.5, 0.65, 0.0], [1.2, None], tilt=-20, size=0.16))
 steps.append({"id": "paso-2h", "duration": r(t0 + 3 * 2.8 + 0.4), "camera": "lie", "use": ["bare"], "state": st, "actions": acts,
     "parts": [{"part": "show-pl", "qty": 3}, {"part": "show-ss", "qty": 9}],
-    "zoom": [{"in": f"plate-{k}", "at": [-0.08, 0.003, 0], "radius": 0.08, "t": [r(t0 + k * 2.8), r(t0 + k * 2.8 + 2.7)], "view": [-0.3, -1, 0.3]} for k in range(3)]})
+    "zoom": [{"in": f"plate-{k}", "at": [0, 0.003, 0], "radius": 0.08, "t": [r(t0 + k * 2.8), r(t0 + k * 2.8 + 2.7)], "view": [-0.3, -1, 0.3]} for k in range(3)]})
 D2HALL = SL + [f"plate-{k}" for k in range(3)] + SS
 
 def hung_state(extra=0):
@@ -207,14 +211,14 @@ def hung_state(extra=0):
     for j in range(extra): st[f"ws-h{j+1}"] = {"visible": True}
     return st
 HW_P = [find(w["id"])["pos"] for w in HWS]
-# --- 3h entre dos se sujeta en la pared, se pone el nivel encima y se marca con el lápiz por la ranura de cada placa, que asoma por debajo
+# --- 3h entre dos se sujeta en la pared, se pone el nivel encima y se marca con el lápiz, por dentro del hueco y junto al lateral del estante, por el agujero de cada placa
 acts = people(-0.95, 0.95, 0.1, YH, 0.0, None, reach=0.3, pose="wall")
 acts.append(tool("level", [0.0, r(YB + 0.32), 0.15], [0.2, None], size=0.5))
 for k, p in enumerate(HW_P):
-    a = 1.4 + k * 1.2
-    acts += [tool("pencil", [p[0] + 0.1, p[1] - 0.08, 0.15], [r(a - 0.3), r(a + 0.9)], tilt=150, size=0.14),
+    a = 1.4 + k * 1.2; sx = 1 if p[0] > 0.952 - SC[PLH[k]] else -1      # el lápiz, del lado del hueco
+    acts += [tool("pencil", [r(p[0] + sx * 0.09), r(p[1] + 0.06), 0.12], [r(a - 0.3), r(a + 0.9)], tilt=150 if sx > 0 else 30, size=0.14),
              {"do": "click", "at": [p[0], p[1], -0.0015], "t": [r(a), r(a + 0.8)]}]
-zooms = [{"in": f"plate-{k}", "at": [-0.105, 0.003, 0], "radius": 0.05, "t": [r(1.1 + k * 1.2), r(2.4 + k * 1.2)], "view": [0.2, 0.4, -1]} for k in range(3)]
+zooms = [{"in": w["id"], "at": [0, 0, 0.004], "radius": 0.05, "t": [r(1.1 + k * 1.2), r(2.4 + k * 1.2)], "view": [0.1, -0.35, -1]} for k, w in enumerate(HWS)]
 steps.append({"id": "paso-3h", "duration": 5.4, "camera": "wall-h", "use": ["bare", "wall"], "state": hung_state(), "actions": acts, "zoom": zooms})
 
 # --- 4h un tornillo de pared en cada marca, por el agujero del estante
@@ -224,9 +228,9 @@ for k, w in enumerate(HWS):
     st[w["id"]] = {"visible": False, "pos": [p[0], p[1], r(p[2] + 0.04)]}
     acts += [{"do": "show", "part": w["id"], "t": [r(a), r(a + 0.05)]}, {"do": "move", "part": w["id"], "to": p, "t": [r(a), r(a + 0.9)]},
              {"do": "screw", "part": w["id"], "axis": "y", "turns": 4, "t": [r(a), r(a + 0.9)]}, {"do": "highlight", "part": w["id"], "t": [r(a), r(a + 1.0)]}]
-acts.append(tool("screwdriver-flat", [r(HW_P[0][0] + 0.15), r(HW_P[0][1] - 0.1), 0.15], [0.3, None], tilt=60, size=0.16))
+acts.append(tool("screwdriver-flat", [r(HW_P[0][0] + 0.12), r(HW_P[0][1] + 0.1), 0.15], [0.3, None], tilt=60, size=0.16))
 steps.append({"id": "paso-4h", "duration": 5.4, "camera": "wall-h", "use": ["bare", "wall"], "state": st, "actions": acts,
-    "zoom": [{"in": HWS[0]["id"], "at": [0, 0, 0.004], "radius": 0.05, "t": [0.3, 2.0], "view": [0.2, 0.4, -1]}]})
+    "zoom": [{"in": HWS[0]["id"], "at": [0, 0, 0.004], "radius": 0.05, "t": [0.3, 2.0], "view": [0.1, -0.35, -1]}]})
 
 steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare", "wall"], "state": {"unit": HUNG_V, "blanket": {"visible": False}, **vis(D2V), **vis([w["id"] for w in VWS])}, "actions": []})
 steps.append({"id": "fin-h", "duration": 14, "camera": "done-h", "use": ["bare", "wall"], "state": {"unit": HUNG_H, "blanket": {"visible": False}, **vis(D2HALL), **vis([w["id"] for w in HWS])}, "actions": []})
@@ -250,9 +254,9 @@ product = {
         "lie": {"pos": [0.9, 1.8, 2.7], "target": [0, 0.15, 0]},
         "wall-top": {"pos": [0.45, 2.45, 0.95], "target": [0, 1.98, 0.05]},
         "wall-v": {"pos": [0.9, 1.3, 3.9], "target": [0, 1.05, 0.0]},
-        "wall-h": {"pos": [0.8, 0.75, 2.6], "target": [0, 1.3, 0.05]},
+        "wall-h": {"pos": [0.5, 1.75, 2.6], "target": [0, 1.4, 0.0]},
         "done": {"pos": [1.6, 1.3, 2.6], "target": [0, 1.05, 0.1], "autoRotate": 12},
-        "done-h": {"pos": [1.4, 1.0, 2.8], "target": [0, 1.35, 0.1], "autoRotate": 12},
+        "done-h": {"pos": [1.4, 1.8, 2.8], "target": [0, 1.4, 0.1], "autoRotate": 12},
     },
     "states": states,
     "steps": steps,
