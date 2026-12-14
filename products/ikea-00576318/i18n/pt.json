@@ -1,0 +1,44 @@
+{
+  "subtitle": "Mesa de cabeceira, preto, 37x28x45 cm",
+  "parts": {
+    "top": "Painel de cima",
+    "shelf": "Prateleira",
+    "leg-1": "Perna",
+    "leg-2": "Perna",
+    "leg-3": "Perna",
+    "leg-4": "Perna"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Não precisas de mais ferramentas: a chave Allen vem na caixa.",
+    "square": "Verifica que as pernas ficam direitas, não tortas, antes de apertar a fundo.",
+    "fragile": "Mesa frágil: não te sentes em cima nem ponhas objetos pesados (máximo 10 kg)."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Com o tampo de cima virado para baixo sobre a manta, coloca uma perna num canto e aparafusa-a com dois parafusos."
+    },
+    "paso-2": {
+      "title": "Coloca a segunda perna no canto ao lado e aparafusa-a com dois parafusos."
+    },
+    "paso-3": {
+      "title": "Coloca as duas pernas que faltam e aparafusa cada uma com dois parafusos."
+    },
+    "paso-4": {
+      "title": "Baixa a prateleira pelas pernas e aparafusa duas delas à prateleira, com dois parafusos cada uma."
+    },
+    "paso-5": {
+      "title": "Aparafusa as outras duas pernas à prateleira, com dois parafusos cada uma."
+    },
+    "paso-6": {
+      "title": "Vira a mesa e aperta os 16 parafusos com a chave Allen."
+    },
+    "fin": {
+      "title": "Pronto! A mesa de cabeceira está montada."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "subtitle": "Nachttisch, schwarz, 37x28x45 cm",
+  "parts": {
+    "top": "Obere Platte",
+    "shelf": "Einlegeboden",
+    "leg-1": "Bein",
+    "leg-2": "Bein",
+    "leg-3": "Bein",
+    "leg-4": "Bein"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst kein weiteres Werkzeug: Der Inbusschlüssel liegt bei.",
+    "square": "Prüfe, dass die Beine gerade stehen und nicht schief, bevor du alles fest anziehst.",
+    "fragile": "Zerbrechlicher Tisch: Setz dich nicht darauf und stell keine schweren Gegenstände darauf (maximal 10 kg)."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Leg die obere Platte umgedreht auf die Decke, setz ein Bein in eine Ecke und schraub es mit zwei Schrauben fest."
+    },
+    "paso-2": {
+      "title": "Setz das zweite Bein in die Nachbarecke und schraub es mit zwei Schrauben fest."
+    },
+    "paso-3": {
+      "title": "Setz die zwei übrigen Beine ein und schraub jedes mit zwei Schrauben fest."
+    },
+    "paso-4": {
+      "title": "Senk den Einlegeboden an den Beinen entlang und schraub zwei der Beine daran fest, mit je zwei Schrauben."
+    },
+    "paso-5": {
+      "title": "Schraub die anderen zwei Beine am Einlegeboden fest, mit je zwei Schrauben."
+    },
+    "paso-6": {
+      "title": "Dreh den Tisch um und zieh die 16 Schrauben mit dem Inbusschlüssel fest."
+    },
+    "fin": {
+      "title": "Fertig! Der Nachttisch ist aufgebaut."
+    }
+  }
+}

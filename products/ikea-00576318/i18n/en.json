@@ -1,0 +1,44 @@
+{
+  "subtitle": "Bedside table, black, 37x28x45 cm",
+  "parts": {
+    "top": "Top panel",
+    "shelf": "Shelf",
+    "leg-1": "Leg",
+    "leg-2": "Leg",
+    "leg-3": "Leg",
+    "leg-4": "Leg"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You don't need any other tools: the Allen key is in the box.",
+    "square": "Check the legs are straight, not skewed, before tightening fully.",
+    "fragile": "Fragile table: don't sit on it or put heavy objects on it (maximum 10 kg)."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "With the top panel face down on the blanket, put a leg in one corner and screw it in with two screws."
+    },
+    "paso-2": {
+      "title": "Put the second leg in the next corner and screw it in with two screws."
+    },
+    "paso-3": {
+      "title": "Put in the two remaining legs and screw each in with two screws."
+    },
+    "paso-4": {
+      "title": "Lower the shelf over the legs and screw two of the legs to it, with two screws each."
+    },
+    "paso-5": {
+      "title": "Screw the other two legs to the shelf, with two screws each."
+    },
+    "paso-6": {
+      "title": "Turn the table over and tighten the 16 screws with the Allen key."
+    },
+    "fin": {
+      "title": "Done! The bedside table is assembled."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "subtitle": "Table de chevet, noir, 37x28x45 cm",
+  "parts": {
+    "top": "Panneau du haut",
+    "shelf": "Étagère",
+    "leg-1": "Pied",
+    "leg-2": "Pied",
+    "leg-3": "Pied",
+    "leg-4": "Pied"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Pas besoin d'autres outils : la clé Allen est fournie.",
+    "square": "Vérifiez que les pieds sont bien droits, pas de travers, avant de serrer à fond.",
+    "fragile": "Table fragile : ne vous asseyez pas dessus et ne posez pas d'objets lourds (10 kg maximum)."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Plateau du haut retourné sur la couverture, placez un pied dans un coin et vissez-le avec deux vis."
+    },
+    "paso-2": {
+      "title": "Placez le deuxième pied dans le coin voisin et vissez-le avec deux vis."
+    },
+    "paso-3": {
+      "title": "Placez les deux pieds restants et vissez chacun avec deux vis."
+    },
+    "paso-4": {
+      "title": "Descendez l'étagère le long des pieds et vissez-y deux des pieds, avec deux vis chacun."
+    },
+    "paso-5": {
+      "title": "Vissez les deux autres pieds à l'étagère, avec deux vis chacun."
+    },
+    "paso-6": {
+      "title": "Retournez la table et serrez les 16 vis avec la clé Allen."
+    },
+    "fin": {
+      "title": "Terminé ! La table de chevet est montée."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "subtitle": "Mesita de noche, negro, 37x28x45 cm",
+  "parts": {
+    "top": "Tablero de arriba",
+    "shelf": "Balda",
+    "leg-1": "Pata",
+    "leg-2": "Pata",
+    "leg-3": "Pata",
+    "leg-4": "Pata"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "No necesitas más herramientas: la llave Allen viene en la caja.",
+    "square": "Comprueba que las patas quedan rectas, no torcidas, antes de apretar del todo.",
+    "fragile": "Mesa frágil: no te sientes encima ni pongas objetos pesados (máximo 10 kg)."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Con el tablero de arriba boca abajo sobre la manta, pon una pata en una esquina y atorníllala con dos tornillos."
+    },
+    "paso-2": {
+      "title": "Pon la segunda pata en la esquina de al lado y atorníllala con dos tornillos."
+    },
+    "paso-3": {
+      "title": "Pon las dos patas que faltan y atorníllalas con dos tornillos cada una."
+    },
+    "paso-4": {
+      "title": "Baja la balda por las patas y atornilla dos de ellas a la balda, con dos tornillos cada una."
+    },
+    "paso-5": {
+      "title": "Atornilla las otras dos patas a la balda, con dos tornillos cada una."
+    },
+    "paso-6": {
+      "title": "Dale la vuelta a la mesa y aprieta los 16 tornillos con la llave Allen."
+    },
+    "fin": {
+      "title": "¡Listo! La mesita está montada."
+    }
+  }
+}
