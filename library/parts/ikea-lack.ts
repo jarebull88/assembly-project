@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { styledMesh } from '../../src/engine/style';
 import { define } from '../types';
-import { box, crossSlot, domeHead, lathe, screwThread } from '../shapes';
+import { box, boxUnion, crossSlot, domeHead, lathe, screwThread } from '../shapes';
 
 const mm = 0.001;
 
@@ -87,6 +87,32 @@ export const lack = [
       g.add(styledMesh(new THREE.ExtrudeGeometry(s, { depth: t, bevelEnabled: false, curveSegments: 12 }), { tone: 'metal', edges: 30 }));
       // pestaña doblada que se engancha en el canto del pie
       g.add(styledMesh(box(w, t, 14 * mm, 0, -t / 2, -7 * mm + t), { tone: 'metal', edges: 30 }));
+      return g;
+    },
+  }),
+  define({
+    id: 'lib:lack-wall-shelf', category: 'special', ikeaCode: null,
+    description: 'Estante de pared LACK 30 × 26 × 5 cm: bloque con dos huecos en la cara de atrás (22 × 36 mm, 10 mm de fondo, a 225 mm uno de otro) cerrados por una placa metálica con una ranura de ojo de cerradura (agujero grande abajo, ranura hacia arriba: el estante entra por el agujero y se baja hasta que el tornillo queda en el extremo de arriba de la ranura) por donde cuelga de los tornillos de pared. Centrado; la cara de atrás está en z = −130 mm',
+    build: () => {
+      const g = new THREE.Group(), W = 0.30, H = 0.05, D = 0.26, px = 0.1125, pw = 0.022, ph = 0.036, pd = 0.010;
+      const xs = [-W / 2, -px - pw / 2, -px + pw / 2, px - pw / 2, px + pw / 2, W / 2], bz = -D / 2, y0 = -H / 2, y1 = H / 2;
+      const boxes: [number, number, number, number, number, number][] = [[-W / 2, W / 2, y0, y1, bz + pd, D / 2]];
+      for (let i = 0; i < 5; i++) {
+        if (i === 1 || i === 3) boxes.push([xs[i], xs[i + 1], y0, -ph / 2, bz, bz + pd], [xs[i], xs[i + 1], ph / 2, y1, bz, bz + pd]);
+        else boxes.push([xs[i], xs[i + 1], y0, y1, bz, bz + pd]);
+      }
+      g.add(styledMesh(boxUnion(boxes), { tone: 'body', edges: 30 }));
+      // placa con la ranura de ojo de cerradura, a ras de la cara de atrás
+      for (const sx of [-1, 1]) {
+        const s = new THREE.Shape([new THREE.Vector2(-pw / 2, -ph / 2), new THREE.Vector2(pw / 2, -ph / 2), new THREE.Vector2(pw / 2, ph / 2), new THREE.Vector2(-pw / 2, ph / 2)]);
+        const k = new THREE.Path(), R = 4.4 * mm, r = 2.2 * mm, yc = -8 * mm, ye = 10 * mm;
+        k.absarc(0, yc, R, 0, Math.PI * 2, false);
+        const slot = new THREE.Path();
+        slot.moveTo(-r, yc); slot.lineTo(-r, ye); slot.absarc(0, ye, r, Math.PI, 0, true); slot.lineTo(r, yc); slot.lineTo(-r, yc);
+        s.holes.push(k, slot);
+        const plate = styledMesh(new THREE.ExtrudeGeometry(s, { depth: 1.2 * mm, bevelEnabled: false, curveSegments: 20 }).translate(sx * px, 0, bz), { tone: 'metal', edges: 30 });
+        g.add(plate);
+      }
       return g;
     },
   }),

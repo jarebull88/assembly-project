@@ -1,0 +1,51 @@
+{
+  "subtitle": "Wandboard, weiß, 30x26 cm",
+  "parts": {
+    "shelf": "Boden"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst eine Wasserwaage, einen Bleistift und einen Schlitzschraubendreher (nicht enthalten).",
+    "wall-load": "Schrauben und Dübel für die Wand sind nicht enthalten. Prüfe, ob deine Wand das Gewicht des Wandboards und der darauf abgelegten Dinge trägt.",
+    "wall-screws": "Verwende Schrauben und Dübel, die zu deiner Wand passen, und lass den Kopf einige Millimeter herausstehen. Frage im Zweifel nach."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "pencil": "Bleistift",
+    "level": "Wasserwaage"
+  },
+  "variants": {
+    "50282177": {
+      "label": "weiß"
+    },
+    "60431073": {
+      "label": "Eichenachbildung weiß lasiert",
+      "subtitle": "Wandboard, Eichenachbildung weiß lasiert, 30x26 cm"
+    },
+    "40430588": {
+      "label": "schwarzbraun",
+      "subtitle": "Wandboard, schwarzbraun, 30x26 cm"
+    },
+    "70595417": {
+      "label": "rot",
+      "subtitle": "Wandboard, rot, 30x26 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Markiere mit einer Wasserwaage zwei Punkte in gleicher Höhe an der Wand, 22,5 cm voneinander entfernt."
+    },
+    "paso-2": {
+      "title": "Schraube in jede Markierung eine Wandschraube und lass den Kopf einige Millimeter überstehen."
+    },
+    "paso-3": {
+      "title": "Hänge das Wandboard auf: Schiebe die Schraubenköpfe durch die großen Löcher an der Rückseite und senke das Wandboard ab, bis es fest sitzt."
+    },
+    "fin": {
+      "title": "Fertig! Das Wandboard hängt."
+    }
+  }
+}

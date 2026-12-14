@@ -1,0 +1,51 @@
+{
+  "subtitle": "Mensola da parete, bianco, 30x26 cm",
+  "parts": {
+    "shelf": "Ripiano"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono una livella, una matita e un cacciavite a taglio (non inclusi).",
+    "wall-load": "Viti e tasselli per la parete non sono inclusi. Verifica che la parete regga il peso della mensola e di ciò che ci appoggerai.",
+    "wall-screws": "Usa viti e tasselli adatti alla tua parete e lascia la testa sporgere di qualche millimetro. Nel dubbio, chiedi consiglio."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio",
+    "pencil": "matita",
+    "level": "livella"
+  },
+  "variants": {
+    "50282177": {
+      "label": "bianco"
+    },
+    "60431073": {
+      "label": "effetto rovere tinto bianco",
+      "subtitle": "Mensola da parete, effetto rovere tinto bianco, 30x26 cm"
+    },
+    "40430588": {
+      "label": "nero-marrone",
+      "subtitle": "Mensola da parete, nero-marrone, 30x26 cm"
+    },
+    "70595417": {
+      "label": "rosso",
+      "subtitle": "Mensola da parete, rosso, 30x26 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Con una livella, segna sulla parete due punti alla stessa altezza, distanti 22,5 cm."
+    },
+    "paso-2": {
+      "title": "Avvita una vite da parete su ogni segno e lascia la testa sporgere di qualche millimetro."
+    },
+    "paso-3": {
+      "title": "Appendi la mensola: infila le teste delle viti nei fori grandi sul retro e abbassa la mensola finché non è ben agganciata."
+    },
+    "fin": {
+      "title": "Fatto! La mensola è appesa."
+    }
+  }
+}

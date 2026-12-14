@@ -1,0 +1,51 @@
+{
+  "subtitle": "Étagère murale, blanc, 30x26 cm",
+  "parts": {
+    "shelf": "Étagère"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Il vous faut un niveau, un crayon et un tournevis plat (non fournis).",
+    "wall-load": "Les vis et les chevilles pour le mur ne sont pas fournies. Vérifiez que votre mur supporte le poids de l'étagère et de ce que vous y poserez.",
+    "wall-screws": "Utilisez des vis et des chevilles adaptées à votre mur et laissez la tête dépasser de quelques millimètres. En cas de doute, demandez conseil."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat",
+    "pencil": "crayon",
+    "level": "niveau à bulle"
+  },
+  "variants": {
+    "50282177": {
+      "label": "blanc"
+    },
+    "60431073": {
+      "label": "effet chêne teinté blanc",
+      "subtitle": "Étagère murale, effet chêne teinté blanc, 30x26 cm"
+    },
+    "40430588": {
+      "label": "noir-brun",
+      "subtitle": "Étagère murale, noir-brun, 30x26 cm"
+    },
+    "70595417": {
+      "label": "rouge",
+      "subtitle": "Étagère murale, rouge, 30x26 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "À l'aide d'un niveau, repérez sur le mur deux points à la même hauteur, espacés de 22,5 cm."
+    },
+    "paso-2": {
+      "title": "Vissez une vis murale sur chaque repère en laissant la tête dépasser de quelques millimètres."
+    },
+    "paso-3": {
+      "title": "Accrochez l'étagère : passez les têtes de vis dans les grands trous à l'arrière, puis descendez l'étagère jusqu'à ce qu'elle soit bien retenue."
+    },
+    "fin": {
+      "title": "Terminé ! L'étagère est accrochée."
+    }
+  }
+}

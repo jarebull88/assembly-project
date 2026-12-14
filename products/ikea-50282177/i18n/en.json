@@ -1,0 +1,51 @@
+{
+  "subtitle": "Wall shelf, white, 30x26 cm",
+  "parts": {
+    "shelf": "Shelf"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a spirit level, a pencil and a flat screwdriver (not included).",
+    "wall-load": "Wall screws and plugs are not included. Check that your wall can hold the weight of the shelf and of whatever you put on it.",
+    "wall-screws": "Use screws and plugs suitable for your wall and leave the head a few millimetres out. If in doubt, ask for advice."
+  },
+  "tools": {
+    "screwdriver-flat": "flat screwdriver",
+    "pencil": "pencil",
+    "level": "spirit level"
+  },
+  "variants": {
+    "50282177": {
+      "label": "white"
+    },
+    "60431073": {
+      "label": "white stained oak effect",
+      "subtitle": "Wall shelf, white stained oak effect, 30x26 cm"
+    },
+    "40430588": {
+      "label": "black-brown",
+      "subtitle": "Wall shelf, black-brown, 30x26 cm"
+    },
+    "70595417": {
+      "label": "red",
+      "subtitle": "Wall shelf, red, 30x26 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "With a spirit level, mark two points on the wall at the same height, 22.5 cm apart."
+    },
+    "paso-2": {
+      "title": "Screw a wall screw into each mark and leave the head a few millimetres out."
+    },
+    "paso-3": {
+      "title": "Hang the shelf: slide the screw heads into the large holes at the back, then lower the shelf until it locks in place."
+    },
+    "fin": {
+      "title": "Done! The shelf is hung."
+    }
+  }
+}

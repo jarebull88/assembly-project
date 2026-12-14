@@ -1,0 +1,51 @@
+{
+  "subtitle": "Prateleira de parede, branco, 30x26 cm",
+  "parts": {
+    "shelf": "Prateleira"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de um nível, um lápis e uma chave de fendas plana (não incluídos).",
+    "wall-load": "Os parafusos e as buchas para a parede não estão incluídos. Verifica se a parede aguenta o peso da prateleira e do que lá puseres.",
+    "wall-screws": "Usa parafusos e buchas adequados à tua parede e deixa a cabeça uns milímetros de fora. Em caso de dúvida, pede conselho."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas",
+    "pencil": "lápis",
+    "level": "nível de bolha"
+  },
+  "variants": {
+    "50282177": {
+      "label": "branco"
+    },
+    "60431073": {
+      "label": "efeito carvalho pigmentado branco",
+      "subtitle": "Prateleira de parede, efeito carvalho pigmentado branco, 30x26 cm"
+    },
+    "40430588": {
+      "label": "preto-castanho",
+      "subtitle": "Prateleira de parede, preto-castanho, 30x26 cm"
+    },
+    "70595417": {
+      "label": "vermelho",
+      "subtitle": "Prateleira de parede, vermelho, 30x26 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Com um nível, marca na parede dois pontos à mesma altura, afastados 22,5 cm."
+    },
+    "paso-2": {
+      "title": "Aparafusa um parafuso de parede em cada marca e deixa a cabeça uns milímetros de fora."
+    },
+    "paso-3": {
+      "title": "Pendura a prateleira: mete as cabeças dos parafusos nos furos grandes de trás e desce a prateleira até ficar presa."
+    },
+    "fin": {
+      "title": "Pronto! A prateleira está pendurada."
+    }
+  }
+}

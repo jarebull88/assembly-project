@@ -1,0 +1,622 @@
+{
+  "id": "ikea-50282177",
+  "added": "2026-12-14T13:55:00Z",
+  "brand": "IKEA",
+  "name": "LACK",
+  "reference": "50282177",
+  "category": "furniture",
+  "media": {
+    "photo": "photo.jpg"
+  },
+  "officialUrl": "https://www.ikea.com/es/es/p/lack-estante-pared-blanco-50282177/",
+  "variants": [
+    {
+      "reference": "60431073",
+      "photo": "photo-roble.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/lack-estante-pared-efecto-roble-tinte-blanco-60431073/"
+    },
+    {
+      "reference": "40430588",
+      "photo": "photo-negro-marron.jpg",
+      "officialUrl": "https://www.ikea.com/es/es/p/lack-estante-pared-negro-marron-40430588/"
+    },
+    {
+      "reference": "70595417",
+      "photo": "photo-rojo.jpg"
+    }
+  ],
+  "manual": "AA-200208-15",
+  "dimensions": {
+    "width_cm": 30,
+    "depth_cm": 26,
+    "height_cm": 5
+  },
+  "assembly": {
+    "people": 1,
+    "wallFix": true,
+    "tools": [
+      "tools.screwdriver-flat",
+      "tools.pencil",
+      "tools.level"
+    ],
+    "difficulty": 1
+  },
+  "model": [
+    {
+      "id": "blanket",
+      "use": "gen:box",
+      "params": {
+        "w": 0.9,
+        "h": 0.002,
+        "d": 0.7,
+        "outline": false
+      },
+      "material": "soft",
+      "pos": [0, 0.001, 0.1],
+      "visible": false
+    },
+    {
+      "id": "wall",
+      "use": "gen:box",
+      "params": {
+        "w": 3.0,
+        "h": 2.4,
+        "d": 0.02,
+        "outline": false
+      },
+      "material": "soft",
+      "pos": [0, 1.2, -0.01],
+      "visible": false
+    },
+    {
+      "id": "shelf",
+      "use": "lib:lack-wall-shelf",
+      "pos": [0, 1.29, 0.13],
+      "visible": false
+    },
+    {
+      "id": "ws-1",
+      "use": "lib:wall-screw",
+      "pos": [-0.1125, 1.3, 0.0035],
+      "rot": [90, 0, 0],
+      "visible": false
+    },
+    {
+      "id": "ws-2",
+      "use": "lib:wall-screw",
+      "pos": [0.1125, 1.3, 0.0035],
+      "rot": [90, 0, 0],
+      "visible": false
+    },
+    {
+      "id": "mk-1",
+      "use": "gen:disc",
+      "params": {
+        "r": 0.003
+      },
+      "pos": [-0.1125, 1.3, 0.0004],
+      "visible": false
+    },
+    {
+      "id": "mk-2",
+      "use": "gen:disc",
+      "params": {
+        "r": 0.003
+      },
+      "pos": [0.1125, 1.3, 0.0004],
+      "visible": false
+    },
+    {
+      "id": "ex-shelf",
+      "use": "lib:lack-wall-shelf",
+      "pos": [-0.3, -49.992, 0.13],
+      "visible": false
+    },
+    {
+      "id": "ex-ws",
+      "use": "lib:wall-screw",
+      "pos": [-0.1875, -50.0, 0.0035],
+      "rot": [90, 0, 0],
+      "visible": false
+    },
+    {
+      "id": "ex-lv-ok",
+      "use": "group",
+      "pos": [0.7, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-lv-ok-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 0.3,
+            "h": 0.2,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 0, -0.01]
+        },
+        {
+          "id": "ex-lv-ok-shelf",
+          "use": "gen:box",
+          "params": {
+            "w": 0.16,
+            "h": 0.025,
+            "d": 0.06
+          },
+          "pos": [0, 0, 0.03],
+          "rot": [0, 0, 0]
+        }
+      ]
+    },
+    {
+      "id": "ex-lv-no",
+      "use": "group",
+      "pos": [1.1, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-lv-no-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 0.3,
+            "h": 0.2,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 0, -0.01]
+        },
+        {
+          "id": "ex-lv-no-shelf",
+          "use": "gen:box",
+          "params": {
+            "w": 0.16,
+            "h": 0.025,
+            "d": 0.06
+          },
+          "pos": [0, 0, 0.03],
+          "rot": [0, 0, 8]
+        }
+      ]
+    },
+    {
+      "id": "ex-ws-ok",
+      "use": "group",
+      "pos": [-0.3, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-ws-ok-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 0.07,
+            "h": 0.07,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 0, -0.01]
+        },
+        {
+          "id": "ex-ws-ok-screw",
+          "use": "lib:wall-screw",
+          "pos": [0, 0, 0.004],
+          "rot": [90, 0, 0]
+        }
+      ]
+    },
+    {
+      "id": "ex-ws-no",
+      "use": "group",
+      "pos": [0.3, -50.0, 0],
+      "visible": false,
+      "children": [
+        {
+          "id": "ex-ws-no-wall",
+          "use": "gen:box",
+          "params": {
+            "w": 0.07,
+            "h": 0.07,
+            "d": 0.02
+          },
+          "material": "soft",
+          "pos": [0, 0, -0.01]
+        },
+        {
+          "id": "ex-ws-no-screw",
+          "use": "lib:wall-screw-countersunk",
+          "pos": [0, 0, 0.0],
+          "rot": [90, 0, 0]
+        }
+      ]
+    }
+  ],
+  "cameras": {
+    "parts": {
+      "pos": [0, 0.75, 0.75],
+      "target": [0, 0, 0.05]
+    },
+    "wall": {
+      "pos": [0.4, 1.42, 0.95],
+      "target": [0, 1.3, 0.05]
+    },
+    "done": {
+      "pos": [0.7, 1.5, 1.1],
+      "target": [0, 1.3, 0.1],
+      "autoRotate": 12
+    }
+  },
+  "states": {
+    "bare": {
+      "nodes": {
+        "shelf": {
+          "visible": false
+        },
+        "ws-1": {
+          "visible": false
+        },
+        "ws-2": {
+          "visible": false
+        },
+        "mk-1": {
+          "visible": false
+        },
+        "mk-2": {
+          "visible": false
+        }
+      }
+    },
+    "wall": {
+      "nodes": {
+        "wall": {
+          "visible": true
+        }
+      }
+    }
+  },
+  "steps": [
+    {
+      "id": "piezas",
+      "duration": 6,
+      "camera": "parts",
+      "inventory": true,
+      "use": [
+        "bare"
+      ],
+      "state": {
+        "blanket": {
+          "visible": true
+        },
+        "shelf": {
+          "visible": true,
+          "pos": [0, 0.026, 0.1],
+          "rot": [90, 0, 0]
+        }
+      },
+      "actions": [
+        {
+          "do": "highlight",
+          "part": "shelf",
+          "t": [0.3, 2.0]
+        }
+      ],
+      "parts": [
+        {
+          "part": "shelf",
+          "qty": 1
+        }
+      ],
+      "notes": [
+        {
+          "type": "info",
+          "text": "notes.need-tools"
+        },
+        {
+          "type": "warning",
+          "text": "notes.wall-load"
+        }
+      ]
+    },
+    {
+      "id": "paso-1",
+      "duration": 3.4,
+      "camera": "wall",
+      "use": [
+        "bare",
+        "wall"
+      ],
+      "state": {
+        "shelf": {
+          "visible": false
+        },
+        "ws-1": {
+          "visible": false
+        },
+        "ws-2": {
+          "visible": false
+        },
+        "mk-1": {
+          "visible": false
+        },
+        "mk-2": {
+          "visible": false
+        },
+        "ex-lv-ok": {
+          "visible": true
+        },
+        "ex-lv-no": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "tool",
+          "icon": "level",
+          "at": [0, 1.36, 0.1],
+          "t": [0.3, 1.8],
+          "size": 0.26
+        },
+        {
+          "do": "show",
+          "part": "mk-1",
+          "t": [1.0, 1.05]
+        },
+        {
+          "do": "click",
+          "at": [-0.1125, 1.3, 0.001],
+          "t": [1.0, 1.7]
+        },
+        {
+          "do": "show",
+          "part": "mk-2",
+          "t": [2.0, 2.05]
+        },
+        {
+          "do": "click",
+          "at": [0.1125, 1.3, 0.001],
+          "t": [2.0, 2.7]
+        },
+        {
+          "do": "tool",
+          "icon": "pencil",
+          "at": [-0.0625, 1.26, 0.1],
+          "t": [0.8, 1.8],
+          "tilt": 150,
+          "size": 0.14
+        },
+        {
+          "do": "tool",
+          "icon": "pencil",
+          "at": [0.1625, 1.26, 0.1],
+          "t": [1.9, 2.9],
+          "tilt": 150,
+          "size": 0.14
+        }
+      ],
+      "zoom": [
+        {
+          "in": "ex-lv-ok",
+          "at": [0, 0, 0.03],
+          "radius": 0.1,
+          "only": [
+            "ex-lv-ok"
+          ],
+          "view": [0.15, -0.25, -1]
+        },
+        {
+          "in": "ex-lv-no",
+          "at": [0, 0, 0.03],
+          "radius": 0.1,
+          "only": [
+            "ex-lv-no"
+          ],
+          "view": [0.15, -0.25, -1],
+          "mark": "no"
+        }
+      ]
+    },
+    {
+      "id": "paso-2",
+      "duration": 3.8,
+      "camera": "wall",
+      "use": [
+        "bare",
+        "wall"
+      ],
+      "state": {
+        "shelf": {
+          "visible": false
+        },
+        "mk-1": {
+          "visible": true
+        },
+        "mk-2": {
+          "visible": true
+        },
+        "ws-1": {
+          "visible": false,
+          "pos": [-0.1125, 1.3, 0.0435]
+        },
+        "ws-2": {
+          "visible": false,
+          "pos": [0.1125, 1.3, 0.0435]
+        },
+        "ex-ws-ok": {
+          "visible": true
+        },
+        "ex-ws-no": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "show",
+          "part": "ws-1",
+          "t": [0.4, 0.45]
+        },
+        {
+          "do": "move",
+          "part": "ws-1",
+          "to": [-0.1125, 1.3, 0.0035],
+          "t": [0.4, 1.6]
+        },
+        {
+          "do": "screw",
+          "part": "ws-1",
+          "axis": "y",
+          "turns": 4,
+          "t": [0.4, 1.6]
+        },
+        {
+          "do": "highlight",
+          "part": "ws-1",
+          "t": [0.4, 1.7]
+        },
+        {
+          "do": "show",
+          "part": "ws-2",
+          "t": [2.0, 2.05]
+        },
+        {
+          "do": "move",
+          "part": "ws-2",
+          "to": [0.1125, 1.3, 0.0035],
+          "t": [2.0, 3.2]
+        },
+        {
+          "do": "screw",
+          "part": "ws-2",
+          "axis": "y",
+          "turns": 4,
+          "t": [2.0, 3.2]
+        },
+        {
+          "do": "highlight",
+          "part": "ws-2",
+          "t": [2.0, 3.3]
+        },
+        {
+          "do": "tool",
+          "icon": "screwdriver-flat",
+          "at": [0, 1.36, 0.14],
+          "t": [0.4, 3.8],
+          "tilt": 60,
+          "size": 0.16
+        }
+      ],
+      "notes": [
+        {
+          "type": "warning",
+          "text": "notes.wall-screws"
+        }
+      ],
+      "zoom": [
+        {
+          "in": "ex-ws-ok",
+          "at": [0, 0, 0.004],
+          "radius": 0.028,
+          "only": [
+            "ex-ws-ok"
+          ],
+          "view": [-1, -0.3, -0.45]
+        },
+        {
+          "in": "ex-ws-no",
+          "at": [0, 0, 0.002],
+          "radius": 0.028,
+          "only": [
+            "ex-ws-no"
+          ],
+          "view": [-1, -0.3, -0.45],
+          "mark": "no"
+        }
+      ]
+    },
+    {
+      "id": "paso-3",
+      "duration": 4.2,
+      "camera": "wall",
+      "use": [
+        "bare",
+        "wall"
+      ],
+      "state": {
+        "ws-1": {
+          "visible": true
+        },
+        "ws-2": {
+          "visible": true
+        },
+        "shelf": {
+          "visible": true,
+          "pos": [0, 1.308, 0.43]
+        },
+        "ex-shelf": {
+          "visible": true,
+          "pos": [-0.3, -49.992, 0.13]
+        },
+        "ex-ws": {
+          "visible": true
+        }
+      },
+      "actions": [
+        {
+          "do": "move",
+          "part": "shelf",
+          "to": [0, 1.308, 0.13],
+          "t": [0.4, 1.7]
+        },
+        {
+          "do": "move",
+          "part": "shelf",
+          "to": [0, 1.29, 0.13],
+          "t": [2.0, 2.8]
+        },
+        {
+          "do": "highlight",
+          "part": "shelf",
+          "t": [0.3, 3.0]
+        },
+        {
+          "do": "move",
+          "part": "ex-shelf",
+          "to": [-0.3, -50.01, 0.13],
+          "t": [2.0, 2.8]
+        }
+      ],
+      "zoom": [
+        {
+          "in": "ex-shelf",
+          "at": [0.1125, 0, -0.13],
+          "radius": 0.03,
+          "only": [
+            "ex-shelf",
+            "ex-ws"
+          ],
+          "view": [0.25, 0.2, 1],
+          "t": [1.6, 4.2]
+        }
+      ]
+    },
+    {
+      "id": "fin",
+      "duration": 14,
+      "camera": "done",
+      "use": [
+        "bare",
+        "wall"
+      ],
+      "state": {
+        "ws-1": {
+          "visible": true
+        },
+        "ws-2": {
+          "visible": true
+        },
+        "shelf": {
+          "visible": true
+        }
+      },
+      "actions": []
+    }
+  ]
+}

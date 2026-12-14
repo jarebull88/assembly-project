@@ -1,0 +1,51 @@
+{
+  "subtitle": "Estante de pared, blanco, 30x26 cm",
+  "parts": {
+    "shelf": "Estante"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas nivel, lápiz y destornillador plano (no incluidos).",
+    "wall-load": "Los tornillos y tacos de pared no vienen incluidos. Comprueba que tu pared aguanta el peso del estante y de lo que pongas encima.",
+    "wall-screws": "Usa tornillos y tacos adecuados para tu pared y deja la cabeza unos milímetros fuera. Si dudas, pide consejo."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano",
+    "pencil": "lápiz",
+    "level": "nivel"
+  },
+  "variants": {
+    "50282177": {
+      "label": "blanco"
+    },
+    "60431073": {
+      "label": "efecto roble tinte blanco",
+      "subtitle": "Estante de pared, efecto roble tinte blanco, 30x26 cm"
+    },
+    "40430588": {
+      "label": "negro-marrón",
+      "subtitle": "Estante de pared, negro-marrón, 30x26 cm"
+    },
+    "70595417": {
+      "label": "rojo",
+      "subtitle": "Estante de pared, rojo, 30x26 cm"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Con un nivel, marca en la pared dos puntos a la misma altura, separados 22,5 cm."
+    },
+    "paso-2": {
+      "title": "Atornilla un tornillo de pared en cada marca y deja la cabeza unos milímetros fuera."
+    },
+    "paso-3": {
+      "title": "Cuelga el estante: mete las cabezas de los tornillos por los agujeros grandes de atrás y baja el estante hasta que quede sujeto."
+    },
+    "fin": {
+      "title": "¡Listo! El estante está colgado."
+    }
+  }
+}
