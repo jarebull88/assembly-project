@@ -72,10 +72,13 @@ A Z-shaped crank hex key (like a small crank handle): a short arm at the bottom,
 section and a short arm at the top pointing the opposite way, hexagonal section, smooth rounded bends.
 White with grey shadow faces.
 ```
-8. `tool-tape.png` (por si hace falta medir)
+8. `tool-tape.png` (la cinta métrica; horizontal, como el nivel)
 ```
-A compact tape measure with the tape slightly pulled out and a small hook at the end. Case white with grey
-shadow side, tape grey.
+A retractable tape measure, lying horizontally, seen from the front at a slight three-quarter angle:
+a rounded-square case on the left, with a round window showing the coiled reel and a small round lock button
+on top, and the flat tape pulled out to the right in a straight line, with short and long tick marks along
+its edge (no numbers) and a small hook at its end. Case white with grey on its shadow side and on the
+reel, tape white with its upper edge grey, hook grey. The case and the tape take the whole width of the canvas.
 ```
 
 ## Personas y avisos: siluetas naranjas (dic. 2026)
@@ -144,7 +147,7 @@ booklet. NOT a photo, NOT a 3D render. Match the style of the attached image exa
 Hechas (en `public/flat/`): destornilladores de estrella y plano, martillo, nivel, lápiz, llaves L y Z; las personas
 `lift`, `carry`, `tilt` y `wall` (siluetas naranjas, dic. 2026) y los avisos `warn-two`, `warn-floor` y `warn-wall`
 (`-ok` / `-no`). `warn-floor-no` salió como «apoyado en una esquina, canto roto» en vez de «suelo sin alfombra»: se usa
-así y el texto cubre las dos cosas. El metro y la persona de rodillas, solo si hacen falta.
+así y el texto cubre las dos cosas. La cinta métrica (`tool-tape`, prompt 8): de momento hay una imagen provisional dibujada con código; se sustituye por la de Gemini (guardarla como `tool-tape.png` y ejecutar `scripts/flat-images.py`). La persona de rodillas, solo si hace falta.
 
 Para añadir o rehacer una: guardar los PNG con su nombre en una carpeta y ejecutar
 `python3 scripts/flat-images.py <carpeta>` (quita el fondo, recorta y guarda el WebP; las personas y los avisos se llevan al naranja exacto).

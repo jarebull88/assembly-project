@@ -9,6 +9,7 @@ export const TOOL_ICON: Record<string, string> = {
   screwdriver: tool('M9.5 2.5h5v6.5l-1.2 2h-2.6l-1.2-2z', 'M12 11v8M10.5 19.5h3M12 18v4'),
   pencil: tool('M3 21l1.5-5.5 4 4z', 'M3 21l1.5-5.5L16 4l4 4L8.5 19.5zM14 6l4 4'),
   level: tool('M10 10.5h4a1.5 1.5 0 0 1 0 3h-4a1.5 1.5 0 0 1 0-3z', 'M3 8h18a1 1 0 0 1 1 1v6a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1zM6 8v3M18 8v3'),
+  tape: tool('M4 7h11a2 2 0 0 1 2 2v7H4z', 'M4 9a2 2 0 0 1 2-2M17 14h4.5M17 16h4.5M9.5 11.5a2 2 0 1 0 0 .01zM17 12h2.5'),
   ladder: tool('M7 3h1.6v18H7zM15.4 3H17v18h-1.6z', 'M8 7h8M8 11.5h8M8 16h8'),
   wrench: tool('M14.5 3.5a5 5 0 0 0-4.8 6.6L3.5 16.3a1.8 1.8 0 0 0 2.6 2.6l6.2-6.2a5 5 0 0 0 6.6-4.8l-3 3-2.8-.4-.4-2.8z', ''),
 };
