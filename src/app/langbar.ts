@@ -5,7 +5,11 @@
  */
 import { LANGS, type Lang } from '../config';
 import { tIn } from '../i18n';
+import { flagUrl } from '../markets';
 import { HASH_MODE } from './routes';
+
+/** País cuya bandera representa cada idioma en el aviso */
+const FLAG: Record<Lang, string> = { es: 'es', en: 'gb', fr: 'fr', de: 'de', it: 'it', pt: 'pt' };
 
 const wanted = (languages: readonly string[]): Lang | undefined =>
   languages.map(l => l.toLowerCase().split('-')[0]).find((l): l is Lang => (LANGS as readonly string[]).includes(l));
@@ -24,7 +28,7 @@ export function initLangBar(app: HTMLElement, lang: Lang) {
   bar.id = 'langbar';
   bar.setAttribute('role', 'region');
   bar.lang = other;
-  bar.innerHTML = `<p>${tIn(other, 'langSuggest.text')}</p><a class="btn" href="${href}" hreflang="${other}">${tIn(other, 'langSuggest.go')}</a>
+  bar.innerHTML = `<img class="flag" src="${flagUrl(FLAG[other])}" alt="" width="30" height="21"><p>${tIn(other, 'langSuggest.text')}</p><a class="btn" href="${href}" hreflang="${other}">${tIn(other, 'langSuggest.go')}</a>
     <button type="button" class="ibtn" aria-label="${tIn(other, 'langSuggest.close')}">×</button>`;
   bar.querySelector('button')!.addEventListener('click', () => bar.remove());
   document.body.prepend(bar);
