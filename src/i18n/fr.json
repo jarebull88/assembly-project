@@ -21,6 +21,14 @@
     "storage": "Rangement",
     "furniture": "Meubles"
   },
+  "video": {
+    "kicker": "Guide de montage",
+    "refs": "Références",
+    "outroTitle": "Explorez-le en 3D",
+    "outroBody": "Retrouvez le guide interactif sur {site}",
+    "outroNote": "Faites-le tourner, zoomez et suivez chaque étape à votre rythme.",
+    "inventory": "Vérifiez que vous avez toutes les pièces et la visserie de la boîte."
+  },
   "player": {
     "stepWord": "Étape",
     "prevShort": "Précédent",

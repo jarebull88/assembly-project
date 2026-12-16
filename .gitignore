@@ -12,3 +12,6 @@ preview
 # Python
 __pycache__/
 *.pyc
+
+# Vídeos exportados (herramienta interna)
+/video/
