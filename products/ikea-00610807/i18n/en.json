@@ -1,0 +1,84 @@
+{
+  "subtitle": "Bedside table, pine, 39x32x55 cm",
+  "parts": {
+    "leg-lf": "Leg",
+    "lr-l": "Bottom rail",
+    "db-l": "Drawer runner",
+    "tr-l": "Top rail",
+    "cbar": "Back rail",
+    "top": "Top",
+    "shelf": "Shelf",
+    "ds-l": "Drawer side",
+    "dback": "Drawer back",
+    "dfront": "Drawer front",
+    "dbot": "Drawer bottom"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You don't need any other tools: the Allen key is in the box.",
+    "fragile": "Maximum load on the top: 25 kg."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "Lay the four legs on a soft surface and push a glide into the foot of each one."
+    },
+    "paso-2": {
+      "title": "Insert two dowels into the bottom notch of each leg."
+    },
+    "paso-3": {
+      "title": "Insert a dowel in the middle of each bottom rail."
+    },
+    "paso-4": {
+      "title": "Fit a bottom rail into the notches of each pair of legs and screw it on with two short screws, without fully tightening them. Then turn both sides over."
+    },
+    "paso-5": {
+      "title": "Place the drawer runners, the ones without holes, under the top notch of the legs and screw them on through the leg with two short screws, without tightening."
+    },
+    "paso-6": {
+      "title": "Insert a dowel in the middle of each top rail."
+    },
+    "paso-7": {
+      "title": "Place a top rail on the tips of the legs and screw it on with two short screws, without tightening."
+    },
+    "paso-8": {
+      "title": "Tighten the 12 screws of the sides until the heads are flush with the wood, without sinking them."
+    },
+    "paso-9": {
+      "title": "Insert two dowels into each end of the back rail."
+    },
+    "paso-10": {
+      "title": "With one side lying on its back, fit the back rail into the back leg and fix it with a long screw."
+    },
+    "paso-11": {
+      "title": "Fit the other side onto the rail and fix it with the other long screw."
+    },
+    "paso-12": {
+      "title": "Stand the table upright, place the top on it and screw it to the legs with four short screws."
+    },
+    "paso-13": {
+      "title": "Slide the shelf between the legs, rest it on the bottom rails and screw it on with four short screws."
+    },
+    "paso-14": {
+      "title": "Insert a dowel into each drawer side."
+    },
+    "paso-15": {
+      "title": "Place the drawer back on a soft surface, fit both sides and screw them on with four short screws."
+    },
+    "paso-16": {
+      "title": "Slide the drawer bottom into the grooves of the sides."
+    },
+    "paso-17": {
+      "title": "Fit the front on top and screw it on with four short screws."
+    },
+    "paso-18": {
+      "title": "Slide the drawer in from the front, with the grooves of the sides on the runners."
+    },
+    "fin": {
+      "title": "Done! The bedside table is assembled."
+    }
+  }
+}

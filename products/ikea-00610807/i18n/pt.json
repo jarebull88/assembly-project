@@ -1,0 +1,84 @@
+{
+  "subtitle": "Mesa de cabeceira, pinho, 39x32x55 cm",
+  "parts": {
+    "leg-lf": "Perna",
+    "lr-l": "Travessa de baixo",
+    "db-l": "Guia da gaveta",
+    "tr-l": "Travessa de cima",
+    "cbar": "Travessa traseira",
+    "top": "Tampo",
+    "shelf": "Prateleira",
+    "ds-l": "Lateral da gaveta",
+    "dback": "Traseira da gaveta",
+    "dfront": "Frente da gaveta",
+    "dbot": "Fundo da gaveta"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Não precisas de mais ferramentas: a chave Allen vem na caixa.",
+    "fragile": "Carga máxima sobre o tampo: 25 kg."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Põe as quatro pernas sobre uma superfície macia e coloca um deslizador no pé de cada uma."
+    },
+    "paso-2": {
+      "title": "Coloca duas cavilhas no entalhe de baixo de cada perna."
+    },
+    "paso-3": {
+      "title": "Coloca uma cavilha no centro de cada travessa de baixo."
+    },
+    "paso-4": {
+      "title": "Encaixa uma travessa de baixo nos entalhes de cada par de pernas e aparafusa-a com dois parafusos curtos, sem os apertar totalmente. Depois vira as duas partes laterais."
+    },
+    "paso-5": {
+      "title": "Põe as guias da gaveta, as que não têm furos, debaixo do entalhe de cima das pernas e aparafusa-as através da perna com dois parafusos curtos, sem apertar."
+    },
+    "paso-6": {
+      "title": "Coloca uma cavilha no centro de cada travessa de cima."
+    },
+    "paso-7": {
+      "title": "Põe uma travessa de cima sobre a ponta das pernas e aparafusa-a com dois parafusos curtos, sem apertar."
+    },
+    "paso-8": {
+      "title": "Aperta os 12 parafusos das partes laterais até a cabeça ficar rente à madeira, sem a afundar."
+    },
+    "paso-9": {
+      "title": "Coloca duas cavilhas em cada ponta da travessa traseira."
+    },
+    "paso-10": {
+      "title": "Com uma parte lateral deitada de costas, encaixa a travessa traseira na perna de trás e fixa-a com um parafuso comprido."
+    },
+    "paso-11": {
+      "title": "Encaixa a outra parte lateral na travessa e fixa-a com o outro parafuso comprido."
+    },
+    "paso-12": {
+      "title": "Põe a mesa de cabeceira de pé, coloca o tampo em cima e aparafusa-o às pernas com quatro parafusos curtos."
+    },
+    "paso-13": {
+      "title": "Mete a prateleira entre as pernas, apoia-a nas travessas de baixo e aparafusa-a com quatro parafusos curtos."
+    },
+    "paso-14": {
+      "title": "Coloca uma cavilha em cada lateral da gaveta."
+    },
+    "paso-15": {
+      "title": "Põe a traseira da gaveta sobre uma superfície macia, encaixa as duas laterais e aparafusa-as com quatro parafusos curtos."
+    },
+    "paso-16": {
+      "title": "Desliza o fundo da gaveta pelas ranhuras das laterais."
+    },
+    "paso-17": {
+      "title": "Encaixa a frente em cima e aparafusa-a com quatro parafusos curtos."
+    },
+    "paso-18": {
+      "title": "Mete a gaveta pela frente, com as ranhuras das laterais nas guias."
+    },
+    "fin": {
+      "title": "Pronto! A mesa de cabeceira está montada."
+    }
+  }
+}

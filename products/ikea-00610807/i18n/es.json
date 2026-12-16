@@ -1,0 +1,84 @@
+{
+  "subtitle": "Mesita de noche, pino, 39x32x55 cm",
+  "parts": {
+    "leg-lf": "Pata",
+    "lr-l": "Travesaño de abajo",
+    "db-l": "Guía del cajón",
+    "tr-l": "Travesaño de arriba",
+    "cbar": "Travesaño trasero",
+    "top": "Tablero",
+    "shelf": "Balda",
+    "ds-l": "Lateral del cajón",
+    "dback": "Trasera del cajón",
+    "dfront": "Frente del cajón",
+    "dbot": "Fondo del cajón"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "No necesitas más herramientas: la llave Allen viene en la caja.",
+    "fragile": "Carga máxima sobre el tablero: 25 kg."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Pon las cuatro patas sobre una superficie blanda y mete un deslizador en el pie de cada una."
+    },
+    "paso-2": {
+      "title": "Mete dos espigas en la muesca de abajo de cada pata."
+    },
+    "paso-3": {
+      "title": "Mete una espiga en el centro de cada travesaño de abajo."
+    },
+    "paso-4": {
+      "title": "Encaja un travesaño de abajo en las muescas de cada par de patas y atorníllalo con dos tornillos cortos, sin apretarlos del todo. Luego da la vuelta a los dos laterales."
+    },
+    "paso-5": {
+      "title": "Pon las guías del cajón, las que no tienen agujeros, bajo la muesca de arriba de las patas y atorníllalas a través de la pata con dos tornillos cortos, sin apretar."
+    },
+    "paso-6": {
+      "title": "Mete una espiga en el centro de cada travesaño de arriba."
+    },
+    "paso-7": {
+      "title": "Pon un travesaño de arriba sobre la punta de las patas y atorníllalo con dos tornillos cortos, sin apretar."
+    },
+    "paso-8": {
+      "title": "Aprieta los 12 tornillos de los laterales hasta que la cabeza quede a ras de la madera, sin hundirla."
+    },
+    "paso-9": {
+      "title": "Mete dos espigas en cada punta del travesaño trasero."
+    },
+    "paso-10": {
+      "title": "Con un lateral tumbado de espaldas, encaja el travesaño trasero en la pata de atrás y atorníllalo con un tornillo largo."
+    },
+    "paso-11": {
+      "title": "Encaja el otro lateral en el travesaño y atorníllalo con el otro tornillo largo."
+    },
+    "paso-12": {
+      "title": "Pon la mesita de pie, coloca el tablero encima y atorníllalo a las patas con cuatro tornillos cortos."
+    },
+    "paso-13": {
+      "title": "Mete la balda entre las patas, apóyala sobre los travesaños de abajo y atorníllala con cuatro tornillos cortos."
+    },
+    "paso-14": {
+      "title": "Mete una espiga en cada lateral del cajón."
+    },
+    "paso-15": {
+      "title": "Pon la trasera del cajón sobre una superficie blanda, encaja los dos laterales y atorníllalos con cuatro tornillos cortos."
+    },
+    "paso-16": {
+      "title": "Desliza el fondo del cajón por las ranuras de los laterales."
+    },
+    "paso-17": {
+      "title": "Encaja el frente arriba y atorníllalo con cuatro tornillos cortos."
+    },
+    "paso-18": {
+      "title": "Mete el cajón por delante, con las ranuras de los laterales en las guías."
+    },
+    "fin": {
+      "title": "¡Listo! La mesita está montada."
+    }
+  }
+}

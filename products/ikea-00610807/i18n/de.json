@@ -1,0 +1,84 @@
+{
+  "subtitle": "Nachttisch, Kiefer, 39x32x55 cm",
+  "parts": {
+    "leg-lf": "Bein",
+    "lr-l": "Untere Querstrebe",
+    "db-l": "Schubladenführung",
+    "tr-l": "Obere Querstrebe",
+    "cbar": "Hintere Querstrebe",
+    "top": "Tischplatte",
+    "shelf": "Einlegeboden",
+    "ds-l": "Schubladenseite",
+    "dback": "Schubladenrückwand",
+    "dfront": "Schubladenfront",
+    "dbot": "Schubladenboden"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst kein weiteres Werkzeug: Der Inbusschlüssel liegt bei.",
+    "fragile": "Maximale Belastung der Tischplatte: 25 kg."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Lege die vier Beine auf eine weiche Unterlage und stecke in den Fuß jedes Beins einen Gleiter."
+    },
+    "paso-2": {
+      "title": "Stecke zwei Dübel in die untere Aussparung jedes Beins."
+    },
+    "paso-3": {
+      "title": "Stecke einen Dübel in die Mitte jeder unteren Querstrebe."
+    },
+    "paso-4": {
+      "title": "Setze eine untere Querstrebe in die Aussparungen jedes Beinpaars und schraube sie mit zwei kurzen Schrauben an, ohne sie ganz festzuziehen. Drehe dann beide Seitenteile um."
+    },
+    "paso-5": {
+      "title": "Setze die Schubladenführungen, die ohne Löcher, unter die obere Aussparung der Beine und schraube sie durch das Bein mit zwei kurzen Schrauben an, ohne sie festzuziehen."
+    },
+    "paso-6": {
+      "title": "Stecke einen Dübel in die Mitte jeder oberen Querstrebe."
+    },
+    "paso-7": {
+      "title": "Lege eine obere Querstrebe auf die Enden der Beine und schraube sie mit zwei kurzen Schrauben an, ohne sie festzuziehen."
+    },
+    "paso-8": {
+      "title": "Ziehe die 12 Schrauben der Seitenteile fest, bis der Kopf bündig mit dem Holz ist, ohne ihn zu versenken."
+    },
+    "paso-9": {
+      "title": "Stecke zwei Dübel in jedes Ende der hinteren Querstrebe."
+    },
+    "paso-10": {
+      "title": "Lege ein Seitenteil auf den Rücken, stecke die hintere Querstrebe in das hintere Bein und befestige sie mit einer langen Schraube."
+    },
+    "paso-11": {
+      "title": "Setze das andere Seitenteil auf die Querstrebe und befestige es mit der anderen langen Schraube."
+    },
+    "paso-12": {
+      "title": "Stelle den Nachttisch auf, lege die Tischplatte darauf und schraube sie mit vier kurzen Schrauben an den Beinen fest."
+    },
+    "paso-13": {
+      "title": "Schiebe die Ablage zwischen die Beine, lege sie auf die unteren Querstreben und schraube sie mit vier kurzen Schrauben fest."
+    },
+    "paso-14": {
+      "title": "Stecke einen Dübel in jede Schubladenseite."
+    },
+    "paso-15": {
+      "title": "Lege die Schubladenrückwand auf eine weiche Unterlage, setze beide Seiten auf und schraube sie mit vier kurzen Schrauben fest."
+    },
+    "paso-16": {
+      "title": "Schiebe den Schubladenboden in die Nuten der Seiten."
+    },
+    "paso-17": {
+      "title": "Setze die Front oben auf und schraube sie mit vier kurzen Schrauben fest."
+    },
+    "paso-18": {
+      "title": "Schiebe die Schublade von vorne ein, mit den Nuten der Seiten auf den Führungen."
+    },
+    "fin": {
+      "title": "Fertig! Der Nachttisch ist aufgebaut."
+    }
+  }
+}

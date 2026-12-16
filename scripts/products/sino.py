@@ -141,3 +141,32 @@ def cam_holes_sino(step, model, node, cam, T, x=-20.0, cam_in=0.034, when=None):
     model.extend([example("ex-cam-ok", x, True), example("ex-cam-no", x + 3, False)])
     sino(step, "ex-cam-ok", "ex-cam-no", [0, r(T + Hb * 0.45), 0], 0.2, CAM_HOLES_VIEW, t=when)
     step["state"].update(hidden)
+
+
+# Cabeza del tornillo enrasada con la madera (sí) / hundida (no): «no lo aprietes de más» (KRONÖREN).
+# Un taco de madera cortado por la mitad con el tornillo dentro, para que se vea dónde queda la cabeza.
+FLUSH_VIEW = [0.35, -0.35, -1]
+
+def flush_screw_sino(step, model, node, screw, x=-30.0, sunk=0.004, when=None, prefix="ex-flush"):
+    """`screw`: herraje (cabeza en el origen, vástago hacia −Y); `sunk`: cuánto se hunde en el ejemplo incorrecto.
+    Si el modelo ya tiene los ejemplos (otro paso los usa), solo añade los círculos"""
+    ok, no = f"{prefix}-ok", f"{prefix}-no"
+    def example(name, x0, depth):
+        return node(name, "group", [x0, EX_Y, 0], visible=False, children=[
+            node(f"{name}-wood", "gen:box", [0, -0.02, -0.01], params={"w": 0.05, "h": 0.04, "d": 0.02}),
+            node(f"{name}-screw", screw, [0, round(-depth, 4), 0.0])])
+    if not any(n["id"] == ok for n in model):
+        model.extend([example(ok, x, 0.0), example(no, x + 0.3, sunk)])
+    sino(step, ok, no, [0, -0.004, 0], 0.03, FLUSH_VIEW, t=when)
+
+
+# «Este tornillo sí, este no» (el manual dibuja los dos parecidos, uno tachado): los dos tornillos sueltos, de pie.
+CHOICE_VIEW = [0.2, -0.15, -1]
+
+def screw_choice_sino(step, model, node, ok_use, no_use, x=-40.0, when=None, prefix="ex-pick"):
+    """`ok_use`/`no_use`: herrajes (cabeza en el origen, vástago hacia −Y); se encuadran por su mitad"""
+    ok, no = f"{prefix}-ok", f"{prefix}-no"
+    if not any(n["id"] == ok for n in model):
+        model.extend([node(ok, "group", [x, EX_Y, 0], visible=False, children=[node(f"{ok}-s", ok_use)]),
+                      node(no, "group", [x + 0.3, EX_Y, 0], visible=False, children=[node(f"{no}-s", no_use)])])
+    sino(step, ok, no, [0, -0.03, 0], 0.05, CHOICE_VIEW, t=when)

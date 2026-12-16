@@ -1,0 +1,84 @@
+{
+  "subtitle": "Table de chevet, pin, 39x32x55 cm",
+  "parts": {
+    "leg-lf": "Pied",
+    "lr-l": "Traverse du bas",
+    "db-l": "Coulisse du tiroir",
+    "tr-l": "Traverse du haut",
+    "cbar": "Traverse arrière",
+    "top": "Plateau",
+    "shelf": "Étagère",
+    "ds-l": "Côté du tiroir",
+    "dback": "Arrière du tiroir",
+    "dfront": "Façade du tiroir",
+    "dbot": "Fond du tiroir"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Pas besoin d'autres outils : la clé Allen est fournie.",
+    "fragile": "Charge maximale sur le plateau : 25 kg."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Posez les quatre pieds sur une surface douce et insérez un patin dans le bout de chacun."
+    },
+    "paso-2": {
+      "title": "Insérez deux chevilles dans l'encoche du bas de chaque pied."
+    },
+    "paso-3": {
+      "title": "Insérez une cheville au centre de chaque traverse du bas."
+    },
+    "paso-4": {
+      "title": "Emboîtez une traverse du bas dans les encoches de chaque paire de pieds et vissez-la avec deux vis courtes, sans les serrer complètement. Retournez ensuite les deux côtés."
+    },
+    "paso-5": {
+      "title": "Placez les coulisses du tiroir, celles sans trous, sous l'encoche du haut des pieds et vissez-les à travers le pied avec deux vis courtes, sans serrer."
+    },
+    "paso-6": {
+      "title": "Insérez une cheville au centre de chaque traverse du haut."
+    },
+    "paso-7": {
+      "title": "Posez une traverse du haut sur l'extrémité des pieds et vissez-la avec deux vis courtes, sans serrer."
+    },
+    "paso-8": {
+      "title": "Serrez les 12 vis des côtés jusqu'à ce que la tête affleure le bois, sans l'enfoncer."
+    },
+    "paso-9": {
+      "title": "Insérez deux chevilles à chaque extrémité de la traverse arrière."
+    },
+    "paso-10": {
+      "title": "Avec un côté couché sur le dos, emboîtez la traverse arrière dans le pied arrière et fixez-la avec une vis longue."
+    },
+    "paso-11": {
+      "title": "Emboîtez l'autre côté sur la traverse et fixez-le avec l'autre vis longue."
+    },
+    "paso-12": {
+      "title": "Mettez la table de chevet debout, posez le plateau dessus et vissez-le aux pieds avec quatre vis courtes."
+    },
+    "paso-13": {
+      "title": "Glissez la tablette entre les pieds, posez-la sur les traverses du bas et vissez-la avec quatre vis courtes."
+    },
+    "paso-14": {
+      "title": "Insérez une cheville dans chaque côté du tiroir."
+    },
+    "paso-15": {
+      "title": "Posez l'arrière du tiroir sur une surface douce, emboîtez les deux côtés et vissez-les avec quatre vis courtes."
+    },
+    "paso-16": {
+      "title": "Faites glisser le fond du tiroir dans les rainures des côtés."
+    },
+    "paso-17": {
+      "title": "Emboîtez la façade en haut et vissez-la avec quatre vis courtes."
+    },
+    "paso-18": {
+      "title": "Introduisez le tiroir par l'avant, les rainures des côtés sur les coulisses."
+    },
+    "fin": {
+      "title": "Terminé ! La table de chevet est montée."
+    }
+  }
+}
