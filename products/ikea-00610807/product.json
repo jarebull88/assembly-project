@@ -1086,7 +1086,8 @@
           "type": "info",
           "text": "notes.need-tools"
         }
-      ]
+      ],
+      "inventory": true
     },
     {
       "id": "paso-1",

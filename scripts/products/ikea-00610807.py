@@ -196,6 +196,7 @@ step("piezas", 9, "parts", st,
             {"part": "sl-lf", "qty": 28}, {"part": "scb-l", "qty": 2}, {"part": "dw-lf0", "qty": 18}, {"part": "gl-lf", "qty": 4},
             {"part": "show-key", "qty": 1}],
      notes=[{"type": "info", "text": "notes.need-tools"}])
+steps[-1]["inventory"] = True
 
 HIDE_RAILS = vis(LRS + DBS + TRS, False)
 # --- 1 un deslizador en el pie de cada pata (las cuatro patas tumbadas, con las muescas hacia arriba)
