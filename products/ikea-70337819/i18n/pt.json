@@ -1,0 +1,55 @@
+{
+  "subtitle": "Mesa/tabuleiro, branco",
+  "parts": {
+    "leg-ne": "Perna",
+    "ring": "Aro",
+    "tray": "Tabuleiro",
+    "sx-t": "Parafuso comprido",
+    "sx-b": "Parafuso curto",
+    "bar-t-d1": "Barra da cruz",
+    "bar-b-d1": "Barra da cruz"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Não precisas de mais ferramentas: a chave Allen vem na caixa.",
+    "fragile": "Mesa frágil: não te sentes em cima nem ponhas objetos pesados (máximo 10 kg)."
+  },
+  "tools": {},
+  "variants": {
+    "70337819": {
+      "label": "branco"
+    },
+    "10534002": {
+      "label": "azul claro",
+      "subtitle": "Mesa/tabuleiro, azul claro"
+    },
+    "70578451": {
+      "label": "cinzento esverdeado escuro",
+      "subtitle": "Mesa/tabuleiro, cinzento esverdeado escuro"
+    },
+    "50411990": {
+      "label": "preto",
+      "subtitle": "Mesa/tabuleiro, preto"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Encaixa as quatro pernas nas pontas da cruz de cima e aparafusa o parafuso comprido no centro com a chave Allen."
+    },
+    "paso-2": {
+      "title": "Encaixa a cruz de baixo da mesma forma e aparafusa-a no centro com o parafuso curto."
+    },
+    "paso-3": {
+      "title": "Baixa o aro até assentar nas quatro pernas e aparafusa-o a duas delas com dois parafusos curtos."
+    },
+    "paso-4": {
+      "title": "Encaixa o tabuleiro em cima."
+    },
+    "fin": {
+      "title": "Pronto! A mesa está montada."
+    }
+  }
+}

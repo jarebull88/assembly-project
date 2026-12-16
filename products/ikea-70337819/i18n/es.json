@@ -1,0 +1,55 @@
+{
+  "subtitle": "Mesa/bandeja, blanco",
+  "parts": {
+    "leg-ne": "Pata",
+    "ring": "Aro",
+    "tray": "Bandeja",
+    "sx-t": "Tornillo largo",
+    "sx-b": "Tornillo corto",
+    "bar-t-d1": "Barra de la cruz",
+    "bar-b-d1": "Barra de la cruz"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "No necesitas más herramientas: la llave Allen viene en la caja.",
+    "fragile": "Mesa frágil: no te sientes encima ni pongas objetos pesados (máximo 10 kg)."
+  },
+  "tools": {},
+  "variants": {
+    "70337819": {
+      "label": "blanco"
+    },
+    "10534002": {
+      "label": "azul claro",
+      "subtitle": "Mesa/bandeja, azul claro"
+    },
+    "70578451": {
+      "label": "gris verdoso oscuro",
+      "subtitle": "Mesa/bandeja, gris verdoso oscuro"
+    },
+    "50411990": {
+      "label": "negro",
+      "subtitle": "Mesa/bandeja, negro"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Encaja las cuatro patas en los extremos de la cruz de arriba y atornilla el tornillo largo en su centro con la llave Allen."
+    },
+    "paso-2": {
+      "title": "Encaja la cruz de abajo igual y atorníllala en su centro con el tornillo corto."
+    },
+    "paso-3": {
+      "title": "Baja el aro hasta apoyarlo en las cuatro patas y atorníllalo a dos de ellas con dos tornillos cortos."
+    },
+    "paso-4": {
+      "title": "Encaja la bandeja encima."
+    },
+    "fin": {
+      "title": "¡Listo! La mesa está montada."
+    }
+  }
+}

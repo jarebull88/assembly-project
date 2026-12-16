@@ -1,0 +1,55 @@
+{
+  "subtitle": "Table/tray, white",
+  "parts": {
+    "leg-ne": "Leg",
+    "ring": "Ring",
+    "tray": "Tray",
+    "sx-t": "Long screw",
+    "sx-b": "Short screw",
+    "bar-t-d1": "Cross bar",
+    "bar-b-d1": "Cross bar"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You don't need any other tools: the Allen key comes in the box.",
+    "fragile": "Fragile table: do not sit on it or put heavy objects on it (maximum 10 kg)."
+  },
+  "tools": {},
+  "variants": {
+    "70337819": {
+      "label": "white"
+    },
+    "10534002": {
+      "label": "light blue",
+      "subtitle": "Table/tray, light blue"
+    },
+    "70578451": {
+      "label": "dark grey-green",
+      "subtitle": "Table/tray, dark grey-green"
+    },
+    "50411990": {
+      "label": "black",
+      "subtitle": "Table/tray, black"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "Fit the four legs into the ends of the top cross and screw the long screw into its centre with the Allen key."
+    },
+    "paso-2": {
+      "title": "Fit the bottom cross the same way and screw it at its centre with the short screw."
+    },
+    "paso-3": {
+      "title": "Lower the ring until it rests on the four legs and screw it to two of them with two short screws."
+    },
+    "paso-4": {
+      "title": "Fit the tray on top."
+    },
+    "fin": {
+      "title": "Done! The table is assembled."
+    }
+  }
+}

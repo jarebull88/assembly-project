@@ -1,0 +1,55 @@
+{
+  "subtitle": "Tavolino/vassoio, bianco",
+  "parts": {
+    "leg-ne": "Gamba",
+    "ring": "Anello",
+    "tray": "Vassoio",
+    "sx-t": "Vite lunga",
+    "sx-b": "Vite corta",
+    "bar-t-d1": "Barra della croce",
+    "bar-b-d1": "Barra della croce"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Non servono altri attrezzi: la chiave a brugola è inclusa.",
+    "fragile": "Tavolo fragile: non sederti sopra e non appoggiarci oggetti pesanti (massimo 10 kg)."
+  },
+  "tools": {},
+  "variants": {
+    "70337819": {
+      "label": "bianco"
+    },
+    "10534002": {
+      "label": "azzurro",
+      "subtitle": "Tavolino/vassoio, azzurro"
+    },
+    "70578451": {
+      "label": "verde grigio scuro",
+      "subtitle": "Tavolino/vassoio, verde grigio scuro"
+    },
+    "50411990": {
+      "label": "nero",
+      "subtitle": "Tavolino/vassoio, nero"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Incastra le quattro gambe alle estremità della croce superiore e avvita la vite lunga al centro con la chiave a brugola."
+    },
+    "paso-2": {
+      "title": "Incastra la croce inferiore allo stesso modo e avvitala al centro con la vite corta."
+    },
+    "paso-3": {
+      "title": "Abbassa l'anello finché non appoggia sulle quattro gambe e avvitalo a due di esse con due viti corte."
+    },
+    "paso-4": {
+      "title": "Incastra il vassoio sopra."
+    },
+    "fin": {
+      "title": "Fatto! Il tavolo è montato."
+    }
+  }
+}
