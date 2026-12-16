@@ -10,10 +10,11 @@ import { allenKey } from './ikea-hardware';
 
 const mm = 0.001;
 /** Clip 10080526 en su sitio (todo en el marco de la pata: eje Y, la punta en y = 0, la ranura hacia +X):
- *  la ranura de abajo está a 24 mm de la punta; el arco de la placa (radio 11,4 mm) abraza la pata y la pestaña
- *  sube 9 mm por fuera, a 22 mm del eje; la pata se mete 18 mm en un rebaje del tablero y la pestaña entra en un
- *  agujerito del tablero junto a ella (página 7 del manual) */
-export const SONHULT = { slotY: -24 * mm, arcR: 11.4 * mm, tabX: 22 * mm, tabZ: 1.75 * mm, sink: 18 * mm, legR: 11 * mm };
+ *  la ranura de abajo está a 24 mm de la punta; el arco de la placa (radio 11,4 mm) abraza la pata, simétrica
+ *  respecto al eje Z (la lengüeta y la pestaña quedan centradas en el plano que pasa por el eje de la pata y
+ *  el punto medio del arco), y la pestaña sube por fuera, a 22,6 mm del eje; la pata se mete 18 mm en un rebaje
+ *  del tablero y la pestaña entra en un agujerito del tablero junto a ella (página 7 del manual) */
+export const SONHULT = { slotY: -24 * mm, arcR: 11.4 * mm, tabX: 22.6 * mm, sink: 18 * mm, legR: 11 * mm };
 
 /** rectángulo redondeado en el plano (x, z) */
 function roundedRect(w: number, d: number, r: number) {
@@ -49,7 +50,7 @@ export const sonhult = [
         rec.position.set(cx, -t / 2 - 0.0003, cz); grp.add(rec);
         const hole = decalMark(new THREE.PlaneGeometry(2 * mm, 7.5 * mm).rotateX(Math.PI / 2));
         hole.rotation.y = f;
-        hole.position.set(cx + SONHULT.tabX * Math.cos(f) + SONHULT.tabZ * Math.sin(f), -t / 2 - 0.0003, cz - SONHULT.tabX * Math.sin(f) + SONHULT.tabZ * Math.cos(f));
+        hole.position.set(cx + SONHULT.tabX * Math.cos(f), -t / 2 - 0.0003, cz - SONHULT.tabX * Math.sin(f));
         grp.add(hole);
       }
       return grp;
@@ -94,31 +95,31 @@ export const sonhult = [
   }),
   define({
     id: 'lib:ikea-10080526', category: 'hardware', ikeaCode: '10080526',
-    description: 'Clip de chapa de 1,2 mm que fija la pata al tablero sin que gire (manual, páginas 4 y 7). Una placa plana de 26 × 23 mm con un rebaje en arco (radio 11,4 mm: abraza la pata) entre dos cuernos; en el fondo del arco, una lengüeta doblada a 90° hacia un lado, con una ranura, que entra por la ranura lateral de la pata; en el borde de fuera, una pestaña doblada a 90° hacia el otro lado. Se mete con la placa pegada a la pata (la lengüeta dentro de la ranura) y se gira 90° sobre la lengüeta: la placa queda perpendicular a la pata abrazándola, la lengüeta queda dentro apuntando hacia el pie y la pestaña sube por fuera, paralela a la pata, hasta el agujerito del tablero. Origen en el doblez de la lengüeta; en su sitio (rot 0, en el marco de la pata) la placa está en el plano XZ con la pestaña hacia +Y; para meterla, rot [0, 0, −90] (placa vertical, pegada a la pata)',
+    description: 'Clip de chapa de 1,2 mm, simétrico, que fija la pata al tablero sin que gire (manual, páginas 4 y 7). Una placa plana de 26 mm de ancho con un rebaje en arco (radio 11,4 mm: abraza la pata) entre dos cuernos iguales; centradas en el fondo del arco, una lengüeta doblada a 90° hacia un lado, con una ranura, que entra por la ranura lateral de la pata, y, en el borde de fuera (enfrente), una pestaña doblada a 90° hacia el otro lado: las dos a la misma distancia del eje de simetría. Se mete con la placa pegada a la pata (la lengüeta dentro de la ranura) y se gira 90° sobre la lengüeta: la placa queda perpendicular a la pata abrazándola, la lengüeta queda dentro apuntando hacia el pie y la pestaña sube por fuera, paralela a la pata, hasta el agujerito del tablero. Origen en el doblez de la lengüeta; en su sitio (rot 0, en el marco de la pata) la placa está en el plano XZ con la pestaña hacia +Y; para meterla, rot [0, 0, −90] (placa vertical, pegada a la pata)',
     build: (_p, c) => {
       const tone = c.tone ?? 'metal', t = 1.2 * mm, R = SONHULT.arcR, g = new THREE.Group(), V = (u: number, v: number) => new THREE.Vector2(u * mm, v * mm);
-      // placa, dibujada en (u, v) con el centro del arco en (0, 0): u a lo ancho, v hacia el borde de fuera (negativo)
-      const sh = new THREE.Shape();
-      sh.moveTo(-13.2 * mm, 0.4 * mm); sh.lineTo(-R, 0.4 * mm); sh.lineTo(-R, 0);
-      sh.absarc(0, 0, R, Math.PI, Math.PI * 2 - 0.34, false);                 // el arco, por abajo, hasta el cuerno de la derecha
-      sh.lineTo(12.4 * mm, -4.6 * mm); sh.quadraticCurveTo(13 * mm, -4.6 * mm, 13 * mm, -5.4 * mm);
-      sh.lineTo(13 * mm, -20.6 * mm); sh.quadraticCurveTo(13 * mm, -22.4 * mm, 10 * mm, -22.6 * mm);
-      sh.lineTo(-7 * mm, -22.8 * mm); sh.quadraticCurveTo(-11.5 * mm, -21.5 * mm, -13.2 * mm, -15.5 * mm);
-      sh.lineTo(-13.2 * mm, 0.4 * mm);
+      // placa, dibujada en (u, v) con el centro del arco en (0, 0), simétrica en u: u a lo ancho, v hacia el borde de fuera (negativo)
+      const sh = new THREE.Shape();                                         // contorno único, simétrico en u (mitad derecha = mitad izquierda)
+      sh.moveTo(13 * mm, 0.4 * mm); sh.lineTo(R, 0.4 * mm); sh.lineTo(R, 0);
+      sh.absarc(0, 0, R, 0, Math.PI, false);                                  // el arco, por abajo, de cuerno a cuerno (abraza la pata)
+      sh.lineTo(-R, 0.4 * mm); sh.lineTo(-13 * mm, 0.4 * mm);
+      sh.lineTo(-13 * mm, -14 * mm); sh.quadraticCurveTo(-13 * mm, -16.8 * mm, -10 * mm, -16.8 * mm);
+      sh.lineTo(10 * mm, -16.8 * mm); sh.quadraticCurveTo(13 * mm, -16.8 * mm, 13 * mm, -14 * mm);
+      sh.lineTo(13 * mm, 0.4 * mm);
       // (u, v) -> en su sitio: x = −(v + R) (hacia fuera), z = −u, el grosor hacia +Y
       const plate = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 20 });
       plate.applyMatrix4(new THREE.Matrix4().set(0, -1, 0, -R, 0, 0, 1, 0, -1, 0, 0, 0, 0, 0, 0, 1));
       g.add(styledMesh(plate, { tone, edges: 30 }));
-      // lengüeta con su ranura, doblada hacia el pie (−Y), en el fondo del arco (dentro de la pata)
-      const lg = new THREE.Shape([V(-1.2, 0), V(5.2, 0), V(5.2, -5.8), V(4, -7), V(0, -7), V(-1.2, -5.8)]);
-      lg.holes.push(new THREE.Path([V(1.2, -0.6), V(2.8, -0.6), V(2.8, -5), V(1.2, -5)].reverse()));
+      // lengüeta con su ranura, centrada en u, doblada hacia el pie (−Y), en el fondo del arco (dentro de la pata)
+      const lg = new THREE.Shape([V(-3.2, 0), V(3.2, 0), V(3.2, -5.8), V(2, -7), V(-2, -7), V(-3.2, -5.8)]);
+      lg.holes.push(new THREE.Path([V(-1.6, -0.6), V(1.6, -0.6), V(1.6, -5), V(-1.6, -5)].reverse()));
       const lug = new THREE.ExtrudeGeometry(lg, { depth: t, bevelEnabled: false });
       lug.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, -t, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1));
       g.add(styledMesh(lug, { tone, edges: 30 }));
-      // pestaña en el borde de fuera, doblada hacia la punta de la pata (+Y)
-      const tb = new THREE.Shape([V(-5, 0), V(1.5, 0), V(1.5, 7.6), V(0.4, 9), V(-3.9, 9), V(-5, 7.6)]);
+      // pestaña en el borde de fuera, centrada en u, doblada hacia la punta de la pata (+Y)
+      const tb = new THREE.Shape([V(-3.5, 0), V(3.5, 0), V(3.5, 7.6), V(2, 9), V(-2, 9), V(-3.5, 7.6)]);
       const tab = new THREE.ExtrudeGeometry(tb, { depth: t, bevelEnabled: false });
-      tab.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, 22.6 * mm - R - t, 0, 1, 0, t, -1, 0, 0, 0, 0, 0, 0, 1));
+      tab.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, SONHULT.tabX - R - t, 0, 1, 0, t, -1, 0, 0, 0, 0, 0, 0, 1));
       g.add(styledMesh(tab, { tone, edges: 30 }));
       return g;
     },
