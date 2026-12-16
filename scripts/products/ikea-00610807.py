@@ -178,17 +178,27 @@ def step(id_, dur, cam, st, acts, parts=None, zoom=None, notes=None):
     steps.append(s); return s
 
 # --- comprobar piezas: las cuatro patas y los travesaños sobre la manta, el tablero, la balda y el cajón desmontado
-st = base("in"); st.update(vis(["top", "shelf"])); st["drawer"] = {"visible": True, **DR_FLAT}
-st["top"] = {"visible": True, "pos": [-0.35, 0.009, 0.48], "rot": [0, 0, 0]}; st["shelf"] = {"visible": True, "pos": [0.05, 0.007, 0.5]}
-st["cbar"] = {"visible": True, "pos": [-0.55, 0.0075, 0.05], "rot": [90, 0, 0]}
-for i, e in enumerate(E):
-    s = SIDES[e]
-    st[f"lr-{e}"] = {"pos": [r(-s * 0.03), -0.25, 0]}; st[f"tr-{e}"] = {"pos": [r(-s * 0.03), -0.31, 0]}
-    st[f"db-{e}"] = {"pos": [r(-s * 0.03), -0.37, 0]}
-for e, sx in (("l", -1), ("r", 1)):
-    st[f"ds-{e}"] = {"pos": [r(sx * 0.09), 0.006, 0], "rot": [0, 0, -90 * sx]}
-st["dback"] = {"pos": [0, 0.006, -0.22], "rot": [90, 0, 0]}; st["dfront"] = {"pos": [0, 0.006, 0.2], "rot": [90, 0, 0]}
-st["dbot"] = {"pos": [0, 0.0015, -0.42]}; st["show-key"] = {"visible": True}
+# Todo suelto y sin tocarse: las patas en el centro, los travesaños a su derecha, tablero y balda a la izquierda,
+# las piezas del cajón y el travesaño trasero en una fila delante, y la llave a la derecha.
+def frame_local(sd, w, y_up):
+    """posición local en el lateral (tumbado como en IN_UP) de un punto del mundo, con su cara de `y_up` de alto"""
+    p = lying(sd, IN_UP)["pos"]; dx, dz = w[0] - p[0], w[1] - p[2]
+    return [r(y_up - p[1]), r(-dx), r(dz)] if sd == "l" else [r(-(y_up - p[1])), r(-dx), r(-dz)]
+st = base("in"); st.update(vis(["top", "shelf"]))
+st["top"] = {"visible": True, "pos": [-0.5, 0.009, -0.24], "rot": [0, 0, 0]}
+st["shelf"] = {"visible": True, "pos": [-0.5, 0.007, 0.21], "rot": [0, 0, 0]}
+ROW = 0.53
+st["cbar"] = {"visible": True, "pos": [-0.56, 0.0075, ROW], "rot": [90, 0, 0]}
+for e in E:
+    for k, (rail, g) in enumerate((("lr", LR), ("db", DB), ("tr", TR))):
+        st[f"{rail}-{e}"] = {"pos": frame_local(e, [0.37 + 0.065 * k, FZ[e]], g["t"] / 2 if rail != "db" else g["t"] / 2)}
+st["drawer"] = {"visible": True, "pos": [0, 0, ROW], "rot": [0, 0, 0]}
+for e, x in (("l", 0.12), ("r", 0.25)):
+    sx = -1 if e == "l" else 1
+    st[f"ds-{e}"] = {"pos": [r(x - sx * DR["h"] / 2), 0.006, 0], "rot": [0, 0, -90 * sx]}
+st["dback"] = {"pos": [-0.3, 0.006, 0], "rot": [90, 0, 0]}; st["dfront"] = {"pos": [-0.07, 0.006, 0], "rot": [90, 0, 0]}
+st["dbot"] = {"pos": [0.46, 0.0015, 0]}
+st["show-key"] = {"visible": True, "pos": [0.64, 0.003, -0.05]}
 step("piezas", 9, "parts", st,
      [{"do": "highlight", "part": ["frame-l", "frame-r"], "t": [0.3, 1.5]}, {"do": "highlight", "part": ["top", "shelf"], "t": [1.5, 2.6]},
       {"do": "highlight", "part": "drawer", "t": [2.6, 3.8]}, {"do": "highlight", "part": "show-key", "t": [3.8, 4.8]}],
@@ -409,7 +419,7 @@ product = {
     "assembly": {"people": 1, "wallFix": False, "tools": [], "difficulty": 2},
     "model": model,
     "cameras": {
-        "parts": {"pos": [0.1, 1.5, 1.4], "target": [0.0, 0.0, 0.15]},
+        "parts": {"pos": [0.1, 1.55, 1.55], "target": [0.0, 0.0, 0.3]},
         "floor": {"pos": [0.1, 0.95, 0.95], "target": [0.0, 0.0, 0.0]},
         "floor9": {"pos": [0.1, 0.95, 1.2], "target": [0.0, 0.0, 0.2]},
         "back": {"pos": [0.75, 0.75, 0.45], "target": [0.0, 0.12, -0.27]},
