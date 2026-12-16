@@ -11,7 +11,7 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '../app/styles.css';
 import './video.css';
 import '../i18n/load';
-import { SITE_NAME, SITE_URL, type Lang } from '../config';
+import { SITE_URL, type Lang } from '../config';
 import { LOGO } from '../app/icons';
 import { Stage, LOOP_HOLD } from '../engine/stage';
 import { esc, formatRef, pt, setLang, t } from '../i18n';
@@ -23,6 +23,8 @@ import { VIDEO_DEFAULTS, buildPlan, chapters, clock, iso, whereIs } from './plan
 
 const q = new URLSearchParams(location.search);
 const folder = q.get('id') ?? '', lang = (q.get('lang') ?? 'en') as Lang, tutorialId = q.get('tutorial') ?? '';
+/** giro del modelo en el cierre (grados por segundo, con arranque suave) */
+const SPIN = 14;
 const SUB_RESERVE = 0.19, PANEL = 0.45, FADE_INTRO = 0.6, FADE_SUB = 0.3, FADE_STEP = 0.45, SLIDE = 0.8;
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -40,7 +42,7 @@ async function init() {
   const label = (ref: string) => pt(texts, `variants.${ref}.label`);
   const hasVariants = refs.length > 1;
 
-  const brand = `<div class="brand"><span class="logo">${LOGO}</span><span class="word">${esc(SITE_NAME)}</span></div>`;
+  const brand = `<div class="brand"><span class="logo">${LOGO}</span></div>`;
   const root = document.getElementById('v')!;
   const photo = mediaUrl(P.id, P.media.photo);
   root.innerHTML = `
@@ -112,8 +114,11 @@ async function init() {
     // márgenes del encuadre: el subtítulo abajo y, en el cierre, el panel a la derecha
     const ins = `${Math.round(H() * SUB_RESERVE)},${Math.round(W() * PANEL * outroK)}`;
     if (ins !== lastInsets) { lastInsets = ins; const [b, r] = ins.split(',').map(Number); stage.setInsets(0, b, 0, r); }
-    if (w.kind === 'intro') stage.manualFrame(0, 0, dt, snap);
-    else stage.manualFrame(w.seg.step, w.t, dt, snap);
+    // cierre: el modelo gira despacio (la integral de una velocidad que sube en 1,5 s hasta SPIN)
+    const so = w.kind === 'step' && w.outro > 0 ? w.outro : 0, ramp = 1.5;
+    const orbit = ((so < ramp ? (so * so) / (2 * ramp) : so - ramp / 2) * SPIN * Math.PI) / 180;
+    if (w.kind === 'intro') stage.manualFrame(0, 0, dt, snap, orbit);
+    else stage.manualFrame(w.seg.step, w.t, dt, snap, orbit);
     canvas.style.opacity = String(canvasA);
     subEl.style.opacity = String(subA);
     introEl.style.opacity = String(introA);

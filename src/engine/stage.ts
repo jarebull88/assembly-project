@@ -244,11 +244,12 @@ export class Stage {
 
   /**
    * Un fotograma con tiempo externo (exportar vídeo): pone el paso y el instante exactos y pinta con un `dt` fijo,
-   * así el resultado no depende de la velocidad del ordenador. `snap`: la cámara salta al encuadre sin viajar.
+   * así el resultado no depende de la velocidad del ordenador. `snap`: la cámara salta al encuadre sin viajar. `orbit`: giro horizontal añadido (rad).
    */
-  manualFrame(step: number, t: number, dt: number, snap = false) {
+  manualFrame(step: number, t: number, dt: number, snap = false, orbit = 0) {
     if (!this.product) return;
     if (step !== this.cur) this.setStep(step);
+    this.orb.az = orbit; // giro horizontal (rad): el vídeo gira el modelo despacio en el cierre
     this.playing = false;
     this.t = t;
     if (snap) this.snapCamera = true;
