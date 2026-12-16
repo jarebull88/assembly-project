@@ -38,3 +38,9 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper)
 .outro .big b { color: var(--accent-ink); font-weight: 600; white-space: nowrap; }
 .outro .note { font: 400 3vh/1.35 var(--sans); color: var(--mute); }
 .outro .who { font: 500 2.4vh/1.2 var(--mono); color: var(--mute); margin-top: 1.5vh; }
+
+/* marca arriba del panel (portada y cierre) */
+.brand { display: flex; align-items: center; gap: 1.6vh; color: var(--ink); margin-bottom: 2vh; }
+.brand .logo { display: block; width: 7vh; }
+.brand .logo svg { display: block; width: 100%; height: auto; }
+.brand .word { font: 600 4vh/1 var(--sans); letter-spacing: -0.01em; }

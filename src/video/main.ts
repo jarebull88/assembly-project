@@ -11,7 +11,8 @@ import '@fontsource/ibm-plex-mono/500.css';
 import '../app/styles.css';
 import './video.css';
 import '../i18n/load';
-import { SITE_URL, type Lang } from '../config';
+import { SITE_NAME, SITE_URL, type Lang } from '../config';
+import { LOGO } from '../app/icons';
 import { Stage, LOOP_HOLD } from '../engine/stage';
 import { esc, formatRef, pt, setLang, t } from '../i18n';
 import { mediaUrl, refsOf, variantData } from '../app/catalog';
@@ -39,6 +40,7 @@ async function init() {
   const label = (ref: string) => pt(texts, `variants.${ref}.label`);
   const hasVariants = refs.length > 1;
 
+  const brand = `<div class="brand"><span class="logo">${LOGO}</span><span class="word">${esc(SITE_NAME)}</span></div>`;
   const root = document.getElementById('v')!;
   const photo = mediaUrl(P.id, P.media.photo);
   root.innerHTML = `
@@ -47,6 +49,7 @@ async function init() {
     <section class="intro">
       <div class="photo">${photo ? `<img src="${photo}" alt="">` : ''}</div>
       <div class="panel">
+        ${brand}
         <div class="kicker">${esc(t('video.kicker'))}</div>
         <h1>${esc(P.name)}</h1>
         <div class="sub2">${esc(subtitle)}</div>
@@ -59,6 +62,7 @@ async function init() {
       </div>
     </section>
     <aside class="panel outro">
+      ${brand}
       <div class="kicker">${esc(t('video.outroKicker'))}</div>
       <h2>${esc(t('video.outroTitle'))}</h2>
       <div class="rule"></div>
