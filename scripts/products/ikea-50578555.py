@@ -36,7 +36,9 @@ CFG = {"a": {"sq": "L", "rc": "S"}, "b": {"sq": "S", "rc": "L"}}      # patas de
 T = ("sq", "rc")
 H = lambda t, c: r(LEN[CFG[c][t]] + ST)      # alto de la mesa
 LX = {t: r(SIZE[t][0] / 2 - IX) for t in T}; LZ = {t: r(SIZE[t][1] / 2 - IX) for t in T}
-CL_IN = [0.0, -0.012, 0.0]                   # el clip, ya dentro de la pata (su lengüeta sube)
+SINK = 0.018                                 # la punta de la pata entra 18 mm en un rebaje del tablero (página 7)
+CL_IN = [0.0114, -0.024, 0.0]                # el clip en su sitio: placa perpendicular a la pata en la ranura (a 24 mm de la punta), pestaña hacia arriba
+CL_PRE = [0, 0, -90]                         # para meterlo: placa pegada a la pata, la lengüeta en la ranura
 TOPA = {t: r(H(t, "a") - ST / 2) for t in T}  # altura del tablero (centro) en el montaje a (el del modelo por defecto)
 
 def table(t):
@@ -48,7 +50,8 @@ def table(t):
     for L in ("L", "S"):
         used = CFG["a"][t] == L
         for k, (sx, sz) in CORN.items():
-            legs.append(node(f"lg-{t}-{L}-{k}", "lib:sonhult-leg", [sx * LX[t], LEN[L], sz * LZ[t]], params={"length": LEN[L]}, visible=None if used else False,
+            # la pata gira para que su ranura y la aleta del clip miren al centro del tablero
+            legs.append(node(f"lg-{t}-{L}-{k}", "lib:sonhult-leg", [sx * LX[t], r(LEN[L] + SINK), sz * LZ[t]], rot=[0, round(math.degrees(math.atan2(sz, -sx))), 0], params={"length": r(LEN[L] + SINK)}, visible=None if used else False,
                              children=[node(f"cl-{t}-{L}-{k}", "lib:ikea-10080526", CL_IN)]))
     return node(f"tb-{t}", "group", children=[top, *legs])
 
@@ -115,16 +118,16 @@ for i, k in enumerate(CORN):
 n = 0
 for L in "LS":
     for k in CORN:
-        lg = f"lg-sq-{L}-{k}"; cl = f"cl-sq-{L}-{k}"; a = 0.4 + n * 0.85; n += 1
+        lg = f"lg-sq-{L}-{k}"; cl = f"cl-sq-{L}-{k}"; a = 0.4 + n * 1.0; n += 1
         st[lg] = {"visible": True, **LAYP[lg]}
-        st[cl] = {"visible": False, "pos": [0.05, CL_IN[1], 0.0], "rot": [0, 0, 90]}
+        st[cl] = {"visible": False, "pos": [r(CL_IN[0] + 0.03), CL_IN[1], 0.0], "rot": CL_PRE}
         acts += [{"do": "show", "part": cl, "t": [r(a), r(a + 0.05)]},
-                 {"do": "lay", "part": cl, "to": {"pos": [0.0, CL_IN[1], 0.0], "rot": [0, 0, 90]}, "t": [r(a), r(a + 0.4)], "ease": "linear"},
-                 {"do": "lay", "part": cl, "to": {"pos": CL_IN, "rot": [0, 0, 0]}, "t": [r(a + 0.4), r(a + 0.75)], "ease": "linear"},
-                 {"do": "highlight", "part": cl, "t": [r(a), r(a + 0.8)]}]
-steps.append({"id": "paso-1", "duration": r(0.4 + 8 * 0.85 + 0.5), "camera": "legs", "use": ["bare"], "state": st, "actions": acts,
+                 {"do": "lay", "part": cl, "to": {"pos": CL_IN, "rot": CL_PRE}, "t": [r(a), r(a + 0.45)], "ease": "linear"},
+                 {"do": "lay", "part": cl, "to": {"pos": CL_IN, "rot": [0, 0, 0]}, "t": [r(a + 0.5), r(a + 0.9)], "ease": "inOut"},
+                 {"do": "highlight", "part": cl, "t": [r(a), r(a + 0.95)]}]
+steps.append({"id": "paso-1", "duration": r(0.4 + 8 * 1.0 + 0.5), "camera": "legs", "use": ["bare"], "state": st, "actions": acts,
     "parts": [{"part": "show-cl", "qty": 8}],
-    "zoom": [{"in": "lg-sq-L-1", "at": [0.0, -0.012, 0], "radius": 0.028, "t": [0.4, 2.2], "view": [0.1, -1, 0.35]}]})
+    "zoom": [{"in": f"lg-sq-L-{k}", "at": [0.014, -0.022, 0], "radius": 0.038, "t": [r(0.3 + i * 1.0), r(1.4 + i * 1.0)], "view": [0.35, -0.55, -0.75]} for i, k in enumerate(list(CORN)[:2])]})
 
 def clean_states(c, active=None):
     """patas, tornillos y arandelas de las mesas ya montadas, visibles; las demás ocultas"""
@@ -136,9 +139,10 @@ def assemble(sid, t, c, other_t, other_state, xc=0.0):
     h = H(t, c); sd = side(t, c, xc)
     st = {"blanket": {"visible": True}, f"tb-{t}": sd, f"top-{t}": {"pos": [0, r(h - ST / 2), 0]}}
     st.update(other_state)
+    st.update(vis([f"cl-{t}-{CFG[c][t]}-{k}" for k in CORN]))      # las patas ya llevan su clip
     acts = []; zooms = []
     a0 = 0.5
-    for n_, k in enumerate(CORN):
+    for n_, k in enumerate(["4", "1", "2", "3"]):      # empieza por la pata cuya pestaña mira a la cámara
         sx, sz = CORN[k]; a = a0 + n_ * 1.9
         lg = f"lg-{t}-{CFG[c][t]}-{k}"; wa = f"wa-{t}-{k}"; sc = f"sc-{t}-{k}"
         lp = find(lg, find(f"tb-{t}")["children"])["pos"]; wp = find(wa, find(f"top-{t}")["children"])["pos"]; sp = find(sc, find(f"top-{t}")["children"])["pos"]
@@ -153,7 +157,9 @@ def assemble(sid, t, c, other_t, other_state, xc=0.0):
     tend = a0 + 4 * 1.9 + 0.3
     acts.append({"do": "lay", "part": f"tb-{t}", "to": up(t, 0.0), "t": [r(tend), r(tend + 1.5)], "ease": "inOut"})
     acts.append(tool("allen", [-0.35, 0.55, 0.6], [r(a0 + 0.9), r(tend)], tilt=-30, size=0.16))
-    zooms.append({"in": f"sc-{t}-1", "at": [0, -0.01, 0], "radius": 0.06, "t": [r(a0 + 0.6), r(a0 + 2.6)], "view": [0.6, -0.3, -0.7]})
+    # la pestaña del clip entra en el agujerito del tablero (página 7), y luego el tornillo
+    zooms.append({"in": f"lg-{t}-{CFG[c][t]}-4", "at": [0.02, -0.02, 0.0], "radius": 0.035, "t": [r(a0 + 0.1), r(a0 + 1.2)], "view": [0.14, -0.64, 0.71]})
+    zooms.append({"in": f"sc-{t}-4", "at": [0, -0.01, 0], "radius": 0.06, "t": [r(a0 + 1.2), r(a0 + 2.6)], "view": [0.6, -0.3, -0.7]})
     return {"id": sid, "duration": r(tend + 2.2), "camera": "side", "use": ["bare"], "state": st, "actions": acts, "zoom": zooms,
             "parts": [{"part": f"lg-{t}-{CFG[c][t]}-1", "qty": 4}, {"part": "show-wa", "qty": 4}, {"part": "show-sc", "qty": 4}, {"part": "show-key", "qty": 1}]}
 

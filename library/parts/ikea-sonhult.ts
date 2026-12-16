@@ -5,10 +5,15 @@
 import * as THREE from 'three';
 import { styledMesh } from '../../src/engine/style';
 import { define } from '../types';
-import { boxUnion, decalMark, hexHole, lathe, screwThread, topMark } from '../shapes';
+import { decalMark, hexHole, lathe, screwThread, topMark } from '../shapes';
 import { allenKey } from './ikea-hardware';
 
 const mm = 0.001;
+/** Clip 10080526 en su sitio (todo en el marco de la pata: eje Y, la punta en y = 0, la ranura hacia +X):
+ *  la ranura de abajo está a 24 mm de la punta; el arco de la placa (radio 11,4 mm) abraza la pata y la pestaña
+ *  sube 9 mm por fuera, a 22 mm del eje; la pata se mete 18 mm en un rebaje del tablero y la pestaña entra en un
+ *  agujerito del tablero junto a ella (página 7 del manual) */
+export const SONHULT = { slotY: -24 * mm, arcR: 11.4 * mm, tabX: 22 * mm, tabZ: 1.75 * mm, sink: 18 * mm, legR: 11 * mm };
 
 /** rectángulo redondeado en el plano (x, z) */
 function roundedRect(w: number, d: number, r: number) {
@@ -23,7 +28,7 @@ function roundedRect(w: number, d: number, r: number) {
 export const sonhult = [
   define({
     id: 'lib:sonhult-top', category: 'special', ikeaCode: null,
-    description: 'Tablero de una mesa SONHULT: rectángulo de esquinas redondeadas (r = 40 mm) de w × d y 25 mm de grueso, con el canto suavizado y cuatro agujeros ciegos redondos de Ø 8 mm a ix y iz del borde (los tornillos 10080955 con su arandela 10084775 entran por arriba). Origen en el centro del tablero',
+    description: 'Tablero de una mesa SONHULT: rectángulo de esquinas redondeadas (r = 40 mm) de w × d y 25 mm de grueso, con el canto suavizado y cuatro agujeros de Ø 8 mm a ix y iz del borde (los tornillos 10080955 con su arandela 10084775 entran por arriba); por debajo, en cada uno, el rebaje de la pata y el agujerito de la pestaña de su clip (ver SONHULT). Origen en el centro del tablero',
     defaults: { w: 0.55, d: 0.55, t: 0.025, r: 0.04, ix: 0.055, iz: 0.055 },
     build: (p, c) => {
       const t = p.t, b = 2 * mm;
@@ -36,20 +41,38 @@ export const sonhult = [
         m.position.set(sx * (p.w / 2 - p.ix), up * (t / 2 + 0.0003), sz * (p.d / 2 - p.iz));
         grp.add(m);
       }
+      // por debajo: el rebaje redondo donde entra la punta de la pata y el agujerito de la pestaña del clip, junto a ella
+      // (las patas giran para que su ranura, y con ella la pestaña, miren al centro del tablero)
+      for (const sx of [-1, 1]) for (const sz of [-1, 1]) {
+        const cx = sx * (p.w / 2 - p.ix), cz = sz * (p.d / 2 - p.iz), f = Math.atan2(sz, -sx);
+        const rec = decalMark(new THREE.RingGeometry(SONHULT.legR - 0.4 * mm, SONHULT.legR + 0.5 * mm, 32).rotateX(Math.PI / 2));
+        rec.position.set(cx, -t / 2 - 0.0003, cz); grp.add(rec);
+        const hole = decalMark(new THREE.PlaneGeometry(2 * mm, 7.5 * mm).rotateX(Math.PI / 2));
+        hole.rotation.y = f;
+        hole.position.set(cx + SONHULT.tabX * Math.cos(f) + SONHULT.tabZ * Math.sin(f), -t / 2 - 0.0003, cz - SONHULT.tabX * Math.sin(f) + SONHULT.tabZ * Math.cos(f));
+        grp.add(hole);
+      }
       return grp;
     },
   }),
   define({
     id: 'lib:sonhult-leg', category: 'special', ikeaCode: null,
-    description: 'Pata redonda de la SONHULT: tubo de Ø 22 mm y largo `length` con un deslizador oscuro de 6 mm en el pie. En la punta de arriba lleva un agujero en el centro (por donde entra el tornillo) y una ranura lateral a 12 mm del borde (por donde entra el clip 10080526, hacia +X). Origen en la punta de arriba, la pata hacia −Y',
+    description: 'Pata redonda de la SONHULT (dibujo del manual, página 4): tubo de Ø 22 mm y largo `length` con un deslizador oscuro de 6 mm en el pie. La punta de arriba es un casquillo de 33 mm (con su junta) con el agujero roscado en el centro y dos huecos a los lados; en el lateral (+X), un agujerito a 6 mm, una ventana a 9 mm y la ranura del clip 10080526 a 24 mm de la punta. Origen en la punta de arriba, la pata hacia −Y',
     defaults: { length: 0.4 },
     build: (p, c) => {
-      const L = p.length, r = 11 * mm, g = new THREE.Group();
-      g.add(styledMesh(lathe([[0, 0], [r, 0], [r, -(L - 6 * mm)], [0, -(L - 6 * mm)]], 36), { tone: c.tone ?? 'body', edges: 40 }));
+      const L = p.length, r = SONHULT.legR, g = new THREE.Group(), tone = c.tone ?? 'body';
+      g.add(styledMesh(lathe([[0, 0], [r - 1 * mm, 0], [r, -1 * mm], [r, -(L - 6 * mm)], [0, -(L - 6 * mm)]], 36), { tone, edges: 40 }));
       g.add(styledMesh(lathe([[0, -(L - 6 * mm)], [r - 0.4 * mm, -(L - 6 * mm)], [r - 0.4 * mm, -L + 0.8 * mm], [r - 1.6 * mm, -L], [0, -L]], 36), { tone: 'dark', edges: 40 }));
-      g.add(topMark(new THREE.CircleGeometry(3.6 * mm, 24), 0.0002));
-      const slot = decalMark(new THREE.PlaneGeometry(7 * mm, 3.2 * mm).rotateY(Math.PI / 2));
-      slot.position.set(r + 0.0003, -12 * mm, 0); g.add(slot);
+      // cara de la punta: agujero del tornillo y dos huecos
+      g.add(topMark(new THREE.CircleGeometry(3.4 * mm, 24), 0.0002));
+      for (const sx of [-1, 1]) { const m = topMark(new THREE.CircleGeometry(2 * mm, 16), 0.0002); m.position.x = sx * 6.5 * mm; g.add(m); }
+      // en el lateral, hacia +X: agujerito, ventana y ranura del clip (parches curvos sobre el tubo), y la junta del casquillo
+      const band = (h: number, deg: number, y: number) => {
+        const a = deg * Math.PI / 180, m = decalMark(new THREE.CylinderGeometry(r + 0.0003, r + 0.0003, h, 16, 1, true, Math.PI / 2 - a / 2, a));
+        m.position.y = y; g.add(m);
+      };
+      band(2.2 * mm, 12, -6 * mm); band(2.4 * mm, 34, -9.5 * mm); band(2 * mm, 40, SONHULT.slotY);
+      const seam = decalMark(new THREE.CylinderGeometry(r + 0.0002, r + 0.0002, 0.35 * mm, 36, 1, true)); seam.position.y = -33 * mm; g.add(seam);
       return g;
     },
   }),
@@ -71,13 +94,34 @@ export const sonhult = [
   }),
   define({
     id: 'lib:ikea-10080526', category: 'hardware', ikeaCode: '10080526',
-    description: 'Clip de chapa de 1,5 mm con forma de gancho (dibujo del manual, página 4): una base plana de 16 × 8 mm, una lengüeta que sube 12 mm por un extremo y un pico doblado hacia dentro arriba. Se mete por la ranura lateral de la pata y se gira hacia arriba para que el pico agarre el tornillo. Origen en el centro de la base, la lengüeta hacia +Y y el pico hacia −X',
-    build: () => styledMesh(boxUnion([
-      [-8 * mm, 8 * mm, 0, 1.5 * mm, -4 * mm, 4 * mm],
-      [6.5 * mm, 8 * mm, 1.5 * mm, 12 * mm, -4 * mm, 4 * mm],
-      [2.5 * mm, 8 * mm, 10.5 * mm, 12 * mm, -4 * mm, 4 * mm],
-      [-8 * mm, -5 * mm, -2.5 * mm, 0, -2 * mm, 2 * mm],
-    ]), { tone: 'metal', edges: 30 }),
+    description: 'Clip de chapa de 1,2 mm que fija la pata al tablero sin que gire (manual, páginas 4 y 7). Una placa plana de 26 × 23 mm con un rebaje en arco (radio 11,4 mm: abraza la pata) entre dos cuernos; en el fondo del arco, una lengüeta doblada a 90° hacia un lado, con una ranura, que entra por la ranura lateral de la pata; en el borde de fuera, una pestaña doblada a 90° hacia el otro lado. Se mete con la placa pegada a la pata (la lengüeta dentro de la ranura) y se gira 90° sobre la lengüeta: la placa queda perpendicular a la pata abrazándola, la lengüeta queda dentro apuntando hacia el pie y la pestaña sube por fuera, paralela a la pata, hasta el agujerito del tablero. Origen en el doblez de la lengüeta; en su sitio (rot 0, en el marco de la pata) la placa está en el plano XZ con la pestaña hacia +Y; para meterla, rot [0, 0, −90] (placa vertical, pegada a la pata)',
+    build: (_p, c) => {
+      const tone = c.tone ?? 'metal', t = 1.2 * mm, R = SONHULT.arcR, g = new THREE.Group(), V = (u: number, v: number) => new THREE.Vector2(u * mm, v * mm);
+      // placa, dibujada en (u, v) con el centro del arco en (0, 0): u a lo ancho, v hacia el borde de fuera (negativo)
+      const sh = new THREE.Shape();
+      sh.moveTo(-13.2 * mm, 0.4 * mm); sh.lineTo(-R, 0.4 * mm); sh.lineTo(-R, 0);
+      sh.absarc(0, 0, R, Math.PI, Math.PI * 2 - 0.34, false);                 // el arco, por abajo, hasta el cuerno de la derecha
+      sh.lineTo(12.4 * mm, -4.6 * mm); sh.quadraticCurveTo(13 * mm, -4.6 * mm, 13 * mm, -5.4 * mm);
+      sh.lineTo(13 * mm, -20.6 * mm); sh.quadraticCurveTo(13 * mm, -22.4 * mm, 10 * mm, -22.6 * mm);
+      sh.lineTo(-7 * mm, -22.8 * mm); sh.quadraticCurveTo(-11.5 * mm, -21.5 * mm, -13.2 * mm, -15.5 * mm);
+      sh.lineTo(-13.2 * mm, 0.4 * mm);
+      // (u, v) -> en su sitio: x = −(v + R) (hacia fuera), z = −u, el grosor hacia +Y
+      const plate = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 20 });
+      plate.applyMatrix4(new THREE.Matrix4().set(0, -1, 0, -R, 0, 0, 1, 0, -1, 0, 0, 0, 0, 0, 0, 1));
+      g.add(styledMesh(plate, { tone, edges: 30 }));
+      // lengüeta con su ranura, doblada hacia el pie (−Y), en el fondo del arco (dentro de la pata)
+      const lg = new THREE.Shape([V(-1.2, 0), V(5.2, 0), V(5.2, -5.8), V(4, -7), V(0, -7), V(-1.2, -5.8)]);
+      lg.holes.push(new THREE.Path([V(1.2, -0.6), V(2.8, -0.6), V(2.8, -5), V(1.2, -5)].reverse()));
+      const lug = new THREE.ExtrudeGeometry(lg, { depth: t, bevelEnabled: false });
+      lug.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, -t, 0, 1, 0, 0, -1, 0, 0, 0, 0, 0, 0, 1));
+      g.add(styledMesh(lug, { tone, edges: 30 }));
+      // pestaña en el borde de fuera, doblada hacia la punta de la pata (+Y)
+      const tb = new THREE.Shape([V(-5, 0), V(1.5, 0), V(1.5, 7.6), V(0.4, 9), V(-3.9, 9), V(-5, 7.6)]);
+      const tab = new THREE.ExtrudeGeometry(tb, { depth: t, bevelEnabled: false });
+      tab.applyMatrix4(new THREE.Matrix4().set(0, 0, 1, 22.6 * mm - R - t, 0, 1, 0, t, -1, 0, 0, 0, 0, 0, 0, 1));
+      g.add(styledMesh(tab, { tone, edges: 30 }));
+      return g;
+    },
   }),
   define({
     id: 'lib:ikea-108490', category: 'tool', ikeaCode: '108490',
