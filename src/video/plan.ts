@@ -15,9 +15,11 @@ export interface VideoOpts {
   outro: number;
   /** capítulo mínimo: YouTube solo los acepta de 10 s o más */
   minChapter: number;
+  /** por debajo de esta duración total no se proponen capítulos (en un vídeo corto no aportan) */
+  chaptersFrom: number;
 }
 
-export const VIDEO_DEFAULTS: VideoOpts = { fps: 30, speed: 0.95, intro: 4, hold: 2, outro: 10, minChapter: 10 };
+export const VIDEO_DEFAULTS: VideoOpts = { fps: 30, speed: 0.95, intro: 4, hold: 2, outro: 10, minChapter: 10, chaptersFrom: 120 };
 
 export interface StepSeg {
   step: number;

@@ -85,9 +85,7 @@ ${refs}
 
 Interactive guide: ${m.guideUrl}
 
-${m.chapters.map(c => `${c.at} ${c.title}`).join('\n')}
-
-${m.disclaimer}
+${m.chapters.length ? `${m.chapters.map(c => `${c.at} ${c.title}`).join('\n')}\n\n` : ''}${m.disclaimer}
 `;
 }
 

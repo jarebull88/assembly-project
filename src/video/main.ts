@@ -36,12 +36,20 @@ async function init() {
   const tu = tutorials(entry).find(x => x.id === tutorialId) ?? tutorials(entry)[0];
   const P = tu.product, texts = entry.texts;
   const refs = refsOf(entry);
-  const plan = buildPlan(P.steps.map(s => s.duration), { ...VIDEO_DEFAULTS, hold: LOOP_HOLD });
+  // el último paso («Montado») no tiene acciones: solo repite el estado final. En el vídeo se une al cierre:
+  // el texto de «montado» sale en el panel y no hay una pantalla más
+  const finIdx = P.steps.length - 1, fin = P.steps[finIdx];
+  const mergeEnd = P.steps.length > 1 && /^fin/.test(fin.id) && fin.actions.length === 0;
+  const plan = buildPlan(P.steps.slice(0, mergeEnd ? finIdx : undefined).map(s => s.duration), { ...VIDEO_DEFAULTS, hold: LOOP_HOLD });
   const site = new URL(SITE_URL).host;
   const subtitle = pt(texts, 'subtitle');
   const label = (ref: string) => pt(texts, `variants.${ref}.label`);
   const hasVariants = refs.length > 1;
 
+  // textos de cada paso: subtítulo y, si el paso tiene un aviso, una segunda línea
+  // el paso de comprobar la caja dice «toca una pieza…» en la web: en vídeo no se puede tocar
+  const title = (i: number) => (P.steps[i].inventory ? t('video.inventory') : pt(texts, `steps.${P.steps[i].id}.title`));
+  const warn = (i: number) => P.steps[i].notes.filter(n => n.type === 'warning').map(n => pt(texts, n.text)).join(' ');
   const brand = `<div class="brand"><span class="logo">${LOGO}</span></div>`;
   const root = document.getElementById('v')!;
   const photo = mediaUrl(P.id, P.media.photo);
@@ -65,8 +73,7 @@ async function init() {
     </section>
     <aside class="panel outro">
       ${brand}
-      <div class="kicker">${esc(t('video.outroKicker'))}</div>
-      <h2>${esc(t('video.outroTitle'))}</h2>
+      <h2>${esc(mergeEnd ? title(finIdx) : t('video.outroTitle'))}</h2>
       <div class="rule"></div>
       <div class="big">${esc(t('video.outroBody', { site: '\u0000' })).replace('\u0000', `<b>${esc(site)}</b>`)}</div>
       <div class="note">${esc(t('video.outroNote'))}</div>
@@ -83,10 +90,6 @@ async function init() {
   stage.translate = k => pt(texts, k);
   stage.load(P, 0);
 
-  // textos de cada paso: subtítulo y, si el paso tiene un aviso, una segunda línea
-  // el paso de comprobar la caja dice «toca una pieza…» en la web: en vídeo no se puede tocar
-  const title = (i: number) => (P.steps[i].inventory ? t('video.inventory') : pt(texts, `steps.${P.steps[i].id}.title`));
-  const warn = (i: number) => P.steps[i].notes.filter(n => n.type === 'warning').map(n => pt(texts, n.text)).join(' ');
   let shown = -1, lastInsets = '';
   const W = () => root.clientWidth, H = () => root.clientHeight;
 
@@ -118,6 +121,7 @@ async function init() {
     const so = w.kind === 'step' && w.outro > 0 ? w.outro : 0, ramp = 1.5;
     const orbit = ((so < ramp ? (so * so) / (2 * ramp) : so - ramp / 2) * SPIN * Math.PI) / 180;
     if (w.kind === 'intro') stage.manualFrame(0, 0, dt, snap, orbit);
+    else if (mergeEnd && w.outro >= 0) stage.manualFrame(finIdx, 0, dt, snap, orbit); // el estado final (la cámara viaja a su encuadre)
     else stage.manualFrame(w.seg.step, w.t, dt, snap, orbit);
     canvas.style.opacity = String(canvasA);
     subEl.style.opacity = String(subA);
@@ -130,9 +134,9 @@ async function init() {
   }
 
   // metadatos para YouTube y VideoObject
-  const first = (s: string) => { const x = s.split(/(?<=[.!?])\s/)[0].replace(/[.]$/, ''); return x.length > 70 ? `${x.slice(0, 67)}…` : x; };
+  const first = (s: string) => { const x = s.split(/(?<=[.!?])\s/)[0].replace(/[.]$/, ''); return x.length > 70 ? `${x.slice(0, 70).replace(/\s+\S*$/, '')}…` : x; };
   const titles = P.steps.map((_, i) => first(title(i)));
-  const chs = chapters(plan, titles);
+  const chs = plan.total >= plan.opts.chaptersFrom ? chapters(plan, titles) : [];
   const guideUrl = absolute(guidePath(entry, lang));
   const meta = {
     id: P.id, lang, tutorial: tu.id, site, guideUrl, subtitle,
