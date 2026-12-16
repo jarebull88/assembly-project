@@ -21,6 +21,14 @@
     "storage": "Arrumação",
     "furniture": "Móveis"
   },
+  "video": {
+    "kicker": "Guia de montagem",
+    "refs": "Referências",
+    "outroTitle": "Explora em 3D",
+    "outroBody": "Encontra o guia interativo em {site}",
+    "outroNote": "Roda-o, aproxima e segue cada passo ao teu ritmo.",
+    "inventory": "Confirma que tens todas as peças e ferragens da caixa."
+  },
   "player": {
     "stepWord": "Passo",
     "prevShort": "Anterior",

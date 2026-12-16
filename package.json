@@ -12,7 +12,8 @@
     "test": "vitest run",
     "build:single": "vite build --mode single && node scripts/build-single.mjs",
     "flags": "tsx scripts/flags.ts",
-    "check:store": "tsx scripts/check-store-links.ts"
+    "check:store": "tsx scripts/check-store-links.ts",
+    "video": "tsx scripts/video.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.1.0",
@@ -24,6 +25,7 @@
     "@types/node": "22.10.1",
     "@types/three": "0.170.0",
     "country-flag-icons": "1.6.20",
+    "playwright": "1.63.0",
     "tsx": "4.19.2",
     "typescript": "5.6.3",
     "vite": "5.4.11",
