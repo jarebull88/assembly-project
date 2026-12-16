@@ -103,8 +103,8 @@ export const sonhult = [
       sh.moveTo(-13 * mm, 0.4 * mm); sh.lineTo(-R, 0.4 * mm); sh.lineTo(-R, 0);
       sh.absarc(0, 0, R, Math.PI, Math.PI * 2, false);                        // el arco, por abajo (hueco cóncavo que abraza la pata), de cuerno a cuerno
       sh.lineTo(R, 0.4 * mm); sh.lineTo(13 * mm, 0.4 * mm);
-      sh.lineTo(13 * mm, -14 * mm); sh.quadraticCurveTo(13 * mm, -16.8 * mm, 10 * mm, -16.8 * mm);
-      sh.lineTo(-10 * mm, -16.8 * mm); sh.quadraticCurveTo(-13 * mm, -16.8 * mm, -13 * mm, -14 * mm);
+      sh.lineTo(13 * mm, -20.6 * mm); sh.quadraticCurveTo(13 * mm, -22.4 * mm, 10 * mm, -22.6 * mm);   // placa de 23 mm de largo (0,4 a −22,6): llega hasta la pestaña
+      sh.lineTo(-10 * mm, -22.6 * mm); sh.quadraticCurveTo(-13 * mm, -22.4 * mm, -13 * mm, -20.6 * mm);
       sh.lineTo(-13 * mm, 0.4 * mm);
       // (u, v) -> en su sitio: x = −(v + R) (hacia fuera), z = −u, el grosor hacia +Y
       const plate = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 20 });
