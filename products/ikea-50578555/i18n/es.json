@@ -1,0 +1,62 @@
+{
+  "subtitle": "Mesa nido, juego de 2, amarillo/efecto abedul",
+  "parts": {
+    "top-sq": "Tablero cuadrado",
+    "top-rc": "Tablero rectangular",
+    "lg-sq-L-1": "Pata larga",
+    "lg-sq-S-1": "Pata corta",
+    "lg-rc-L-1": "Pata larga",
+    "lg-rc-S-1": "Pata corta"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "No necesitas más herramientas: la llave Allen viene en la caja.",
+    "fragile": "Mesa frágil: no te sientes encima ni pongas objetos pesados (máximo 20 kg)."
+  },
+  "tools": {},
+  "tutorials": {
+    "a": "Cuadrada con patas largas",
+    "b": "Rectangular con patas largas"
+  },
+  "variants": {
+    "50578555": {
+      "label": "amarillo/efecto abedul"
+    },
+    "30578556": {
+      "label": "gris/efecto nogal",
+      "subtitle": "Mesa nido, juego de 2, gris/efecto nogal"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Mete un clip por la ranura de la punta de cada pata y gíralo hacia arriba hasta que quede en su sitio."
+    },
+    "paso-2a": {
+      "title": "Con el tablero cuadrado de lado, pon las cuatro patas largas y fíjalas con una arandela y un tornillo en cada esquina de la cara de arriba, apretados con la llave Allen. Después ponla de pie."
+    },
+    "paso-3a": {
+      "title": "Con el tablero rectangular de lado, pon las cuatro patas cortas y fíjalas igual: una arandela y un tornillo en cada esquina, apretados con la llave Allen. Después ponla de pie."
+    },
+    "paso-4a": {
+      "title": "Mete la mesa rectangular por un extremo bajo la cuadrada."
+    },
+    "fin-a": {
+      "title": "¡Listo! Las dos mesas están montadas."
+    },
+    "paso-2b": {
+      "title": "Con el tablero rectangular de lado, pon las cuatro patas largas y fíjalas con una arandela y un tornillo en cada esquina de la cara de arriba, apretados con la llave Allen. Después ponla de pie."
+    },
+    "paso-3b": {
+      "title": "Con el tablero cuadrado de lado, pon las cuatro patas cortas y fíjalas igual: una arandela y un tornillo en cada esquina, apretados con la llave Allen. Después ponla de pie."
+    },
+    "paso-4b": {
+      "title": "Mete la mesa cuadrada por un lado bajo la rectangular."
+    },
+    "fin-b": {
+      "title": "¡Listo! Las dos mesas están montadas."
+    }
+  }
+}

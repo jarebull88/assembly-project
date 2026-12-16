@@ -1,0 +1,62 @@
+{
+  "subtitle": "Tables gigognes, lot de 2, jaune/effet bouleau",
+  "parts": {
+    "top-sq": "Plateau carré",
+    "top-rc": "Plateau rectangulaire",
+    "lg-sq-L-1": "Pied long",
+    "lg-sq-S-1": "Pied court",
+    "lg-rc-L-1": "Pied long",
+    "lg-rc-S-1": "Pied court"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Pas besoin d'autres outils : la clé Allen est fournie.",
+    "fragile": "Table fragile : ne vous asseyez pas dessus et ne posez pas d'objets lourds (20 kg maximum)."
+  },
+  "tools": {},
+  "tutorials": {
+    "a": "Carrée avec pieds longs",
+    "b": "Rectangulaire avec pieds longs"
+  },
+  "variants": {
+    "50578555": {
+      "label": "jaune/effet bouleau"
+    },
+    "30578556": {
+      "label": "gris/effet noyer",
+      "subtitle": "Tables gigognes, lot de 2, gris/effet noyer"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Enfoncez un clip dans la fente du bout de chaque pied et tournez-le vers le haut jusqu'à ce qu'il soit en place."
+    },
+    "paso-2a": {
+      "title": "Le plateau carré posé sur le côté, mettez les quatre pieds longs et fixez-les avec une rondelle et une vis à chaque coin de la face du dessus, serrées avec la clé Allen. Puis mettez la table debout."
+    },
+    "paso-3a": {
+      "title": "Le plateau rectangulaire posé sur le côté, mettez les quatre pieds courts et fixez-les de la même façon : une rondelle et une vis à chaque coin, serrées avec la clé Allen. Puis mettez la table debout."
+    },
+    "paso-4a": {
+      "title": "Glissez la table rectangulaire, par une extrémité, sous la table carrée."
+    },
+    "fin-a": {
+      "title": "Terminé ! Les deux tables sont montées."
+    },
+    "paso-2b": {
+      "title": "Le plateau rectangulaire posé sur le côté, mettez les quatre pieds longs et fixez-les avec une rondelle et une vis à chaque coin de la face du dessus, serrées avec la clé Allen. Puis mettez la table debout."
+    },
+    "paso-3b": {
+      "title": "Le plateau carré posé sur le côté, mettez les quatre pieds courts et fixez-les de la même façon : une rondelle et une vis à chaque coin, serrées avec la clé Allen. Puis mettez la table debout."
+    },
+    "paso-4b": {
+      "title": "Glissez la table carrée, par un côté, sous la table rectangulaire."
+    },
+    "fin-b": {
+      "title": "Terminé ! Les deux tables sont montées."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "subtitle": "Tavolini sovrapponibili, set di 2, giallo/effetto betulla",
+  "parts": {
+    "top-sq": "Piano quadrato",
+    "top-rc": "Piano rettangolare",
+    "lg-sq-L-1": "Gamba lunga",
+    "lg-sq-S-1": "Gamba corta",
+    "lg-rc-L-1": "Gamba lunga",
+    "lg-rc-S-1": "Gamba corta"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Non servono altri attrezzi: la chiave a brugola è inclusa.",
+    "fragile": "Tavolino fragile: non sederti sopra e non appoggiarci oggetti pesanti (massimo 20 kg)."
+  },
+  "tools": {},
+  "tutorials": {
+    "a": "Quadrato con gambe lunghe",
+    "b": "Rettangolare con gambe lunghe"
+  },
+  "variants": {
+    "50578555": {
+      "label": "giallo/effetto betulla"
+    },
+    "30578556": {
+      "label": "grigio/effetto noce",
+      "subtitle": "Tavolini sovrapponibili, set di 2, grigio/effetto noce"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Inserisci una clip nella fessura all'estremità di ogni gamba e ruotala verso l'alto finché non va a posto."
+    },
+    "paso-2a": {
+      "title": "Con il piano quadrato appoggiato su un lato, metti le quattro gambe lunghe e fissale con una rondella e una vite a ogni angolo della faccia superiore, strette con la chiave a brugola. Poi mettilo in piedi."
+    },
+    "paso-3a": {
+      "title": "Con il piano rettangolare appoggiato su un lato, metti le quattro gambe corte e fissale allo stesso modo: una rondella e una vite a ogni angolo, strette con la chiave a brugola. Poi mettilo in piedi."
+    },
+    "paso-4a": {
+      "title": "Infila il tavolino rettangolare, da un'estremità, sotto quello quadrato."
+    },
+    "fin-a": {
+      "title": "Fatto! I due tavolini sono montati."
+    },
+    "paso-2b": {
+      "title": "Con il piano rettangolare appoggiato su un lato, metti le quattro gambe lunghe e fissale con una rondella e una vite a ogni angolo della faccia superiore, strette con la chiave a brugola. Poi mettilo in piedi."
+    },
+    "paso-3b": {
+      "title": "Con il piano quadrato appoggiato su un lato, metti le quattro gambe corte e fissale allo stesso modo: una rondella e una vite a ogni angolo, strette con la chiave a brugola. Poi mettilo in piedi."
+    },
+    "paso-4b": {
+      "title": "Infila il tavolino quadrato, da un lato, sotto quello rettangolare."
+    },
+    "fin-b": {
+      "title": "Fatto! I due tavolini sono montati."
+    }
+  }
+}

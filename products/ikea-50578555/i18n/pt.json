@@ -1,0 +1,62 @@
+{
+  "subtitle": "Mesas de encaixe, conjunto de 2, amarelo/efeito bétula",
+  "parts": {
+    "top-sq": "Tampo quadrado",
+    "top-rc": "Tampo retangular",
+    "lg-sq-L-1": "Perna comprida",
+    "lg-sq-S-1": "Perna curta",
+    "lg-rc-L-1": "Perna comprida",
+    "lg-rc-S-1": "Perna curta"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Não precisas de mais ferramentas: a chave Allen vem na caixa.",
+    "fragile": "Mesa frágil: não te sentes em cima nem ponhas objetos pesados (máximo 20 kg)."
+  },
+  "tools": {},
+  "tutorials": {
+    "a": "Quadrada com pernas compridas",
+    "b": "Retangular com pernas compridas"
+  },
+  "variants": {
+    "50578555": {
+      "label": "amarelo/efeito bétula"
+    },
+    "30578556": {
+      "label": "cinzento/efeito nogueira",
+      "subtitle": "Mesas de encaixe, conjunto de 2, cinzento/efeito nogueira"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Mete um clip na ranhura da ponta de cada perna e roda-o para cima até ficar no sítio."
+    },
+    "paso-2a": {
+      "title": "Com o tampo quadrado de lado, coloca as quatro pernas compridas e fixa-as com uma anilha e um parafuso em cada canto da face de cima, apertados com a chave Allen. Depois põe a mesa de pé."
+    },
+    "paso-3a": {
+      "title": "Com o tampo retangular de lado, coloca as quatro pernas curtas e fixa-as da mesma maneira: uma anilha e um parafuso em cada canto, apertados com a chave Allen. Depois põe a mesa de pé."
+    },
+    "paso-4a": {
+      "title": "Mete a mesa retangular, por uma ponta, por baixo da quadrada."
+    },
+    "fin-a": {
+      "title": "Pronto! As duas mesas estão montadas."
+    },
+    "paso-2b": {
+      "title": "Com o tampo retangular de lado, coloca as quatro pernas compridas e fixa-as com uma anilha e um parafuso em cada canto da face de cima, apertados com a chave Allen. Depois põe a mesa de pé."
+    },
+    "paso-3b": {
+      "title": "Com o tampo quadrado de lado, coloca as quatro pernas curtas e fixa-as da mesma maneira: uma anilha e um parafuso em cada canto, apertados com a chave Allen. Depois põe a mesa de pé."
+    },
+    "paso-4b": {
+      "title": "Mete a mesa quadrada, por um lado, por baixo da retangular."
+    },
+    "fin-b": {
+      "title": "Pronto! As duas mesas estão montadas."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "subtitle": "Nest of tables, set of 2, yellow/birch effect",
+  "parts": {
+    "top-sq": "Square top",
+    "top-rc": "Rectangular top",
+    "lg-sq-L-1": "Long leg",
+    "lg-sq-S-1": "Short leg",
+    "lg-rc-L-1": "Long leg",
+    "lg-rc-S-1": "Short leg"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You don't need any other tools: the Allen key comes in the box.",
+    "fragile": "Fragile table: do not sit on it or put heavy objects on it (maximum 20 kg)."
+  },
+  "tools": {},
+  "tutorials": {
+    "a": "Square with long legs",
+    "b": "Rectangular with long legs"
+  },
+  "variants": {
+    "50578555": {
+      "label": "yellow/birch effect"
+    },
+    "30578556": {
+      "label": "grey/walnut effect",
+      "subtitle": "Nest of tables, set of 2, grey/walnut effect"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
+    },
+    "paso-1": {
+      "title": "Push a clip into the slot at the end of each leg and turn it up until it sits in place."
+    },
+    "paso-2a": {
+      "title": "With the square top on its side, put on the four long legs and fix each with a washer and a screw at each corner of the top face, tightened with the Allen key. Then stand it up."
+    },
+    "paso-3a": {
+      "title": "With the rectangular top on its side, put on the four short legs and fix them the same way: a washer and a screw at each corner, tightened with the Allen key. Then stand it up."
+    },
+    "paso-4a": {
+      "title": "Slide the rectangular table, end first, under the square one."
+    },
+    "fin-a": {
+      "title": "Done! Both tables are assembled."
+    },
+    "paso-2b": {
+      "title": "With the rectangular top on its side, put on the four long legs and fix each with a washer and a screw at each corner of the top face, tightened with the Allen key. Then stand it up."
+    },
+    "paso-3b": {
+      "title": "With the square top on its side, put on the four short legs and fix them the same way: a washer and a screw at each corner, tightened with the Allen key. Then stand it up."
+    },
+    "paso-4b": {
+      "title": "Slide the square table, side first, under the rectangular one."
+    },
+    "fin-b": {
+      "title": "Done! Both tables are assembled."
+    }
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "subtitle": "Beistelltische, 2er-Set, gelb/Birkenachbildung",
+  "parts": {
+    "top-sq": "Quadratische Platte",
+    "top-rc": "Rechteckige Platte",
+    "lg-sq-L-1": "Langes Bein",
+    "lg-sq-S-1": "Kurzes Bein",
+    "lg-rc-L-1": "Langes Bein",
+    "lg-rc-S-1": "Kurzes Bein"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst kein weiteres Werkzeug: Der Inbusschlüssel liegt bei.",
+    "fragile": "Zerbrechlicher Tisch: setze dich nicht darauf und stelle keine schweren Gegenstände darauf (höchstens 20 kg)."
+  },
+  "tools": {},
+  "tutorials": {
+    "a": "Quadratisch mit langen Beinen",
+    "b": "Rechteckig mit langen Beinen"
+  },
+  "variants": {
+    "50578555": {
+      "label": "gelb/Birkenachbildung"
+    },
+    "30578556": {
+      "label": "grau/Nussbaumachbildung",
+      "subtitle": "Beistelltische, 2er-Set, grau/Nussbaumachbildung"
+    }
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Drücke in den Schlitz am Ende jedes Beins einen Clip und drehe ihn nach oben, bis er sitzt."
+    },
+    "paso-2a": {
+      "title": "Lege die quadratische Platte auf die Seite, setze die vier langen Beine ein und befestige sie mit je einer Unterlegscheibe und einer Schraube an jeder Ecke der Oberseite, mit dem Inbusschlüssel festgezogen. Stelle den Tisch dann aufrecht hin."
+    },
+    "paso-3a": {
+      "title": "Lege die rechteckige Platte auf die Seite, setze die vier kurzen Beine ein und befestige sie genauso: je eine Unterlegscheibe und eine Schraube an jeder Ecke, mit dem Inbusschlüssel festgezogen. Stelle den Tisch dann aufrecht hin."
+    },
+    "paso-4a": {
+      "title": "Schiebe den rechteckigen Tisch mit einem Ende unter den quadratischen."
+    },
+    "fin-a": {
+      "title": "Fertig! Beide Tische sind aufgebaut."
+    },
+    "paso-2b": {
+      "title": "Lege die rechteckige Platte auf die Seite, setze die vier langen Beine ein und befestige sie mit je einer Unterlegscheibe und einer Schraube an jeder Ecke der Oberseite, mit dem Inbusschlüssel festgezogen. Stelle den Tisch dann aufrecht hin."
+    },
+    "paso-3b": {
+      "title": "Lege die quadratische Platte auf die Seite, setze die vier kurzen Beine ein und befestige sie genauso: je eine Unterlegscheibe und eine Schraube an jeder Ecke, mit dem Inbusschlüssel festgezogen. Stelle den Tisch dann aufrecht hin."
+    },
+    "paso-4b": {
+      "title": "Schiebe den quadratischen Tisch mit einer Seite unter den rechteckigen."
+    },
+    "fin-b": {
+      "title": "Fertig! Beide Tische sind aufgebaut."
+    }
+  }
+}
