@@ -1,13 +1,11 @@
 {
   "subtitle": "Table/plateau, blanc",
   "parts": {
-    "leg-ne": "Pied",
+    "frame-a": "Cadre (deux pieds)",
     "ring": "Anneau",
     "tray": "Plateau",
     "sx-t": "Vis longue",
-    "sx-b": "Vis courte",
-    "bar-t-d1": "Barre de la croix",
-    "bar-b-d1": "Barre de la croix"
+    "sx-b": "Vis courte"
   },
   "labels": {},
   "notes": {
@@ -37,16 +35,16 @@
       "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
     },
     "paso-1": {
-      "title": "Emboîtez les quatre pieds dans les extrémités de la croix du haut et vissez la vis longue en son centre avec la clé Allen."
+      "title": "Ouvrez les deux cadres en croix et vissez la vis longue au centre des barres du haut avec la clé Allen."
     },
     "paso-2": {
-      "title": "Emboîtez la croix du bas de la même façon et vissez-la en son centre avec la vis courte."
+      "title": "Vissez la vis courte au centre des barres du bas."
     },
     "paso-3": {
-      "title": "Descendez l'anneau jusqu'à ce qu'il repose sur les quatre pieds et vissez-le à deux d'entre eux avec deux vis courtes."
+      "title": "Posez l'anneau dans les encoches des barres du haut et vissez-le par ses deux pattes avec deux vis courtes."
     },
     "paso-4": {
-      "title": "Emboîtez le plateau dessus."
+      "title": "Emboîtez le plateau dessus, à l'intérieur des pieds."
     },
     "fin": {
       "title": "Terminé ! La table est montée."

@@ -1,13 +1,11 @@
 {
   "subtitle": "Table/tray, white",
   "parts": {
-    "leg-ne": "Leg",
+    "frame-a": "Frame (two legs)",
     "ring": "Ring",
     "tray": "Tray",
     "sx-t": "Long screw",
-    "sx-b": "Short screw",
-    "bar-t-d1": "Cross bar",
-    "bar-b-d1": "Cross bar"
+    "sx-b": "Short screw"
   },
   "labels": {},
   "notes": {
@@ -37,16 +35,16 @@
       "title": "Check you have all the parts. Tap one to see it in 3D and how many come in the box."
     },
     "paso-1": {
-      "title": "Fit the four legs into the ends of the top cross and screw the long screw into its centre with the Allen key."
+      "title": "Open the two frames into a cross and screw the long screw into the centre of the top bars with the Allen key."
     },
     "paso-2": {
-      "title": "Fit the bottom cross the same way and screw it at its centre with the short screw."
+      "title": "Screw the short screw into the centre of the bottom bars."
     },
     "paso-3": {
-      "title": "Lower the ring until it rests on the four legs and screw it to two of them with two short screws."
+      "title": "Rest the ring in the notches of the top bars and screw it through its two tabs with two short screws."
     },
     "paso-4": {
-      "title": "Fit the tray on top."
+      "title": "Fit the tray on top, inside the legs."
     },
     "fin": {
       "title": "Done! The table is assembled."

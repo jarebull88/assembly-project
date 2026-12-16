@@ -1,13 +1,11 @@
 {
   "subtitle": "Tisch/Tablett, weiß",
   "parts": {
-    "leg-ne": "Bein",
+    "frame-a": "Gestell (zwei Beine)",
     "ring": "Ring",
     "tray": "Tablett",
     "sx-t": "Lange Schraube",
-    "sx-b": "Kurze Schraube",
-    "bar-t-d1": "Kreuzstrebe",
-    "bar-b-d1": "Kreuzstrebe"
+    "sx-b": "Kurze Schraube"
   },
   "labels": {},
   "notes": {
@@ -37,16 +35,16 @@
       "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
     },
     "paso-1": {
-      "title": "Stecke die vier Beine in die Enden des oberen Kreuzes und schraube die lange Schraube mit dem Inbusschlüssel in die Mitte."
+      "title": "Klappe die beiden Gestelle über Kreuz auf und schraube die lange Schraube mit dem Inbusschlüssel in die Mitte der oberen Streben."
     },
     "paso-2": {
-      "title": "Stecke das untere Kreuz genauso zusammen und schraube es mit der kurzen Schraube in der Mitte fest."
+      "title": "Schraube die kurze Schraube in die Mitte der unteren Streben."
     },
     "paso-3": {
-      "title": "Senke den Ring ab, bis er auf den vier Beinen aufliegt, und schraube ihn mit zwei kurzen Schrauben an zwei davon fest."
+      "title": "Lege den Ring in die Kerben der oberen Streben und schraube ihn an seinen beiden Laschen mit zwei kurzen Schrauben fest."
     },
     "paso-4": {
-      "title": "Setze das Tablett obendrauf."
+      "title": "Setze das Tablett obendrauf, innerhalb der Beine."
     },
     "fin": {
       "title": "Fertig! Der Tisch ist aufgebaut."

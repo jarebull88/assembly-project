@@ -622,4 +622,9 @@ MEMORY = {
 "Encaja la cruz de abajo igual y atorníllala en su centro con el tornillo corto.": "Emboîtez la croix du bas de la même façon et vissez-la en son centre avec la vis courte.",
 "Baja el aro hasta apoyarlo en las cuatro patas y atorníllalo a dos de ellas con dos tornillos cortos.": "Descendez l'anneau jusqu'à ce qu'il repose sur les quatre pieds et vissez-le à deux d'entre eux avec deux vis courtes.",
 "Encaja la bandeja encima.": "Emboîtez le plateau dessus.",
+"Bastidor (dos patas)": "Cadre (deux pieds)",
+"Abre los dos bastidores en cruz y atornilla el tornillo largo en el centro de las barras de arriba con la llave Allen.": "Ouvrez les deux cadres en croix et vissez la vis longue au centre des barres du haut avec la clé Allen.",
+"Atornilla el tornillo corto en el centro de las barras de abajo.": "Vissez la vis courte au centre des barres du bas.",
+"Apoya el aro en las muescas de las barras de arriba y atorníllalo por sus dos orejetas con dos tornillos cortos.": "Posez l'anneau dans les encoches des barres du haut et vissez-le par ses deux pattes avec deux vis courtes.",
+"Encaja la bandeja encima, por dentro de las patas.": "Emboîtez le plateau dessus, à l'intérieur des pieds.",
 }

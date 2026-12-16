@@ -1,13 +1,11 @@
 {
   "subtitle": "Tavolino/vassoio, bianco",
   "parts": {
-    "leg-ne": "Gamba",
+    "frame-a": "Telaio (due gambe)",
     "ring": "Anello",
     "tray": "Vassoio",
     "sx-t": "Vite lunga",
-    "sx-b": "Vite corta",
-    "bar-t-d1": "Barra della croce",
-    "bar-b-d1": "Barra della croce"
+    "sx-b": "Vite corta"
   },
   "labels": {},
   "notes": {
@@ -37,16 +35,16 @@
       "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
     },
     "paso-1": {
-      "title": "Incastra le quattro gambe alle estremità della croce superiore e avvita la vite lunga al centro con la chiave a brugola."
+      "title": "Apri i due telai a croce e avvita la vite lunga al centro delle barre superiori con la chiave a brugola."
     },
     "paso-2": {
-      "title": "Incastra la croce inferiore allo stesso modo e avvitala al centro con la vite corta."
+      "title": "Avvita la vite corta al centro delle barre inferiori."
     },
     "paso-3": {
-      "title": "Abbassa l'anello finché non appoggia sulle quattro gambe e avvitalo a due di esse con due viti corte."
+      "title": "Appoggia l'anello nelle tacche delle barre superiori e avvitalo dalle due linguette con due viti corte."
     },
     "paso-4": {
-      "title": "Incastra il vassoio sopra."
+      "title": "Incastra il vassoio sopra, all'interno delle gambe."
     },
     "fin": {
       "title": "Fatto! Il tavolo è montato."

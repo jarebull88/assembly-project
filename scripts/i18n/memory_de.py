@@ -623,4 +623,9 @@ MEMORY = {
 "Encaja la cruz de abajo igual y atorníllala en su centro con el tornillo corto.": "Stecke das untere Kreuz genauso zusammen und schraube es mit der kurzen Schraube in der Mitte fest.",
 "Baja el aro hasta apoyarlo en las cuatro patas y atorníllalo a dos de ellas con dos tornillos cortos.": "Senke den Ring ab, bis er auf den vier Beinen aufliegt, und schraube ihn mit zwei kurzen Schrauben an zwei davon fest.",
 "Encaja la bandeja encima.": "Setze das Tablett obendrauf.",
+"Bastidor (dos patas)": "Gestell (zwei Beine)",
+"Abre los dos bastidores en cruz y atornilla el tornillo largo en el centro de las barras de arriba con la llave Allen.": "Klappe die beiden Gestelle über Kreuz auf und schraube die lange Schraube mit dem Inbusschlüssel in die Mitte der oberen Streben.",
+"Atornilla el tornillo corto en el centro de las barras de abajo.": "Schraube die kurze Schraube in die Mitte der unteren Streben.",
+"Apoya el aro en las muescas de las barras de arriba y atorníllalo por sus dos orejetas con dos tornillos cortos.": "Lege den Ring in die Kerben der oberen Streben und schraube ihn an seinen beiden Laschen mit zwei kurzen Schrauben fest.",
+"Encaja la bandeja encima, por dentro de las patas.": "Setze das Tablett obendrauf, innerhalb der Beine.",
 }

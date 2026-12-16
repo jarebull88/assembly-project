@@ -623,4 +623,9 @@ MEMORY = {
 "Encaja la cruz de abajo igual y atorníllala en su centro con el tornillo corto.": "Encaixa a cruz de baixo da mesma forma e aparafusa-a no centro com o parafuso curto.",
 "Baja el aro hasta apoyarlo en las cuatro patas y atorníllalo a dos de ellas con dos tornillos cortos.": "Baixa o aro até assentar nas quatro pernas e aparafusa-o a duas delas com dois parafusos curtos.",
 "Encaja la bandeja encima.": "Encaixa o tabuleiro em cima.",
+"Bastidor (dos patas)": "Estrutura (duas pernas)",
+"Abre los dos bastidores en cruz y atornilla el tornillo largo en el centro de las barras de arriba con la llave Allen.": "Abre as duas estruturas em cruz e aparafusa o parafuso comprido no centro das barras de cima com a chave Allen.",
+"Atornilla el tornillo corto en el centro de las barras de abajo.": "Aparafusa o parafuso curto no centro das barras de baixo.",
+"Apoya el aro en las muescas de las barras de arriba y atorníllalo por sus dos orejetas con dos tornillos cortos.": "Assenta o aro nos entalhes das barras de cima e aparafusa-o pelas duas patilhas com dois parafusos curtos.",
+"Encaja la bandeja encima, por dentro de las patas.": "Encaixa o tabuleiro em cima, por dentro das pernas.",
 }

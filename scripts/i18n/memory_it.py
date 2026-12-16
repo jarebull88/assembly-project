@@ -623,4 +623,9 @@ MEMORY = {
 "Encaja la cruz de abajo igual y atorníllala en su centro con el tornillo corto.": "Incastra la croce inferiore allo stesso modo e avvitala al centro con la vite corta.",
 "Baja el aro hasta apoyarlo en las cuatro patas y atorníllalo a dos de ellas con dos tornillos cortos.": "Abbassa l'anello finché non appoggia sulle quattro gambe e avvitalo a due di esse con due viti corte.",
 "Encaja la bandeja encima.": "Incastra il vassoio sopra.",
+"Bastidor (dos patas)": "Telaio (due gambe)",
+"Abre los dos bastidores en cruz y atornilla el tornillo largo en el centro de las barras de arriba con la llave Allen.": "Apri i due telai a croce e avvita la vite lunga al centro delle barre superiori con la chiave a brugola.",
+"Atornilla el tornillo corto en el centro de las barras de abajo.": "Avvita la vite corta al centro delle barre inferiori.",
+"Apoya el aro en las muescas de las barras de arriba y atorníllalo por sus dos orejetas con dos tornillos cortos.": "Appoggia l'anello nelle tacche delle barre superiori e avvitalo dalle due linguette con due viti corte.",
+"Encaja la bandeja encima, por dentro de las patas.": "Incastra il vassoio sopra, all'interno delle gambe.",
 }

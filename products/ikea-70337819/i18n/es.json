@@ -1,13 +1,11 @@
 {
   "subtitle": "Mesa/bandeja, blanco",
   "parts": {
-    "leg-ne": "Pata",
+    "frame-a": "Bastidor (dos patas)",
     "ring": "Aro",
     "tray": "Bandeja",
     "sx-t": "Tornillo largo",
-    "sx-b": "Tornillo corto",
-    "bar-t-d1": "Barra de la cruz",
-    "bar-b-d1": "Barra de la cruz"
+    "sx-b": "Tornillo corto"
   },
   "labels": {},
   "notes": {
@@ -37,16 +35,16 @@
       "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
     },
     "paso-1": {
-      "title": "Encaja las cuatro patas en los extremos de la cruz de arriba y atornilla el tornillo largo en su centro con la llave Allen."
+      "title": "Abre los dos bastidores en cruz y atornilla el tornillo largo en el centro de las barras de arriba con la llave Allen."
     },
     "paso-2": {
-      "title": "Encaja la cruz de abajo igual y atorníllala en su centro con el tornillo corto."
+      "title": "Atornilla el tornillo corto en el centro de las barras de abajo."
     },
     "paso-3": {
-      "title": "Baja el aro hasta apoyarlo en las cuatro patas y atorníllalo a dos de ellas con dos tornillos cortos."
+      "title": "Apoya el aro en las muescas de las barras de arriba y atorníllalo por sus dos orejetas con dos tornillos cortos."
     },
     "paso-4": {
-      "title": "Encaja la bandeja encima."
+      "title": "Encaja la bandeja encima, por dentro de las patas."
     },
     "fin": {
       "title": "¡Listo! La mesa está montada."

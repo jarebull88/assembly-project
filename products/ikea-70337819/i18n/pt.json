@@ -1,13 +1,11 @@
 {
   "subtitle": "Mesa/tabuleiro, branco",
   "parts": {
-    "leg-ne": "Perna",
+    "frame-a": "Estrutura (duas pernas)",
     "ring": "Aro",
     "tray": "Tabuleiro",
     "sx-t": "Parafuso comprido",
-    "sx-b": "Parafuso curto",
-    "bar-t-d1": "Barra da cruz",
-    "bar-b-d1": "Barra da cruz"
+    "sx-b": "Parafuso curto"
   },
   "labels": {},
   "notes": {
@@ -37,16 +35,16 @@
       "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
     },
     "paso-1": {
-      "title": "Encaixa as quatro pernas nas pontas da cruz de cima e aparafusa o parafuso comprido no centro com a chave Allen."
+      "title": "Abre as duas estruturas em cruz e aparafusa o parafuso comprido no centro das barras de cima com a chave Allen."
     },
     "paso-2": {
-      "title": "Encaixa a cruz de baixo da mesma forma e aparafusa-a no centro com o parafuso curto."
+      "title": "Aparafusa o parafuso curto no centro das barras de baixo."
     },
     "paso-3": {
-      "title": "Baixa o aro até assentar nas quatro pernas e aparafusa-o a duas delas com dois parafusos curtos."
+      "title": "Assenta o aro nos entalhes das barras de cima e aparafusa-o pelas duas patilhas com dois parafusos curtos."
     },
     "paso-4": {
-      "title": "Encaixa o tabuleiro em cima."
+      "title": "Encaixa o tabuleiro em cima, por dentro das pernas."
     },
     "fin": {
       "title": "Pronto! A mesa está montada."

@@ -7,7 +7,7 @@
 import * as THREE from 'three';
 import { styledMesh } from '../../src/engine/style';
 import { define } from '../types';
-import { hexHole, lathe, screwThread, topMark } from '../shapes';
+import { decalMark, hexHole, lathe, screwThread, topMark } from '../shapes';
 
 const mm = 0.001;
 
@@ -33,8 +33,16 @@ export const gladom = [
   }),
   define({
     id: 'lib:gladom-ring', category: 'special', ikeaCode: null,
-    description: 'Aro de tubo que sujeta la bandeja por debajo, apoyado en las cuatro patas (atornillado a dos, con dos tornillos 122202; en las otras dos solo apoya). r = radio del aro (al eje del tubo), tube = radio del tubo. En el plano XZ, centrado',
-    defaults: { r: 0.195, tube: 0.006 },
-    build: (p, c) => styledMesh(new THREE.TorusGeometry(p.r, p.tube, 12, 48).rotateX(Math.PI / 2), { tone: c.tone ?? 'body', edges: 30 }),
+    description: 'Aro de tubo que se apoya en las muescas de los extremos de las barras de arriba, por dentro de las patas, y sujeta la bandeja. Tiene dos orejetas aplastadas con un agujero, en ±X, por donde se atornilla a la barra (tornillos 122202). r = radio del aro (al eje del tubo), tube = radio del tubo. En el plano XZ, centrado',
+    defaults: { r: 0.2, tube: 0.005 },
+    build: (p, c) => {
+      const tone = c.tone ?? 'body', g = styledMesh(new THREE.TorusGeometry(p.r, p.tube, 12, 72).rotateX(Math.PI / 2), { tone, edges: 30 });
+      for (const sx of [-1, 1]) {
+        const tab = styledMesh(new THREE.BoxGeometry(0.018, 0.003, 0.014).translate(sx * p.r, 0.0005, 0), { tone, edges: 30 });
+        g.add(tab);
+        const h = decalMark(new THREE.CircleGeometry(0.0035, 20).rotateX(-Math.PI / 2)); h.position.set(sx * p.r, 0.0022, 0); g.add(h);
+      }
+      return g;
+    },
   }),
 ];
