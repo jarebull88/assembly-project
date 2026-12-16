@@ -17,7 +17,7 @@ type ToolAction = Extract<Action, { do: 'tool' }>;
 /** pausa al final de cada paso en modo secuencia (s) */
 const SEQ_HOLD = 0.6;
 /** segundos (reales) que el paso se queda quieto en su posición final antes de reiniciar el bucle */
-const LOOP_HOLD = 2;
+export const LOOP_HOLD = 2;
 const reducedMotion = () => matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 export class Stage {
@@ -48,7 +48,7 @@ export class Stage {
   private camPos = new THREE.Vector3();
   private camTgt = new THREE.Vector3();
   private orb = { az: 0, el: 0, zoom: 1 };
-  private insets = { top: 0, bottom: 0, extra: 0 };
+  private insets = { top: 0, bottom: 0, extra: 0, right: 0 };
   private raf = 0;
   private clock = new THREE.Clock();
   private ro: ResizeObserver;
@@ -56,7 +56,7 @@ export class Stage {
   private lastFrame?: Frame;
 
   /** opts.wheel: false para no capturar la rueda (modelo dentro de una página); opts.zoom: alejar o acercar el encuadre base */
-  constructor(private canvas: HTMLCanvasElement, private host: HTMLElement, private labelsEl: HTMLElement, private opts: { wheel?: boolean; zoom?: number } = {}) {
+  constructor(private canvas: HTMLCanvasElement, private host: HTMLElement, private labelsEl: HTMLElement, private opts: { wheel?: boolean; zoom?: number; /** reloj externo: no hay bucle propio, se avanza con `manualFrame` (exportar vídeo) */ manual?: boolean } = {}) {
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
     this.renderer.setPixelRatio(Math.min(2, devicePixelRatio || 1));
     this.renderer.shadowMap.enabled = true;
@@ -130,7 +130,7 @@ export class Stage {
       }
     });
     this.setStep(startStep);
-    if (!this.raf) this.loop();
+    if (!this.raf && !this.opts.manual) this.loop();
   }
 
   private parentOf(id?: string): THREE.Object3D {
@@ -163,7 +163,8 @@ export class Stage {
    * Márgenes de la interfaz sobre el lienzo (px). `extra`: banda adicional abajo (p. ej. la tira de piezas)
    * que, además de desplazar el centro, abre el campo de visión para que el encuadre del paso quepa entero encima.
    */
-  setInsets(top: number, bottom: number, extra = 0) { this.insets = { top, bottom, extra }; this.resize(); }
+  /** `right`: banda a la derecha (p. ej. el panel del vídeo): el modelo se centra en el hueco libre de la izquierda */
+  setInsets(top: number, bottom: number, extra = 0, right = 0) { this.insets = { top, bottom, extra, right }; this.resize(); }
 
   /** detiene el bucle de render (fuera de pantalla o con otro visor abierto) */
   suspend() { cancelAnimationFrame(this.raf); this.raf = 0; }
@@ -222,7 +223,7 @@ export class Stage {
     const k = extra > 0 ? h / Math.max(1, h - extra) : 1;
     this.cam.fov = (2 * Math.atan(Math.tan((fov0 * Math.PI) / 360) * k) * 180) / Math.PI;
     // desplaza el centro óptico al hueco libre entre barras
-    this.cam.setViewOffset(w, h, 0, (bottom - top) / 2, w, h);
+    this.cam.setViewOffset(w, h, this.insets.right / 2, (bottom - top) / 2, w, h);
     this.cam.updateProjectionMatrix();
     outlineMaterial.uniforms.res.value.set(w, h);
   }
@@ -238,9 +239,25 @@ export class Stage {
   /* ---------- bucle ---------- */
   private loop = () => {
     this.raf = requestAnimationFrame(this.loop);
-    const dt = Math.min(this.clock.getDelta(), 0.05);
+    this.frame(Math.min(this.clock.getDelta(), 0.05), true);
+  };
+
+  /**
+   * Un fotograma con tiempo externo (exportar vídeo): pone el paso y el instante exactos y pinta con un `dt` fijo,
+   * así el resultado no depende de la velocidad del ordenador. `snap`: la cámara salta al encuadre sin viajar.
+   */
+  manualFrame(step: number, t: number, dt: number, snap = false) {
     if (!this.product) return;
-    if (this.playing) {
+    if (step !== this.cur) this.setStep(step);
+    this.playing = false;
+    this.t = t;
+    if (snap) this.snapCamera = true;
+    this.frame(dt, false);
+  }
+
+  private frame(dt: number, advance: boolean) {
+    if (!this.product) return;
+    if (advance && this.playing) {
       const d = this.product.steps[this.cur].duration;
       this.t += dt * this.speed;
       if (!this.sequence) this.t %= d + LOOP_HOLD * this.speed;
@@ -259,7 +276,7 @@ export class Stage {
     this.renderer.render(this.scene, this.cam);
     this.renderZoom(step, tt);
     this.onFrame?.({ step: this.cur, t: tt, duration: step.duration, playing: this.playing, highlight: frame.highlight });
-  };
+  }
 
   /* ---------- vistas de detalle (círculo ampliado, como en el manual) ---------- */
   // hasta dos a la vez: lo que hay que hacer y, al lado, lo que no (con aspa)
