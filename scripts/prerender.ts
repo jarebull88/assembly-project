@@ -1,7 +1,7 @@
 /**
  * Genera las páginas estáticas a partir del build de Vite (dist/index.html como
  * plantilla): una por idioma y producto, con todo el contenido en el HTML, más
- * sitemap.xml, robots.txt, 404.html y las imágenes de products/<id>/media/.
+ * sitemap.xml, robots.txt, llms.txt, 404.html y las imágenes de products/<id>/media/.
  * Se ejecuta al final de `npm run build`.
  */
 import { execSync } from 'node:child_process';
@@ -12,6 +12,7 @@ import { initI18n, setLang, type Dict } from '../src/i18n';
 import { buildCatalog, mediaUrl, refsOf, variantData } from '../src/app/catalog';
 import { guidePage, headTags, homePage, infoPage, notFoundPage, type Page } from '../src/app/pages';
 import { absolute } from '../src/app/routes';
+import { buildLlmsTxt } from '../src/llms';
 
 const root = join(import.meta.dirname, '..');
 const dist = join(root, 'dist');
@@ -91,8 +92,9 @@ ${Object.entries(u.alternates).map(([l, p]) => `    <xhtml:link rel="alternate" 
 ${u.images.map(i => `    <image:image><image:loc>${xml(absolute(i))}</image:loc></image:image>\n`).join('')}  </url>`).join('\n')}
 </urlset>
 `);
+writeFileSync(join(dist, 'llms.txt'), buildLlmsTxt(catalog, readFileSync(join(root, 'scripts/llms.template.md'), 'utf8')));
 writeFileSync(join(dist, 'robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${SITE_URL}/sitemap.xml\n`);
 
 const variantPages = [...catalog.values()].reduce((n, e) => n + e.product.variants.length, 0) * LANGS.length;
-console.log(`✓ ${urls.length} páginas${variantPages ? ` + ${variantPages} de variantes` : ''} + raíz + 404 · sitemap.xml · robots.txt (${SITE_URL})`);
+console.log(`✓ ${urls.length} páginas${variantPages ? ` + ${variantPages} de variantes` : ''} + raíz + 404 · sitemap.xml · robots.txt · llms.txt (${SITE_URL})`);
 if (SITE_URL.includes('.example')) console.warn('⚠ SITE_URL es provisional (src/config.ts): cámbialo antes de publicar.');
