@@ -62,7 +62,7 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
   const root = nodes.values().next().value?.obj.parent;
   root?.updateMatrixWorld(true);
 
-  const boards: { obj: THREE.Object3D; min: THREE.Vector3; max: THREE.Vector3; inv: THREE.Matrix4; holes: Map<string, Hole>; notch?: [number, number] }[] = [];
+  const boards: { obj: THREE.Object3D; min: THREE.Vector3; max: THREE.Vector3; inv: THREE.Matrix4; holes: Map<string, Hole>; notch?: [number, number]; grooves?: Groove[] }[] = [];
   const segments: { a: THREE.Vector3; b: THREE.Vector3; r: number; owner: string; slot?: { dir: THREE.Vector3; len: number; entryR: number } }[] = [];
   const walk = (n: ModelNode) => {
     const entry = n.use === 'group' ? undefined : LIBRARY.get(n.use);
@@ -71,7 +71,7 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
     // tablas visibles en el mueble montado (la manta o la pared, ocultas por defecto, no se perforan)
     if (n.visible === false) { /* sin agujeros */ } else if (n.use === 'gen:box') {
       const h = new THREE.Vector3(p.w / 2, p.h / 2, p.d / 2);
-      boards.push({ obj, min: h.clone().negate(), max: h, inv: obj.matrixWorld.clone().invert(), holes: new Map(), notch: p.notch });
+      boards.push({ obj, min: h.clone().negate(), max: h, inv: obj.matrixWorld.clone().invert(), holes: new Map(), notch: p.notch, grooves: p.grooves });
     } else if (n.use === 'gen:panel') {
       boards.push({ obj, min: new THREE.Vector3(), max: new THREE.Vector3(p.w, p.h, p.t), inv: obj.matrixWorld.clone().invert(), holes: new Map() });
     }
@@ -96,6 +96,9 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
           if (da * db > 0 || Math.abs(da - db) < 1e-9) continue;
           const t = da / (da - db);
           const q = a.clone().lerp(b, t);
+          // dentro de un rebaje de la cara ±X: el agujero está en el fondo del rebaje, no en la cara
+          const gr = ax === 0 ? bd.grooves?.find(g => g[3] === side && q.y > g[0] && q.y < g[1]) : undefined;
+          if (gr) { const qa = a.getComponent(0), qb = b.getComponent(0), cf = c - side * gr[2]; if ((qa - cf) * (qb - cf) > 0) continue; q.copy(a.clone().lerp(b, (qa - cf) / (qa - qb))); }
           const inside = [0, 1, 2].every(k => k === ax || (q.getComponent(k) > bd.min.getComponent(k) + sg.r * 0.4 && q.getComponent(k) < bd.max.getComponent(k) - sg.r * 0.4));
           if (!inside) continue;
           const key = `${ax}${side}:${q.toArray().map(v => Math.round(v * 1000)).join(',')}`;
@@ -105,17 +108,19 @@ export function addHoles(model: ModelNode[], nodes: Map<string, BuiltNode>, rest
           // profundidad: hasta donde llega el tramo dentro de la tabla (como mucho, su grosor en ese eje)
           const size = bd.max.getComponent(ax) - bd.min.getComponent(ax);
           const inner = (a.getComponent(ax) - c) * side < 0 ? a : b;
-          const depth = Math.min(size, Math.abs(inner.getComponent(ax) - c));
+          const depth = Math.min(size, Math.abs(inner.getComponent(ax) - (gr ? c - side * gr[2] : c)));
           if (!prev || prev.r < sg.r) bd.holes.set(key, { p: q, n: ax * 2 + (side > 0 ? 1 : 0), r: sg.r, slot, depth: Math.max(depth, prev?.depth ?? 0), through: depth > size - 1e-4 });
         }
       }
     }
-    const decals = bd.holes.size || bd.notch ? drillBoard(bd.obj, bd.min, bd.max, [...bd.holes.values()], bd.notch) : [];
+    const decals = bd.holes.size || bd.notch || bd.grooves?.length ? drillBoard(bd.obj, bd.min, bd.max, [...bd.holes.values()], bd.notch, bd.grooves) : [];
     for (const h of decals) bd.obj.add(h.slot ? slotMark(h.p, h.n, h.r, h.slot) : holeMark(h.p, h.n, h.r));
   }
 }
 
 type Slot = { dir: THREE.Vector3; len: number; entryR: number };
+/** rebaje transversal en la cara ±X: [y0, y1, hondo, lado ±1], en todo el fondo (z) */
+type Groove = [number, number, number, number];
 type Hole = { p: THREE.Vector3; n: number; r: number; slot?: Slot; depth: number; through: boolean };
 
 /** interior de los agujeros: gris en el borde que se oscurece hacia dentro (sombra) */
@@ -160,7 +165,7 @@ function holeFrame(h: Hole): { shape: THREE.Shape; basis: THREE.Matrix4 } {
  * de la arista −Y/−Z en todo su ancho (rebaje para el rodapié en los laterales de una librería):
  * las caras ±X quedan en L, −Y y −Z se acortan y aparecen dos caras nuevas dentro del rebaje.
  */
-function boardFaces(min: THREE.Vector3, max: THREE.Vector3, notch?: [number, number]) {
+function boardFaces(min: THREE.Vector3, max: THREE.Vector3, notch?: [number, number], grooves?: Groove[]) {
   const faces: { n: number; fc: THREE.Vector3; poly: THREE.Vector2[] }[] = [];
   const add = (n: number, pts: THREE.Vector3[]) => {
     const [ku, kv] = FACE_UV[n], u = axis(ku), v = axis(kv);
@@ -171,6 +176,31 @@ function boardFaces(min: THREE.Vector3, max: THREE.Vector3, notch?: [number, num
   };
   const P = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
   const [x0, y0, z0, x1, y1, z1] = [min.x, min.y, min.z, max.x, max.y, max.z];
+  if (grooves?.length && !notch) {
+    // rebajes transversales en una cara ±X (patas con muescas donde encajan los travesaños)
+    const gs = [...grooves].sort((a, b) => a[0] - b[0]);
+    for (const side of [-1, 1]) {
+      const xs = side < 0 ? x0 : x1, n = side < 0 ? 0 : 1, mine = gs.filter(g => g[3] === side);
+      let y = y0;
+      for (const g of mine) {
+        const xf = xs - side * g[2];
+        if (g[0] > y) add(n, [P(xs, y, z0), P(xs, g[0], z0), P(xs, g[0], z1), P(xs, y, z1)]);
+        add(n, [P(xf, g[0], z0), P(xf, g[1], z0), P(xf, g[1], z1), P(xf, g[0], z1)]);          // fondo del rebaje
+        add(3, [P(xs, g[0], z0), P(xf, g[0], z0), P(xf, g[0], z1), P(xs, g[0], z1)]);          // pared de abajo
+        add(2, [P(xs, g[1], z0), P(xf, g[1], z0), P(xf, g[1], z1), P(xs, g[1], z1)]);          // pared de arriba
+        y = g[1];
+      }
+      if (y < y1) add(n, [P(xs, y, z0), P(xs, y1, z0), P(xs, y1, z1), P(xs, y, z1)]);
+    }
+    add(2, [P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)]); add(3, [P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)]);
+    // caras ±Z: el contorno con las muescas
+    const outline: [number, number][] = [[x0, y0], [x1, y0]];
+    for (const g of gs.filter(g => g[3] > 0)) outline.push([x1, g[0]], [x1 - g[2], g[0]], [x1 - g[2], g[1]], [x1, g[1]]);
+    outline.push([x1, y1], [x0, y1]);
+    for (const g of gs.filter(g => g[3] < 0).reverse()) outline.push([x0, g[1]], [x0 + g[2], g[1]], [x0 + g[2], g[0]], [x0, g[0]]);
+    for (const [n, z] of [[4, z0], [5, z1]] as const) add(n, outline.map(([x, yy]) => P(x, yy, z)));
+    return faces;
+  }
   if (!notch) {
     add(0, [P(x0, y0, z0), P(x0, y1, z0), P(x0, y1, z1), P(x0, y0, z1)]); add(1, [P(x1, y0, z0), P(x1, y1, z0), P(x1, y1, z1), P(x1, y0, z1)]);
     add(2, [P(x0, y0, z0), P(x1, y0, z0), P(x1, y0, z1), P(x0, y0, z1)]); add(3, [P(x0, y1, z0), P(x1, y1, z0), P(x1, y1, z1), P(x0, y1, z1)]);
@@ -200,7 +230,7 @@ function insidePoly(q: THREE.Vector2, poly: THREE.Vector2[], m: number) {
   return inside;
 }
 
-function drillBoard(obj: THREE.Object3D, min: THREE.Vector3, max: THREE.Vector3, holes: Hole[], notch?: [number, number]): Hole[] {
+function drillBoard(obj: THREE.Object3D, min: THREE.Vector3, max: THREE.Vector3, holes: Hole[], notch?: [number, number], grooves?: Groove[]): Hole[] {
   const styled = obj.children.find(c => !c.name && c.children.some(m => (m as THREE.Mesh).isMesh && m.userData.styled));
   const mesh = styled?.children.find(m => (m as THREE.Mesh).isMesh && m.userData.styled) as THREE.Mesh | undefined;
   if (!styled || !mesh || (mesh.geometry as THREE.BufferGeometry).type !== 'BoxGeometry') return holes;
@@ -210,7 +240,7 @@ function drillBoard(obj: THREE.Object3D, min: THREE.Vector3, max: THREE.Vector3,
   const fallback: Hole[] = [];
   const cut: { h: Hole; frame: ReturnType<typeof holeFrame> }[] = [];
   const faces: THREE.BufferGeometry[] = [];
-  const all = boardFaces(min, max, notch);
+  const all = boardFaces(min, max, notch, grooves);
   const used = new Set<Hole>();
   for (const f of all) {
     const N = new THREE.Vector3(...NORMALS[f.n]), [ku, kv] = FACE_UV[f.n], u = axis(ku), v = axis(kv);
@@ -236,7 +266,7 @@ function drillBoard(obj: THREE.Object3D, min: THREE.Vector3, max: THREE.Vector3,
     faces.push(geo);
   }
   fallback.push(...holes.filter(h => !used.has(h)));
-  if (!cut.length && !notch) return fallback;
+  if (!cut.length && !notch && !grooves?.length) return fallback;
   const geo = mergeGeometries(faces);
   mesh.geometry = geo;
   if (outline) outline.geometry = geo;

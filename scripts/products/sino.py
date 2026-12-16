@@ -147,7 +147,7 @@ def cam_holes_sino(step, model, node, cam, T, x=-20.0, cam_in=0.034, when=None):
 # Un taco de madera cortado por la mitad con el tornillo dentro, para que se vea dónde queda la cabeza.
 FLUSH_VIEW = [0.35, -0.35, -1]
 
-def flush_screw_sino(step, model, node, screw, x=-30.0, sunk=0.004, when=None, prefix="ex-flush"):
+def flush_screw_sino(step, model, node, screw, x=-30.0, sunk=0.004, when=None, prefix="ex-flush", ok_depth=0.0):
     """`screw`: herraje (cabeza en el origen, vástago hacia −Y); `sunk`: cuánto se hunde en el ejemplo incorrecto.
     Si el modelo ya tiene los ejemplos (otro paso los usa), solo añade los círculos"""
     ok, no = f"{prefix}-ok", f"{prefix}-no"
@@ -156,7 +156,7 @@ def flush_screw_sino(step, model, node, screw, x=-30.0, sunk=0.004, when=None, p
             node(f"{name}-wood", "gen:box", [0, -0.02, -0.01], params={"w": 0.05, "h": 0.04, "d": 0.02}),
             node(f"{name}-screw", screw, [0, round(-depth, 4), 0.0])])
     if not any(n["id"] == ok for n in model):
-        model.extend([example(ok, x, 0.0), example(no, x + 0.3, sunk)])
+        model.extend([example(ok, x, ok_depth), example(no, x + 0.3, sunk)])
     sino(step, ok, no, [0, -0.004, 0], 0.03, FLUSH_VIEW, t=when)
 
 
@@ -170,3 +170,8 @@ def screw_choice_sino(step, model, node, ok_use, no_use, x=-40.0, when=None, pre
         model.extend([node(ok, "group", [x, EX_Y, 0], visible=False, children=[node(f"{ok}-s", ok_use)]),
                       node(no, "group", [x + 0.3, EX_Y, 0], visible=False, children=[node(f"{no}-s", no_use)])])
     sino(step, ok, no, [0, -0.03, 0], 0.05, CHOICE_VIEW, t=when)
+
+
+# «No lo aprietes del todo» (KRONÖREN, pasos 4, 5 y 7): sí = la cabeza asoma unos milímetros; no = hundida.
+def loose_screw_sino(step, model, node, screw, x=-36.0, proud=0.004, sunk=0.004, when=None, prefix="ex-loose"):
+    flush_screw_sino(step, model, node, screw, x=x, sunk=sunk, when=when, prefix=prefix, ok_depth=-proud)

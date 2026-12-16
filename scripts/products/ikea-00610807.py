@@ -15,7 +15,7 @@ Coordenadas: la mesa de pie, x a lo ancho, y arriba, z hacia delante. Medidas de
 """
 import json, math, re, sys
 from flat_tools import tool, fit_tools
-from sino import flush_screw_sino, screw_choice_sino
+from sino import flush_screw_sino, screw_choice_sino, loose_screw_sino
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -34,6 +34,7 @@ box = lambda id_, pos, w, h, d, **kw: node(id_, "gen:box", pos, params={"w": w, 
 LEG, LH = 0.024, 0.532                  # patas de 2,4 cm, 53,2 cm de alto (más el tablero, 55)
 LX, LZ = 0.14, 0.137                    # centro de las patas
 H2 = LEG / 2
+GD = 0.005                              # hondo de las muescas de las patas (cara de dentro) donde encajan el travesaño de abajo y la guía del cajón
 LR = dict(t=0.015, h=0.043, d=0.30, y=0.1515)   # travesaño bajo (por dentro), de 13 a 17,3 cm del suelo (plano)
 DB = dict(t=0.02, h=0.023, d=0.298, y=0.4615)   # travesaño del cajón (por dentro): entra en la ranura del lateral del cajón
 TR = dict(t=0.015, h=0.032, d=0.30, y=0.516)    # travesaño de arriba (por fuera), bajo el tablero
@@ -49,16 +50,17 @@ def frame(sd):
     s = SIDES[sd]; kids = []
     for fb, sz in FB.items():
         z = sz * LZ
-        kids.append(box(f"leg-{sd}{fb}", [0, LH / 2, z], LEG, LH, LEG))
+        kids.append(node(f"leg-{sd}{fb}", "gen:box", [0, LH / 2, z], params={"w": LEG, "h": LH, "d": LEG, "grooves": [
+            [r(g["y"] - g["h"] / 2 - LH / 2), r(g["y"] + g["h"] / 2 - LH / 2), GD, s] for g in (LR, DB)]}))
         kids.append(node(f"gl-{sd}{fb}", "lib:ikea-112357", [0, 0, z]))
         for j, y in enumerate((0.14, 0.163)):            # dos espigas en la muesca baja de cada pata
-            kids.append(node(f"dw-{sd}{fb}{j}", "lib:ikea-101343", [s * H2, y, z], rot=[0, 0, 90]))
-        kids.append(node(f"sl-{sd}{fb}", "lib:ikea-100295", [s * (H2 + LR["t"]), LR["y"], z], rot=[0, 0, -90 * s]))   # por el travesaño bajo
+            kids.append(node(f"dw-{sd}{fb}{j}", "lib:ikea-101343", [s * (H2 - GD), y, z], rot=[0, 0, 90]))
+        kids.append(node(f"sl-{sd}{fb}", "lib:ikea-100295", [s * (H2 - GD + LR["t"]), LR["y"], z], rot=[0, 0, -90 * s]))   # por el travesaño bajo
         kids.append(node(f"sd-{sd}{fb}", "lib:ikea-100295", [-s * H2, DB["y"], z], rot=[0, 0, 90 * s]))               # por la pata, al del cajón
         kids.append(node(f"st-{sd}{fb}", "lib:ikea-100295", [-s * (H2 + TR["t"]), TR["y"], z], rot=[0, 0, 90 * s]))   # por el de arriba
-    kids.append(node(f"lr-{sd}", "group", [s * (H2 + LR["t"] / 2), LR["y"], 0], children=[
+    kids.append(node(f"lr-{sd}", "group", [s * (H2 - GD + LR["t"] / 2), LR["y"], 0], children=[
         box(f"lr-{sd}-b", None, LR["t"], LR["h"], LR["d"]), node(f"lr-{sd}-dw", "lib:ikea-101343", [0, LR["h"] / 2, 0])]))
-    kids.append(box(f"db-{sd}", [s * (H2 + DB["t"] / 2), DB["y"], 0], DB["t"], DB["h"], DB["d"]))
+    kids.append(box(f"db-{sd}", [s * (H2 - GD + DB["t"] / 2), DB["y"], 0], DB["t"], DB["h"], DB["d"]))
     kids.append(node(f"tr-{sd}", "group", [-s * (H2 + TR["t"] / 2), TR["y"], 0], children=[
         box(f"tr-{sd}-b", None, TR["t"], TR["h"], TR["d"]), node(f"tr-{sd}-dw", "lib:ikea-101343", [0, TR["h"] / 2, 0])]))
     return node(f"frame-{sd}", "group", [-s * LX, 0, 0], children=kids)
@@ -70,7 +72,7 @@ scb = [node(f"scb-{e}", "lib:ikea-100229", [sx * (LX + H2), CB["y"], -LZ], rot=[
 top = box("top", [0, TOP["y"], 0], TOP["w"], TOP["h"], TOP["d"])
 stp = [node(f"stp-{e}{fb}", "lib:ikea-100295", [sx * LX, TOP["y"] + TOP["h"] / 2, sz * LZ]) for e, sx in (("l", -1), ("r", 1)) for fb, sz in FB.items()]
 shelf = box("shelf", [0, SHELF["y"], 0], SHELF["w"], SHELF["h"], SHELF["d"])
-LRX = LX - H2 - LR["t"] / 2
+LRX = LX - H2 + GD - LR["t"] / 2
 ssh = [node(f"ssh-{e}{fb}", "lib:ikea-100295", [sx * LRX, SHELF["y"] + SHELF["h"] / 2, sz * 0.09]) for e, sx in (("l", -1), ("r", 1)) for fb, sz in FB.items()]
 body = node("body", "group", children=[frame("l"), frame("r"), cbar, *scb, top, *stp, shelf, *ssh])
 
@@ -233,14 +235,15 @@ for k, e in enumerate(E):
              {"do": "move", "part": f"lr-{e}", "to": P(f"lr-{e}"), "t": [r(0.9 + k * 0.2), r(1.5 + k * 0.2)]},
              {"do": "highlight", "part": f"lr-{e}", "t": [0.3, 1.8]}]
 s_, a_ = run(SL, screw_in, 1.9, 0.45, stop=PROUD, turns=3); st.update(s_); acts += a_
-T4 = 1.9 + 4 * 0.45 + 0.9
+T4 = 1.9 + 4 * 0.45 + 1.7
 for sd in E:
     acts += [{"do": "lay", "part": f"frame-{sd}", "to": {"pos": [0.27, 0.16, FZ[sd]], "rot": [90 if sd == "l" else 90, 0, 90]}, "t": [r(T4), r(T4 + 0.8)], "ease": "linear"},
              {"do": "lay", "part": f"frame-{sd}", "to": lying(sd, OUT_UP, FY + LR["t"]), "t": [r(T4 + 0.8), r(T4 + 1.6)], "ease": "linear"}]
 acts.append(tool("allen", [0.15, 0.12, -0.05], [1.8, r(T4)], tilt=-30, size=0.14))
 s4 = step("paso-4", T4 + 2.2, "floor", st, acts, parts=[{"part": "lr-l", "qty": 2}, {"part": "sl-lf", "qty": 4}],
-          zoom=[{"in": "sl-lf", "at": [0, -0.01, 0], "radius": 0.04, "t": [2.0, r(T4)], "view": [-0.5, -0.7, -0.5]}])
+          zoom=[{"in": "sl-lf", "at": [0, -0.01, 0], "radius": 0.04, "t": [2.0, 3.2], "view": [-0.5, -0.7, -0.5]}])
 screw_choice_sino(s4, model, node, "lib:ikea-100295", "lib:ikea-100229", when=[0, 1.9])
+loose_screw_sino(s4, model, node, "lib:ikea-100295", when=[3.2, r(T4 + 0.6)])
 D4 = D3 + LRS + SL
 PROUD_ST = lambda ids: {i: {"visible": True, "pos": back_off(i, PROUD)} for i in ids}
 
@@ -252,9 +255,10 @@ for k, e in enumerate(E):
              {"do": "highlight", "part": f"db-{e}", "t": [0.3, 1.7]}]
 s_, a_ = run(SD, screw_in, 1.8, 0.45, stop=PROUD, turns=3); st.update(s_); acts += a_
 acts.append(tool("allen", [0.0, 0.14, -0.05], [1.7, None], tilt=-30, size=0.14))
-s5 = step("paso-5", 1.8 + 4 * 0.45 + 1.1, "floor", st, acts, parts=[{"part": "db-l", "qty": 2}, {"part": "sl-lf", "qty": 4}],
-          zoom=[{"in": "sd-lf", "at": [0, -0.012, 0], "radius": 0.04, "t": [1.9, 3.4], "view": [-0.5, -0.7, -0.5]}])
+s5 = step("paso-5", 1.8 + 4 * 0.45 + 2.3, "floor", st, acts, parts=[{"part": "db-l", "qty": 2}, {"part": "sl-lf", "qty": 4}],
+          zoom=[{"in": "sd-lf", "at": [0, -0.012, 0], "radius": 0.04, "t": [1.9, 3.1], "view": [-0.5, -0.7, -0.5]}])
 screw_choice_sino(s5, model, node, "lib:ikea-100295", "lib:ikea-100229", when=[0, 1.8])
+loose_screw_sino(s5, model, node, "lib:ikea-100295", when=[3.1, s5["duration"]])
 D5 = D4 + DBS + SD
 
 # --- 6 una espiga en cada travesaño de arriba
@@ -276,9 +280,10 @@ for k, e in enumerate(E):
              {"do": "highlight", "part": f"tr-{e}", "t": [0.3, 1.9]}]
 s_, a_ = run(ST, screw_in, 2.0, 0.45, stop=PROUD, turns=3); st.update(s_); acts += a_
 acts.append(tool("allen", [-0.35, 0.14, -0.05], [1.9, None], tilt=-30, size=0.14))
-s7 = step("paso-7", 2.0 + 4 * 0.45 + 1.1, "floor", st, acts, parts=[{"part": "tr-l", "qty": 2}, {"part": "sl-lf", "qty": 4}],
-          zoom=[{"in": "st-lf", "at": [0, -0.012, 0], "radius": 0.04, "t": [2.1, 3.6], "view": [-0.5, -0.7, -0.5]}])
+s7 = step("paso-7", 2.0 + 4 * 0.45 + 2.3, "floor", st, acts, parts=[{"part": "tr-l", "qty": 2}, {"part": "sl-lf", "qty": 4}],
+          zoom=[{"in": "st-lf", "at": [0, -0.012, 0], "radius": 0.04, "t": [2.1, 3.3], "view": [-0.5, -0.7, -0.5]}])
 screw_choice_sino(s7, model, node, "lib:ikea-100295", "lib:ikea-100229", when=[0, 2.0])
+loose_screw_sino(s7, model, node, "lib:ikea-100295", when=[3.3, s7["duration"]])
 D7 = D6 + TRS + ST
 
 # --- 8 se aprietan del todo los 12 tornillos, hasta que la cabeza quede enrasada (no hundida)
