@@ -24,12 +24,10 @@
   "video": {
     "kicker": "Assembly guide",
     "refs": "Article numbers",
-    "outroKicker": "Interactive guide",
     "outroTitle": "Explore it in 3D",
     "outroBody": "Find the interactive guide at {site}",
     "outroNote": "Rotate it, zoom in and follow every step at your own pace.",
-    "inventory": "Check that you have all the parts and fittings from the box.",
-    "chapterOutro": "Done and what's next"
+    "inventory": "Check that you have all the parts and fittings from the box."
   },
   "player": {
     "stepWord": "Step",

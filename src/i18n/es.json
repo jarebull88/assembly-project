@@ -24,12 +24,10 @@
   "video": {
     "kicker": "Guía de montaje",
     "refs": "Referencias",
-    "outroKicker": "Guía interactiva",
     "outroTitle": "Explóralo en 3D",
     "outroBody": "Encuentra la guía interactiva en {site}",
     "outroNote": "Gíralo, acércate y sigue cada paso a tu ritmo.",
-    "inventory": "Comprueba que tienes todas las piezas y herrajes de la caja.",
-    "chapterOutro": "Montado y siguientes pasos"
+    "inventory": "Comprueba que tienes todas las piezas y herrajes de la caja."
   },
   "player": {
     "stepWord": "Paso",

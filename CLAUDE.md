@@ -133,8 +133,8 @@ Look tipo SketchUp, fiel a los dibujos del manual: piezas **blancas** (Lambert; 
 5. Nombre, dominio e identidad visual definitivos.
 
 Pendiente, sin fecha (más ideas descartadas o aplazadas, con su porqué, en `docs/ideas.md`):
-- **Exportar el montaje a MP4** (para YouTube) a partir de «Reproducir todo». **Herramienta interna** (solo para Jorge, no un botón para usuarios): renderizado fotograma a fotograma, 1080p, con textos incrustados y capítulos por paso para YouTube y `VideoObject`.
-- SEO, siguientes pasos por impacto: vídeo, páginas de herrajes por código, imágenes por paso, categorías (ver `docs/seo.md`).
+- ✅ **Exportar el montaje a MP4** (herramienta interna, solo para Jorge, no un botón para usuarios): `npm run video -- <id> [--lang en] [--tutorial <id>] [--size 720] [--still <s>]` (necesita `ffmpeg` y Chromium: `npx playwright install chromium`). Página interna `video.html` + `src/video/` (línea de tiempo pura en `plan.ts`, probada) y `scripts/video.ts` (Playwright, fotograma a fotograma con `Stage.manualFrame`, sin depender del tiempo real; 1080p, 30 fps, sin audio). Salida en `video/<id>/<idioma>/` (fuera de git): `<tutorial|assembly>.mp4`, `.youtube.txt`, `.videoobject.json`, `thumbnail.jpg`. Decisiones de Jorge: **en inglés** por defecto; sin interfaz del reproductor, la instrucción de cada paso va como subtítulo (negro con texto blanco); **portada** de 4 s con la foto, el imagotipo, nombre, subtítulo y las referencias (con acabados); cada paso **una sola vez a 0,95×** con la pausa final de la web (`LOOP_HOLD`); el paso `fin` se une al **cierre de 10 s** (panel «Done!… Find the interactive guide at houssembly.com», dominio de `SITE_URL`) mientras el modelo gira despacio; sin capítulos de YouTube por debajo de 2 minutos (`chaptersFrom`). El paso de comprobar la caja usa el texto `video.inventory` (en la web dice «toca una pieza»). Pendiente: cuando haya vídeos subidos, campo opcional `video` en el producto (id de YouTube por idioma) para el `VideoObject` de la ficha; audio y formato vertical (Shorts) si se quieren. Probado con LACK 305.147.91.
+- SEO, siguientes pasos por impacto: vídeo (la herramienta ya existe; falta subirlos y enlazarlos), páginas de herrajes por código, imágenes por paso, categorías (ver `docs/seo.md`).
 - **Piezas más realistas** (espigas estriadas, roscas, cantos redondeados…) a partir de fotos que aportará Jorge, sin salir del estilo blanco y técnico: más detalle geométrico, no texturas.
 
 ## Cómo añadir un producto (flujo objetivo)
@@ -205,5 +205,6 @@ docs/               formato de producto (formato-producto.md) y SEO (seo.md)
 ```
 
 - `npm run dev` · `npm run validate` · `npm test` · `npm run typecheck` · `npm run build` (valida, compila y genera las páginas) · `npm run preview` (sirve `dist/` como la web publicada)
+- `npm run video -- <id>` → MP4 del montaje en `video/` (ver la hoja de ruta).
 - `npm run build:single` → `preview/guias-montaje.html` (todo en un archivo) para la vista previa en claude.ai (Artifact privado; se republica en el mismo enlace).
 - Nombres de herrajes compartidos entre productos: `src/i18n/<lang>.json → lib.<pieza>` (p. ej. `lib.ikea-118331`).

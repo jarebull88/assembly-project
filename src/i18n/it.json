@@ -21,6 +21,14 @@
     "storage": "Contenitori",
     "furniture": "Mobili"
   },
+  "video": {
+    "kicker": "Guida al montaggio",
+    "refs": "Codici articolo",
+    "outroTitle": "Esplorala in 3D",
+    "outroBody": "Trova la guida interattiva su {site}",
+    "outroNote": "Ruotala, ingrandiscila e segui ogni passaggio con i tuoi tempi.",
+    "inventory": "Controlla di avere tutti i pezzi e la ferramenta della scatola."
+  },
   "player": {
     "stepWord": "Passo",
     "prevShort": "Indietro",

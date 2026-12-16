@@ -21,6 +21,14 @@
     "storage": "Aufbewahrung",
     "furniture": "Möbel"
   },
+  "video": {
+    "kicker": "Aufbauanleitung",
+    "refs": "Artikelnummern",
+    "outroTitle": "Erkunde es in 3D",
+    "outroBody": "Die interaktive Anleitung findest du auf {site}",
+    "outroNote": "Dreh es, zoome und folge jedem Schritt in deinem Tempo.",
+    "inventory": "Prüfe, ob du alle Teile und Beschläge aus dem Karton hast."
+  },
   "player": {
     "stepWord": "Schritt",
     "prevShort": "Zurück",
