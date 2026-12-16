@@ -16,7 +16,8 @@ Generador: `scripts/products/ikea-50578555.py`. Sin enlace a la ficha (`official
   pata y la pestaña sube por fuera, paralela a ella. Al poner la pata, su punta entra 18 mm en un rebaje del tablero y la pestaña en un agujerito junto a él:
   así la pata no gira. Zooms como el manual: el clip entrando y girando (paso 1) y la pestaña entrando en el agujerito (montaje de cada mesa).
   Medidas a ojo de los dibujos (`SONHULT` en `library/parts/ikea-sonhult.ts`). La pata tiene además el agujerito y la ventana de arriba que dibuja el manual
-  (no se usan en el montaje).
+  (no se usan en el montaje). **Simétrica** (Jorge, dic. 2026): la placa es una «U» con el mismo arco y las mismas patillas a los dos lados (el primer
+  intento tenía un lado más largo que otro); la lengüeta y la pestaña van centradas en el eje de la pata, no desplazadas a un lado.
 - Piezas nuevas (`library/parts/ikea-sonhult.ts`): `lib:sonhult-top` (tablero de esquinas redondeadas), `lib:sonhult-leg` (pata con ranura y agujero en la punta),
   tornillo 10080955, clip 10080526, arandela 10084775 y llave 108490. **Medidas estimadas** de los dibujos y las fotos (largo de las patas 42,5 y 35,5 cm,
   tablero de 25 mm, tornillos y patas a 55 mm del borde, Ø de las patas 22 mm); el clip y su giro dentro de la pata, a ojo del dibujo de la página 4.

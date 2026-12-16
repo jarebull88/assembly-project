@@ -100,12 +100,12 @@ export const sonhult = [
       const tone = c.tone ?? 'metal', t = 1.2 * mm, R = SONHULT.arcR, g = new THREE.Group(), V = (u: number, v: number) => new THREE.Vector2(u * mm, v * mm);
       // placa, dibujada en (u, v) con el centro del arco en (0, 0), simétrica en u: u a lo ancho, v hacia el borde de fuera (negativo)
       const sh = new THREE.Shape();                                         // contorno único, simétrico en u (mitad derecha = mitad izquierda)
-      sh.moveTo(13 * mm, 0.4 * mm); sh.lineTo(R, 0.4 * mm); sh.lineTo(R, 0);
-      sh.absarc(0, 0, R, 0, Math.PI, false);                                  // el arco, por abajo, de cuerno a cuerno (abraza la pata)
-      sh.lineTo(-R, 0.4 * mm); sh.lineTo(-13 * mm, 0.4 * mm);
-      sh.lineTo(-13 * mm, -14 * mm); sh.quadraticCurveTo(-13 * mm, -16.8 * mm, -10 * mm, -16.8 * mm);
-      sh.lineTo(10 * mm, -16.8 * mm); sh.quadraticCurveTo(13 * mm, -16.8 * mm, 13 * mm, -14 * mm);
-      sh.lineTo(13 * mm, 0.4 * mm);
+      sh.moveTo(-13 * mm, 0.4 * mm); sh.lineTo(-R, 0.4 * mm); sh.lineTo(-R, 0);
+      sh.absarc(0, 0, R, Math.PI, Math.PI * 2, false);                        // el arco, por abajo (hueco cóncavo que abraza la pata), de cuerno a cuerno
+      sh.lineTo(R, 0.4 * mm); sh.lineTo(13 * mm, 0.4 * mm);
+      sh.lineTo(13 * mm, -14 * mm); sh.quadraticCurveTo(13 * mm, -16.8 * mm, 10 * mm, -16.8 * mm);
+      sh.lineTo(-10 * mm, -16.8 * mm); sh.quadraticCurveTo(-13 * mm, -16.8 * mm, -13 * mm, -14 * mm);
+      sh.lineTo(-13 * mm, 0.4 * mm);
       // (u, v) -> en su sitio: x = −(v + R) (hacia fuera), z = −u, el grosor hacia +Y
       const plate = new THREE.ExtrudeGeometry(sh, { depth: t, bevelEnabled: false, curveSegments: 20 });
       plate.applyMatrix4(new THREE.Matrix4().set(0, -1, 0, -R, 0, 0, 1, 0, -1, 0, 0, 0, 0, 0, 0, 1));
