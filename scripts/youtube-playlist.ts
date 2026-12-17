@@ -73,19 +73,28 @@ async function main() {
 
   // ¿ya existe una lista con ese título?
   const mine = await api(await fetch('https://www.googleapis.com/youtube/v3/playlists?part=snippet&mine=true&maxResults=50', { headers: auth }), 'Leer las listas');
+  let created = false;
   let listId: string | undefined = mine.items?.find((l: any) => l.snippet?.title?.toLowerCase() === title.toLowerCase())?.id;
   if (listId) console.log(`La lista «${title}» ya existe (${listId}).`);
   else {
     const c = await api(await fetch('https://www.googleapis.com/youtube/v3/playlists?part=snippet,status', { method: 'POST', headers: { ...auth, 'content-type': 'application/json' },
       body: JSON.stringify({ snippet: { title, description, defaultLanguage: lang }, status: { privacyStatus: privacy } }) }), 'Crear la lista');
     listId = c.id as string;
+    created = true;
     console.log(`Lista «${title}» creada (${listId}).`);
   }
-  const items = await api(await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${listId}&maxResults=50`, { headers: auth }), 'Leer la lista');
+  // una lista recién creada tarda un instante en estar disponible: se sabe que está vacía y no se lee
+  const items = created ? { items: [] } : await api(await fetch(`https://www.googleapis.com/youtube/v3/playlistItems?part=contentDetails&playlistId=${listId}&maxResults=50`, { headers: auth }), 'Leer la lista');
   const toAdd = planPlaylist((items.items ?? []).map((i: any) => i.contentDetails.videoId as string), videos.map(v => v.videoId));
   for (const videoId of toAdd) {
-    await api(await fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet', { method: 'POST', headers: { ...auth, 'content-type': 'application/json' },
-      body: JSON.stringify({ snippet: { playlistId: listId, resourceId: { kind: 'youtube#video', videoId } } }) }), `Añadir ${videoId}`);
+    // si la lista aún no se ve (404), se reintenta unos segundos
+    for (let intento = 0; ; intento++) {
+      const res = await fetch('https://www.googleapis.com/youtube/v3/playlistItems?part=snippet', { method: 'POST', headers: { ...auth, 'content-type': 'application/json' },
+        body: JSON.stringify({ snippet: { playlistId: listId, resourceId: { kind: 'youtube#video', videoId } } }) });
+      if (res.status === 404 && intento < 5) { await new Promise(r => setTimeout(r, 3000)); continue; }
+      await api(res, `Añadir ${videoId}`);
+      break;
+    }
     console.log(`  añadido https://youtu.be/${videoId}`);
   }
   console.log(toAdd.length ? `Hecho: ${toAdd.length} vídeo(s) añadidos.` : 'No faltaba ningún vídeo.');
