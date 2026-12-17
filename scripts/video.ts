@@ -6,10 +6,12 @@
  * Abre video.html con Chromium (Playwright), pide al motor cada fotograma por número (reloj manual: no depende
  * de la velocidad del ordenador), lo captura y se lo pasa a ffmpeg. Escribe en video/<id>/<idioma>/:
  *   <tutorial|assembly>.mp4 · youtube.txt (título, descripción y capítulos) · videoobject.json · thumbnail.jpg
+ * Música: si existe `assets/music/track.mp3` (o `--music <archivo>`) se mezcla al final (fundido de entrada y salida, loudnorm
+ * a -20 LUFS; se repite si el vídeo es más largo). `--mux` solo mezcla la música en un vídeo ya renderizado, sin volver a renderizar.
  * `--still 12.5` solo guarda una imagen de ese instante (revisar la composición sin renderizar el vídeo).
  */
-import { spawn } from 'node:child_process';
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { spawn, spawnSync } from 'node:child_process';
+import { existsSync, mkdirSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { chromium } from 'playwright';
 import { createServer } from 'vite';
@@ -25,6 +27,8 @@ const opt = (n: string, d?: string) => { const i = args.indexOf(`--${n}`); retur
 const id = args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1]?.startsWith('--') !== true);
 if (!id) { console.error('Uso: npm run video -- <id> [--lang en] [--tutorial <id>] [--size 1080|720] [--still <s>]'); process.exit(1); }
 const lang = opt('lang', 'en')!, tutorial = opt('tutorial', '')!, size = Number(opt('size', '1080')), still = opt('still');
+const MUSIC = opt('music', 'assets/music/track.mp3')!;
+const muxOnly = args.includes('--mux');
 const [W, H] = size === 720 ? [1280, 720] : [1920, 1080];
 const outDir = join(opt('out', 'video')!, id, lang);
 mkdirSync(outDir, { recursive: true });
@@ -43,14 +47,20 @@ try {
   const { frames, fps, meta } = await page.evaluate(() => (window as unknown as { __video: { frames: number; fps: number; meta: unknown } }).__video) as { frames: number; fps: number; meta: Meta };
   const name = meta.tutorial || 'assembly';
 
-  if (still !== undefined) {
+  if (muxOnly) {
+    const mute = join(outDir, `${name}.mute.mp4`);
+    if (!existsSync(mute)) throw new Error(`No hay ${mute}: renderiza primero el vídeo (se guarda sin música ahí cuando hay pista).`);
+    mux(mute, join(outDir, `${name}.mp4`), meta.duration);
+  } else if (still !== undefined) {
     const f = Math.min(frames - 1, Math.round(Number(still) * fps));
     await page.evaluate(i => (window as unknown as { __video: { frame(i: number, snap: boolean): Promise<void> } }).__video.frame(i, true), f);
     const file = join(outDir, `still-${still}.png`);
     await page.screenshot({ path: file });
     console.log(`${file}  (${meta.duration.toFixed(1)} s en total, ${frames} fotogramas)`);
   } else {
-    const mp4 = join(outDir, `${name}.mp4`);
+    const final = join(outDir, `${name}.mp4`);
+    const withMusic = existsSync(MUSIC);
+    const mp4 = withMusic ? join(outDir, `${name}.mute.mp4`) : final;
     const ff = spawn('ffmpeg', ['-y', '-loglevel', 'error', '-f', 'image2pipe', '-framerate', String(fps), '-c:v', 'mjpeg', '-i', '-',
       '-c:v', 'libx264', '-preset', size === 720 ? 'veryfast' : 'medium', '-crf', '18', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', mp4], { stdio: ['pipe', 'inherit', 'inherit'] });
     const done = new Promise<number>(r => ff.on('close', c => r(c ?? 1)));
@@ -64,7 +74,8 @@ try {
     }
     ff.stdin.end();
     if (await done) throw new Error('ffmpeg falló');
-    console.log(`\n${mp4}`);
+    if (withMusic) mux(mp4, final, meta.duration);
+    console.log(`\n${final}`);
     writeFileSync(join(outDir, `${name}.youtube.txt`), youtube(meta));
     writeFileSync(join(outDir, `${name}.videoobject.json`), JSON.stringify(videoObject(meta), null, 2) + '\n');
   }
@@ -97,4 +108,16 @@ function videoObject(m: Meta) {
     thumbnailUrl: 'TODO', uploadDate: 'TODO', embedUrl: 'TODO', contentUrl: 'TODO',
     hasPart: m.clips.map(c => ({ '@type': 'Clip', name: c.name, startOffset: c.startOffset, endOffset: c.endOffset, url: c.url })),
   };
+}
+
+/** mezcla la pista en el vídeo sin volver a codificar la imagen: se repite si hace falta, entra y sale con fundido */
+function mux(video: string, out: string, seconds: number) {
+  if (!existsSync(MUSIC)) throw new Error(`No hay música en ${MUSIC} (ver assets/music/README.md)`);
+  const tmp = `${out}.tmp.mp4`;
+  const filter = `[1:a]atrim=0:${seconds.toFixed(3)},asetpts=PTS-STARTPTS,loudnorm=I=-20:TP=-2:LRA=11,afade=t=in:d=1.5,afade=t=out:st=${(seconds - 3).toFixed(3)}:d=3[a]`;
+  const r = spawnSync('ffmpeg', ['-y', '-loglevel', 'error', '-i', video, '-stream_loop', '-1', '-i', MUSIC, '-filter_complex', filter,
+    '-map', '0:v', '-map', '[a]', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', seconds.toFixed(3), '-movflags', '+faststart', tmp], { stdio: 'inherit' });
+  if (r.status !== 0) throw new Error('ffmpeg no pudo mezclar la música');
+  renameSync(tmp, out);
+  console.log(`con música: ${out}`);
 }
