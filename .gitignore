@@ -19,3 +19,9 @@ __pycache__/
 # Música de los vídeos (licencia de YouTube Audio Library: no se redistribuye; ver assets/music/README.md)
 /assets/music/*
 !/assets/music/README.md
+
+# Secretos de la subida a YouTube (ver credentials/README.md)
+/credentials/*
+!/credentials/README.md
+client_secret*.json
+*.token.json
