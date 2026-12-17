@@ -2,6 +2,7 @@
  * Sube a YouTube el vídeo de un producto (herramienta interna). Hay que haber generado antes el vídeo con `npm run video`.
  *
  *   npm run youtube -- <id> [--lang en] [--tutorial <id>] [--privacy private|unlisted|public] [--dry-run] [--force]
+ *   npm run youtube -- <id> --set-thumbnail   pone la miniatura (thumbnail.jpg) al vídeo ya subido (lee su id de <nombre>.youtube.json)
  *   npm run youtube -- --auth        solo autoriza la cuenta (abre el navegador) y guarda el permiso
  *   Sin navegador en la misma máquina (sesión en la nube), en dos pasos:
  *   npm run youtube -- --auth-url                 imprime el enlace; se abre en cualquier navegador
@@ -51,7 +52,7 @@ if (id) {
   const product = JSON.parse(readFileSync(join('products', id, 'product.json'), 'utf8')) as { name: string; reference: string };
   const ref = product.reference.replace(/^(\d{3})(\d{3})(\d{2})$/, '$1.$2.$3');
   meta = buildMetadata(readText(files.txt), { id, lang, reference: ref, name: product.name }, privacy);
-  if (existsSync(files.done) && !flag('force') && !dry) fail(`Ya está subido (${files.done}). Usa --force para subirlo de nuevo.`);
+  if (existsSync(files.done) && !flag('force') && !dry && !flag('set-thumbnail')) fail(`Ya está subido (${files.done}). Usa --force para subirlo de nuevo.`);
 }
 
 if (dry) {
@@ -144,6 +145,16 @@ async function api(res: Response, what: string) {
   throw new Error(`${what}: HTTP ${res.status} ${t.slice(0, 400)}${quota}`);
 }
 
+async function setThumbnail(token: string) {
+  const f = files!;
+  if (!existsSync(f.done)) fail(`No hay ${f.done}: el vídeo aún no se ha subido con este script.`);
+  if (!existsSync(f.thumb)) fail(`Falta ${f.thumb}: genérala con  npm run video -- ${id} --thumb-only`);
+  const { videoId } = JSON.parse(readFileSync(f.done, 'utf8')) as { videoId: string };
+  await api(await fetch(`https://www.googleapis.com/upload/youtube/v3/thumbnails/set?videoId=${videoId}&uploadType=media`, {
+    method: 'POST', headers: { authorization: `Bearer ${token}`, 'content-type': 'image/jpeg' }, body: readFileSync(f.thumb) }), 'Poner la miniatura');
+  console.log(`Miniatura puesta en https://youtu.be/${videoId}`);
+}
+
 async function upload(token: string) {
   const f = files!, m = meta!, size = statSync(f.mp4).size;
   const init = await api(await fetch('https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status', {
@@ -171,6 +182,7 @@ try {
   if (authUrl) manualUrl();
   else if (authCode) await manualCode(authCode);
   else if (authOnly) await authorize();
+  else if (flag('set-thumbnail')) await setThumbnail(await accessToken());
   else await upload(await accessToken());
 } catch (e) {
   fail(`\n${(e as Error).message}`);
