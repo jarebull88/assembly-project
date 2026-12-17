@@ -142,7 +142,11 @@ async function init() {
     id: P.id, lang, tutorial: tu.id, site, guideUrl, subtitle,
     name: fullName(entry), reference: formatRef(P.reference),
     refs: refs.map(r => ({ ref: formatRef(r), label: hasVariants ? label(r) : '' })),
-    title: `${fullName(entry)}, ${subtitle} (${formatRef(P.reference)}) | ${t('video.kicker')}`,
+    // título y descripción para YouTube: palabras clave al principio (marca, producto, medidas) y «instrucciones de montaje»
+    title: `${fullName(entry)}, ${subtitle}`.slice(0, 100 - 3 - t('video.ytTitleEnd').length) + ` – ${t('video.ytTitleEnd')}`,
+    intro: t('video.ytIntro', { name: `${fullName(entry)} ${subtitle}`, ref: formatRef(P.reference) }),
+    linkLabel: t('video.ytLink'), moreLabel: t('video.ytMore'), siteUrl: SITE_URL,
+    hashtags: [fullName(entry).split(' ')[0], P.name, t('video.ytTag')].map(h => `#${h.replace(/[^\p{L}\p{N}]/gu, '')}`),
     disclaimer: t('seo.disclaimer'),
     tagline: t('home.tagline'),
     duration: plan.total, durationIso: iso(plan.total),

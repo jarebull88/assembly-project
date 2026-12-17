@@ -27,7 +27,12 @@
     "outroTitle": "Esplorala in 3D",
     "outroBody": "Trova la guida interattiva su {site}",
     "outroNote": "Ruotala, ingrandiscila e segui ogni passaggio con i tuoi tempi.",
-    "inventory": "Controlla di avere tutti i pezzi e la ferramenta della scatola."
+    "inventory": "Controlla di avere tutti i pezzi e la ferramenta della scatola.",
+    "ytTitleEnd": "Istruzioni di montaggio",
+    "ytIntro": "Istruzioni di montaggio passo passo per {name} ({ref}): una chiara animazione 3D di ogni passaggio.",
+    "ytLink": "Guida interattiva 3D (ruota, ingrandisci e vai con i tuoi tempi):",
+    "ytMore": "Altre guide di montaggio gratuite:",
+    "ytTag": "IstruzioniDiMontaggio"
   },
   "player": {
     "stepWord": "Passo",

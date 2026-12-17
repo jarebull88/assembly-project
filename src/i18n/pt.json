@@ -27,7 +27,12 @@
     "outroTitle": "Explora em 3D",
     "outroBody": "Encontra o guia interativo em {site}",
     "outroNote": "Roda-o, aproxima e segue cada passo ao teu ritmo.",
-    "inventory": "Confirma que tens todas as peças e ferragens da caixa."
+    "inventory": "Confirma que tens todas as peças e ferragens da caixa.",
+    "ytTitleEnd": "Instruções de montagem",
+    "ytIntro": "Instruções de montagem passo a passo de {name} ({ref}): uma animação 3D clara de cada passo.",
+    "ytLink": "Guia interativo em 3D (roda, aproxima e segue ao teu ritmo):",
+    "ytMore": "Mais guias de montagem gratuitos:",
+    "ytTag": "InstruçõesDeMontagem"
   },
   "player": {
     "stepWord": "Passo",

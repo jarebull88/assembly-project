@@ -27,7 +27,12 @@
     "outroTitle": "Erkunde es in 3D",
     "outroBody": "Die interaktive Anleitung findest du auf {site}",
     "outroNote": "Dreh es, zoome und folge jedem Schritt in deinem Tempo.",
-    "inventory": "Prüfe, ob du alle Teile und Beschläge aus dem Karton hast."
+    "inventory": "Prüfe, ob du alle Teile und Beschläge aus dem Karton hast.",
+    "ytTitleEnd": "Aufbauanleitung",
+    "ytIntro": "Aufbauanleitung Schritt für Schritt für {name} ({ref}): eine klare 3D-Animation jedes Schritts.",
+    "ytLink": "Interaktive 3D-Anleitung (drehen, zoomen und in deinem Tempo vorgehen):",
+    "ytMore": "Mehr kostenlose Aufbauanleitungen:",
+    "ytTag": "Aufbauanleitung"
   },
   "player": {
     "stepWord": "Schritt",

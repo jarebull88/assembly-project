@@ -27,7 +27,12 @@
     "outroTitle": "Explóralo en 3D",
     "outroBody": "Encuentra la guía interactiva en {site}",
     "outroNote": "Gíralo, acércate y sigue cada paso a tu ritmo.",
-    "inventory": "Comprueba que tienes todas las piezas y herrajes de la caja."
+    "inventory": "Comprueba que tienes todas las piezas y herrajes de la caja.",
+    "ytTitleEnd": "Instrucciones de montaje",
+    "ytIntro": "Instrucciones de montaje paso a paso de {name} ({ref}): una animación 3D clara de cada paso.",
+    "ytLink": "Guía interactiva en 3D (gira, acércate y ve a tu ritmo):",
+    "ytMore": "Más guías de montaje gratuitas:",
+    "ytTag": "InstruccionesDeMontaje"
   },
   "player": {
     "stepWord": "Paso",

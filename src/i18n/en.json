@@ -27,7 +27,12 @@
     "outroTitle": "Explore it in 3D",
     "outroBody": "Find the interactive guide at {site}",
     "outroNote": "Rotate it, zoom in and follow every step at your own pace.",
-    "inventory": "Check that you have all the parts and fittings from the box."
+    "inventory": "Check that you have all the parts and fittings from the box.",
+    "ytTitleEnd": "Assembly Instructions",
+    "ytIntro": "Step-by-step assembly instructions for the {name} ({ref}): a clear 3D animation of every step.",
+    "ytLink": "Interactive 3D guide (rotate, zoom and go at your own pace):",
+    "ytMore": "More free assembly guides:",
+    "ytTag": "AssemblyInstructions"
   },
   "player": {
     "stepWord": "Step",
