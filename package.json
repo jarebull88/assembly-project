@@ -15,7 +15,8 @@
     "check:store": "tsx scripts/check-store-links.ts",
     "video": "tsx scripts/video.ts",
     "youtube": "tsx scripts/youtube.ts",
-    "youtube:channel": "tsx scripts/youtube-channel.ts"
+    "youtube:channel": "tsx scripts/youtube-channel.ts",
+    "youtube:playlist": "tsx scripts/youtube-playlist.ts"
   },
   "dependencies": {
     "@fontsource/ibm-plex-mono": "5.1.0",

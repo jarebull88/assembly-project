@@ -32,7 +32,8 @@
     "ytIntro": "Step-by-step assembly instructions for the {name} ({ref}): a clear 3D animation of every step.",
     "ytLink": "Interactive 3D guide (rotate, zoom and go at your own pace):",
     "ytMore": "More free assembly guides:",
-    "ytTag": "AssemblyInstructions"
+    "ytTag": "AssemblyInstructions",
+    "playlistDesc": "All {name} assembly instructions: step-by-step 3D animations of every step."
   },
   "player": {
     "stepWord": "Step",
