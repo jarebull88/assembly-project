@@ -32,7 +32,8 @@
     "ytIntro": "Instruções de montagem passo a passo de {name} ({ref}): uma animação 3D clara de cada passo.",
     "ytLink": "Guia interativo em 3D (roda, aproxima e segue ao teu ritmo):",
     "ytMore": "Mais guias de montagem gratuitos:",
-    "ytTag": "InstruçõesDeMontagem"
+    "ytTag": "InstruçõesDeMontagem",
+    "playlistDesc": "Todas as instruções de montagem {name}: animações 3D passo a passo."
   },
   "player": {
     "stepWord": "Passo",

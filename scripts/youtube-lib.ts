@@ -81,3 +81,9 @@ export function parseAuthPaste(pasted: string): { code: string; state?: string }
 export function channelKeywords(csv: string): string {
   return csv.split(',').map(k => k.trim()).filter(Boolean).map(k => (/\s/.test(k) ? `"${k}"` : k)).join(' ');
 }
+
+/** qué vídeos faltan en la lista: los de `wanted` que no están ya (sin repetir) */
+export function planPlaylist(existing: string[], wanted: string[]): string[] {
+  const have = new Set(existing);
+  return [...new Set(wanted)].filter(v => !have.has(v));
+}

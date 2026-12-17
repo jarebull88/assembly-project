@@ -32,7 +32,8 @@
     "ytIntro": "Notice de montage pas à pas de {name} ({ref}) : une animation 3D claire de chaque étape.",
     "ytLink": "Guide interactif en 3D (tournez, zoomez et avancez à votre rythme) :",
     "ytMore": "Plus de guides de montage gratuits :",
-    "ytTag": "NoticeDeMontage"
+    "ytTag": "NoticeDeMontage",
+    "playlistDesc": "Toutes les notices de montage {name} : des animations 3D pas à pas."
   },
   "player": {
     "stepWord": "Étape",

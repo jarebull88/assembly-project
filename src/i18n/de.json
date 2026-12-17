@@ -32,7 +32,8 @@
     "ytIntro": "Aufbauanleitung Schritt für Schritt für {name} ({ref}): eine klare 3D-Animation jedes Schritts.",
     "ytLink": "Interaktive 3D-Anleitung (drehen, zoomen und in deinem Tempo vorgehen):",
     "ytMore": "Mehr kostenlose Aufbauanleitungen:",
-    "ytTag": "Aufbauanleitung"
+    "ytTag": "Aufbauanleitung",
+    "playlistDesc": "Alle Aufbauanleitungen für {name}: 3D-Animationen Schritt für Schritt."
   },
   "player": {
     "stepWord": "Schritt",
