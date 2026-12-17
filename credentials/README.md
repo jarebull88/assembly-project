@@ -1,6 +1,6 @@
 # Credenciales de YouTube (no se suben)
 
-Los secretos de la subida a YouTube **viven fuera del repositorio**, en una carpeta de Documentos:
+Los secretos de la subida a YouTube **no están en este repositorio (es público)**. Viven en el repositorio **privado `jarebull88/houssembly-secrets`** (lo que usa la nube) o, en un ordenador propio, en una carpeta de Documentos:
 
 - Mac / Linux: `~/Documents/houssembly-credentials/`
 - Windows: `C:\Users\<usuario>\Documents\houssembly-credentials\`
