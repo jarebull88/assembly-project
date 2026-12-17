@@ -220,7 +220,8 @@ export class Stage {
     this.cam.aspect = w / h;
     // en vertical se abre el campo de visión para que quepa la pieza
     const fov0 = w / free < 1 ? 44 : 32;
-    const k = extra > 0 ? h / Math.max(1, h - extra) : 1;
+    // con una banda a la derecha (panel del vídeo) el modelo debe caber en el ancho que queda
+    const k = (extra > 0 ? h / Math.max(1, h - extra) : 1) * (this.insets.right > 0 ? w / Math.max(1, w - this.insets.right) : 1);
     this.cam.fov = (2 * Math.atan(Math.tan((fov0 * Math.PI) / 360) * k) * 180) / Math.PI;
     // desplaza el centro óptico al hueco libre entre barras
     this.cam.setViewOffset(w, h, this.insets.right / 2, (bottom - top) / 2, w, h);
