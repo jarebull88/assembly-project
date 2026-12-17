@@ -26,6 +26,8 @@ const q = new URLSearchParams(location.search);
 const folder = q.get('id') ?? '', lang = (q.get('lang') ?? 'en') as Lang, tutorialId = q.get('tutorial') ?? '';
 /** giro del modelo en el cierre (grados por segundo, con arranque suave) */
 const SPIN = 14;
+/** escenas con pared: amplitud (grados) y periodo (s) del balanceo del cierre */
+const SWAY = 24, SWAY_PERIOD = 14;
 const SUB_RESERVE = 0.19, PANEL = 0.45, FADE_INTRO = 0.6, FADE_SUB = 0.3, FADE_STEP = 0.45, SLIDE = 0.8;
 const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
 const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2);
@@ -53,6 +55,7 @@ async function init() {
   const subtitle = pt(texts, 'subtitle');
   const label = (ref: string) => pt(texts, `variants.${ref}.label`);
   const hasVariants = refs.length > 1;
+  const wallScene = P.model.some(n => n.id === 'wall');
   if (asset === 'thumb') {
     await renderThumb(document.getElementById('v')!, { name: P.name, subtitle, photo: mediaUrl(P.id, P.media.photo) });
     document.body.dataset.ready = '1';
@@ -132,7 +135,9 @@ async function init() {
     if (ins !== lastInsets) { lastInsets = ins; const [b, r] = ins.split(',').map(Number); stage.setInsets(0, b, 0, r); }
     // cierre: el modelo gira despacio (la integral de una velocidad que sube en 1,5 s hasta SPIN)
     const so = w.kind === 'step' && w.outro > 0 ? w.outro : 0, ramp = 1.5;
-    const orbit = ((so < ramp ? (so * so) / (2 * ramp) : so - ramp / 2) * SPIN * Math.PI) / 180;
+    // con una pared en la escena, girar 130° dejaría la cámara detrás del muro: el modelo se balancea unos grados a cada lado
+    const deg = wallScene ? SWAY * Math.sin((2 * Math.PI * so) / SWAY_PERIOD) * Math.min(1, so / ramp) : (so < ramp ? (so * so) / (2 * ramp) : so - ramp / 2) * SPIN;
+    const orbit = (deg * Math.PI) / 180;
     if (w.kind === 'intro') stage.manualFrame(0, 0, dt, snap, orbit);
     else if (mergeEnd && w.outro >= 0) stage.manualFrame(finIdx, 0, dt, snap, orbit); // el estado final (la cámara viaja a su encuadre)
     else stage.manualFrame(w.seg.step, w.t, dt, snap, orbit);
