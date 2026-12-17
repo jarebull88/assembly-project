@@ -1,0 +1,58 @@
+{
+  "subtitle": "Hat and coat rack, pine, 40x21x17 cm",
+  "parts": {
+    "back": "Back panel",
+    "front": "Front panel",
+    "side-l-b": "Side",
+    "shelf": "Shelf",
+    "rod": "Rail",
+    "knob": "Knob",
+    "side-r-b": "Side"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a Phillips screwdriver, a spirit level and a pencil (not included). The Allen key fits in its handle, which is in the box.",
+    "wall-load": "Wall screws and plugs are not included. Make sure your wall can hold the weight of the rack and what you hang on it.",
+    "wall-screws": "Use round-head screws, not countersunk ones, and plugs suitable for your wall. If in doubt, ask for advice."
+  },
+  "tools": {
+    "screwdriver-cross": "Phillips screwdriver",
+    "level": "spirit level",
+    "pencil": "pencil"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "On a soft surface, screw a side to the end of the back panel with two screws and the Allen key in its handle."
+    },
+    "paso-2": {
+      "title": "Screw the rail to the middle of the back panel with the short screw, from behind."
+    },
+    "paso-3": {
+      "title": "Screw the knob to the front panel with the long screw, from the inside."
+    },
+    "paso-4": {
+      "title": "Fit the front panel onto the end of the rail."
+    },
+    "paso-5": {
+      "title": "Screw the side to the front panel with two screws."
+    },
+    "paso-6": {
+      "title": "Slide the shelf in from the open side, along the grooves of the back and front panels."
+    },
+    "paso-7": {
+      "title": "Screw on the other side with four screws."
+    },
+    "paso-8": {
+      "title": "Hold the rack against the wall with the level on top and mark the two top holes of the back panel with the pencil."
+    },
+    "paso-9": {
+      "title": "Hang it with two wall screws through those holes."
+    },
+    "fin": {
+      "title": "Done! The rack is assembled."
+    }
+  }
+}

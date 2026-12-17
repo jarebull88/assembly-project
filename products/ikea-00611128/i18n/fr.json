@@ -1,0 +1,58 @@
+{
+  "subtitle": "Portemanteau+étagère, pin, 40x21x17 cm",
+  "parts": {
+    "back": "Panneau arrière",
+    "front": "Façade",
+    "side-l-b": "Côté",
+    "shelf": "Étagère",
+    "rod": "Barre",
+    "knob": "Bouton",
+    "side-r-b": "Côté"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Vous avez besoin d'un tournevis cruciforme, d'un niveau et d'un crayon (non fournis). La clé Allen se range dans son manche, fourni dans la boîte.",
+    "wall-load": "Les vis et chevilles murales ne sont pas fournies. Vérifiez que votre mur supporte le poids du portemanteau et de ce que vous y accrochez.",
+    "wall-screws": "Utilisez des vis à tête ronde, pas fraisée, et des chevilles adaptées à votre mur. En cas de doute, demandez conseil."
+  },
+  "tools": {
+    "screwdriver-cross": "tournevis cruciforme",
+    "level": "niveau à bulle",
+    "pencil": "crayon"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Sur une surface douce, vissez un côté à l'extrémité du panneau arrière avec deux vis et la clé Allen dans son manche."
+    },
+    "paso-2": {
+      "title": "Vissez la barre au centre du panneau arrière avec la vis courte, par l'arrière."
+    },
+    "paso-3": {
+      "title": "Vissez le bouton à la façade avec la vis longue, par l'intérieur."
+    },
+    "paso-4": {
+      "title": "Emboîtez la façade sur l'extrémité de la barre."
+    },
+    "paso-5": {
+      "title": "Vissez le côté à la façade avec deux vis."
+    },
+    "paso-6": {
+      "title": "Glissez l'étagère par le côté ouvert, dans les rainures du panneau arrière et de la façade."
+    },
+    "paso-7": {
+      "title": "Vissez l'autre côté avec quatre vis."
+    },
+    "paso-8": {
+      "title": "Placez le portemanteau contre le mur avec le niveau dessus et marquez au crayon les deux trous du haut du panneau arrière."
+    },
+    "paso-9": {
+      "title": "Accrochez-le avec deux vis murales par ces trous."
+    },
+    "fin": {
+      "title": "C'est fini ! Le portemanteau est monté."
+    }
+  }
+}

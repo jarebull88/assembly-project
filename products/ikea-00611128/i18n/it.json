@@ -1,0 +1,58 @@
+{
+  "subtitle": "Appendiabiti+mensola, pino, 40x21x17 cm",
+  "parts": {
+    "back": "Retro",
+    "front": "Frontale",
+    "side-l-b": "Fianco",
+    "shelf": "Ripiano",
+    "rod": "Barra",
+    "knob": "Pomolo",
+    "side-r-b": "Fianco"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un cacciavite a croce, una livella e una matita (non inclusi). La chiave a brugola va infilata nella sua impugnatura, inclusa nella confezione.",
+    "wall-load": "Viti e tasselli da muro non sono inclusi. Controlla che il muro regga il peso dell'appendiabiti e di ciò che vi appendi.",
+    "wall-screws": "Usa viti a testa tonda, non svasata, e tasselli adatti al tuo muro. Se hai dubbi, chiedi consiglio."
+  },
+  "tools": {
+    "screwdriver-cross": "cacciavite a croce",
+    "level": "livella",
+    "pencil": "matita"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, avvita un fianco all'estremità del retro con due viti e la chiave a brugola nella sua impugnatura."
+    },
+    "paso-2": {
+      "title": "Avvita la barra al centro del retro con la vite corta, da dietro."
+    },
+    "paso-3": {
+      "title": "Avvita il pomolo al frontale con la vite lunga, dall'interno."
+    },
+    "paso-4": {
+      "title": "Incastra il frontale sull'estremità della barra."
+    },
+    "paso-5": {
+      "title": "Avvita il fianco al frontale con due viti."
+    },
+    "paso-6": {
+      "title": "Infila il ripiano dal lato aperto, nelle scanalature del retro e del frontale."
+    },
+    "paso-7": {
+      "title": "Avvita l'altro fianco con quattro viti."
+    },
+    "paso-8": {
+      "title": "Appoggia l'appendiabiti al muro con la livella sopra e segna con la matita i due fori in alto del retro."
+    },
+    "paso-9": {
+      "title": "Appendilo con due viti da muro attraverso quei fori."
+    },
+    "fin": {
+      "title": "Fatto! L'appendiabiti è montato."
+    }
+  }
+}

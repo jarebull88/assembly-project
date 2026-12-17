@@ -20,12 +20,13 @@ import { clips } from './parts/ikea-clips';
 import { sonhult } from './parts/ikea-sonhult';
 import { gladom } from './parts/ikea-gladom';
 import { kronoren } from './parts/ikea-kronoren';
+import { raggbergShelf } from './parts/ikea-raggberg-shelf';
 import { people } from './parts/people';
 import type { LibEntry } from './types';
 
 export type { LibEntry, BuildCtx } from './types';
 
-const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...bollpojke, ...altillo, ...billyMesa, ...knarrevik, ...lack, ...clips, ...sonhult, ...gladom, ...kronoren, ...people];
+const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...bollpojke, ...altillo, ...billyMesa, ...knarrevik, ...lack, ...clips, ...sonhult, ...gladom, ...kronoren, ...raggbergShelf, ...people];
 
 export const LIBRARY = new Map<string, LibEntry>();
 for (const e of all) {

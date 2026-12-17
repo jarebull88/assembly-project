@@ -1,0 +1,58 @@
+{
+  "subtitle": "Hutablage+Garderobe, Kiefer, 40x21x17 cm",
+  "parts": {
+    "back": "Rückwand",
+    "front": "Front",
+    "side-l-b": "Seitenteil",
+    "shelf": "Boden",
+    "rod": "Stange",
+    "knob": "Knauf",
+    "side-r-b": "Seitenteil"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Kreuzschlitzschraubendreher, eine Wasserwaage und einen Bleistift (nicht enthalten). Der Inbusschlüssel steckt in seinem Griff, der im Karton liegt.",
+    "wall-load": "Wandschrauben und Dübel sind nicht enthalten. Prüfe, ob deine Wand das Gewicht der Garderobe und dessen, was du daran hängst, trägt.",
+    "wall-screws": "Verwende Schrauben mit Rundkopf, keine Senkkopfschrauben, und für deine Wand geeignete Dübel. Frag im Zweifel nach Rat."
+  },
+  "tools": {
+    "screwdriver-cross": "Kreuzschlitz-Schraubendreher",
+    "level": "Wasserwaage",
+    "pencil": "Bleistift"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Schraube auf einer weichen Unterlage ein Seitenteil mit zwei Schrauben und dem Inbusschlüssel in seinem Griff an das Ende der Rückwand."
+    },
+    "paso-2": {
+      "title": "Schraube die Stange mit der kurzen Schraube von hinten in die Mitte der Rückwand."
+    },
+    "paso-3": {
+      "title": "Schraube den Knauf mit der langen Schraube von innen an die Front."
+    },
+    "paso-4": {
+      "title": "Stecke die Front auf das Ende der Stange."
+    },
+    "paso-5": {
+      "title": "Schraube das Seitenteil mit zwei Schrauben an die Front."
+    },
+    "paso-6": {
+      "title": "Schiebe das Fach von der offenen Seite in die Nuten von Rückwand und Front."
+    },
+    "paso-7": {
+      "title": "Schraube das andere Seitenteil mit vier Schrauben an."
+    },
+    "paso-8": {
+      "title": "Halte die Garderobe mit der Wasserwaage darauf an die Wand und markiere mit dem Bleistift die beiden oberen Löcher der Rückwand."
+    },
+    "paso-9": {
+      "title": "Hänge es mit zwei Wandschrauben durch diese Löcher auf."
+    },
+    "fin": {
+      "title": "Fertig! Die Garderobe ist montiert."
+    }
+  }
+}

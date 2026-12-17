@@ -1,0 +1,58 @@
+{
+  "subtitle": "Cabide+prateleira, pinho, 40x21x17 cm",
+  "parts": {
+    "back": "Traseira",
+    "front": "Frente",
+    "side-l-b": "Lateral",
+    "shelf": "Prateleira",
+    "rod": "Barra",
+    "knob": "Puxador",
+    "side-r-b": "Lateral"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas Phillips, um nível e um lápis (não incluídos). A chave Allen encaixa no seu cabo, que vem na caixa.",
+    "wall-load": "Os parafusos e buchas de parede não estão incluídos. Verifica se a tua parede aguenta o peso do cabide e do que lá pendurares.",
+    "wall-screws": "Usa parafusos de cabeça redonda, não escareada, e buchas adequadas à tua parede. Em caso de dúvida, pede conselho."
+  },
+  "tools": {
+    "screwdriver-cross": "chave de fendas em cruz",
+    "level": "nível de bolha",
+    "pencil": "lápis"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, aparafusa uma lateral à ponta da traseira com dois parafusos e a chave Allen no seu cabo."
+    },
+    "paso-2": {
+      "title": "Aparafusa a barra no centro da traseira com o parafuso curto, por trás."
+    },
+    "paso-3": {
+      "title": "Aparafusa o puxador à frente com o parafuso comprido, por dentro."
+    },
+    "paso-4": {
+      "title": "Encaixa a frente na ponta da barra."
+    },
+    "paso-5": {
+      "title": "Aparafusa a lateral à frente com dois parafusos."
+    },
+    "paso-6": {
+      "title": "Mete a prateleira pelo lado aberto, pelas ranhuras da traseira e da frente."
+    },
+    "paso-7": {
+      "title": "Aparafusa a outra lateral com quatro parafusos."
+    },
+    "paso-8": {
+      "title": "Encosta o cabide à parede com o nível por cima e marca com o lápis os dois furos de cima da traseira."
+    },
+    "paso-9": {
+      "title": "Pendura-o com dois parafusos de parede por esses furos."
+    },
+    "fin": {
+      "title": "Pronto! O cabide está montado."
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "subtitle": "Perchero+estante, pino, 40x21x17 cm",
+  "parts": {
+    "back": "Trasera",
+    "front": "Frente",
+    "side-l-b": "Lateral",
+    "shelf": "Estante",
+    "rod": "Barra",
+    "knob": "Pomo",
+    "side-r-b": "Lateral"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas destornillador de estrella, nivel y lápiz (no incluidos). La llave Allen va metida en su mango, que viene en la caja.",
+    "wall-load": "Los tornillos y tacos de pared no vienen incluidos. Comprueba que tu pared aguanta el peso del perchero y de lo que cuelgues.",
+    "wall-screws": "Usa tornillos de cabeza redonda, no avellanada, y tacos adecuados para tu pared. Si dudas, pide consejo."
+  },
+  "tools": {
+    "screwdriver-cross": "destornillador de estrella",
+    "level": "nivel",
+    "pencil": "lápiz"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Sobre una superficie blanda, atornilla un lateral a la punta de la trasera con dos tornillos y la llave Allen en su mango."
+    },
+    "paso-2": {
+      "title": "Atornilla la barra en el centro de la trasera con el tornillo corto, por detrás."
+    },
+    "paso-3": {
+      "title": "Atornilla el pomo al frente con el tornillo largo, por dentro."
+    },
+    "paso-4": {
+      "title": "Encaja el frente en la punta de la barra."
+    },
+    "paso-5": {
+      "title": "Atornilla el lateral al frente con dos tornillos."
+    },
+    "paso-6": {
+      "title": "Mete el estante por el lado abierto, por las ranuras de la trasera y del frente."
+    },
+    "paso-7": {
+      "title": "Atornilla el otro lateral con cuatro tornillos."
+    },
+    "paso-8": {
+      "title": "Pon el perchero en la pared con el nivel encima y marca con el lápiz los dos agujeros de arriba de la trasera."
+    },
+    "paso-9": {
+      "title": "Cuélgalo con dos tornillos de pared por esos agujeros."
+    },
+    "fin": {
+      "title": "¡Listo! El perchero está montado."
+    }
+  }
+}
