@@ -76,3 +76,8 @@ export function parseAuthPaste(pasted: string): { code: string; state?: string }
   if (!code) throw new Error('No hay código');
   return { code };
 }
+
+/** palabras clave del canal como las pide YouTube: separadas por espacios y, si tienen espacios, entre comillas */
+export function channelKeywords(csv: string): string {
+  return csv.split(',').map(k => k.trim()).filter(Boolean).map(k => (/\s/.test(k) ? `"${k}"` : k)).join(' ');
+}

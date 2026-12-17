@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { buildMetadata, credentialDirs, findCredentialDir, parseAuthPaste, parseClient, parseYoutubeTxt, videoFiles } from '../scripts/youtube-lib';
+import { buildMetadata, channelKeywords, credentialDirs, findCredentialDir, parseAuthPaste, parseClient, parseYoutubeTxt, videoFiles } from '../scripts/youtube-lib';
 
 const TXT = 'IKEA LACK, Side table <white> (305.147.91) | Assembly guide\n\nStep-by-step 3D assembly.\n\nInteractive guide: https://houssembly.com/en/x/\n';
 
@@ -41,5 +41,9 @@ describe('subida a YouTube (parte pura)', () => {
     expect(parseAuthPaste(' 4/0AxYz ').code).toBe('4/0AxYz');
     expect(() => parseAuthPaste('http://127.0.0.1:8085/?error=access_denied')).toThrow(/access_denied/);
     expect(() => parseAuthPaste('http://127.0.0.1:8085/')).toThrow(/code=/);
+  });
+  it('palabras clave del canal con comillas para las frases', () => {
+    expect(channelKeywords('ikea assembly, lack , 3D')).toBe('"ikea assembly" lack 3D');
+    expect(channelKeywords('')).toBe('');
   });
 });
