@@ -43,3 +43,28 @@ html, body { margin: 0; height: 100%; overflow: hidden; background: var(--paper)
 .brand { display: flex; align-items: center; gap: 1.6vh; color: var(--ink); margin-bottom: 2vh; }
 .brand .logo { display: block; width: 5.2vh; }
 .brand .logo svg { display: block; width: 100%; height: auto; }
+
+/* ---------- imágenes del canal (assets.ts) ---------- */
+.ca-logo, .ca-banner, .th { position: absolute; inset: 0; background: var(--paper); }
+.ca-logo { display: grid; place-items: center; }
+.ca-logo .mark { width: 62vh; display: block; }
+.mark svg, .logo svg { display: block; width: 100%; height: auto; }
+.ca-banner { display: grid; place-items: center; }
+.ca-banner .safe { width: 107vh; height: 29vh; display: flex; align-items: center; justify-content: center; gap: 4vh; }
+.ca-banner .mark { width: 20vh; flex: none; }
+.ca-banner .txt { display: flex; flex-direction: column; gap: 1.6vh; }
+.ca-banner .txt b { font: 600 12vh/1 var(--sans); letter-spacing: -0.015em; }
+.ca-banner .txt span { font: 500 3.6vh/1.1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--mute); }
+
+/* miniatura: foto a la izquierda, texto grande a la derecha (legible en tamaño pequeño) */
+.th { background: #fff; }
+.th-photo { position: absolute; left: 0; top: 0; bottom: 0; width: 52%; display: grid; place-items: center; padding: 4vh; box-sizing: border-box; background: #fff; }
+.th-photo img { max-width: 100%; max-height: 100%; object-fit: contain; }
+.th-side { position: absolute; right: 0; top: 0; bottom: 0; width: 48%; box-sizing: border-box; padding: 5vh 4vw 5vh 4vw; background: var(--paper); border-left: 0.3vh solid var(--line);
+  display: flex; flex-direction: column; justify-content: center; gap: 2.4vh; }
+.th-pill { align-self: flex-start; background: var(--ink); color: #fff; font: 500 3.2vh/1 var(--mono); letter-spacing: 0.1em; text-transform: uppercase; padding: 1.6vh 2.2vh; }
+.th-side h1 { margin: 0; font: 700 21vh/0.95 var(--sans); letter-spacing: -0.02em; white-space: nowrap; }
+.th-rule { height: 1vh; width: 14vh; background: var(--accent); }
+.th-sub { font: 500 4.6vh/1.2 var(--sans); }
+.th-foot { display: flex; align-items: center; gap: 1.8vh; margin-top: 1vh; font: 500 3.4vh/1 var(--mono); color: var(--mute); }
+.th-foot .mark { width: 6vh; }

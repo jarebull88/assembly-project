@@ -19,6 +19,7 @@ import { mediaUrl, refsOf, variantData } from '../app/catalog';
 import { loadProduct } from '../app/products';
 import { absolute, fullName, guidePath } from '../app/routes';
 import { stepHash, tutorials } from '../app/tutorials';
+import { renderBanner, renderLogo, renderThumb } from './assets';
 import { VIDEO_DEFAULTS, buildPlan, chapters, clock, iso, whereIs } from './plan';
 
 const q = new URLSearchParams(location.search);
@@ -31,6 +32,13 @@ const ease = (x: number) => (x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 
 
 async function init() {
   setLang(lang);
+  const asset = q.get('asset');
+  // imágenes fijas del canal que no dependen de un producto
+  if (asset === 'logo' || asset === 'banner') {
+    await (asset === 'logo' ? renderLogo : renderBanner)(document.getElementById('v')!);
+    document.body.dataset.ready = '1';
+    return;
+  }
   const entry = await loadProduct(folder);
   if (!entry) throw new Error(`Producto desconocido: ${folder}`);
   const tu = tutorials(entry).find(x => x.id === tutorialId) ?? tutorials(entry)[0];
@@ -45,6 +53,11 @@ async function init() {
   const subtitle = pt(texts, 'subtitle');
   const label = (ref: string) => pt(texts, `variants.${ref}.label`);
   const hasVariants = refs.length > 1;
+  if (asset === 'thumb') {
+    await renderThumb(document.getElementById('v')!, { name: P.name, subtitle, photo: mediaUrl(P.id, P.media.photo) });
+    document.body.dataset.ready = '1';
+    return;
+  }
 
   // textos de cada paso: subtítulo y, si el paso tiene un aviso, una segunda línea
   // el paso de comprobar la caja dice «toca una pieza…» en la web: en vídeo no se puede tocar

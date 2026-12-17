@@ -8,6 +8,8 @@
  *   <tutorial|assembly>.mp4 · youtube.txt (título, descripción y capítulos) · videoobject.json · thumbnail.jpg
  * Música: si existe `assets/music/track.mp3` (o `--music <archivo>`) se mezcla al final (fundido de entrada y salida, loudnorm
  * a -20 LUFS; se repite si el vídeo es más largo). `--mux` solo mezcla la música en un vídeo ya renderizado, sin volver a renderizar.
+ * `--thumb-only` regenera solo la miniatura (plantilla común 1280×720). `npm run video -- --channel` genera la foto de perfil (800×800) y
+ * el banner (2560×1440) del canal en assets/youtube/.
  * `--text-only` regenera solo el .youtube.txt y el .videoobject.json (sin renderizar).
  * `--still 12.5` solo guarda una imagen de ese instante (revisar la composición sin renderizar el vídeo).
  */
@@ -25,23 +27,50 @@ interface Meta {
 
 const args = process.argv.slice(2);
 const opt = (n: string, d?: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
+const channel = args.includes('--channel');
 const id = args.find(a => !a.startsWith('--') && args[args.indexOf(a) - 1]?.startsWith('--') !== true);
-if (!id) { console.error('Uso: npm run video -- <id> [--lang en] [--tutorial <id>] [--size 1080|720] [--still <s>]'); process.exit(1); }
+if (!id && !channel) { console.error('Uso: npm run video -- <id> [--lang en] [--tutorial <id>] [--size 1080|720] [--still <s>]'); process.exit(1); }
 const lang = opt('lang', 'en')!, tutorial = opt('tutorial', '')!, size = Number(opt('size', '1080')), still = opt('still');
 const MUSIC = opt('music', 'assets/music/track.mp3')!;
 const muxOnly = args.includes('--mux');
 const [W, H] = size === 720 ? [1280, 720] : [1920, 1080];
-const outDir = join(opt('out', 'video')!, id, lang);
+const outDir = join(opt('out', 'video')!, id ?? 'canal', lang);
 mkdirSync(outDir, { recursive: true });
 
 const server = await createServer({ server: { port: 0, host: '127.0.0.1' }, logLevel: 'error' });
 await server.listen();
 const base = server.resolvedUrls!.local[0].replace(/\/$/, '');
 const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
+/** captura una imagen fija de video.html?asset=… con el tamaño exacto */
+async function shoot(query: string, w: number, h: number, file: string, type: 'png' | 'jpeg' = 'jpeg') {
+  const pg = await browser.newPage({ viewport: { width: w, height: h }, deviceScaleFactor: 1 });
+  pg.on('console', m => { if (m.type() === 'error') console.error('[página]', m.text()); });
+  await pg.goto(`${base}/video.html?${query}`);
+  await pg.waitForSelector('body[data-ready], body[data-error]', { timeout: 60_000 });
+  const e = await pg.evaluate(() => document.body.dataset.error);
+  if (e) throw new Error(e);
+  await pg.screenshot({ path: file, type, ...(type === 'jpeg' ? { quality: 92 } : {}) });
+  await pg.close();
+}
+const productQuery = (asset: string) => `asset=${asset}&id=${encodeURIComponent(id ?? '')}&lang=${lang}&tutorial=${encodeURIComponent(tutorial)}`;
+
 try {
+  if (channel) {
+    mkdirSync('assets/youtube', { recursive: true });
+    await shoot(`asset=logo&lang=${lang}`, 800, 800, 'assets/youtube/logo.png', 'png');
+    await shoot(`asset=banner&lang=${lang}`, 2560, 1440, 'assets/youtube/banner.png', 'png');
+    console.log('assets/youtube/logo.png (800×800) y assets/youtube/banner.png (2560×1440)');
+    process.exit(0);
+  }
+  if (args.includes('--thumb-only')) {
+    const f = join(outDir, 'thumbnail.jpg');
+    await shoot(productQuery('thumb'), 1280, 720, f);
+    console.log(f);
+    process.exit(0);
+  }
   const page = await browser.newPage({ viewport: { width: W, height: H }, deviceScaleFactor: 1 });
   page.on('console', m => { if (m.type() === 'error') console.error('[página]', m.text()); });
-  await page.goto(`${base}/video.html?id=${encodeURIComponent(id)}&lang=${lang}&tutorial=${encodeURIComponent(tutorial)}`);
+  await page.goto(`${base}/video.html?id=${encodeURIComponent(id!)}&lang=${lang}&tutorial=${encodeURIComponent(tutorial)}`);
   await page.waitForSelector('body[data-ready], body[data-error]', { timeout: 60_000 });
   const err = await page.evaluate(() => document.body.dataset.error);
   if (err) throw new Error(err);
@@ -73,13 +102,13 @@ try {
     for (let i = 0; i < frames; i++) {
       await page.evaluate(n => (window as unknown as { __video: { frame(i: number): Promise<void> } }).__video.frame(n), i);
       const jpg = await page.screenshot({ type: 'jpeg', quality: 93 });
-      if (i === Math.round(fps * 2)) writeFileSync(join(outDir, 'thumbnail.jpg'), jpg);
       if (!ff.stdin.write(jpg)) await new Promise<void>(r => ff.stdin.once('drain', () => r()));
       if (i % 60 === 0 || i === frames - 1) process.stdout.write(`\r${i + 1}/${frames} fotogramas · ${Math.round((Date.now() - t0) / 1000)} s`);
     }
     ff.stdin.end();
     if (await done) throw new Error('ffmpeg falló');
     if (withMusic) mux(mp4, final, meta.duration);
+    await shoot(productQuery('thumb'), 1280, 720, join(outDir, 'thumbnail.jpg'));
     console.log(`\n${final}`);
     writeFileSync(join(outDir, `${name}.youtube.txt`), youtube(meta));
     writeFileSync(join(outDir, `${name}.videoobject.json`), JSON.stringify(videoObject(meta), null, 2) + '\n');
