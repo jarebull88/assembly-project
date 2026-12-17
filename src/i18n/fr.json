@@ -27,7 +27,12 @@
     "outroTitle": "Explorez-le en 3D",
     "outroBody": "Retrouvez le guide interactif sur {site}",
     "outroNote": "Faites-le tourner, zoomez et suivez chaque étape à votre rythme.",
-    "inventory": "Vérifiez que vous avez toutes les pièces et la visserie de la boîte."
+    "inventory": "Vérifiez que vous avez toutes les pièces et la visserie de la boîte.",
+    "ytTitleEnd": "Notice de montage",
+    "ytIntro": "Notice de montage pas à pas de {name} ({ref}) : une animation 3D claire de chaque étape.",
+    "ytLink": "Guide interactif en 3D (tournez, zoomez et avancez à votre rythme) :",
+    "ytMore": "Plus de guides de montage gratuits :",
+    "ytTag": "NoticeDeMontage"
   },
   "player": {
     "stepWord": "Étape",

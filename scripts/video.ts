@@ -8,6 +8,7 @@
  *   <tutorial|assembly>.mp4 · youtube.txt (título, descripción y capítulos) · videoobject.json · thumbnail.jpg
  * Música: si existe `assets/music/track.mp3` (o `--music <archivo>`) se mezcla al final (fundido de entrada y salida, loudnorm
  * a -20 LUFS; se repite si el vídeo es más largo). `--mux` solo mezcla la música en un vídeo ya renderizado, sin volver a renderizar.
+ * `--text-only` regenera solo el .youtube.txt y el .videoobject.json (sin renderizar).
  * `--still 12.5` solo guarda una imagen de ese instante (revisar la composición sin renderizar el vídeo).
  */
 import { spawn, spawnSync } from 'node:child_process';
@@ -18,7 +19,7 @@ import { createServer } from 'vite';
 
 interface Meta {
   id: string; lang: string; tutorial: string; site: string; guideUrl: string; subtitle: string; name: string; reference: string;
-  refs: { ref: string; label: string }[]; title: string; disclaimer: string; tagline: string; duration: number; durationIso: string;
+  refs: { ref: string; label: string }[]; title: string; intro: string; linkLabel: string; moreLabel: string; siteUrl: string; hashtags: string[]; disclaimer: string; tagline: string; duration: number; durationIso: string;
   chapters: { at: string; start: number; title: string }[]; clips: { name: string; startOffset: number; endOffset: number; url: string }[];
 }
 
@@ -47,7 +48,11 @@ try {
   const { frames, fps, meta } = await page.evaluate(() => (window as unknown as { __video: { frames: number; fps: number; meta: unknown } }).__video) as { frames: number; fps: number; meta: Meta };
   const name = meta.tutorial || 'assembly';
 
-  if (muxOnly) {
+  if (args.includes('--text-only')) {
+    writeFileSync(join(outDir, `${name}.youtube.txt`), youtube(meta));
+    writeFileSync(join(outDir, `${name}.videoobject.json`), JSON.stringify(videoObject(meta), null, 2) + '\n');
+    console.log(`Textos regenerados en ${outDir} (sin renderizar)`);
+  } else if (muxOnly) {
     const mute = join(outDir, `${name}.mute.mp4`);
     if (!existsSync(mute)) throw new Error(`No hay ${mute}: renderiza primero el vídeo (se guarda sin música ahí cuando hay pista).`);
     mux(mute, join(outDir, `${name}.mp4`), meta.duration);
@@ -86,17 +91,21 @@ try {
 
 /** título y descripción para pegar en YouTube (los capítulos son las líneas «m:ss título») */
 function youtube(m: Meta): string {
-  const refs = m.refs.map(r => `${r.ref}${r.label ? ` ${r.label}` : ''}`).join('\n');
+  const refs = m.refs.map(r => `${r.ref}${r.label ? ` · ${r.label}` : ''}`).join('\n');
+  // lo importante en las dos primeras líneas (es lo que se ve sin desplegar): qué es y el enlace a la guía interactiva
   return `${m.title}
 
-${m.tagline}: ${m.name}, ${m.subtitle}.
+${m.intro}
 
-${m.refs.length > 1 ? 'Article numbers' : 'Article number'}:
+▶ ${m.linkLabel} ${m.guideUrl}
+
 ${refs}
 
-Interactive guide: ${m.guideUrl}
+${m.moreLabel} ${m.siteUrl}
 
 ${m.chapters.length ? `${m.chapters.map(c => `${c.at} ${c.title}`).join('\n')}\n\n` : ''}${m.disclaimer}
+
+${m.hashtags.join(' ')}
 `;
 }
 
@@ -104,7 +113,7 @@ ${m.chapters.length ? `${m.chapters.map(c => `${c.at} ${c.title}`).join('\n')}\n
 function videoObject(m: Meta) {
   return {
     '@context': 'https://schema.org', '@type': 'VideoObject',
-    name: m.title, description: `${m.tagline}: ${m.name}, ${m.subtitle}.`, inLanguage: m.lang, duration: m.durationIso,
+    name: m.title, description: m.intro, inLanguage: m.lang, duration: m.durationIso,
     thumbnailUrl: 'TODO', uploadDate: 'TODO', embedUrl: 'TODO', contentUrl: 'TODO',
     hasPart: m.clips.map(c => ({ '@type': 'Clip', name: c.name, startOffset: c.startOffset, endOffset: c.endOffset, url: c.url })),
   };
