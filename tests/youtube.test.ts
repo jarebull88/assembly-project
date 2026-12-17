@@ -1,14 +1,15 @@
 import { describe, expect, it } from 'vitest';
-import { buildMetadata, credentialDirs, findCredentialDir, parseClient, parseYoutubeTxt, videoFiles } from '../scripts/youtube-lib';
+import { buildMetadata, credentialDirs, findCredentialDir, parseAuthPaste, parseClient, parseYoutubeTxt, videoFiles } from '../scripts/youtube-lib';
 
 const TXT = 'IKEA LACK, Side table <white> (305.147.91) | Assembly guide\n\nStep-by-step 3D assembly.\n\nInteractive guide: https://houssembly.com/en/x/\n';
 
 describe('subida a YouTube (parte pura)', () => {
   it('busca las credenciales en orden: variable, Documentos, repositorio', () => {
     const d = credentialDirs({ YOUTUBE_CREDENTIALS_DIR: '/x' }, '/home/j', '/repo');
-    expect(d).toEqual(['/x', '/home/j/Documents/houssembly-credentials', '/repo/credentials']);
-    expect(credentialDirs({}, '/home/j', '/repo')).toHaveLength(2);
+    expect(d).toEqual(['/x', '/houssembly-secrets', '/home/j/Documents/houssembly-credentials', '/repo/credentials']);
+    expect(credentialDirs({}, '/home/j', '/repo')).toHaveLength(3);
     expect(findCredentialDir(d, p => p.startsWith('/home/j'))).toBe('/home/j/Documents/houssembly-credentials');
+    expect(findCredentialDir(d, p => p.includes('secrets'))).toBe('/houssembly-secrets');
     expect(findCredentialDir(d, () => false)).toBeUndefined();
   });
   it('lee el cliente de escritorio y rechaza otros tipos', () => {
@@ -33,5 +34,12 @@ describe('subida a YouTube (parte pura)', () => {
   });
   it('rutas de los archivos del vídeo', () => {
     expect(videoFiles('video', 'ikea-1', 'en', 'assembly').thumb).toBe('video/ikea-1/en/thumbnail.jpg');
+  });
+  it('saca el código de lo que pega el usuario', () => {
+    expect(parseAuthPaste('http://127.0.0.1:8085/?state=ab&code=4%2F0AxYz&scope=x')).toEqual({ code: '4/0AxYz', state: 'ab' });
+    expect(parseAuthPaste('code=4/0AxYz&scope=x').code).toBe('4/0AxYz');
+    expect(parseAuthPaste(' 4/0AxYz ').code).toBe('4/0AxYz');
+    expect(() => parseAuthPaste('http://127.0.0.1:8085/?error=access_denied')).toThrow(/access_denied/);
+    expect(() => parseAuthPaste('http://127.0.0.1:8085/')).toThrow(/code=/);
   });
 });

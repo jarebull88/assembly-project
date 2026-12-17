@@ -3,6 +3,9 @@
  *
  *   npm run youtube -- <id> [--lang en] [--tutorial <id>] [--privacy private|unlisted|public] [--dry-run] [--force]
  *   npm run youtube -- --auth        solo autoriza la cuenta (abre el navegador) y guarda el permiso
+ *   Sin navegador en la misma máquina (sesión en la nube), en dos pasos:
+ *   npm run youtube -- --auth-url                 imprime el enlace; se abre en cualquier navegador
+ *   npm run youtube -- --auth-code '<dirección>'  recibe la dirección (o el código) a la que Google redirige y guarda el permiso
  *
  * Credenciales (fuera del repositorio, ver credentials/README.md): `youtube-client.json` (cliente OAuth de escritorio) en
  * $YOUTUBE_CREDENTIALS_DIR, ~/Documents/houssembly-credentials o credentials/. El permiso que concede la cuenta se guarda al
@@ -16,8 +19,9 @@ import { createHash, randomBytes } from 'node:crypto';
 import { spawn } from 'node:child_process';
 import { chmodSync, existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { createServer } from 'node:http';
+import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-import { buildMetadata, credentialDirs, findCredentialDir, parseClient, readText, videoFiles, type OAuthClient, type Privacy } from './youtube-lib';
+import { buildMetadata, credentialDirs, findCredentialDir, parseAuthPaste, parseClient, readText, videoFiles, type OAuthClient, type Privacy } from './youtube-lib';
 
 const args = process.argv.slice(2);
 const opt = (n: string, d?: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : d; };
@@ -26,10 +30,13 @@ const SCOPE = 'https://www.googleapis.com/auth/youtube.upload';
 
 const dirs = credentialDirs();
 const credDir = findCredentialDir(dirs);
-const id = args.find((a, i) => !a.startsWith('--') && !['--lang', '--tutorial', '--privacy'].includes(args[i - 1] ?? ''));
+const id = args.find((a, i) => !a.startsWith('--') && !['--lang', '--tutorial', '--privacy', '--auth-code'].includes(args[i - 1] ?? ''));
 const authOnly = flag('auth');
+const authUrl = flag('auth-url'), authCode = opt('auth-code');
+const PENDING = join(tmpdir(), 'houssembly-youtube-pending.json');
+const MANUAL_REDIRECT = 'http://127.0.0.1:8085';
 const dry = flag('dry-run');
-if (!id && !authOnly) fail('Uso: npm run youtube -- <id> [--lang en] [--tutorial <id>] [--privacy private] [--dry-run]   |   npm run youtube -- --auth');
+if (!id && !authOnly && !authUrl && !authCode) fail('Uso: npm run youtube -- <id> [--lang en] [--tutorial <id>] [--privacy private] [--dry-run]   |   npm run youtube -- --auth');
 
 function fail(msg: string): never { console.error(msg); process.exit(1); }
 
@@ -93,6 +100,28 @@ async function authorize(): Promise<void> {
   console.log(`Autorizado. Permiso guardado en ${tokenFile}`);
 }
 
+/** sesión en la nube: el enlace se abre en otro navegador y la dirección a la que Google redirige (que no carga) se pega después */
+function manualUrl() {
+  const verifier = b64(randomBytes(48)), state = b64(randomBytes(16));
+  writeFileSync(PENDING, JSON.stringify({ verifier, state, redirect: MANUAL_REDIRECT }), { mode: 0o600 });
+  console.log(`Abre este enlace en tu navegador y autoriza:\n\n${client.auth_uri}?${new URLSearchParams({
+    client_id: client.client_id, redirect_uri: MANUAL_REDIRECT, response_type: 'code', scope: SCOPE, access_type: 'offline', prompt: 'consent',
+    state, code_challenge: b64(createHash('sha256').update(verifier).digest()), code_challenge_method: 'S256',
+  })}\n\nGoogle te llevará a una página que da error («no se puede conectar»): es normal. Copia la dirección COMPLETA de la barra y pégala.`);
+}
+
+async function manualCode(pasted: string) {
+  if (!existsSync(PENDING)) throw new Error('Primero ejecuta --auth-url (y usa el enlace que da en esta misma sesión).');
+  const p = JSON.parse(readFileSync(PENDING, 'utf8')) as { verifier: string; state: string; redirect: string };
+  const { code, state } = parseAuthPaste(pasted);
+  if (state && state !== p.state) throw new Error('El «state» no coincide: usa el enlace más reciente de --auth-url.');
+  const tok = await tokenRequest({ grant_type: 'authorization_code', code, code_verifier: p.verifier, redirect_uri: p.redirect });
+  if (!tok.refresh_token) throw new Error('Google no devolvió refresh_token. Revoca el acceso de la app en tu cuenta (Seguridad → Acceso de terceros) y repite.');
+  writeFileSync(tokenFile, JSON.stringify({ refresh_token: tok.refresh_token }, null, 2));
+  try { chmodSync(tokenFile, 0o600); } catch { /* Windows */ }
+  console.log(`Autorizado. Permiso guardado en ${tokenFile}`);
+}
+
 async function tokenRequest(params: Record<string, string>): Promise<{ access_token: string; refresh_token?: string }> {
   const r = await fetch(client.token_uri, { method: 'POST', body: new URLSearchParams({ client_id: client.client_id, client_secret: client.client_secret, ...params }) });
   const j = await r.json() as { access_token?: string; refresh_token?: string; error?: string; error_description?: string };
@@ -139,7 +168,9 @@ async function upload(token: string) {
 }
 
 try {
-  if (authOnly) await authorize();
+  if (authUrl) manualUrl();
+  else if (authCode) await manualCode(authCode);
+  else if (authOnly) await authorize();
   else await upload(await accessToken());
 } catch (e) {
   fail(`\n${(e as Error).message}`);

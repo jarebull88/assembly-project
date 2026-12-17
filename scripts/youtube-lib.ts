@@ -6,9 +6,9 @@ import { existsSync, readFileSync } from 'node:fs';
 import { homedir } from 'node:os';
 import { join } from 'node:path';
 
-/** carpetas donde se busca `youtube-client.json`, por orden (ver credentials/README.md) */
+/** carpetas donde se busca (en la nube, el repositorio privado `houssembly-secrets` clonado al lado del proyecto) `youtube-client.json`, por orden (ver credentials/README.md) */
 export function credentialDirs(env: Record<string, string | undefined> = process.env, home = homedir(), repo = process.cwd()): string[] {
-  return [env.YOUTUBE_CREDENTIALS_DIR, join(home, 'Documents', 'houssembly-credentials'), join(repo, 'credentials')].filter((d): d is string => !!d);
+  return [env.YOUTUBE_CREDENTIALS_DIR, join(repo, '..', 'houssembly-secrets'), join(home, 'Documents', 'houssembly-credentials'), join(repo, 'credentials')].filter((d): d is string => !!d);
 }
 
 /** la primera carpeta que tiene el cliente OAuth; el token se guarda al lado */
@@ -61,3 +61,18 @@ export function videoFiles(root: string, id: string, lang: string, name: string)
 }
 
 export const readText = (p: string) => readFileSync(p, 'utf8');
+
+/** de lo que pega el usuario (la dirección entera a la que Google redirige, o solo el código) saca el código y el state */
+export function parseAuthPaste(pasted: string): { code: string; state?: string } {
+  const t = pasted.trim();
+  if (/^https?:\/\//.test(t)) {
+    const q = new URL(t).searchParams;
+    if (q.get('error')) throw new Error(`Google respondió: ${q.get('error')}`);
+    const code = q.get('code');
+    if (!code) throw new Error('La dirección no trae «code=…». Copia la dirección completa de la barra del navegador.');
+    return { code, state: q.get('state') ?? undefined };
+  }
+  const code = t.replace(/^code=/, '').split('&')[0];
+  if (!code) throw new Error('No hay código');
+  return { code };
+}
