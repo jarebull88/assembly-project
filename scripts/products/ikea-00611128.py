@@ -12,7 +12,7 @@ Coordenadas de la caja: x a lo ancho, y arriba, z hacia delante; origen abajo en
 """
 import json, re, sys
 from flat_tools import tool, fit_tools
-from sino import screw_choice_sino, wall_screw_sino
+from sino import screw_choice_sino, sino, EX_Y
 r = lambda v: round(v, 4)
 
 def node(id, use, pos=None, rot=None, params=None, material=None, visible=None, children=None, scale=None):
@@ -229,7 +229,12 @@ product = {
     "states": states,
     "steps": steps,
 }
-wall_screw_sino(product["steps"], model, node)
+# paso 9: el manual compara el tipo de cabeza, redonda (sí) / avellanada (no): un trozo de trasera con cada tornillo apretado, visto de lado
+def head_example(name, x, screw):
+    return node(name, "group", [x, EX_Y, 0], visible=False, children=[
+        node(f"{name}-wood", "gen:box", [0, -0.01, -0.01], params={"w": 0.04, "h": 0.02, "d": 0.02}), node(f"{name}-s", screw)])
+model += [head_example("ex-head-ok", -30.0, "lib:wall-screw"), head_example("ex-head-no", -29.7, "lib:wall-screw-countersunk")]
+sino(steps[-2], "ex-head-ok", "ex-head-no", [0, -0.001, 0], 0.011, [0.35, -0.25, -1])
 fit_tools(product["steps"])
 out = json.dumps(product, ensure_ascii=False, indent=2)
 out = re.sub(r'\[\s+([-\d.,\s]+?)\s+\]', lambda m: '[' + ', '.join(x.strip() for x in m.group(1).split(',')) + ']', out)
