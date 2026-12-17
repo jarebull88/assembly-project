@@ -323,7 +323,7 @@ END = build(FRAME + ["brk-1", "brk-2"], DONE); END["unit"] = {"visible": True}; 
 steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "state": END, "actions": []})
 
 product = {
-    "id": "ikea-90525720", "added": "2026-12-13T23:03:48Z", "brand": "IKEA", "name": "BILLY", "reference": "90525720", "category": "storage",
+    "id": "ikea-90525720", "added": "2026-12-13T23:03:48Z", "addon": True, "brand": "IKEA", "name": "BILLY", "reference": "90525720", "category": "storage",
     "media": {"photo": "photo.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-blanco-90525720/",
     "variants": [

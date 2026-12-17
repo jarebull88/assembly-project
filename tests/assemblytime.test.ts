@@ -27,7 +27,10 @@ describe('tiempo de montaje aproximado', () => {
     const e = cat.get('ikea-30275861')!;
     const s = seriesOf(cat, e);
     expect(s.length).toBeGreaterThan(5);
-    expect(s.every(x => x.entry.product.name === 'KALLAX' && x.entry !== e)).toBe(true);
+    expect(s.every(x => x.entry.product.name === 'KALLAX' && x.entry !== e && !x.entry.product.addon)).toBe(true);
+    expect(s.some(x => x.entry.product.reference === '90495596' || x.entry.product.reference === '40501892')).toBe(false);   // las estructuras inferiores son complementos
+    const altillo = seriesOf(cat, cat.get('ikea-80525278')!);
+    expect(altillo.every(x => x.entry.product.addon)).toBe(true);
   });
   it('muestra la tabla (informativo)', () => {
     expect(true).toBe(true);

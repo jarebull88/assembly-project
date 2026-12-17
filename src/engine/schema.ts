@@ -204,6 +204,11 @@ export const product = z.object({
    * Basta declararlo en uno de los dos: la relación se muestra en ambos. Puede apuntar a una referencia que
    * aún no tiene guía (aparece sola cuando se publique) o a una variante (enlaza a ese acabado).
    */
+  /**
+   * Complemento opcional que se monta encima o debajo de otro producto (estructura inferior de una KALLAX,
+   * altillo de una BILLY…). No entra en «Otras medidas» de la serie: solo en «Se puede montar con» de los que encaja.
+   */
+  addon: z.boolean().default(false),
   related: z.array(z.string().regex(/^\d{8}$/, 'referencia de 8 dígitos sin puntos')).default([]),
   variants: z.array(z.object({
     reference: z.string().regex(/^\d{8}$/, 'referencia de 8 dígitos sin puntos'),

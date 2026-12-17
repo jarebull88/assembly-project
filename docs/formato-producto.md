@@ -44,6 +44,10 @@ Cuando varias referencias se montan exactamente igual y solo cambia el color o e
 - La web genera **una dirección por referencia y por idioma** (`…/<slug>-<referencia>/`, con el acabado en el slug), todas con el mismo contenido. Las variantes llevan `canonical` a la guía principal y no entran en el sitemap ni llevan hreflang; la ficha muestra chips con la foto, el acabado y la referencia de cada una, y el buscador de la portada las encuentra todas.
 - `npm run validate` comprueba que ninguna referencia se repita (ni dentro de la guía ni entre guías), que existan las fotos y los textos y que no haya direcciones duplicadas.
 
+### Complementos (`addon`)
+
+`"addon": true` en un producto que es un **complemento opcional** de otro: estructura inferior de una KALLAX, altillo de una BILLY… No entra en «Otras medidas» de la serie (ni las demás estructuras en el de una estantería); sale en «Se puede montar con» de los productos con los que encaja (`related`). Cuando Jorge suba uno nuevo, lo avisa; ponerle `addon` en el generador junto a `added`.
+
 ### Artículos relacionados (`related`)
 
 Otros productos que **van con este**: la base de una estantería, insertos, puertas, bisagras… `"related": ["40501892"]` (referencias de 8 dígitos).

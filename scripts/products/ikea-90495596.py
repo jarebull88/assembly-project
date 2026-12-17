@@ -387,7 +387,7 @@ wall_screw_sino(steps, model, node)
 tilt_sino(next(s_ for s_ in steps if s_["id"] == "paso-6q"), model, node, (T, t, D))
 
 product = {
-    "id": "ikea-90495596", "added": "2026-12-04T08:53:46Z", "brand": "IKEA", "name": "KALLAX", "reference": "90495596", "category": "storage",
+    "id": "ikea-90495596", "added": "2026-12-04T08:53:46Z", "addon": True, "brand": "IKEA", "name": "KALLAX", "reference": "90495596", "category": "storage",
     "media": {"photo": "photo.png"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estructura-inferior-blanco-90495596/",
     # otra referencia con el mismo manual (solo cambia el acabado); el 3D sigue blanco
