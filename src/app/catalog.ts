@@ -33,6 +33,16 @@ export function relatedOf(catalog: Map<string, Entry>, e: Entry): { entry: Entry
   return [...out.values()];
 }
 
+/** otras guías del mismo nombre (la serie: todas las KALLAX, las LACK…), de menor a mayor tamaño, sin las ya vinculadas */
+export function seriesOf(catalog: Map<string, Entry>, e: Entry): { entry: Entry; ref: string }[] {
+  const linked = new Set(relatedOf(catalog, e).map(r => r.entry.product.id));
+  const area = (x: Entry) => Object.entries(x.product.dimensions).filter(([k]) => k.endsWith('_cm')).reduce((n, [, v]) => n * (v as number), 1);
+  return [...catalog.values()]
+    .filter(o => o !== e && o.product.name === e.product.name && !linked.has(o.product.id))
+    .sort((a, b) => area(a) - area(b))
+    .map(o => ({ entry: o, ref: o.product.reference }));
+}
+
 export function buildCatalog(products: Record<string, unknown>, texts: Record<string, Record<string, unknown>>): Map<string, Entry> {
   const out = new Map<string, Entry>();
   for (const [folder, raw] of Object.entries(products)) {

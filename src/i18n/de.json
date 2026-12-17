@@ -180,7 +180,7 @@
     "partsMore": "Alle {n} Teile ansehen",
     "partsLess": "Weniger anzeigen",
     "photoZoom": "Produktfoto vergrößern",
-    "relatedTitle": "Passende Artikel",
+    "relatedTitle": "Wird montiert mit",
     "dimsTitle": "Maße",
     "dimensionsOpen": "Maßzeichnung ansehen",
     "faqShort": {
@@ -189,7 +189,8 @@
       "parts": "Wie viele Teile sind dabei?",
       "missing": "Was, wenn ein Teil fehlt?",
       "manual": "Wo ist die offizielle Aufbauanleitung?",
-      "variants": "Gilt das auch für andere Farben?"
+      "variants": "Gilt das auch für andere Farben?",
+      "time": "Wie lange dauert es?"
     },
     "homeTitle": "IKEA-Möbel aufbauen: Schritt für Schritt in 3D",
     "homeH1": "So baust du deine Möbel auf, Schritt für Schritt und in 3D",
@@ -200,7 +201,7 @@
     "variantsTitle": "Ausführungen, für die diese Anleitung gilt",
     "faqVariantsQ": "Gilt diese Anleitung auch für andere Farben oder Artikelnummern von {name}?",
     "faqVariantsA": "Ja. {name} wird in allen Ausführungen genau gleich aufgebaut, nur Farbe und Artikelnummer unterscheiden sich: {list}.",
-    "guideDescription": "So baust du {name} auf ({subtitle}, Art.-Nr. {ref}): {steps} animierte 3D-Schritte mit allen Teilen und Beschlägen samt Code. Sieh es dir aus jedem Blickwinkel an.",
+    "guideDescription": "So baust du {name} auf ({subtitle}, Art.-Nr. {ref}): {steps} animierte 3D-Schritte, ca. {time} Aufbauzeit, mit allen Teilen und Beschlägen samt Code.",
     "guideH1": "Aufbau {name}",
     "guideIntro": "Wir erklären dir Schritt für Schritt, wie du {name} ({subtitle}) aufbaust: mit 3D-Animationen, die du drehen, anhalten und wiederholen kannst, und mit der Liste aller Teile und Beschläge samt Code.",
     "start": "Aufbau in 3D ansehen",
@@ -239,7 +240,16 @@
     },
     "model3d": "3D-Modell von {name}, aufgebaut: ziehen, um es zu drehen",
     "tutorials": "Aufbauanleitungen",
-    "storeSearch": "Dieses Produkt auf deiner IKEA-Website suchen"
+    "storeSearch": "Dieses Produkt auf deiner IKEA-Website suchen",
+    "seriesTitle": "Weitere Maße",
+    "factTime": "Dauer",
+    "time": {
+      "min": "{n} Min.",
+      "hm": "{h} Std. {m} Min.",
+      "h": "{h} Std."
+    },
+    "faqTimeQ": "Wie lange dauert der Aufbau von {name}?",
+    "faqTimeA": "Etwa {time}, wenn du die Schritte in Ruhe befolgst. Das ist eine Schätzung und hängt von deiner Erfahrung ab."
   },
   "difficulty": {
     "label": "Schwierigkeit",

@@ -180,7 +180,7 @@
     "partsMore": "Voir les {n} pièces",
     "partsLess": "Voir moins",
     "photoZoom": "Agrandir la photo du produit",
-    "relatedTitle": "Articles associés",
+    "relatedTitle": "Se monte avec",
     "dimsTitle": "Dimensions",
     "dimensionsOpen": "Voir le plan",
     "faqShort": {
@@ -189,7 +189,8 @@
       "parts": "Combien de pièces y a-t-il ?",
       "missing": "Et s'il me manque une pièce ?",
       "manual": "Où est la notice officielle ?",
-      "variants": "Convient-il pour d'autres coloris ?"
+      "variants": "Convient-il pour d'autres coloris ?",
+      "time": "Combien de temps ça prend ?"
     },
     "homeTitle": "Montage de meubles IKEA pas à pas en 3D",
     "homeH1": "Apprenez à monter vos meubles, pas à pas et en 3D",
@@ -200,7 +201,7 @@
     "variantsTitle": "Finitions couvertes par ce guide",
     "faqVariantsQ": "Ce guide convient-il pour d'autres coloris ou références de {name} ?",
     "faqVariantsA": "Oui. {name} se monte exactement de la même façon dans toutes ses finitions ; seuls la couleur et la référence changent : {list}.",
-    "guideDescription": "Comment monter {name} ({subtitle}, réf. {ref}) : {steps} étapes animées en 3D, avec les pièces et la visserie et leur code. Regardez-le sous l'angle de votre choix.",
+    "guideDescription": "Comment monter {name} ({subtitle}, réf. {ref}) : {steps} étapes animées en 3D, environ {time} de montage, avec les pièces et la visserie et leur code.",
     "guideH1": "Montage {name}",
     "guideIntro": "Nous vous expliquons pas à pas comment monter {name} ({subtitle}), avec des animations 3D que vous pouvez faire tourner, mettre en pause et rejouer, ainsi que la liste des pièces et de la visserie par code.",
     "start": "Voir le montage en 3D",
@@ -239,7 +240,16 @@
     },
     "model3d": "Modèle 3D de {name} monté : faites glisser pour le faire tourner",
     "tutorials": "Tutoriels de montage",
-    "storeSearch": "Rechercher ce produit sur votre site IKEA"
+    "storeSearch": "Rechercher ce produit sur votre site IKEA",
+    "seriesTitle": "Autres dimensions",
+    "factTime": "Durée",
+    "time": {
+      "min": "{n} min",
+      "hm": "{h} h {m} min",
+      "h": "{h} h"
+    },
+    "faqTimeQ": "Combien de temps faut-il pour monter {name} ?",
+    "faqTimeA": "Environ {time}, en suivant les étapes tranquillement. C’est une estimation qui varie selon votre habitude."
   },
   "difficulty": {
     "label": "Difficulté",

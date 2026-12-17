@@ -31,3 +31,11 @@ Hoy las peticiones se guardan en la base D1 `houssembly-requests` (función `fun
 ## Orden de la portada
 
 Hoy: las 12 últimas añadidas (`added`). Aparcado por Jorge: ordenar por popularidad. Ideas para cuando haya datos: visitas de los últimos 30 días por guía (Cloudflare Web Analytics, que cuenta a todos; Google Analytics solo cuenta a quien acepta las cookies), peticiones del formulario y consultas de Search Console; lista fijada a mano (`featured`) con máximo 3 o 4 por familia para no llenar la portada de KALLAX. Advertencia: un orden por visitas se alimenta a sí mismo (lo que sale en portada recibe más visitas).
+
+## Complementos con enlaces de afiliado («Para completarlo»)
+
+Idea de Jorge (dic. 2026): en las fichas, productos que no son guías (cajas para la KALLAX, cestas…) con enlaces de afiliado.
+
+- **Bloque propio al final de la ficha**, separado de «Se monta con» (guías de la web que encajan con esta) y de «Otras medidas» (guías de la misma serie): es otro tipo de enlace y otro tipo de dato.
+- Enlaces con `rel="sponsored nofollow"`, rótulo claro de que son de afiliado, y política de privacidad/cookies actualizadas si la red usa cookies.
+- Datos aparte de `products/` (nombre, foto, enlace y guías a las que acompaña): no entran en el catálogo, el buscador ni `llms.txt`. Si no hay complementos, el bloque no sale.

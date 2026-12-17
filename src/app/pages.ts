@@ -7,7 +7,8 @@ import { BASE_LANG, GA_ID, HOME_LATEST, INFO_PAGES, LANGS, LOCALE, SITE_NAME, ty
 import { defaultMarket, flagUrl, storeSearchUrl } from '../markets';
 import { esc, formatRef, pt, t } from '../i18n';
 import type { Entry } from './catalog';
-import { mediaUrl, refsOf, relatedOf, variantData } from './catalog';
+import { mediaUrl, refsOf, relatedOf, seriesOf, variantData } from './catalog';
+import { assemblyMinutes, isoDuration, timeLabel } from './assemblytime';
 import { ICON, LOGO, TOOL_ICON } from './icons';
 import { FLAT_FILE, flatUrl } from '../engine/flaticons';
 import { difficulty, manualSteps, type Difficulty } from './difficulty';
@@ -199,6 +200,9 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const photo = mediaUrl(P.id, vdata.photo);
   const allRefs = refsOf(e);
   const related = catalog ? relatedOf(catalog, e) : [];
+  const series = catalog ? seriesOf(catalog, e) : [];
+  const minutes = assemblyMinutes(e);
+  const time = timeLabel(minutes);
   const dimsImg = mediaUrl(P.id, P.media.dimensions);
   const box = inventory(e);
   const total = box.reduce((n, p) => n + p.qty, 0);
@@ -214,6 +218,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const faq: { q: string; qs: string; a: string }[] = [
     { q: t('difficulty.faqQ', { name }), qs: t('seo.faqShort.difficulty'), a: t('difficulty.faqA', { level: t(`difficulty.levels.${diff.level}`).toLowerCase(), facts: difficultyFacts(diff) }) },
   ];
+  faq.push({ q: t('seo.faqTimeQ', { name }), qs: t('seo.faqShort.time'), a: t('seo.faqTimeA', { time }) });
   if (tools.length || extra.length) faq.push({
     q: t('seo.faqToolsQ', { name }), qs: t('seo.faqShort.tools'),
     a: [tools.length ? t('seo.faqToolsIncluded', { list: tools.join(', ') }) : '', extra.length ? t('seo.faqToolsExtra', { list: extra.join(', ') }) : ''].filter(Boolean).join(' '),
@@ -242,11 +247,12 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const dimValue = (k: string, v: number) => `${new Intl.NumberFormat(lang, { maximumFractionDigits: 2 }).format(v)} ${k.endsWith('_m') ? 'm' : 'cm'}`;
 
   const jsonld: object[] = [
-    ...tuts.map(tu => ({
+    ...tuts.map((tu, ti) => ({
       '@context': 'https://schema.org', '@type': 'HowTo',
+      totalTime: isoDuration(assemblyMinutes(e, ti)),
       name: multi ? `${t('seo.guideH1', { name })} (${tutName(tu)})` : t('seo.guideH1', { name }),
       // los pasos y la dirección son los de cada tutorial, no los del principal
-      description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, steps: tu.product.steps.filter((s, i) => !s.inventory && i < tu.product.steps.length - 1).length }),
+      description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, time: timeLabel(assemblyMinutes(e, ti)), steps: tu.product.steps.filter((s, i) => !s.inventory && i < tu.product.steps.length - 1).length }),
       inLanguage: lang,
       url: tu.main ? canonical : `${canonical}#${stepHash(tu, tu.product.steps.find(s => !s.inventory)!.id)}`,
       ...(photo ? { image: [absoluteMedia(photo)] } : {}),
@@ -283,6 +289,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   const facts = `<dl class="facts">
             <div><dt>${esc(t('difficulty.label'))}</dt><dd><i class="diff-dot l${diff.level}" aria-hidden="true"></i>${esc(t(`difficulty.levels.${diff.level}`))}</dd></div>
             <div><dt>${esc(t('seo.factSteps'))}</dt><dd>${numbered}</dd></div>
+            <div><dt>${esc(t('seo.factTime'))}</dt><dd>~${esc(time)}</dd></div>
             <div><dt>${esc(t('seo.factPeople'))}</dt><dd>${diff.people}</dd></div>
             ${P.assembly.wallFix ? `<div><dt>${esc(t('seo.factWall'))}</dt><dd>${esc(t('seo.yes'))}</dd></div>` : ''}
           </dl>`;
@@ -338,6 +345,10 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
         <h2>${esc(t('seo.relatedTitle'))}</h2>
         <ul class="cards">${related.map(r => `<li>${card(r.entry, lang, r.ref)}</li>`).join('')}</ul>
       </section>` : ''}
+      ${series.length ? `<section class="block related series">
+        <h2>${esc(t('seo.seriesTitle'))}</h2>
+        <ul class="cards">${series.map(r => `<li>${card(r.entry, lang, r.ref)}</li>`).join('')}</ul>
+      </section>` : ''}
     </main>
     <footer class="site-foot guide-foot"><div class="wrap">
       ${footLinks(lang)}
@@ -349,7 +360,7 @@ export function guidePage(e: Entry, lang: Lang, ref: string = e.product.referenc
   return {
     key: `guide:${ref}:${lang}`,
     title: isVariant ? t('seo.guideTitleVariant', { name, size, label, ref: refFmt }) : t('seo.guideTitle', { name, size }),
-    description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, steps: numbered }),
+    description: t('seo.guideDescription', { name, subtitle: subLc, ref: refFmt, time, steps: numbered }),
     path, canonicalPath: isVariant ? mainPath : undefined, alternates, image: photo, jsonld, body,
   };
 }

@@ -180,7 +180,7 @@
     "partsMore": "Show all {n} parts",
     "partsLess": "Show less",
     "photoZoom": "Enlarge the product photo",
-    "relatedTitle": "Related products",
+    "relatedTitle": "Assembled with",
     "dimsTitle": "Dimensions",
     "dimensionsOpen": "View drawing",
     "faqShort": {
@@ -189,7 +189,8 @@
       "parts": "How many parts are there?",
       "missing": "What if a part is missing?",
       "manual": "Where is the official manual?",
-      "variants": "Does it work for other colours?"
+      "variants": "Does it work for other colours?",
+      "time": "How long does it take?"
     },
     "homeTitle": "IKEA furniture assembly, step by step in 3D",
     "homeH1": "Learn to assemble your furniture, step by step in 3D",
@@ -200,7 +201,7 @@
     "variantsTitle": "Finishes covered by this guide",
     "faqVariantsQ": "Does this guide work for other colours or article numbers of {name}?",
     "faqVariantsA": "Yes. {name} is assembled exactly the same in every finish, only the colour and the article number change: {list}.",
-    "guideDescription": "How to assemble {name} ({subtitle}, art. {ref}): {steps} animated 3D steps plus every part and fitting with its code. Watch it from any angle.",
+    "guideDescription": "How to assemble {name} ({subtitle}, art. {ref}): {steps} animated 3D steps, about {time} to assemble, plus every part and fitting with its code.",
     "guideH1": "{name} assembly",
     "guideIntro": "We show you step by step how to assemble {name} ({subtitle}), with 3D animations you can rotate, pause and replay and the parts list with fittings by their code.",
     "start": "Watch the 3D assembly",
@@ -239,7 +240,16 @@
     },
     "model3d": "3D model of {name} assembled: drag to rotate it",
     "tutorials": "Assembly tutorials",
-    "storeSearch": "Search for this product on your IKEA website"
+    "storeSearch": "Search for this product on your IKEA website",
+    "seriesTitle": "Other sizes",
+    "factTime": "Time",
+    "time": {
+      "min": "{n} min",
+      "hm": "{h} h {m} min",
+      "h": "{h} h"
+    },
+    "faqTimeQ": "How long does it take to assemble {name}?",
+    "faqTimeA": "About {time} if you follow the steps calmly. It is an estimate and can vary with your experience."
   },
   "difficulty": {
     "label": "Difficulty",

@@ -180,7 +180,7 @@
     "partsMore": "Ver as {n} peças",
     "partsLess": "Ver menos",
     "photoZoom": "Ampliar a fotografia do produto",
-    "relatedTitle": "Artigos relacionados",
+    "relatedTitle": "Monta-se com",
     "dimsTitle": "Medidas",
     "dimensionsOpen": "Ver o desenho",
     "faqShort": {
@@ -189,7 +189,8 @@
       "parts": "Quantas peças vêm?",
       "missing": "E se faltar uma peça?",
       "manual": "Onde está o manual oficial?",
-      "variants": "Serve para outras cores?"
+      "variants": "Serve para outras cores?",
+      "time": "Quanto tempo demora?"
     },
     "homeTitle": "Montagem de móveis IKEA passo a passo em 3D",
     "homeH1": "Aprende a montar os teus móveis, passo a passo e em 3D",
@@ -200,7 +201,7 @@
     "variantsTitle": "Acabamentos com este mesmo guia",
     "faqVariantsQ": "Este guia serve para outras cores ou referências de {name}?",
     "faqVariantsA": "Sim. {name} monta-se exatamente da mesma forma em todos os acabamentos; só mudam a cor e a referência: {list}.",
-    "guideDescription": "Como montar {name} ({subtitle}, ref. {ref}): {steps} passos animados em 3D e as peças e ferragens com o respetivo código. Vê-o do ângulo que quiseres.",
+    "guideDescription": "Como montar {name} ({subtitle}, ref. {ref}): {steps} passos animados em 3D, cerca de {time} de montagem, e as peças e ferragens com o respetivo código.",
     "guideH1": "Montagem {name}",
     "guideIntro": "Explicamos-te passo a passo como montar {name} ({subtitle}), com animações 3D que podes rodar, pausar e repetir e a lista de peças e ferragens por código.",
     "start": "Ver a montagem em 3D",
@@ -239,7 +240,16 @@
     },
     "model3d": "Modelo 3D de {name} montado: arrasta para o rodar",
     "tutorials": "Tutoriais de montagem",
-    "storeSearch": "Pesquisar este produto no teu site IKEA"
+    "storeSearch": "Pesquisar este produto no teu site IKEA",
+    "seriesTitle": "Outras medidas",
+    "factTime": "Tempo",
+    "time": {
+      "min": "{n} min",
+      "hm": "{h} h {m} min",
+      "h": "{h} h"
+    },
+    "faqTimeQ": "Quanto tempo demora a montar {name}?",
+    "faqTimeA": "Cerca de {time}, seguindo os passos com calma. É uma estimativa e varia consoante a tua experiência."
   },
   "difficulty": {
     "label": "Dificuldade",
