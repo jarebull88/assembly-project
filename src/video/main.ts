@@ -150,13 +150,15 @@ async function init() {
   const first = (s: string) => { const x = s.split(/(?<=[.!?])\s/)[0].replace(/[.]$/, ''); return x.length > 70 ? `${x.slice(0, 70).replace(/\s+\S*$/, '')}…` : x; };
   const titles = P.steps.map((_, i) => first(title(i)));
   const chs = plan.total >= plan.opts.chaptersFrom ? chapters(plan, titles) : [];
-  const guideUrl = absolute(guidePath(entry, lang));
+  // en un producto con varios tutoriales, el enlace abre el reproductor de ese tutorial
+  const pageUrl = absolute(guidePath(entry, lang));
+  const guideUrl = pageUrl + (tu.id ? `#${stepHash(tu, P.steps[0].id)}` : '');
   const meta = {
     id: P.id, lang, tutorial: tu.id, site, guideUrl, subtitle,
     name: fullName(entry), reference: formatRef(P.reference),
     refs: refs.map(r => ({ ref: formatRef(r), label: hasVariants ? label(r) : '' })),
     // título y descripción para YouTube: palabras clave al principio (marca, producto, medidas) y «instrucciones de montaje»
-    title: `${fullName(entry)}, ${subtitle}`.slice(0, 100 - 3 - t('video.ytTitleEnd').length) + ` – ${t('video.ytTitleEnd')}`,
+    title: `${fullName(entry)}, ${subtitle}${tu.id ? ` (${pt(texts, `tutorials.${tu.id}`)})` : ''}`.slice(0, 100 - 3 - t('video.ytTitleEnd').length) + ` – ${t('video.ytTitleEnd')}`,
     intro: t('video.ytIntro', { name: `${fullName(entry)} ${subtitle}`, ref: formatRef(P.reference) }),
     linkLabel: t('video.ytLink'), moreLabel: t('video.ytMore'), siteUrl: SITE_URL,
     hashtags: [fullName(entry).split(' ')[0], P.name, t('video.ytTag')].map(h => `#${h.replace(/[^\p{L}\p{N}]/gu, '')}`),
@@ -164,7 +166,7 @@ async function init() {
     tagline: t('home.tagline'),
     duration: plan.total, durationIso: iso(plan.total),
     chapters: chs.map(c => ({ at: clock(c.start), start: c.start, title: c.title })),
-    clips: plan.segs.map(s => ({ name: titles[s.step], startOffset: Math.round(s.start * 10) / 10, endOffset: Math.round(s.end * 10) / 10, url: `${guideUrl}#${stepHash(tu, P.steps[s.step].id)}` })),
+    clips: plan.segs.map(s => ({ name: titles[s.step], startOffset: Math.round(s.start * 10) / 10, endOffset: Math.round(s.end * 10) / 10, url: `${pageUrl}#${stepHash(tu, P.steps[s.step].id)}` })),
   };
   Object.assign(window, { __video: { frames: plan.frames, fps: plan.opts.fps, meta, frame } });
   document.body.dataset.ready = '1';
