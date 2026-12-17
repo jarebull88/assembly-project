@@ -1,0 +1,9 @@
+{
+  "_nota": "Texto del canal de YouTube (en inglés). Se pega en YouTube Studio → Personalización → Información básica. Imágenes: logo.png (foto de perfil) y banner.png; se regeneran con `npm run video -- --channel`.",
+  "nombre": "houssembly",
+  "descripcion": "Free step-by-step 3D assembly instructions for IKEA furniture.\n\nEvery guide shows each step as a clear 3D animation: which part to pick up, where it goes and how it fits. No manuals to decode, no guesswork.\n\n▶ Interactive guides you can rotate, zoom and follow at your own pace: https://houssembly.com\n\nNew assembly videos for LACK, KALLAX, BILLY, RAGGBERG and more.\n\nIndependent project, not affiliated with or sponsored by IKEA.",
+  "palabras_clave": "ikea assembly instructions, how to assemble ikea furniture, ikea furniture assembly, ikea manual, assembly guide, 3D assembly instructions, ikea lack, ikea kallax, ikea billy, ikea raggberg",
+  "enlaces": [{ "titulo": "houssembly.com", "url": "https://houssembly.com" }],
+  "pais": "ES",
+  "idioma": "en"
+}
