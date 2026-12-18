@@ -7,22 +7,18 @@
  *
  * <NOMBRE> es el nombre del producto (LACK, KALLAX…): entran los vídeos de `video/<id>/<idioma>/*.youtube.json` (los que sube
  * `npm run youtube`) de todos los productos con ese nombre. Crear listas exige el permiso amplio `youtube` (el de subir no
- * basta): se usa en el momento y no se guarda ningún token. Si la lista ya existe (mismo título) solo añade los que faltan.
+ * basta): se autoriza una vez y el permiso se guarda en houssembly-secrets (youtube-token-full.json, ver youtube-full.ts). Si la lista ya existe (mismo título) solo añade los que faltan.
  */
-import { createHash, randomBytes } from 'node:crypto';
-import { existsSync, readdirSync, readFileSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
-import { credentialDirs, findCredentialDir, parseAuthPaste, parseClient, planPlaylist } from './youtube-lib';
+import { authUrl, exchange, savedAccess } from './youtube-full';
+import { credentialDirs, findCredentialDir, parseClient, planPlaylist } from './youtube-lib';
 
 const args = process.argv.slice(2);
 const opt = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined; };
 const NAME = args.find((a, i) => !a.startsWith('--') && !['--lang', '--privacy', '--auth-code'].includes(args[i - 1] ?? ''));
 const lang = opt('lang') ?? 'en', privacy = opt('privacy') ?? 'private';
-const SCOPE = 'https://www.googleapis.com/auth/youtube', REDIRECT = 'http://127.0.0.1:8085';
-const PENDING = join(tmpdir(), 'houssembly-youtube-playlist-pending.json');
 const fail = (m: string): never => { console.error(m); process.exit(1); };
-const b64 = (b: Buffer) => b.toString('base64url');
 if (!NAME) fail('Uso: npm run youtube:playlist -- <NOMBRE> [--dry-run | --auth-url | --auth-code <dirección>]');
 if (!['private', 'unlisted', 'public'].includes(privacy)) fail('--privacy debe ser private, unlisted o public');
 
@@ -51,24 +47,13 @@ const client = parseClient(readFileSync(join(dir!, 'youtube-client.json'), 'utf8
 
 async function main() {
   if (args.includes('--auth-url')) {
-    const verifier = b64(randomBytes(48)), state = b64(randomBytes(16));
-    writeFileSync(PENDING, JSON.stringify({ verifier, state }), { mode: 0o600 });
-    console.log(`Abre este enlace con la cuenta del canal y autoriza (permiso amplio, de un solo uso):\n\n${client.auth_uri}?${new URLSearchParams({
-      client_id: client.client_id, redirect_uri: REDIRECT, response_type: 'code', scope: SCOPE, prompt: 'consent', state,
-      code_challenge: b64(createHash('sha256').update(verifier).digest()), code_challenge_method: 'S256' })}\n\nGoogle te llevará a una página que da error: es normal. Copia la dirección COMPLETA y pégala.`);
+    console.log(`Abre este enlace con la cuenta del canal y autoriza (permiso amplio, se guarda en el repositorio privado):\n\n${authUrl(client)}\n\nGoogle te llevará a una página que da error: es normal. Copia la dirección COMPLETA y pégala.`);
     return;
   }
   const pasted = opt('auth-code');
-  if (!pasted) fail('Falta --auth-url o --auth-code <dirección>');
-  if (!existsSync(PENDING)) fail('Primero ejecuta --auth-url (en esta misma sesión).');
-  const p = JSON.parse(readFileSync(PENDING, 'utf8')) as { verifier: string; state: string };
-  const { code, state } = parseAuthPaste(pasted!);
-  if (state && state !== p.state) fail('El «state» no coincide: usa el enlace más reciente de --auth-url.');
-  const r = await fetch(client.token_uri, { method: 'POST', body: new URLSearchParams({
-    client_id: client.client_id, client_secret: client.client_secret, grant_type: 'authorization_code', code, code_verifier: p.verifier, redirect_uri: REDIRECT }) });
-  const tok = await r.json() as { access_token?: string; error?: string; error_description?: string };
-  if (!r.ok || !tok.access_token) fail(`OAuth: ${tok.error ?? r.status} ${tok.error_description ?? ''}`);
-  const auth = { authorization: `Bearer ${tok.access_token}` };
+  const access = pasted ? await exchange(client, dir!, pasted) : await savedAccess(client, dir!);
+  if (!access) fail('Falta el permiso amplio: ejecuta --auth-url y después --auth-code <dirección> (solo la primera vez).');
+  const auth = { authorization: `Bearer ${access}` };
   const api = async (res: Response, what: string) => { if (!res.ok) throw new Error(`${what}: HTTP ${res.status} ${(await res.text()).slice(0, 500)}`); return res.json() as Promise<any>; };
 
   // ¿ya existe una lista con ese título?

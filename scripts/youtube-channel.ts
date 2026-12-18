@@ -6,22 +6,17 @@
  *   npm run youtube:channel -- --auth-code '<dirección>'   recibe la dirección a la que Google redirige y APLICA los cambios
  *
  * Usa el alcance completo `youtube`, que el de subir vídeos no cubre (channels.update y channelBanners.insert). Ese permiso se
- * usa en el momento y NO se guarda: no se escribe ningún token en disco. La foto de perfil no se puede cambiar por la API.
+ * autoriza una vez y se guarda en houssembly-secrets (youtube-token-full.json, ver youtube-full.ts). La foto de perfil no se puede cambiar por la API.
  * Lee assets/youtube/banner.png y assets/youtube/canal.json (se generan con `npm run video -- --channel`).
  */
-import { createHash, randomBytes } from 'node:crypto';
-import { existsSync, readFileSync, statSync, writeFileSync } from 'node:fs';
-import { tmpdir } from 'node:os';
+import { existsSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
-import { channelKeywords, credentialDirs, findCredentialDir, parseAuthPaste, parseClient } from './youtube-lib';
+import { authUrl, exchange, savedAccess } from './youtube-full';
+import { channelKeywords, credentialDirs, findCredentialDir, parseClient } from './youtube-lib';
 
 const args = process.argv.slice(2);
 const opt = (n: string) => { const i = args.indexOf(`--${n}`); return i >= 0 ? args[i + 1] : undefined; };
-const SCOPE = 'https://www.googleapis.com/auth/youtube';
-const REDIRECT = 'http://127.0.0.1:8085';
-const PENDING = join(tmpdir(), 'houssembly-youtube-channel-pending.json');
 const fail = (m: string): never => { console.error(m); process.exit(1); };
-const b64 = (b: Buffer) => b.toString('base64url');
 
 const canal = JSON.parse(readFileSync('assets/youtube/canal.json', 'utf8')) as { descripcion: string; palabras_clave: string; idioma: string };
 const BANNER = 'assets/youtube/banner.png';
@@ -41,25 +36,13 @@ const client = parseClient(readFileSync(join(dir!, 'youtube-client.json'), 'utf8
 
 async function main() {
   if (args.includes('--auth-url')) {
-    const verifier = b64(randomBytes(48)), state = b64(randomBytes(16));
-    writeFileSync(PENDING, JSON.stringify({ verifier, state }), { mode: 0o600 });
-    console.log(`Abre este enlace con la cuenta del canal y autoriza (permiso amplio, de un solo uso):\n\n${client.auth_uri}?${new URLSearchParams({
-      client_id: client.client_id, redirect_uri: REDIRECT, response_type: 'code', scope: SCOPE, prompt: 'consent', state,
-      code_challenge: b64(createHash('sha256').update(verifier).digest()), code_challenge_method: 'S256',
-    })}\n\nGoogle te llevará a una página que da error: es normal. Copia la dirección COMPLETA y pégala.`);
+    console.log(`Abre este enlace con la cuenta del canal y autoriza (permiso amplio, se guarda en el repositorio privado):\n\n${authUrl(client)}\n\nGoogle te llevará a una página que da error: es normal. Copia la dirección COMPLETA y pégala.`);
     return;
   }
   const pasted = opt('auth-code');
-  if (!pasted) fail('Uso: --dry-run | --auth-url | --auth-code <dirección>');
-  if (!existsSync(PENDING)) fail('Primero ejecuta --auth-url (en esta misma sesión).');
-  const p = JSON.parse(readFileSync(PENDING, 'utf8')) as { verifier: string; state: string };
-  const { code, state } = parseAuthPaste(pasted!);
-  if (state && state !== p.state) fail('El «state» no coincide: usa el enlace más reciente de --auth-url.');
-  const r = await fetch(client.token_uri, { method: 'POST', body: new URLSearchParams({
-    client_id: client.client_id, client_secret: client.client_secret, grant_type: 'authorization_code', code, code_verifier: p.verifier, redirect_uri: REDIRECT }) });
-  const tok = await r.json() as { access_token?: string; error?: string; error_description?: string };
-  if (!r.ok || !tok.access_token) fail(`OAuth: ${tok.error ?? r.status} ${tok.error_description ?? ''}`);
-  const auth = { authorization: `Bearer ${tok.access_token}` };
+  const access = pasted ? await exchange(client, dir!, pasted) : await savedAccess(client, dir!);
+  if (!access) fail('Falta el permiso amplio: ejecuta --auth-url y después --auth-code <dirección> (solo la primera vez).');
+  const auth = { authorization: `Bearer ${access}` };
   const api = async (res: Response, what: string) => { if (!res.ok) throw new Error(`${what}: HTTP ${res.status} ${(await res.text()).slice(0, 500)}`); return res.json() as Promise<any>; };
 
   // canal actual: se conserva todo lo que ya tiene (título, país…) y solo se cambian descripción, palabras clave, idioma y banner
