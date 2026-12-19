@@ -1,0 +1,76 @@
+{
+  "subtitle": "Bed frame, pine, 90x200 cm",
+  "parts": {
+    "hp-l-b": "Headboard post",
+    "fp-l-b": "Foot leg",
+    "hp-l-k": "Leg block",
+    "top-a": "Back board of the top rail",
+    "top-b": "Front board of the top rail",
+    "hr-r": "Headboard rail",
+    "fr-r": "Foot rail",
+    "sr-l-r": "Side rail",
+    "sp-b": "Short cross rail",
+    "slats": "Slatted base (not included)"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat-blade and a Phillips screwdriver (not included). Both Allen keys and the handle are in the box.",
+    "no-slats": "The slatted base and the mattress are sold separately.",
+    "flush": "The block sits flush with the edge of the leg.",
+    "slats": "The 4 dowels are only needed with a roll-out slatted base; with a framed base, leave them out."
+  },
+  "tools": {
+    "screwdriver-flat": "flat-blade screwdriver",
+    "screwdriver-cross": "Phillips screwdriver"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "On a soft surface, insert two short dowels into the back board of the headboard's top rail."
+    },
+    "paso-2": {
+      "title": "Place the front board on top, fitted onto the dowels."
+    },
+    "paso-3": {
+      "title": "Join the two boards with two 100217 screws and the Z key."
+    },
+    "paso-4": {
+      "title": "Insert the ten long dowels into the ends of the three rails."
+    },
+    "paso-5": {
+      "title": "Insert two short dowels into each post and each leg."
+    },
+    "paso-6": {
+      "title": "Fit a block onto the dowels of each post and leg, and screw it on with a 100217 screw."
+    },
+    "paso-7": {
+      "title": "Assemble the headboard and the foot end lying down: posts and legs against the rails, with the twelve long screws and the Allen key in its handle."
+    },
+    "paso-8": {
+      "title": "Insert a long dowel in each corner, on the inside of the rails."
+    },
+    "paso-9": {
+      "title": "Stand the headboard up, fit both side rails and fix each one with a 120209 bolt and a barrel nut."
+    },
+    "paso-10": {
+      "title": "Fit the foot end and fix it to the side rails with a 120209 bolt and a barrel nut on each side."
+    },
+    "paso-11": {
+      "title": "Drive a 100217 screw into each corner, from the inside of the side rails."
+    },
+    "paso-12": {
+      "title": "Screw a bracket onto each end of the short cross rail."
+    },
+    "paso-13": {
+      "title": "Hang the short cross rail from the steps of the side rails and screw each bracket with two 109594 screws."
+    },
+    "paso-14": {
+      "title": "Insert the four long dowels into the steps of the side rails and roll out the slatted base."
+    },
+    "fin": {
+      "title": "Done! The bed is assembled."
+    }
+  }
+}

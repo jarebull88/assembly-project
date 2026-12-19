@@ -1,0 +1,76 @@
+{
+  "subtitle": "Struttura letto, pino, 90x200 cm",
+  "parts": {
+    "hp-l-b": "Montante della testiera",
+    "fp-l-b": "Gamba della pediera",
+    "hp-l-k": "Blocchetto della gamba",
+    "top-a": "Asse posteriore della traversa alta",
+    "top-b": "Asse anteriore della traversa alta",
+    "hr-r": "Traversa della testiera",
+    "fr-r": "Traversa della pediera",
+    "sr-l-r": "Longherone",
+    "sp-b": "Traversa corta",
+    "slats": "Rete (non inclusa)"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti servono un cacciavite a taglio e uno a croce (non inclusi). Le due chiavi a brugola e l'impugnatura sono nella confezione.",
+    "no-slats": "La rete e il materasso sono venduti separatamente.",
+    "flush": "Il blocchetto è a filo con il bordo della gamba.",
+    "slats": "I 4 tasselli servono solo con una rete a doghe arrotolabile; con una rete con telaio, non metterli."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio",
+    "screwdriver-cross": "cacciavite a croce"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, inserisci due tasselli corti nell'asse posteriore della traversa alta della testiera."
+    },
+    "paso-2": {
+      "title": "Appoggia sopra l'asse anteriore, incastrata sui tasselli."
+    },
+    "paso-3": {
+      "title": "Unisci le due assi con due viti 100217 e la chiave a Z."
+    },
+    "paso-4": {
+      "title": "Inserisci i dieci tasselli lunghi nelle estremità delle tre traverse."
+    },
+    "paso-5": {
+      "title": "Inserisci due tasselli corti in ogni montante e in ogni gamba."
+    },
+    "paso-6": {
+      "title": "Metti un blocchetto su ogni montante e ogni gamba, incastrato sui tasselli, e avvitalo con una vite 100217."
+    },
+    "paso-7": {
+      "title": "Monta testiera e pediera sdraiate: montanti e gambe contro le traverse, con le dodici viti lunghe e la chiave a brugola nella sua impugnatura."
+    },
+    "paso-8": {
+      "title": "Inserisci un tassello lungo in ogni angolo, all'interno delle traverse."
+    },
+    "paso-9": {
+      "title": "Metti in piedi la testiera, incastra i due longheroni e fissa ciascuno con un bullone 120209 e un dado a barilotto."
+    },
+    "paso-10": {
+      "title": "Metti la pediera e fissala ai longheroni con un bullone 120209 e un dado a barilotto per lato."
+    },
+    "paso-11": {
+      "title": "Metti una vite 100217 in ogni angolo, dall'interno dei longheroni."
+    },
+    "paso-12": {
+      "title": "Avvita una squadretta a ogni estremità della traversa corta."
+    },
+    "paso-13": {
+      "title": "Appendi la traversa corta ai gradini dei longheroni e avvita ogni squadretta con due viti 109594."
+    },
+    "paso-14": {
+      "title": "Inserisci i quattro tasselli lunghi nei gradini dei longheroni e srotola la rete."
+    },
+    "fin": {
+      "title": "Fatto! Il letto è montato."
+    }
+  }
+}

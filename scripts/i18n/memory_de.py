@@ -706,4 +706,10 @@ MEMORY = {
 "Une el larguero del medio al travesaño del cabecero con dos pernos 120208 y dos tuercas de barril.": "Befestige den Mittelbalken mit zwei Bolzen 120208 und zwei Quermuttern an der Querstrebe des Kopfteils.",
 "Une las dos tablas con cuatro tornillos 100217 y la llave en Z.": "Verbinde die beiden Bretter mit vier Schrauben 100217 und dem Z-Schlüssel.",
 "¡Listo! La cama está montada.": "Fertig! Das Bett ist montiert.",
+"Atornilla una escuadra en cada punta del travesaño corto.": "Schraube an jedes Ende der kurzen Querstrebe einen Winkel.",
+"Cuelga el travesaño corto de los escalones de los largueros y atornilla cada escuadra con dos tornillos 109594.": "Hänge die kurze Querstrebe in die Stufen der Seitenteile ein und schraube jeden Winkel mit zwei Schrauben 109594 fest.",
+"Estructura de cama, pino, 90x200 cm": "Bettgestell, Kiefer, 90x200 cm",
+"Las 4 espigas solo hacen falta con un somier enrollable de láminas sueltas; con un somier de marco, no las pongas.": "Die 4 Dübel brauchst du nur für einen Rolllattenrost; bei einem Rahmenlattenrost lässt du sie weg.",
+"Mete las cuatro espigas largas en los escalones de los largueros y extiende el somier.": "Stecke die vier langen Dübel in die Stufen der Seitenteile und rolle den Lattenrost aus.",
+"Une las dos tablas con dos tornillos 100217 y la llave en Z.": "Verbinde die beiden Bretter mit zwei Schrauben 100217 und dem Z-Schlüssel.",
 }

@@ -1,0 +1,76 @@
+{
+  "subtitle": "Structure de lit, pin, 90x200 cm",
+  "parts": {
+    "hp-l-b": "Montant de la tête de lit",
+    "fp-l-b": "Pied du pied de lit",
+    "hp-l-k": "Tasseau du pied",
+    "top-a": "Planche arrière de la traverse haute",
+    "top-b": "Planche avant de la traverse haute",
+    "hr-r": "Traverse de la tête de lit",
+    "fr-r": "Traverse du pied de lit",
+    "sr-l-r": "Longeron",
+    "sp-b": "Traverse courte",
+    "slats": "Sommier (non fourni)"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Vous avez besoin d'un tournevis plat et d'un tournevis cruciforme (non fournis). Les deux clés Allen et le manche sont fournis.",
+    "no-slats": "Le sommier et le matelas sont vendus séparément.",
+    "flush": "Le tasseau affleure le chant du pied.",
+    "slats": "Les 4 chevilles ne servent qu'avec un sommier à lattes à dérouler ; avec un sommier à cadre, ne les mettez pas."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat",
+    "screwdriver-cross": "tournevis cruciforme"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Sur une surface douce, insérez deux chevilles courtes dans la planche arrière de la traverse haute de la tête de lit."
+    },
+    "paso-2": {
+      "title": "Posez la planche avant dessus, emboîtée sur les chevilles."
+    },
+    "paso-3": {
+      "title": "Assemblez les deux planches avec deux vis 100217 et la clé en Z."
+    },
+    "paso-4": {
+      "title": "Insérez les dix chevilles longues dans les extrémités des trois traverses."
+    },
+    "paso-5": {
+      "title": "Insérez deux chevilles courtes dans chaque montant et chaque pied."
+    },
+    "paso-6": {
+      "title": "Placez un tasseau sur chaque montant et chaque pied, emboîté sur les chevilles, et vissez-le avec une vis 100217."
+    },
+    "paso-7": {
+      "title": "Assemblez la tête et le pied de lit à plat : montants et pieds contre les traverses, avec les douze vis longues et la clé Allen dans son manche."
+    },
+    "paso-8": {
+      "title": "Insérez une cheville longue dans chaque coin, à l'intérieur des traverses."
+    },
+    "paso-9": {
+      "title": "Mettez la tête de lit debout, emboîtez les deux longerons et fixez chacun avec un boulon 120209 et un écrou cylindrique."
+    },
+    "paso-10": {
+      "title": "Mettez le pied de lit et fixez-le aux longerons avec un boulon 120209 et un écrou cylindrique de chaque côté."
+    },
+    "paso-11": {
+      "title": "Mettez une vis 100217 dans chaque coin, à l'intérieur des longerons."
+    },
+    "paso-12": {
+      "title": "Vissez une équerre à chaque extrémité de la traverse courte."
+    },
+    "paso-13": {
+      "title": "Accrochez la traverse courte aux marches des longerons et vissez chaque équerre avec deux vis 109594."
+    },
+    "paso-14": {
+      "title": "Insérez les quatre chevilles longues dans les marches des longerons et déroulez le sommier."
+    },
+    "fin": {
+      "title": "C'est fini ! Le lit est monté."
+    }
+  }
+}

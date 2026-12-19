@@ -706,4 +706,10 @@ MEMORY = {
 "Une el larguero del medio al travesaño del cabecero con dos pernos 120208 y dos tuercas de barril.": "Fissa la trave centrale alla traversa della testiera con due bulloni 120208 e due dadi a barilotto.",
 "Une las dos tablas con cuatro tornillos 100217 y la llave en Z.": "Unisci le due assi con quattro viti 100217 e la chiave a Z.",
 "¡Listo! La cama está montada.": "Fatto! Il letto è montato.",
+"Atornilla una escuadra en cada punta del travesaño corto.": "Avvita una squadretta a ogni estremità della traversa corta.",
+"Cuelga el travesaño corto de los escalones de los largueros y atornilla cada escuadra con dos tornillos 109594.": "Appendi la traversa corta ai gradini dei longheroni e avvita ogni squadretta con due viti 109594.",
+"Estructura de cama, pino, 90x200 cm": "Struttura letto, pino, 90x200 cm",
+"Las 4 espigas solo hacen falta con un somier enrollable de láminas sueltas; con un somier de marco, no las pongas.": "I 4 tasselli servono solo con una rete a doghe arrotolabile; con una rete con telaio, non metterli.",
+"Mete las cuatro espigas largas en los escalones de los largueros y extiende el somier.": "Inserisci i quattro tasselli lunghi nei gradini dei longheroni e srotola la rete.",
+"Une las dos tablas con dos tornillos 100217 y la llave en Z.": "Unisci le due assi con due viti 100217 e la chiave a Z.",
 }

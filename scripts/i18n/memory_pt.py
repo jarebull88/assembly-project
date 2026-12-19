@@ -706,4 +706,10 @@ MEMORY = {
 "Une el larguero del medio al travesaño del cabecero con dos pernos 120208 y dos tuercas de barril.": "Fixa a trave central à travessa da cabeceira com dois pernos 120208 e duas porcas cilíndricas.",
 "Une las dos tablas con cuatro tornillos 100217 y la llave en Z.": "Une as duas tábuas com quatro parafusos 100217 e a chave em Z.",
 "¡Listo! La cama está montada.": "Pronto! A cama está montada.",
+"Atornilla una escuadra en cada punta del travesaño corto.": "Aparafusa um esquadro em cada ponta da travessa curta.",
+"Cuelga el travesaño corto de los escalones de los largueros y atornilla cada escuadra con dos tornillos 109594.": "Pendura a travessa curta nos degraus das longarinas e aparafusa cada esquadro com dois parafusos 109594.",
+"Estructura de cama, pino, 90x200 cm": "Estrutura de cama, pinho, 90x200 cm",
+"Las 4 espigas solo hacen falta con un somier enrollable de láminas sueltas; con un somier de marco, no las pongas.": "As 4 cavilhas só são precisas com um estrado de ripas enrolável; com um estrado com estrutura, não as ponhas.",
+"Mete las cuatro espigas largas en los escalones de los largueros y extiende el somier.": "Coloca as quatro cavilhas compridas nos degraus das longarinas e desenrola o estrado.",
+"Une las dos tablas con dos tornillos 100217 y la llave en Z.": "Une as duas tábuas com dois parafusos 100217 e a chave em Z.",
 }

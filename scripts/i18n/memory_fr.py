@@ -705,4 +705,10 @@ MEMORY = {
 "Une el larguero del medio al travesaño del cabecero con dos pernos 120208 y dos tuercas de barril.": "Fixez la poutre centrale à la traverse de la tête de lit avec deux boulons 120208 et deux écrous cylindriques.",
 "Une las dos tablas con cuatro tornillos 100217 y la llave en Z.": "Assemblez les deux planches avec quatre vis 100217 et la clé en Z.",
 "¡Listo! La cama está montada.": "C'est fini ! Le lit est monté.",
+"Atornilla una escuadra en cada punta del travesaño corto.": "Vissez une équerre à chaque extrémité de la traverse courte.",
+"Cuelga el travesaño corto de los escalones de los largueros y atornilla cada escuadra con dos tornillos 109594.": "Accrochez la traverse courte aux marches des longerons et vissez chaque équerre avec deux vis 109594.",
+"Estructura de cama, pino, 90x200 cm": "Structure de lit, pin, 90x200 cm",
+"Las 4 espigas solo hacen falta con un somier enrollable de láminas sueltas; con un somier de marco, no las pongas.": "Les 4 chevilles ne servent qu'avec un sommier à lattes à dérouler ; avec un sommier à cadre, ne les mettez pas.",
+"Mete las cuatro espigas largas en los escalones de los largueros y extiende el somier.": "Insérez les quatre chevilles longues dans les marches des longerons et déroulez le sommier.",
+"Une las dos tablas con dos tornillos 100217 y la llave en Z.": "Assemblez les deux planches avec deux vis 100217 et la clé en Z.",
 }
