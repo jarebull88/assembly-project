@@ -324,12 +324,12 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-40525275", "added": "2026-12-13T22:58:19Z", "addon": True, "brand": "IKEA", "name": "BILLY", "reference": "40525275", "category": "storage",
-    "media": {"photo": "photo.png"},
+    "media": {"photo": "photo.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-blanco-40525275/",
     "variants": [
-        {"reference": "80477395", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-efecto-roble-80477395/"},
-        {"reference": "00508664", "photo": "photo-nogal.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-marron-efecto-nogal-00508664/"},
-        {"reference": "60477358", "photo": "photo-negro-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-negro-efecto-roble-60477358/"},
+        {"reference": "80477395", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-efecto-roble-80477395/"},
+        {"reference": "00508664", "photo": "photo-nogal.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-marron-efecto-nogal-00508664/"},
+        {"reference": "60477358", "photo": "photo-negro-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-negro-efecto-roble-60477358/"},
     ],
     # va encima de las BILLY de 40 cm de ancho y 28 de fondo (40x28x106 y 40x28x202)
     "related": ["10522037", "50522040"],

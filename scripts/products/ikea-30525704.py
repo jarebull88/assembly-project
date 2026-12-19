@@ -349,11 +349,11 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-30525704", "added": "2026-12-13T23:07:18Z", "brand": "IKEA", "name": "BILLY", "reference": "30525704", "category": "storage",
-    "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-blanco-30525704/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
     "variants": [
-        {"reference": "70525702", "photo": "photo-negro-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-negro-efecto-roble-70525702/"},
+        {"reference": "70525702", "photo": "photo-negro-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-negro-efecto-roble-70525702/"},
     ],
     # el altillo de 40 × 39 va encima de esta librería (misma anchura y fondo)
     "related": ["90525720"],

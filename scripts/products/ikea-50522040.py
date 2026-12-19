@@ -350,14 +350,14 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-50522040", "added": "2026-12-13T12:57:39Z", "brand": "IKEA", "name": "BILLY", "reference": "50522040", "category": "storage",
-    "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-blanco-50522040/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
     "variants": [
-        {"reference": "40594928", "photo": "photo-azul.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-azul-40594928/"},
-        {"reference": "60477382", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-efecto-roble-60477382/"},
-        {"reference": "80508641", "photo": "photo-nogal.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-marron-efecto-nogal-80508641/"},
-        {"reference": "70477334", "photo": "photo-negro-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-negro-efecto-roble-70477334/"},
+        {"reference": "40594928", "photo": "photo-azul.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-azul-40594928/"},
+        {"reference": "60477382", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-efecto-roble-60477382/"},
+        {"reference": "80508641", "photo": "photo-nogal.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-marron-efecto-nogal-80508641/"},
+        {"reference": "70477334", "photo": "photo-negro-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-negro-efecto-roble-70477334/"},
     ],
     "manual": "AA-2287624-3",
     "dimensions": {"width_cm": 40, "depth_cm": 28, "height_cm": 202},

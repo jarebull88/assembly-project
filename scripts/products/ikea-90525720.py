@@ -324,10 +324,10 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-90525720", "added": "2026-12-13T23:03:48Z", "addon": True, "brand": "IKEA", "name": "BILLY", "reference": "90525720", "category": "storage",
-    "media": {"photo": "photo.png"},
+    "media": {"photo": "photo.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-blanco-90525720/",
     "variants": [
-        {"reference": "30525718", "photo": "photo-negro-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-negro-efecto-roble-30525718/"},
+        {"reference": "30525718", "photo": "photo-negro-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-negro-efecto-roble-30525718/"},
     ],
     # 40 × 39: la relación con la BILLY 40x39x202 (30525704) está declarada en la librería
     "related": [],

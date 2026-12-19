@@ -104,11 +104,11 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-30449908", "added": "2026-12-14T15:40:00Z", "brand": "IKEA", "name": "LACK", "reference": "30449908", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-auxiliar-blanco-30449908/",
     "variants": [
-        {"reference": "70319028", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-auxiliar-efecto-roble-tinte-blanco-70319028/"},
-        {"reference": "80104268", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-auxiliar-negro-marron-80104268/"},
+        {"reference": "70319028", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-auxiliar-efecto-roble-tinte-blanco-70319028/"},
+        {"reference": "80104268", "photo": "photo-negro-marron.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-auxiliar-negro-marron-80104268/"},
     ],
     "dimensions": {"width_cm": 55, "depth_cm": 55, "height_cm": 45},
     "assembly": {"people": 1, "wallFix": False, "tools": [], "difficulty": 1},

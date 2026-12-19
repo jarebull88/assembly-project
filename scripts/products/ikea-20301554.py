@@ -320,12 +320,12 @@ wall_screw_sino(steps, model, node)
 
 product = {
     "id": "ikea-20301554", "added": "2026-12-11T10:26:39Z", "brand": "IKEA", "name": "KALLAX", "reference": "20301554", "category": "storage",
-    "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-20301554/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
     "variants": [
-        {"reference": "70309840", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-70309840/"},
-        {"reference": "80395875", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-80395875/"},
+        {"reference": "70309840", "photo": "photo-negro-marron.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-70309840/"},
+        {"reference": "80395875", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-80395875/"},
     ],
     "manual": "AA-2731124-1",
     "dimensions": {"width_cm": 41.5, "depth_cm": 39, "height_cm": 40.7, "compartment_cm": 33.5},

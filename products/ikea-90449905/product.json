@@ -6,19 +6,19 @@
   "reference": "90449905",
   "category": "furniture",
   "media": {
-    "photo": "photo.jpg",
-    "dimensions": "dimensions.png"
+    "photo": "photo.webp",
+    "dimensions": "dimensions.webp"
   },
   "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-centro-blanco-90449905/",
   "variants": [
     {
       "reference": "50319029",
-      "photo": "photo-roble.jpg",
+      "photo": "photo-roble.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-centro-efecto-roble-tinte-blanco-50319029/"
     },
     {
       "reference": "40104294",
-      "photo": "photo-negro-marron.jpg",
+      "photo": "photo-negro-marron.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-centro-negro-marron-40104294/"
     }
   ],

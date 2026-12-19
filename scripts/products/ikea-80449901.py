@@ -247,7 +247,7 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-80449901", "added": "2026-12-14T15:10:00Z", "brand": "IKEA", "name": "LACK", "reference": "80449901", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-centro-blanco-80449901/",
     "manual": "AA-472482-3",
     "dimensions": {"width_cm": 118, "depth_cm": 78, "height_cm": 45},

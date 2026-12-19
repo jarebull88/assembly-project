@@ -6,24 +6,24 @@
   "reference": "60282186",
   "category": "furniture",
   "media": {
-    "photo": "photo.jpg",
-    "dimensions": "dimensions.png"
+    "photo": "photo.webp",
+    "dimensions": "dimensions.webp"
   },
   "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-blanco-60282186/",
   "variants": [
     {
       "reference": "60430592",
-      "photo": "photo-roble.jpg",
+      "photo": "photo-roble.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-efecto-roble-tinte-blanco-60430592/"
     },
     {
       "reference": "00592870",
-      "photo": "photo-negro-azul.jpg",
+      "photo": "photo-negro-azul.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-negro-azul-00592870/"
     },
     {
       "reference": "80430591",
-      "photo": "photo-negro-marron.jpg",
+      "photo": "photo-negro-marron.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-negro-marron-80430591/"
     }
   ],

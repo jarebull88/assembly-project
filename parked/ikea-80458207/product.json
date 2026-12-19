@@ -6,24 +6,24 @@
   "reference": "80458207",
   "category": "furniture",
   "media": {
-    "photo": "photo.png",
-    "dimensions": "dimensions.jpg"
+    "photo": "photo.webp",
+    "dimensions": "dimensions.webp"
   },
   "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-blanco-80458207/",
   "variants": [
     {
       "reference": "60458208",
-      "photo": "photo-roble.jpg",
+      "photo": "photo-roble.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-efecto-roble-tinte-blanco-60458208/"
     },
     {
       "reference": "00458206",
-      "photo": "photo-beige.jpg",
+      "photo": "photo-beige.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-beige-grisaceo-00458206/"
     },
     {
       "reference": "20458205",
-      "photo": "photo-gris-oscuro.jpg",
+      "photo": "photo-gris-oscuro.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-gris-oscuro-20458205/"
     }
   ],

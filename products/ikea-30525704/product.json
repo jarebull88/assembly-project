@@ -6,14 +6,14 @@
   "reference": "30525704",
   "category": "storage",
   "media": {
-    "photo": "photo.png",
-    "dimensions": "dimensions.png"
+    "photo": "photo.webp",
+    "dimensions": "dimensions.webp"
   },
   "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-blanco-30525704/",
   "variants": [
     {
       "reference": "70525702",
-      "photo": "photo-negro-roble.jpg",
+      "photo": "photo-negro-roble.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-negro-efecto-roble-70525702/"
     }
   ],

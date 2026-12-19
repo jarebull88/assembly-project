@@ -211,7 +211,7 @@ step("fin", 14, "done", END, [], use=("bare", "wall"))
 
 product = {
     "id": "ikea-00611128", "added": "2026-12-17T09:30:00Z", "brand": "IKEA", "name": "RAGGBERG", "reference": "00611128", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/raggberg-perchero-estante-pino-00611128/",
     "manual": "AA-2550269-3",
     "dimensions": {"width_cm": 40, "depth_cm": 21, "height_cm": 17},

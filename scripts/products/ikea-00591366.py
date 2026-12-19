@@ -400,7 +400,7 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-00591366", "added": "2026-12-13T20:12:02Z", "brand": "IKEA", "name": "BOLLPOJKE", "reference": "00591366", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.jpg"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/bollpojke-escritorio-pino-blanco-00591366/",
     "manual": "AA-2571590-4",
     "dimensions": {"width_cm": 90, "depth_cm": 55, "height_cm": 75},

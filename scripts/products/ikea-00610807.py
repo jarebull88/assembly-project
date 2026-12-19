@@ -412,7 +412,7 @@ step("fin", 14, "done", END, [], notes=[{"type": "warning", "text": "notes.fragi
 
 product = {
     "id": "ikea-00610807", "added": "2026-12-16T13:00:00Z", "brand": "IKEA", "name": "KRONÖREN", "reference": "00610807", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/kronoren-mesita-noche-pino-00610807/",
     "manual": "AA-2590317-2",
     "dimensions": {"width_cm": 39, "depth_cm": 32, "height_cm": 55},

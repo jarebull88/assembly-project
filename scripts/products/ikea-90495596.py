@@ -388,10 +388,10 @@ tilt_sino(next(s_ for s_ in steps if s_["id"] == "paso-6q"), model, node, (T, t,
 
 product = {
     "id": "ikea-90495596", "added": "2026-12-04T08:53:46Z", "addon": True, "brand": "IKEA", "name": "KALLAX", "reference": "90495596", "category": "storage",
-    "media": {"photo": "photo.png"},
+    "media": {"photo": "photo.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estructura-inferior-blanco-90495596/",
     # otra referencia con el mismo manual (solo cambia el acabado); el 3D sigue blanco
-    "variants": [{"reference": "30495599", "photo": "photo-negro.png", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estructura-inferior-negro-30495599/"}],
+    "variants": [{"reference": "30495599", "photo": "photo-negro.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estructura-inferior-negro-30495599/"}],
     # va con la KALLAX 2x4 (77x147) de pie: 77 de ancho, como la base
     "related": ["80275887"],
     "manual": "AA-2703667-1",

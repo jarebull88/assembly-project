@@ -119,7 +119,7 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-59442727", "added": "2026-12-14T13:45:00Z", "brand": "IKEA", "name": "LACK", "reference": "59442727", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "dimensions": {"width_cm": 55, "depth_cm": 55, "height_cm": 45},
     "assembly": {"people": 1, "wallFix": False, "tools": [], "difficulty": 1},
     "model": model,

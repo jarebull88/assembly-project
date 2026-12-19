@@ -247,11 +247,11 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-90449905", "added": "2026-12-14T14:20:00Z", "brand": "IKEA", "name": "LACK", "reference": "90449905", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-centro-blanco-90449905/",
     "variants": [
-        {"reference": "50319029", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-centro-efecto-roble-tinte-blanco-50319029/"},
-        {"reference": "40104294", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-centro-negro-marron-40104294/"},
+        {"reference": "50319029", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-centro-efecto-roble-tinte-blanco-50319029/"},
+        {"reference": "40104294", "photo": "photo-negro-marron.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-centro-negro-marron-40104294/"},
     ],
     "manual": "AA-472482-3",
     "dimensions": {"width_cm": 90, "depth_cm": 55, "height_cm": 45},

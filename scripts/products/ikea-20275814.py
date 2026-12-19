@@ -404,13 +404,13 @@ P2["notes"] = P2.get("notes", []) + [{"type": "info", "text": "notes.d2-on-top"}
 
 product = {
     "id": "ikea-20275814", "added": "2026-12-04T09:05:43Z", "brand": "IKEA", "name": "KALLAX", "reference": "20275814", "category": "storage",
-    "media": {"photo": "photo.png"},
+    "media": {"photo": "photo.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-20275814/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
     "variants": [
-        {"reference": "60324520", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-60324520/"},
-        {"reference": "20653320", "photo": "photo-nogal.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-marron-efecto-nogal-20653320/"},
-        {"reference": "60275812", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-60275812/"},
+        {"reference": "60324520", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-60324520/"},
+        {"reference": "20653320", "photo": "photo-nogal.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-marron-efecto-nogal-20653320/"},
+        {"reference": "60275812", "photo": "photo-negro-marron.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-60275812/"},
     ],
     # va con la estructura inferior de 76 (y sus acabados): 77 de ancho, como la base
     "related": ["90495596"],

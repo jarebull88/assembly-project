@@ -135,12 +135,12 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-70337819", "added": "2026-12-16T12:00:00Z", "brand": "IKEA", "name": "GLADOM", "reference": "70337819", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/gladom-mesa-bandeja-blanco-70337819/",
     "variants": [
-        {"reference": "10534002", "photo": "photo-azul.jpg"},
-        {"reference": "70578451", "photo": "photo-gris-verdoso.jpg"},
-        {"reference": "50411990", "photo": "photo-negro.jpg"},
+        {"reference": "10534002", "photo": "photo-azul.webp"},
+        {"reference": "70578451", "photo": "photo-gris-verdoso.webp"},
+        {"reference": "50411990", "photo": "photo-negro.webp"},
     ],
     "manual": "AA-2544923-1",
     "dimensions": {"width_cm": 45, "depth_cm": 45, "height_cm": 53},

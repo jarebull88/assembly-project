@@ -350,12 +350,12 @@ wall_screw_sino(steps, model, node)
 
 product = {
     "id": "ikea-90301555", "added": "2026-12-10T12:02:49Z", "brand": "IKEA", "name": "KALLAX", "reference": "90301555", "category": "storage",
-    "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-90301555/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
     "variants": [
-        {"reference": "40395877", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-40395877/"},
-        {"reference": "40311873", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-40311873/"},
+        {"reference": "40395877", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-40395877/"},
+        {"reference": "40311873", "photo": "photo-negro-marron.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-40311873/"},
     ],
     # va con la estructura inferior de 76 (y sus acabados)
     "related": ["90495596"],

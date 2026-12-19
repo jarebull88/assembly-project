@@ -268,9 +268,9 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare", "wa
 
 product = {
     "id": "ikea-30498890", "added": "2026-12-14T18:30:00Z", "brand": "IKEA", "name": "LACK", "reference": "30498890", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/lack-mueble-tv-blanco-30498890/",
-    "variants": [{"reference": "20498937", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-mueble-tv-negro-marron-20498937/"}],
+    "variants": [{"reference": "20498937", "photo": "photo-negro-marron.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-mueble-tv-negro-marron-20498937/"}],
     "manual": "AA-2248458-3",
     "dimensions": {"width_cm": 120, "depth_cm": 35, "height_cm": 36},
     "assembly": {"people": 1, "wallFix": True, "tools": ["tools.screwdriver", "tools.screwdriver-flat", "tools.pencil"], "difficulty": 2},

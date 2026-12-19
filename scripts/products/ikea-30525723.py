@@ -324,10 +324,10 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-30525723", "added": "2026-12-13T22:55:42Z", "addon": True, "brand": "IKEA", "name": "BILLY", "reference": "30525723", "category": "storage",
-    "media": {"photo": "photo.png"},
+    "media": {"photo": "photo.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-blanco-30525723/",
     "variants": [
-        {"reference": "70525721", "photo": "photo-negro-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-negro-efecto-roble-70525721/"},
+        {"reference": "70525721", "photo": "photo-negro-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-negro-efecto-roble-70525721/"},
     ],
     # va encima de la BILLY de 80 cm de ancho y 39 de fondo (80x39x202)
     "related": ["80525711"],

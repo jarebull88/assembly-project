@@ -7,23 +7,23 @@
   "reference": "80525278",
   "category": "storage",
   "media": {
-    "photo": "photo.png"
+    "photo": "photo.webp"
   },
   "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-blanco-80525278/",
   "variants": [
     {
       "reference": "60477396",
-      "photo": "photo-roble.jpg",
+      "photo": "photo-roble.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-efecto-roble-60477396/"
     },
     {
       "reference": "30508667",
-      "photo": "photo-nogal.jpg",
+      "photo": "photo-nogal.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-marron-efecto-nogal-30508667/"
     },
     {
       "reference": "00477361",
-      "photo": "photo-negro-roble.jpg",
+      "photo": "photo-negro-roble.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/billy-altillo-negro-efecto-roble-00477361/"
     }
   ],

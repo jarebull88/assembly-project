@@ -255,13 +255,13 @@ for st_ in steps:
 
 product = {
     "id": "ikea-80458207", "added": "2026-12-12T13:46:59Z", "brand": "IKEA", "name": "PAX", "reference": "80458207", "category": "furniture",
-    "media": {"photo": "photo.png", "dimensions": "dimensions.jpg"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-blanco-80458207/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
     "variants": [
-        {"reference": "60458208", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-efecto-roble-tinte-blanco-60458208/"},
-        {"reference": "00458206", "photo": "photo-beige.jpg", "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-beige-grisaceo-00458206/"},
-        {"reference": "20458205", "photo": "photo-gris-oscuro.jpg", "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-gris-oscuro-20458205/"},
+        {"reference": "60458208", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-efecto-roble-tinte-blanco-60458208/"},
+        {"reference": "00458206", "photo": "photo-beige.webp", "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-beige-grisaceo-00458206/"},
+        {"reference": "20458205", "photo": "photo-gris-oscuro.webp", "officialUrl": "https://www.ikea.com/es/es/p/pax-estructura-armario-gris-oscuro-20458205/"},
     ],
     "manual": "AA-2174072-9",
     "dimensions": {"width_cm": 100, "depth_cm": 58, "height_cm": 236},

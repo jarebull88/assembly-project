@@ -453,12 +453,12 @@ hang_sino(steps, model, node, (W, H, T, t, D), rows=4, cols=4, step_ids=("paso-1
 
 product = {
     "id": "ikea-30275861", "added": "2026-12-11T11:31:09Z", "brand": "IKEA", "name": "KALLAX", "reference": "30275861", "category": "storage",
-    "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-blanco-30275861/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
     "variants": [
-        {"reference": "10324513", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-10324513/"},
-        {"reference": "10275862", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-10275862/"},
+        {"reference": "10324513", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-efecto-roble-tinte-blanco-10324513/"},
+        {"reference": "10275862", "photo": "photo-negro-marron.webp", "officialUrl": "https://www.ikea.com/es/es/p/kallax-estanteria-negro-marron-10275862/"},
     ],
     # va con la estructura inferior de 146 (y sus acabados): 147 de ancho sobre 146
     "related": ["40501892"],

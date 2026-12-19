@@ -330,7 +330,7 @@ for s_ in steps:
 
 product = {
     "id": "ikea-00625521", "added": "2026-12-14T11:26:55Z", "brand": "IKEA", "name": "LACK", "reference": "00625521", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/lack-mueble-tv-blanco-00625521/",
     "manual": "AA-2499216-1",
     "dimensions": {"width_cm": 90, "depth_cm": 36, "height_cm": 45},

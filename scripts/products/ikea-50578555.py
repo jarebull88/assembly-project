@@ -194,8 +194,8 @@ tutorial("b", "rc", "sq", 1)
 
 product = {
     "id": "ikea-50578555", "added": "2026-12-16T10:30:00Z", "brand": "IKEA", "name": "SONHULT", "reference": "50578555", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
-    "variants": [{"reference": "30578556", "photo": "photo-nogal.jpg"}],
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
+    "variants": [{"reference": "30578556", "photo": "photo-nogal.webp"}],
     "manual": "AA-2544762-3",
     "dimensions": {"width_cm": 70, "depth_cm": 55, "height_cm": 45},
     "assembly": {"people": 1, "wallFix": False, "tools": [], "difficulty": 1},

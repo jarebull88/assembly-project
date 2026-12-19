@@ -101,12 +101,12 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare", "wa
 
 product = {
     "id": "ikea-50282177", "added": "2026-12-14T13:55:00Z", "brand": "IKEA", "name": "LACK", "reference": "50282177", "category": "furniture",
-    "media": {"photo": "photo.jpg"},
+    "media": {"photo": "photo.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/lack-estante-pared-blanco-50282177/",
     "variants": [
-        {"reference": "60431073", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-estante-pared-efecto-roble-tinte-blanco-60431073/"},
-        {"reference": "40430588", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-estante-pared-negro-marron-40430588/"},
-        {"reference": "70595417", "photo": "photo-rojo.jpg"},
+        {"reference": "60431073", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-estante-pared-efecto-roble-tinte-blanco-60431073/"},
+        {"reference": "40430588", "photo": "photo-negro-marron.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-estante-pared-negro-marron-40430588/"},
+        {"reference": "70595417", "photo": "photo-rojo.webp"},
     ],
     "manual": "AA-200208-15",
     "dimensions": {"width_cm": 30, "depth_cm": 26, "height_cm": 5},

@@ -104,7 +104,7 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-30514791", "added": "2026-12-14T11:17:34Z", "brand": "IKEA", "name": "LACK", "reference": "30514791", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/lack-mesa-auxiliar-blanco-30514791/",
     "dimensions": {"width_cm": 35, "depth_cm": 35, "height_cm": 35},
     "assembly": {"people": 1, "wallFix": False, "tools": [], "difficulty": 1},

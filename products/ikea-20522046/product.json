@@ -6,24 +6,24 @@
   "reference": "20522046",
   "category": "storage",
   "media": {
-    "photo": "photo.png",
-    "dimensions": "dimensions.png"
+    "photo": "photo.webp",
+    "dimensions": "dimensions.webp"
   },
   "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-blanco-20522046/",
   "variants": [
     {
       "reference": "10508932",
-      "photo": "photo-roble.jpg",
+      "photo": "photo-roble.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-efecto-roble-10508932/"
     },
     {
       "reference": "50508652",
-      "photo": "photo-nogal.jpg",
+      "photo": "photo-nogal.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-marron-efecto-nogal-50508652/"
     },
     {
       "reference": "40477340",
-      "photo": "photo-negro-roble.jpg",
+      "photo": "photo-negro-roble.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-negro-efecto-roble-40477340/"
     }
   ],

@@ -11,8 +11,8 @@ products/<marca>-<referencia>/        p. ej. products/ikea-20611127/
   product.json                         datos (se publica)
   i18n/es.json, i18n/en.json           textos por idioma (se publican)
   media/                               imágenes que se muestran en la web (se publican)
-    photo.jpg                          foto sobre fondo blanco: portada, buscador, ficha
-    dimensions.png                     plano técnico con medidas (opcional)
+    photo.webp                         foto sobre fondo blanco: portada, buscador, ficha (WebP: python3 scripts/compress-media.py)
+    dimensions.webp                    plano técnico con medidas (opcional)
   source/                              material de trabajo: manual PDF, fotos originales…
                                        NO se sube al repositorio (ver .gitignore)
 ```
@@ -30,7 +30,7 @@ El nombre de la carpeta y el `id` coinciden y siguen la regla `<marca en minúsc
 | `name` | `RAGGBERG` | nombre comercial, no se traduce |
 | `reference` | `20611127` | 8 dígitos sin puntos; la web muestra `206.111.27` |
 | `category` | `lighting` | clave traducida en `src/i18n/<lang>.json → categories` |
-| `media` | `{ "photo": "photo.jpg" }` | rutas dentro de `media/` |
+| `media` | `{ "photo": "photo.webp" }` | rutas dentro de `media/` |
 | `officialUrl` | `https://www.ikea.com/…` | ficha de la tienda de origen (informativo: el botón de la ficha busca el nombre en la web de IKEA del país del visitante, porque la referencia cambia de un país a otro) |
 | `manual` | `AA-2550268-2` | código del manual (referencia interna, no se enlaza) |
 

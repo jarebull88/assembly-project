@@ -6,14 +6,14 @@
   "reference": "30498890",
   "category": "furniture",
   "media": {
-    "photo": "photo.jpg",
-    "dimensions": "dimensions.png"
+    "photo": "photo.webp",
+    "dimensions": "dimensions.webp"
   },
   "officialUrl": "https://www.ikea.com/es/es/p/lack-mueble-tv-blanco-30498890/",
   "variants": [
     {
       "reference": "20498937",
-      "photo": "photo-negro-marron.jpg",
+      "photo": "photo-negro-marron.webp",
       "officialUrl": "https://www.ikea.com/es/es/p/lack-mueble-tv-negro-marron-20498937/"
     }
   ],

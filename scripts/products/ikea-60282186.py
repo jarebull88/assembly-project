@@ -238,12 +238,12 @@ steps.append({"id": "fin-h", "duration": 14, "camera": "done-h", "use": ["bare",
 COMMON = ["piezas", "paso-1"]
 product = {
     "id": "ikea-60282186", "added": "2026-12-14T17:00:00Z", "brand": "IKEA", "name": "LACK", "reference": "60282186", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-blanco-60282186/",
     "variants": [
-        {"reference": "60430592", "photo": "photo-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-efecto-roble-tinte-blanco-60430592/"},
-        {"reference": "00592870", "photo": "photo-negro-azul.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-negro-azul-00592870/"},
-        {"reference": "80430591", "photo": "photo-negro-marron.jpg", "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-negro-marron-80430591/"},
+        {"reference": "60430592", "photo": "photo-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-efecto-roble-tinte-blanco-60430592/"},
+        {"reference": "00592870", "photo": "photo-negro-azul.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-negro-azul-00592870/"},
+        {"reference": "80430591", "photo": "photo-negro-marron.webp", "officialUrl": "https://www.ikea.com/es/es/p/lack-estanteria-pared-negro-marron-80430591/"},
     ],
     "manual": "AA-2699147-2",
     "dimensions": {"width_cm": 30, "depth_cm": 28, "height_cm": 190},

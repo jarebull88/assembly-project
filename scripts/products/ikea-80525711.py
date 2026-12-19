@@ -350,11 +350,11 @@ steps.append({"id": "fin", "duration": 14, "camera": "done", "use": ["bare"], "s
 
 product = {
     "id": "ikea-80525711", "added": "2026-12-13T15:18:52Z", "brand": "IKEA", "name": "BILLY", "reference": "80525711", "category": "storage",
-    "media": {"photo": "photo.png", "dimensions": "dimensions.png"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-blanco-80525711/",
     # otras referencias con el mismo manual (solo cambia el acabado); el 3D sigue blanco
     "variants": [
-        {"reference": "20525709", "photo": "photo-negro-roble.jpg", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-negro-efecto-roble-20525709/"},
+        {"reference": "20525709", "photo": "photo-negro-roble.webp", "officialUrl": "https://www.ikea.com/es/es/p/billy-libreria-negro-efecto-roble-20525709/"},
     ],
     "manual": "AA-2292949-2",
     "dimensions": {"width_cm": 80, "depth_cm": 39, "height_cm": 202},

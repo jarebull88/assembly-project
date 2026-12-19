@@ -280,7 +280,7 @@ for st_ in steps:
 
 product = {
     "id": "ikea-20611127", "added": "2026-12-02T17:40:54Z", "brand": "IKEA", "name": "RAGGBERG", "reference": "20611127", "category": "furniture",
-    "media": {"photo": "photo.jpg", "dimensions": "dimensions.jpg"},
+    "media": {"photo": "photo.webp", "dimensions": "dimensions.webp"},
     "officialUrl": "https://www.ikea.com/es/es/p/raggberg-banco-zapatero-pino-20611127/",
     "manual": "AA-2550268-2",
     "dimensions": {"width_cm": 60, "depth_cm": 35, "height_cm": 45, "shelf_height_cm": 16},
