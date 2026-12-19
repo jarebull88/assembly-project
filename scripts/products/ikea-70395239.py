@@ -37,66 +37,75 @@ PX = W / 2 - PT / 2                   # centro de la tabla del poste
 BX = W / 2 - PT - PT / 2              # centro del taco (por dentro del poste)
 HZ, FZ = -L / 2 + PD / 2, L / 2 - PD / 2
 RL = W - 2 * PT                       # travesaños entre postes
-Y0, Y1 = 0.20, 0.30                   # travesaños y largueros
+Y0, Y1 = 0.20, 0.30                   # tabla de fuera de travesaños y largueros
 RT = 0.022
-LEDGE = (0.228, 0.25)                 # listón para el somier
-SRX = BX                              # largueros por dentro de los postes, encima del taco
-SRZ = HZ + RT / 2                     # cara de dentro de los travesaños (−0,986)
+IN0, IN1 = 0.15, 0.25                 # tabla de dentro: la misma, encolada y bajada media altura (el escalón aguanta el somier)
+LEDGE = (IN0, IN1)
+SRX = BX                              # largueros: la tabla de fuera por dentro de los postes, encima del taco
+ZO, ZI = HZ - RT / 2, HZ + RT / 2      # travesaños del cabecero: tabla de fuera (atrás) y de dentro
+SRZ = HZ + RT                         # cara de dentro de los travesaños (−0,975)
 SRL = 2 * abs(SRZ)
-LGX = SRX - RT / 2 - RT / 2           # centro del listón
+LGX = SRX - RT                        # centro de la tabla de dentro de los largueros
 CBW, CB = 0.034, (0.17, 0.25)         # larguero del medio
-TOP_A, TOP_B = (0.555, 0.645), (0.565, 0.635)
+TOP_A, TOP_B = (0.56, 0.65), (0.515, 0.605)   # travesaño de arriba: la de atrás arriba, la de delante media altura más abajo
 SUP = (0.181, 0.226)                  # travesaños cortos (el somier apoya en el larguero del medio y en los listones)
 SUPX0, SUPX1 = CBW / 2, LGX - RT / 2  # de la cara del larguero del medio a la cara del listón
 
 def post(id_, s, zc, h, head):
     """poste (tabla + taco) con sus espigas y su tornillo; s = lado (−1 izquierda, +1 derecha)"""
     rz = 90 * s                             # tornillo del taco: vástago hacia fuera (−x a la izquierda)
-    kids = [box(f"{id_}-b", [s * PX, h / 2, zc], PT, h, PD),
+    cut = [[r(-PD / 2), 0], [r(PD / 2), 0], [r(PD / 2), r(h - 0.045)], [0, h], [r(-PD / 2), h]]
+    board = (node(f"{id_}-b", "gen:prism", [s * PX, 0, zc], params={"pts": cut, "w": PT}) if head
+             else box(f"{id_}-b", [s * PX, h / 2, zc], PT, h, PD))
+    kids = [board,
             box(f"{id_}-k", [s * BX, Y0 / 2, zc], PT, Y0, PD),
             *[node(f"{id_}-d{j}", "lib:ikea-101348", [s * (W / 2 - PT), y, zc], rot=[0, 0, 90]) for j, y in enumerate((0.05, 0.15))],
             node(f"{id_}-s", "lib:ikea-100217", [s * (W / 2 - 2 * PT), 0.1, zc], rot=[0, 0, rz])]
-    ys = ((0.585, 0.615) if head else ()) + (0.23, 0.27)
-    kids += [node(f"{id_}-w{j}", "lib:ikea-128745", [s * W / 2, y, zc + (-0.006 if y > 0.5 else 0)], rot=[0, 0, -rz]) for j, y in enumerate(ys)]
+    yz = (((0.62, ZO), (0.545, ZI)) if head else ()) + ((0.27, ZO), (0.185, ZI))
+    kids += [node(f"{id_}-w{j}", "lib:ikea-128745", [s * W / 2, y, z], rot=[0, 0, -rz]) for j, (y, z) in enumerate(yz)]
     return node(id_, "group", children=kids)
 
 def end_rail(id_, zc, inner):
-    """travesaño con dos espigas en cada punta y la espiga para el larguero en cada esquina (paso 8)"""
-    kids = [box(f"{id_}-b", [0, (Y0 + Y1) / 2, zc], RL, Y1 - Y0, RT)]
-    kids += [node(f"{id_}-d{e}{j}", "lib:ikea-101357", [sx * (RL / 2 - 0.012), y, zc], rot=[0, 0, 90]) for e, sx in (("l", -1), ("r", 1)) for j, y in enumerate((0.225, 0.275))]
-    kids += [node(f"{id_}-c{e}", "lib:ikea-101357", [sx * SRX, 0.215, zc + inner * RT / 2], rot=[90, 0, 0]) for e, sx in (("l", -1), ("r", 1))]
+    """travesaño de dos tablas encoladas en escalón (la de dentro, media altura más abajo), con una espiga por tabla en
+    cada punta y la espiga para el larguero en cada esquina (paso 8); inner = hacia dónde queda el centro de la cama"""
+    zo, zi = zc - inner * RT / 2, zc + inner * RT / 2
+    kids = [node(f"{id_}-r", "group", children=[box(f"{id_}-b", [0, (Y0 + Y1) / 2, zo], RL, Y1 - Y0, RT), box(f"{id_}-i", [0, (IN0 + IN1) / 2, zi], RL, IN1 - IN0, RT)])]
+    kids += [node(f"{id_}-d{e}{j}", "lib:ikea-101357", [sx * (RL / 2 - 0.012), y, z], rot=[0, 0, 90]) for e, sx in (("l", -1), ("r", 1)) for j, (y, z) in enumerate(((0.25, zo), (0.2, zi)))]
+    kids += [node(f"{id_}-c{e}", "lib:ikea-101357", [sx * SRX, 0.215, zi + inner * RT / 2], rot=[90, 0, 0]) for e, sx in (("l", -1), ("r", 1))]
     return node(id_, "group", children=kids)
 
-ZA, ZB = HZ - RT / 2 - 0.006, HZ + RT / 2 - 0.006     # las dos tablas del travesaño de arriba (5,6 de fondo entre las dos: 4,4)
+ZA, ZB = ZO, ZI                       # las dos tablas del travesaño de arriba
+TOPY = 0.582                          # altura donde se solapan (espigas y tornillos)
 head = node("head", "group", children=[
     post("hp-l", -1, HZ, 0.65, True), post("hp-r", 1, HZ, 0.65, True),
     node("top", "group", children=[
         box("top-a", [0, sum(TOP_A) / 2, ZA], RL, TOP_A[1] - TOP_A[0], RT),
-        *[node(f"top-d{j}", "lib:ikea-101348", [x, 0.6, ZA + RT / 2], rot=[90, 0, 0]) for j, x in enumerate((-0.35, 0.35))],
+        *[node(f"top-d{j}", "lib:ikea-101348", [x, TOPY, ZA + RT / 2], rot=[90, 0, 0]) for j, x in enumerate((-0.35, 0.35))],
         node("top-b", "gen:box", [0, sum(TOP_B) / 2, ZB], params={"w": RL, "h": r(TOP_B[1] - TOP_B[0]), "d": RT}),
-        *[node(f"top-s{j}", "lib:ikea-100217", [x, 0.6, ZB + RT / 2], rot=[90, 0, 0]) for j, x in enumerate((-0.55, -0.2, 0.2, 0.55))],
-        *[node(f"top-e{e}", "lib:ikea-101357", [sx * (RL / 2 - 0.012), 0.6, (ZA + ZB) / 2], rot=[0, 0, 90]) for e, sx in (("l", -1), ("r", 1))]]),
+        # los tornillos van por detrás (la cara que queda contra la pared): delante no se ve ningún agujero
+        *[node(f"top-s{j}", "lib:ikea-100217", [x, TOPY, ZA - RT / 2], rot=[-90, 0, 0]) for j, x in enumerate((-0.55, -0.2, 0.2, 0.55))],
+        *[node(f"top-e{e}", "lib:ikea-101357", [sx * (RL / 2 - 0.012), 0.62, ZA], rot=[0, 0, 90]) for e, sx in (("l", -1), ("r", 1))]]),
     end_rail("hr", HZ, 1),
     # pernos de los largueros y del larguero del medio (por detrás del travesaño)
-    *[node(f"hb-{e}", "lib:ikea-120209", [sx * SRX, 0.265, HZ - RT / 2], rot=[-90, 0, 0]) for e, sx in (("l", -1), ("r", 1))],
-    *[node(f"hc-{j}", "lib:ikea-120208", [0, y, HZ - RT / 2], rot=[-90, 0, 0]) for j, y in enumerate((0.19, 0.235))],
+    *[node(f"hb-{e}", "lib:ikea-120209", [sx * SRX, 0.265, ZO - RT / 2], rot=[-90, 0, 0]) for e, sx in (("l", -1), ("r", 1))],
+    *[node(f"hc-{j}", "lib:ikea-120208", [0, y, ZO - RT / 2], rot=[-90, 0, 0]) for j, y in enumerate((0.19, 0.235))],
     # tornillos de las esquinas (paso 14): por dentro del larguero, al poste
-    *[node(f"hk-{e}", "lib:ikea-100217", [sx * (SRX - RT / 2), 0.275, HZ + PD / 2 - 0.009], rot=[0, 0, 90 * sx]) for e, sx in (("l", -1), ("r", 1))],
+    *[node(f"hk-{e}", "lib:ikea-100217", [sx * (SRX - RT / 2), 0.275, SRZ + 0.003], rot=[0, 0, 90 * sx]) for e, sx in (("l", -1), ("r", 1))],
 ])
 foot = node("foot", "group", children=[
     post("fp-l", -1, FZ, 0.30, False), post("fp-r", 1, FZ, 0.30, False),
     end_rail("fr", FZ, -1),
-    *[node(f"fb-{e}", "lib:ikea-120209", [sx * SRX, 0.265, FZ + RT / 2], rot=[90, 0, 0]) for e, sx in (("l", -1), ("r", 1))],
-    *[node(f"fc-{j}", "lib:ikea-120208", [0, y, FZ + RT / 2], rot=[90, 0, 0]) for j, y in enumerate((0.19, 0.235))],
-    *[node(f"fk-{e}", "lib:ikea-100217", [sx * (SRX - RT / 2), 0.275, FZ - PD / 2 + 0.009], rot=[0, 0, 90 * sx]) for e, sx in (("l", -1), ("r", 1))],
+    *[node(f"fb-{e}", "lib:ikea-120209", [sx * SRX, 0.265, FZ + RT], rot=[90, 0, 0]) for e, sx in (("l", -1), ("r", 1))],
+    *[node(f"fc-{j}", "lib:ikea-120208", [0, y, FZ + RT], rot=[90, 0, 0]) for j, y in enumerate((0.19, 0.235))],
+    *[node(f"fk-{e}", "lib:ikea-100217", [sx * (SRX - RT / 2), 0.275, -SRZ - 0.003], rot=[0, 0, 90 * sx]) for e, sx in (("l", -1), ("r", 1))],
 ])
 SLAT_Z = [r(-0.95 + k * 0.11875) for k in range(17)]
 DOWEL_Z = (-0.8906, -0.0594, 0.0594, 0.8906)
 def side_rail(e, sx):
     return node(f"sr-{e}", "group", children=[
-        box(f"sr-{e}-b", [sx * SRX, (Y0 + Y1) / 2, 0], RT, Y1 - Y0, SRL),
-        box(f"sr-{e}-g", [sx * LGX, sum(LEDGE) / 2, 0], RT, LEDGE[1] - LEDGE[0], SRL - 0.01),
-        *[node(f"sr-{e}-n{k}", "lib:ikea-100514", [sx * (SRX - RT / 2), 0.265, z], rot=[0, 0, -90 * sx]) for k, z in ((0, HZ - RT / 2 + 0.11), (1, FZ + RT / 2 - 0.11))],
+        node(f"sr-{e}-r", "group", children=[box(f"sr-{e}-b", [sx * SRX, (Y0 + Y1) / 2, 0], RT, Y1 - Y0, SRL),
+                                             box(f"sr-{e}-i", [sx * LGX, (IN0 + IN1) / 2, 0], RT, IN1 - IN0, SRL)]),
+        *[node(f"sr-{e}-n{k}", "lib:ikea-100514", [sx * (SRX - RT / 2), 0.265, z], rot=[0, 0, -90 * sx]) for k, z in ((0, ZO - RT / 2 + 0.11), (1, -(ZO - RT / 2 + 0.11)))],
         *[node(f"sr-{e}-p{k}", "lib:ikea-101357", [sx * LGX, LEDGE[1], z]) for k, z in enumerate(DOWEL_Z)]])
 CBL = SRL
 beam = node("cb", "group", children=[
@@ -197,7 +206,7 @@ step("piezas", 9, "parts", st,
      [{"do": "highlight", "part": ["head", "foot"], "t": [0.3, 1.6]}, {"do": "highlight", "part": ["sr-l", "sr-r", "cb"], "t": [1.6, 2.8]},
       {"do": "highlight", "part": ["sp-l", "sp-r"], "t": [2.8, 3.8]}, {"do": "highlight", "part": ["show-zkey", "show-key", "show-handle"], "t": [3.8, 4.8]}],
      parts=[{"part": "hp-l-b", "qty": 2}, {"part": "fp-l-b", "qty": 2}, {"part": "hp-l-k", "qty": 4}, {"part": "top-a", "qty": 1}, {"part": "top-b", "qty": 1},
-            {"part": "hr-b", "qty": 1}, {"part": "fr-b", "qty": 1}, {"part": "sr-l-b", "qty": 2}, {"part": "cb-b", "qty": 1}, {"part": "sp-l-b", "qty": 2},
+            {"part": "hr-r", "qty": 1}, {"part": "fr-r", "qty": 1}, {"part": "sr-l-r", "qty": 2}, {"part": "cb-b", "qty": 1}, {"part": "sp-l-b", "qty": 2},
             {"part": "hb-l", "qty": 4}, {"part": "hc-0", "qty": 4}, {"part": "hp-l-w0", "qty": 12}, {"part": "top-s0", "qty": 12},
             {"part": "sr-l-n0", "qty": 8}, {"part": "cb-ph0", "qty": 4}, {"part": "hr-dl0", "qty": 22}, {"part": "top-d0", "qty": 10},
             {"part": "sp-l-q0", "qty": 4}, {"part": "sp-l-t0", "qty": 4}, {"part": "sp-l-v00", "qty": 8},
@@ -210,22 +219,25 @@ def only(shown):
     """tumbados, con solo las piezas de `shown` a la vista"""
     st = lying(); merge(st, vis([p for p in ALL_H + ALL_F if p not in shown], False)); merge(st, vis(shown))
     return st
-# --- 1 dos espigas en la tabla de atrás del travesaño de arriba
-st = only(["top"]); merge(st, vis(["top-b"], False))
-s_, a_ = run(["top-d0", "top-d1"], 0.4, 0.6, turns=0, dist=0.05); st.update(s_)
-step("paso-1", 2.6, "top", st, a_, parts=[{"part": "top-a", "qty": 1}, {"part": "top-d0", "qty": 2}],
-     zoom=[{"in": "top-d0", "at": [0, -0.01, 0], "radius": 0.03, "t": [0.3, 1.8], "view": [0.4, -0.8, -0.4]}])
+# --- 1-3 el travesaño de arriba se monta del revés (la cara de atrás arriba) y al final se le da la vuelta
+TOP_FLIP = {"pos": [0, r(2 * (TOP_B[0] + TOP_A[1]) / 2), r(2 * HZ)], "rot": [180, 0, 0]}
+TOP_UP = {"pos": [0, 0, 0], "rot": [0, 0, 0]}
+st = only(["top"]); merge(st, vis(["top-a"], False)); st["top"] = dict(TOP_FLIP)
+s_, a_ = run(["top-d0", "top-d1"], 0.4, 0.6, turns=0, dist=-0.05); st.update(s_)
+step("paso-1", 2.6, "top", st, a_, parts=[{"part": "top-b", "qty": 1}, {"part": "top-d0", "qty": 2}],
+     zoom=[{"in": "top-d0", "at": [0, 0, 0], "radius": 0.03, "t": [0.3, 1.8], "view": [0.4, -0.8, -0.4]}])
 D1 = ["top-d0", "top-d1"]
-# --- 2 la otra tabla encima
-st = only(["top"]); merge(st, vis(D1)); pb = P("top-b"); st["top-b"] = {"pos": [pb[0], pb[1], r(pb[2] + 0.12)]}
-step("paso-2", 2.4, "top", st, [{"do": "move", "part": "top-b", "to": pb, "t": [0.4, 1.6]}, {"do": "highlight", "part": "top-b", "t": [0.4, 1.8]}],
-     parts=[{"part": "top-b", "qty": 1}])
-# --- 3 cuatro tornillos 100217 con la llave en Z
+# --- 2 la otra tabla encima, media altura desplazada (escalón)
+st = only(["top"]); merge(st, vis(D1)); st["top"] = dict(TOP_FLIP); pa = P("top-a"); st["top-a"] = {"pos": [pa[0], pa[1], r(pa[2] - 0.12)]}
+step("paso-2", 2.4, "top", st, [{"do": "move", "part": "top-a", "to": pa, "t": [0.4, 1.6]}, {"do": "highlight", "part": "top-a", "t": [0.4, 1.8]}],
+     parts=[{"part": "top-a", "qty": 1}])
+# --- 3 cuatro tornillos 100217 con la llave en Z, por la cara de atrás; se le da la vuelta
 TS = ["top-s0", "top-s1", "top-s2", "top-s3"]
-st = only(["top"]); merge(st, vis(D1)); s_, a_ = run(TS, 0.4, 0.6); st.update(s_)
-a_.append(tool("allen-z", [0.1, 0.2, -0.75], [0.3, None], size=0.16))
-step("paso-3", 3.4, "top", st, a_, parts=[{"part": "top-s0", "qty": 4}, {"part": "show-zkey", "qty": 1}],
-     zoom=[{"in": "top-s1", "at": [0, -0.005, 0], "radius": 0.03, "t": [0.9, 2.6], "view": [0.4, -0.8, -0.4]}])
+st = only(["top"]); merge(st, vis(D1)); st["top"] = dict(TOP_FLIP); s_, a_ = run(TS, 0.4, 0.6); st.update(s_)
+a_ += [tool("allen-z", [0.1, 0.2, -0.75], [0.3, 3.0], size=0.16),
+       {"do": "lay", "part": "top", "to": TOP_UP, "t": [3.4, 4.6]}, {"do": "highlight", "part": "top", "t": [3.4, 4.8]}]
+step("paso-3", 5.4, "top", st, a_, parts=[{"part": "top-s0", "qty": 4}, {"part": "show-zkey", "qty": 1}],
+     zoom=[{"in": "top-s1", "at": [0, -0.005, 0], "radius": 0.03, "t": [0.9, 3.0], "view": [0.4, -0.8, -0.4]}])
 D3 = D1 + TS
 # --- 4 diez espigas 101357 en las puntas de los travesaños
 RD = ["top-el", "top-er"] + [f"{rr}-d{e}{j}" for rr in ("hr", "fr") for e in "lr" for j in (0, 1)]
@@ -309,7 +321,7 @@ for k, e in enumerate("lr"):
     s_, a_ = nut_in(f"sr-{e}-n0", 1.8 + 1.8 * k); st.update(s_); acts += a_
     s_, a_ = screw_in(f"hb-{e}", 2.8 + 1.8 * k, dur=0.8, turns=6, dist=0.14); st.update(s_); acts += a_
 acts += [tool("screwdriver-flat", [0.5, 0.45, -0.6], [1.7, 3.0], size=0.18), tool("allen-z", [-0.5, 0.45, -1.2], [2.8, None], size=0.16)]
-s9 = step("paso-9", 6.6, "head", st, acts, parts=[{"part": "sr-l-b", "qty": 2}, {"part": "hb-l", "qty": 2}, {"part": "sr-l-n0", "qty": 2}],
+s9 = step("paso-9", 6.6, "head", st, acts, parts=[{"part": "sr-l-r", "qty": 2}, {"part": "hb-l", "qty": 2}, {"part": "sr-l-n0", "qty": 2}],
           zoom=[{"in": "sr-r-n0", "at": [0, 0, 0], "radius": 0.06, "t": [3.6, 6.6], "view": [0.5, -0.6, -0.5]}])
 screw_choice_sino(s9, model, node, "lib:ikea-120209", "lib:ikea-120208", when=[0, 1.7], prefix="ex-bolt9")
 SIDE = ["sr-l-n0", "sr-r-n0", "hb-l", "hb-r"]

@@ -6,12 +6,12 @@
     "hp-l-k": "Leg block",
     "top-a": "Back board of the top rail",
     "top-b": "Front board of the top rail",
-    "hr-b": "Headboard rail",
-    "fr-b": "Foot rail",
-    "sr-l-b": "Side rail",
     "cb-b": "Centre beam",
     "sp-l-b": "Short cross rail",
-    "slats": "Slatted base (not included)"
+    "slats": "Slatted base (not included)",
+    "hr-r": "Headboard rail",
+    "fr-r": "Foot rail",
+    "sr-l-r": "Side rail"
   },
   "labels": {},
   "notes": {

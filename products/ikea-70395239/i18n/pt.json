@@ -6,12 +6,12 @@
     "hp-l-k": "Taco da perna",
     "top-a": "Tábua de trás da travessa de cima",
     "top-b": "Tábua da frente da travessa de cima",
-    "hr-b": "Travessa da cabeceira",
-    "fr-b": "Travessa dos pés",
-    "sr-l-b": "Travessa longitudinal",
     "cb-b": "Trave central",
     "sp-l-b": "Travessa curta",
-    "slats": "Estrado (não incluído)"
+    "slats": "Estrado (não incluído)",
+    "hr-r": "Travessa da cabeceira",
+    "fr-r": "Travessa dos pés",
+    "sr-l-r": "Travessa longitudinal"
   },
   "labels": {},
   "notes": {

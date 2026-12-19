@@ -6,12 +6,12 @@
     "hp-l-k": "Klotz des Beins",
     "top-a": "Hinteres Brett der oberen Querstrebe",
     "top-b": "Vorderes Brett der oberen Querstrebe",
-    "hr-b": "Querstrebe des Kopfteils",
-    "fr-b": "Querstrebe des Fußteils",
-    "sr-l-b": "Längsstrebe",
     "cb-b": "Mittelbalken",
     "sp-l-b": "Kurze Querstrebe",
-    "slats": "Lattenrost (nicht enthalten)"
+    "slats": "Lattenrost (nicht enthalten)",
+    "hr-r": "Querstrebe des Kopfteils",
+    "fr-r": "Querstrebe des Fußteils",
+    "sr-l-r": "Längsstrebe"
   },
   "labels": {},
   "notes": {

@@ -6,12 +6,12 @@
     "hp-l-k": "Tasseau du pied",
     "top-a": "Planche arrière de la traverse haute",
     "top-b": "Planche avant de la traverse haute",
-    "hr-b": "Traverse de la tête de lit",
-    "fr-b": "Traverse du pied de lit",
-    "sr-l-b": "Longeron",
     "cb-b": "Poutre centrale",
     "sp-l-b": "Traverse courte",
-    "slats": "Sommier (non fourni)"
+    "slats": "Sommier (non fourni)",
+    "hr-r": "Traverse de la tête de lit",
+    "fr-r": "Traverse du pied de lit",
+    "sr-l-r": "Longeron"
   },
   "labels": {},
   "notes": {

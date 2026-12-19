@@ -6,12 +6,12 @@
     "hp-l-k": "Blocchetto della gamba",
     "top-a": "Asse posteriore della traversa alta",
     "top-b": "Asse anteriore della traversa alta",
-    "hr-b": "Traversa della testiera",
-    "fr-b": "Traversa della pediera",
-    "sr-l-b": "Longherone",
     "cb-b": "Trave centrale",
     "sp-l-b": "Traversa corta",
-    "slats": "Rete (non inclusa)"
+    "slats": "Rete (non inclusa)",
+    "hr-r": "Traversa della testiera",
+    "fr-r": "Traversa della pediera",
+    "sr-l-r": "Longherone"
   },
   "labels": {},
   "notes": {

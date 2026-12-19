@@ -6,12 +6,12 @@
     "hp-l-k": "Taco de la pata",
     "top-a": "Tabla de atrás del travesaño de arriba",
     "top-b": "Tabla de delante del travesaño de arriba",
-    "hr-b": "Travesaño del cabecero",
-    "fr-b": "Travesaño de los pies",
-    "sr-l-b": "Larguero",
     "cb-b": "Larguero del medio",
     "sp-l-b": "Travesaño corto",
-    "slats": "Somier (no incluido)"
+    "slats": "Somier (no incluido)",
+    "hr-r": "Travesaño del cabecero",
+    "fr-r": "Travesaño de los pies",
+    "sr-l-r": "Larguero"
   },
   "labels": {},
   "notes": {
