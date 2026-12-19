@@ -1,0 +1,86 @@
+{
+  "subtitle": "Estructura de cama, pino, 140x200 cm",
+  "parts": {
+    "hp-l-b": "Poste del cabecero",
+    "fp-l-b": "Pata de los pies",
+    "hp-l-k": "Taco de la pata",
+    "top-a": "Tabla de atrás del travesaño de arriba",
+    "top-b": "Tabla de delante del travesaño de arriba",
+    "hr-b": "Travesaño del cabecero",
+    "fr-b": "Travesaño de los pies",
+    "sr-l-b": "Larguero",
+    "cb-b": "Larguero del medio",
+    "sp-l-b": "Travesaño corto",
+    "slats": "Somier (no incluido)"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas un destornillador plano y uno de estrella (no incluidos). Las dos llaves Allen y el mango vienen en la caja.",
+    "no-slats": "El somier y el colchón se venden aparte.",
+    "flush": "El taco queda enrasado con el canto de la pata.",
+    "slats": "Las 8 espigas solo hacen falta con un somier enrollable de láminas sueltas; con un somier de marco, no las pongas."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano",
+    "screwdriver-cross": "destornillador de estrella"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Sobre una superficie blanda, mete dos espigas cortas en la tabla de atrás del travesaño de arriba del cabecero."
+    },
+    "paso-2": {
+      "title": "Pon encima la tabla de delante, encajada en las espigas."
+    },
+    "paso-3": {
+      "title": "Une las dos tablas con cuatro tornillos 100217 y la llave en Z."
+    },
+    "paso-4": {
+      "title": "Mete las diez espigas largas en las puntas de los tres travesaños."
+    },
+    "paso-5": {
+      "title": "Mete dos espigas cortas en cada poste y en cada pata."
+    },
+    "paso-6": {
+      "title": "Pon un taco en cada poste y en cada pata, encajado en las espigas, y atorníllalo con un tornillo 100217."
+    },
+    "paso-7": {
+      "title": "Monta el cabecero y los pies tumbados: los postes y las patas contra los travesaños, con los doce tornillos largos y la llave Allen en su mango."
+    },
+    "paso-8": {
+      "title": "Mete una espiga larga en cada esquina, por dentro de los travesaños."
+    },
+    "paso-9": {
+      "title": "Pon el cabecero de pie, encaja los dos largueros y únelos con un perno 120209 y una tuerca de barril en cada uno."
+    },
+    "paso-10": {
+      "title": "Mete dos pasadores en cada punta del larguero del medio."
+    },
+    "paso-11": {
+      "title": "Une el larguero del medio al travesaño del cabecero con dos pernos 120208 y dos tuercas de barril."
+    },
+    "paso-12": {
+      "title": "Pon los pies y únelos a los largueros con un perno 120209 y una tuerca de barril en cada uno."
+    },
+    "paso-13": {
+      "title": "Une el larguero del medio al travesaño de los pies con dos pernos 120208 y dos tuercas de barril."
+    },
+    "paso-14": {
+      "title": "Pon un tornillo 100217 en cada esquina, por dentro de los largueros."
+    },
+    "paso-15": {
+      "title": "Atornilla una escuadra en cada punta de los dos travesaños cortos."
+    },
+    "paso-16": {
+      "title": "Cuelga los travesaños cortos entre el larguero del medio y los listones, y atornilla cada escuadra con dos tornillos 109594."
+    },
+    "paso-17": {
+      "title": "Mete las ocho espigas largas en los listones y extiende el somier."
+    },
+    "fin": {
+      "title": "¡Listo! La cama está montada."
+    }
+  }
+}

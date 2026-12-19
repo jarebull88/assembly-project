@@ -1,0 +1,86 @@
+{
+  "subtitle": "Bettgestell, Kiefer, 140x200 cm",
+  "parts": {
+    "hp-l-b": "Pfosten des Kopfteils",
+    "fp-l-b": "Bein des Fußteils",
+    "hp-l-k": "Klotz des Beins",
+    "top-a": "Hinteres Brett der oberen Querstrebe",
+    "top-b": "Vorderes Brett der oberen Querstrebe",
+    "hr-b": "Querstrebe des Kopfteils",
+    "fr-b": "Querstrebe des Fußteils",
+    "sr-l-b": "Längsstrebe",
+    "cb-b": "Mittelbalken",
+    "sp-l-b": "Kurze Querstrebe",
+    "slats": "Lattenrost (nicht enthalten)"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitz- und einen Kreuzschlitzschraubendreher (nicht enthalten). Die beiden Inbusschlüssel und der Griff liegen im Karton.",
+    "no-slats": "Lattenrost und Matratze werden separat verkauft.",
+    "flush": "Der Klotz schließt bündig mit der Kante des Beins ab.",
+    "slats": "Die 8 Dübel brauchst du nur für einen Rolllattenrost; bei einem Rahmenlattenrost lässt du sie weg."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher",
+    "screwdriver-cross": "Kreuzschlitz-Schraubendreher"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Stecke auf einer weichen Unterlage zwei kurze Dübel in das hintere Brett der oberen Querstrebe des Kopfteils."
+    },
+    "paso-2": {
+      "title": "Lege das vordere Brett darauf, auf die Dübel gesteckt."
+    },
+    "paso-3": {
+      "title": "Verbinde die beiden Bretter mit vier Schrauben 100217 und dem Z-Schlüssel."
+    },
+    "paso-4": {
+      "title": "Stecke die zehn langen Dübel in die Enden der drei Querstreben."
+    },
+    "paso-5": {
+      "title": "Stecke zwei kurze Dübel in jeden Pfosten und jedes Bein."
+    },
+    "paso-6": {
+      "title": "Setze auf jeden Pfosten und jedes Bein einen Klotz auf die Dübel und schraube ihn mit einer Schraube 100217 fest."
+    },
+    "paso-7": {
+      "title": "Baue Kopf- und Fußteil liegend zusammen: Pfosten und Beine an die Querstreben, mit den zwölf langen Schrauben und dem Inbusschlüssel in seinem Griff."
+    },
+    "paso-8": {
+      "title": "Stecke in jede Ecke einen langen Dübel, auf der Innenseite der Querstreben."
+    },
+    "paso-9": {
+      "title": "Stelle das Kopfteil auf, setze die beiden Seitenteile ein und befestige jedes mit einem Bolzen 120209 und einer Quermutter."
+    },
+    "paso-10": {
+      "title": "Stecke zwei Stifte in jedes Ende des Mittelbalkens."
+    },
+    "paso-11": {
+      "title": "Befestige den Mittelbalken mit zwei Bolzen 120208 und zwei Quermuttern an der Querstrebe des Kopfteils."
+    },
+    "paso-12": {
+      "title": "Setze das Fußteil an und befestige es an den Seitenteilen mit je einem Bolzen 120209 und einer Quermutter."
+    },
+    "paso-13": {
+      "title": "Befestige den Mittelbalken mit zwei Bolzen 120208 und zwei Quermuttern an der Querstrebe des Fußteils."
+    },
+    "paso-14": {
+      "title": "Setze in jede Ecke eine Schraube 100217, von der Innenseite der Seitenteile."
+    },
+    "paso-15": {
+      "title": "Schraube an jedes Ende der beiden kurzen Querstreben einen Winkel."
+    },
+    "paso-16": {
+      "title": "Hänge die kurzen Querstreben zwischen Mittelbalken und Leisten ein und schraube jeden Winkel mit zwei Schrauben 109594 fest."
+    },
+    "paso-17": {
+      "title": "Stecke die acht langen Dübel in die Leisten und rolle den Lattenrost aus."
+    },
+    "fin": {
+      "title": "Fertig! Das Bett ist montiert."
+    }
+  }
+}

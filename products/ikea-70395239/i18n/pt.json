@@ -1,0 +1,86 @@
+{
+  "subtitle": "Estrutura de cama, pinho, 140x200 cm",
+  "parts": {
+    "hp-l-b": "Poste da cabeceira",
+    "fp-l-b": "Perna dos pés",
+    "hp-l-k": "Taco da perna",
+    "top-a": "Tábua de trás da travessa de cima",
+    "top-b": "Tábua da frente da travessa de cima",
+    "hr-b": "Travessa da cabeceira",
+    "fr-b": "Travessa dos pés",
+    "sr-l-b": "Travessa longitudinal",
+    "cb-b": "Trave central",
+    "sp-l-b": "Travessa curta",
+    "slats": "Estrado (não incluído)"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas plana e de uma Phillips (não incluídas). As duas chaves Allen e o cabo vêm na caixa.",
+    "no-slats": "O estrado e o colchão vendem-se à parte.",
+    "flush": "O taco fica rente à aresta da perna.",
+    "slats": "As 8 cavilhas só são precisas com um estrado de ripas enrolável; com um estrado com estrutura, não as ponhas."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas",
+    "screwdriver-cross": "chave de fendas em cruz"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, coloca duas cavilhas curtas na tábua de trás da travessa de cima da cabeceira."
+    },
+    "paso-2": {
+      "title": "Põe por cima a tábua da frente, encaixada nas cavilhas."
+    },
+    "paso-3": {
+      "title": "Une as duas tábuas com quatro parafusos 100217 e a chave em Z."
+    },
+    "paso-4": {
+      "title": "Coloca as dez cavilhas compridas nas pontas das três travessas."
+    },
+    "paso-5": {
+      "title": "Coloca duas cavilhas curtas em cada poste e em cada perna."
+    },
+    "paso-6": {
+      "title": "Põe um taco em cada poste e em cada perna, encaixado nas cavilhas, e aparafusa-o com um parafuso 100217."
+    },
+    "paso-7": {
+      "title": "Monta a cabeceira e os pés deitados: os postes e as pernas contra as travessas, com os doze parafusos compridos e a chave Allen no seu cabo."
+    },
+    "paso-8": {
+      "title": "Coloca uma cavilha comprida em cada canto, por dentro das travessas."
+    },
+    "paso-9": {
+      "title": "Põe a cabeceira de pé, encaixa as duas longarinas e fixa cada uma com um perno 120209 e uma porca cilíndrica."
+    },
+    "paso-10": {
+      "title": "Coloca dois pinos em cada ponta da trave central."
+    },
+    "paso-11": {
+      "title": "Fixa a trave central à travessa da cabeceira com dois pernos 120208 e duas porcas cilíndricas."
+    },
+    "paso-12": {
+      "title": "Põe os pés e fixa-os às longarinas com um perno 120209 e uma porca cilíndrica de cada lado."
+    },
+    "paso-13": {
+      "title": "Fixa a trave central à travessa dos pés com dois pernos 120208 e duas porcas cilíndricas."
+    },
+    "paso-14": {
+      "title": "Põe um parafuso 100217 em cada canto, por dentro das longarinas."
+    },
+    "paso-15": {
+      "title": "Aparafusa um esquadro em cada ponta das duas travessas curtas."
+    },
+    "paso-16": {
+      "title": "Pendura as travessas curtas entre a trave central e os listões e aparafusa cada esquadro com dois parafusos 109594."
+    },
+    "paso-17": {
+      "title": "Coloca as oito cavilhas compridas nos listões e desenrola o estrado."
+    },
+    "fin": {
+      "title": "Pronto! A cama está montada."
+    }
+  }
+}
