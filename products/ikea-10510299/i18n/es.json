@@ -1,0 +1,65 @@
+{
+  "subtitle": "Módulo sofá exterior, tinte marrón claro, 63x63 cm",
+  "parts": {
+    "top": "Tablero",
+    "ap-n": "Travesaño largo",
+    "lu-l": "Lateral con dos patas",
+    "rl-n": "Travesaño bajo"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas un destornillador plano (no incluido). La llave en Z viene en la caja.",
+    "joiner": "Las dos escuadras en U y los cuatro tornillos pequeños sirven para unir este módulo con otros de la serie: no se usan aquí.",
+    "dowels": "Usa las espigas cortas (128995), no las largas (128832)."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Sobre una superficie blanda, pon el tablero boca abajo y mete cuatro espigas cortas en los agujeros de los bordes."
+    },
+    "paso-2": {
+      "title": "Encaja los dos travesaños largos sobre las espigas, haciendo coincidir la C del travesaño con la C del tablero."
+    },
+    "paso-3": {
+      "title": "Atornilla los travesaños al tablero con seis tornillos 117794 y la llave en Z."
+    },
+    "paso-4": {
+      "title": "Mete dos espigas largas en cada extremo de los travesaños largos."
+    },
+    "paso-5": {
+      "title": "Desliza el primer lateral, con las dos patas unidas, sobre las espigas."
+    },
+    "paso-6": {
+      "title": "Atornilla el travesaño del lateral al tablero con tres tornillos 117794."
+    },
+    "paso-7": {
+      "title": "Mete una tuerca de barril en cada travesaño largo y atorníllala con un perno 113134 desde la pata."
+    },
+    "paso-8": {
+      "title": "Desliza los dos travesaños bajos en las patas."
+    },
+    "paso-9": {
+      "title": "Sujeta cada travesaño bajo con una tuerca de barril y un perno 113134."
+    },
+    "paso-10": {
+      "title": "Desliza el segundo lateral por el otro extremo."
+    },
+    "paso-11": {
+      "title": "Atornilla el travesaño del segundo lateral al tablero con tres tornillos 117794."
+    },
+    "paso-12": {
+      "title": "Une el segundo lateral a los travesaños largos y a los bajos con cuatro tuercas de barril y cuatro pernos 113134."
+    },
+    "paso-13": {
+      "title": "Dale la vuelta a la mesa y aprieta los ocho pernos con la llave en Z."
+    },
+    "fin": {
+      "title": "¡Listo! El módulo está montado."
+    }
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "subtitle": "Modulo divano da esterno, tinta marrone chiaro, 63x63 cm",
+  "parts": {
+    "top": "Piano",
+    "ap-n": "Traversa lunga",
+    "lu-l": "Fianco con due gambe",
+    "rl-n": "Traversa bassa"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave a Z è nella confezione.",
+    "joiner": "Le due squadrette a U e le quattro viti piccole servono per unire questo modulo ad altri della serie: qui non si usano.",
+    "dowels": "Usa i tasselli corti (128995), non quelli lunghi (128832)."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, appoggia il piano capovolto e inserisci quattro tasselli corti nei fori dei bordi."
+    },
+    "paso-2": {
+      "title": "Incastra le due traverse lunghe sui tasselli, facendo coincidere la C della traversa con la C del piano."
+    },
+    "paso-3": {
+      "title": "Avvita le traverse al piano con sei viti 117794 e la chiave a Z."
+    },
+    "paso-4": {
+      "title": "Inserisci due tasselli lunghi a ogni estremità delle traverse lunghe."
+    },
+    "paso-5": {
+      "title": "Fai scorrere il primo fianco, con le due gambe già unite, sui tasselli."
+    },
+    "paso-6": {
+      "title": "Avvita la traversa del fianco al piano con tre viti 117794."
+    },
+    "paso-7": {
+      "title": "Inserisci un dado a barilotto in ogni traversa lunga e fissalo con un bullone 113134 dalla gamba."
+    },
+    "paso-8": {
+      "title": "Fai scorrere le due traverse basse nelle gambe."
+    },
+    "paso-9": {
+      "title": "Fissa ogni traversa bassa con un dado a barilotto e un bullone 113134."
+    },
+    "paso-10": {
+      "title": "Fai scorrere il secondo fianco dall'altra estremità."
+    },
+    "paso-11": {
+      "title": "Avvita la traversa del secondo fianco al piano con tre viti 117794."
+    },
+    "paso-12": {
+      "title": "Unisci il secondo fianco alle traverse lunghe e a quelle basse con quattro dadi a barilotto e quattro bulloni 113134."
+    },
+    "paso-13": {
+      "title": "Gira il tavolo e stringi gli otto bulloni con la chiave a Z."
+    },
+    "fin": {
+      "title": "Fatto! Il modulo è montato."
+    }
+  }
+}

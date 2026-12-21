@@ -1,0 +1,65 @@
+{
+  "subtitle": "Module de canapé d'extérieur, teinté brun clair, 63x63 cm",
+  "parts": {
+    "top": "Plateau",
+    "ap-n": "Longue traverse",
+    "lu-l": "Côté à deux pieds",
+    "rl-n": "Traverse basse"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Vous avez besoin d'un tournevis plat (non fourni). La clé en Z est dans la boîte.",
+    "joiner": "Les deux équerres en U et les quatre petites vis servent à relier ce module à d'autres de la série : elles ne sont pas utilisées ici.",
+    "dowels": "Utilisez les chevilles courtes (128995), pas les longues (128832)."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Sur une surface douce, posez le plateau à l'envers et insérez quatre chevilles courtes dans les trous des bords."
+    },
+    "paso-2": {
+      "title": "Emboîtez les deux longues traverses sur les chevilles, en faisant coïncider le C de la traverse avec le C du plateau."
+    },
+    "paso-3": {
+      "title": "Vissez les traverses au plateau avec six vis 117794 et la clé en Z."
+    },
+    "paso-4": {
+      "title": "Insérez deux chevilles longues à chaque extrémité des longues traverses."
+    },
+    "paso-5": {
+      "title": "Glissez le premier côté, avec ses deux pieds déjà assemblés, sur les chevilles."
+    },
+    "paso-6": {
+      "title": "Vissez la traverse du côté au plateau avec trois vis 117794."
+    },
+    "paso-7": {
+      "title": "Insérez un écrou cylindrique dans chaque longue traverse et fixez-le avec un boulon 113134 depuis le pied."
+    },
+    "paso-8": {
+      "title": "Glissez les deux traverses basses dans les pieds."
+    },
+    "paso-9": {
+      "title": "Fixez chaque traverse basse avec un écrou cylindrique et un boulon 113134."
+    },
+    "paso-10": {
+      "title": "Glissez le deuxième côté par l'autre extrémité."
+    },
+    "paso-11": {
+      "title": "Vissez la traverse du deuxième côté au plateau avec trois vis 117794."
+    },
+    "paso-12": {
+      "title": "Assemblez le deuxième côté aux longues traverses et aux traverses basses avec quatre écrous cylindriques et quatre boulons 113134."
+    },
+    "paso-13": {
+      "title": "Retournez la table et serrez les huit boulons avec la clé en Z."
+    },
+    "fin": {
+      "title": "C'est fini ! Le module est monté."
+    }
+  }
+}

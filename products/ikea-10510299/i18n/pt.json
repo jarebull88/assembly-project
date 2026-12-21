@@ -1,0 +1,65 @@
+{
+  "subtitle": "Módulo de sofá de exterior, tinta castanho-claro, 63x63 cm",
+  "parts": {
+    "top": "Tampo",
+    "ap-n": "Travessa comprida",
+    "lu-l": "Lateral com duas pernas",
+    "rl-n": "Travessa baixa"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas plana (não incluída). A chave em Z vem na caixa.",
+    "joiner": "Os dois esquadros em U e os quatro parafusos pequenos servem para unir este módulo a outros da série: aqui não se usam.",
+    "dowels": "Usa as cavilhas curtas (128995), não as compridas (128832)."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, põe o tampo virado ao contrário e coloca quatro cavilhas curtas nos furos dos bordos."
+    },
+    "paso-2": {
+      "title": "Encaixa as duas travessas compridas nas cavilhas, fazendo coincidir o C da travessa com o C do tampo."
+    },
+    "paso-3": {
+      "title": "Aparafusa as travessas ao tampo com seis parafusos 117794 e a chave em Z."
+    },
+    "paso-4": {
+      "title": "Coloca duas cavilhas compridas em cada ponta das travessas compridas."
+    },
+    "paso-5": {
+      "title": "Desliza a primeira lateral, com as duas pernas já unidas, sobre as cavilhas."
+    },
+    "paso-6": {
+      "title": "Aparafusa a travessa da lateral ao tampo com três parafusos 117794."
+    },
+    "paso-7": {
+      "title": "Coloca uma porca cilíndrica em cada travessa comprida e fixa-a com um perno 113134 a partir da perna."
+    },
+    "paso-8": {
+      "title": "Desliza as duas travessas baixas nas pernas."
+    },
+    "paso-9": {
+      "title": "Fixa cada travessa baixa com uma porca cilíndrica e um perno 113134."
+    },
+    "paso-10": {
+      "title": "Desliza a segunda lateral pela outra ponta."
+    },
+    "paso-11": {
+      "title": "Aparafusa a travessa da segunda lateral ao tampo com três parafusos 117794."
+    },
+    "paso-12": {
+      "title": "Une a segunda lateral às travessas compridas e às baixas com quatro porcas cilíndricas e quatro pernos 113134."
+    },
+    "paso-13": {
+      "title": "Vira a mesa e aperta os oito pernos com a chave em Z."
+    },
+    "fin": {
+      "title": "Pronto! O módulo está montado."
+    }
+  }
+}

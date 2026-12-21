@@ -1,0 +1,65 @@
+{
+  "subtitle": "Outdoor sofa module, light brown stained, 63x63 cm",
+  "parts": {
+    "top": "Top",
+    "ap-n": "Long rail",
+    "lu-l": "Side with two legs",
+    "rl-n": "Lower rail"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat-blade screwdriver (not included). The Z key is in the box.",
+    "joiner": "The two U-shaped brackets and the four small screws are for joining this module to others in the series: they are not used here.",
+    "dowels": "Use the short dowels (128995), not the long ones (128832)."
+  },
+  "tools": {
+    "screwdriver-flat": "flat-blade screwdriver"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "On a soft surface, lay the top upside down and insert four short dowels into the holes along its edges."
+    },
+    "paso-2": {
+      "title": "Fit the two long rails onto the dowels, matching the C on the rail with the C on the top."
+    },
+    "paso-3": {
+      "title": "Screw the rails to the top with six 117794 screws and the Z key."
+    },
+    "paso-4": {
+      "title": "Insert two long dowels into each end of the long rails."
+    },
+    "paso-5": {
+      "title": "Slide the first side, with its two legs already joined, onto the dowels."
+    },
+    "paso-6": {
+      "title": "Screw the side's rail to the top with three 117794 screws."
+    },
+    "paso-7": {
+      "title": "Insert a barrel nut into each long rail and fix it with a 113134 bolt from the leg."
+    },
+    "paso-8": {
+      "title": "Slide the two lower rails into the legs."
+    },
+    "paso-9": {
+      "title": "Fix each lower rail with a barrel nut and a 113134 bolt."
+    },
+    "paso-10": {
+      "title": "Slide the second side on from the other end."
+    },
+    "paso-11": {
+      "title": "Screw the second side's rail to the top with three 117794 screws."
+    },
+    "paso-12": {
+      "title": "Join the second side to the long and lower rails with four barrel nuts and four 113134 bolts."
+    },
+    "paso-13": {
+      "title": "Turn the table over and tighten all eight bolts with the Z key."
+    },
+    "fin": {
+      "title": "Done! The module is assembled."
+    }
+  }
+}

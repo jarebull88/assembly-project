@@ -22,12 +22,13 @@ import { gladom } from './parts/ikea-gladom';
 import { kronoren } from './parts/ikea-kronoren';
 import { raggbergShelf } from './parts/ikea-raggberg-shelf';
 import { neiden } from './parts/ikea-neiden';
+import { nammaro } from './parts/ikea-nammaro';
 import { people } from './parts/people';
 import type { LibEntry } from './types';
 
 export type { LibEntry, BuildCtx } from './types';
 
-const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...bollpojke, ...altillo, ...billyMesa, ...knarrevik, ...lack, ...clips, ...sonhult, ...gladom, ...kronoren, ...raggbergShelf, ...neiden, ...people];
+const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...bollpojke, ...altillo, ...billyMesa, ...knarrevik, ...lack, ...clips, ...sonhult, ...gladom, ...kronoren, ...raggbergShelf, ...neiden, ...nammaro, ...people];
 
 export const LIBRARY = new Map<string, LibEntry>();
 for (const e of all) {
