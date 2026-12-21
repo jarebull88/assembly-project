@@ -38,6 +38,7 @@ BT = (0.26, 0.28)                     # los dos travesaños de refuerzo, bajo lo
 AY0, AY1 = 0.20, 0.28                 # travesaños largos (bajo el tablero)
 AT = 0.02
 AC = W / 2 - AT / 2                   # centro en z de los travesaños (a ras de la pata)
+EPS = 0.0004                          # la cabeza queda 0,4 mm fuera para que el motor perfore la cara
 AX = W / 2 - LEG                      # los travesaños llegan hasta las patas
 RY0, RY1 = 0.06, 0.10                 # travesaños bajos
 SLAT_W, SLAT_PITCH = 0.045, 0.065
@@ -62,18 +63,18 @@ hw = []
 # paso 1: cuatro espigas cortas entre el tablero y los travesaños largos
 hw += [node(f"d1-{e}{k}", "lib:ikea-128995", [x, 0.28, sz * AC]) for e, sz in NS for k, x in enumerate((-0.12, 0.12))]
 # paso 3: seis tornillos 117794 desde el canto de abajo de los travesaños largos hacia el tablero
-hw += [node(f"ba-{e}{k}", "lib:ikea-117794", [x, AY0, sz * AC], rot=[180, 0, 0]) for e, sz in NS for k, x in enumerate((-0.15, 0, 0.15))]
+hw += [node(f"ba-{e}{k}", "lib:ikea-117794", [x, AY0 - EPS, sz * AC], rot=[180, 0, 0]) for e, sz in NS for k, x in enumerate((-0.15, 0, 0.15))]
 # paso 4: ocho espigas largas, dos en cada extremo de los travesaños largos
 hw += [node(f"d4-{e}{s}{k}", "lib:ikea-128832", [sx * AX, y, sz * AC], rot=[0, 0, 90]) for e, sz in NS for s, sx in LRS for k, y in enumerate((0.225, 0.255))]
 # pasos 6 y 11: tres tornillos 117794 por cada travesaño de las patas
-hw += [node(f"bl-{s}{k}", "lib:ikea-117794", [sx * AC, AY0, z], rot=[180, 0, 0]) for s, sx in LRS for k, z in enumerate((-0.15, 0, 0.15))]
+hw += [node(f"bl-{s}{k}", "lib:ikea-117794", [sx * AC, AY0 - EPS, z], rot=[180, 0, 0]) for s, sx in LRS for k, z in enumerate((-0.15, 0, 0.15))]
 # pasos 7, 9 y 12: tuercas de barril en el canto de abajo de los travesaños y pernos 113134 por las patas
 for s, sx in LRS:
     for e, sz in NS:
-        hw += [node(f"nu-{s}{e}a", "lib:ikea-113153", [sx * (AX - 0.025), AY0, sz * AC], rot=[180, 0, 0]),
-               node(f"bs-{s}{e}a", "lib:ikea-113134", [sx * W / 2, AY0 + 0.008, sz * AC], rot=[0, 0, -90 * sx]),
-               node(f"nu-{s}{e}r", "lib:ikea-113153", [sx * (AX - 0.025), RY0, sz * AC], rot=[180, 0, 0]),
-               node(f"bs-{s}{e}r", "lib:ikea-113134", [sx * W / 2, RY0 + 0.008, sz * AC], rot=[0, 0, -90 * sx])]
+        hw += [node(f"nu-{s}{e}a", "lib:ikea-113153", [sx * (AX - 0.025), AY0 - EPS, sz * AC], rot=[180, 0, 0]),
+               node(f"bs-{s}{e}a", "lib:ikea-113134", [sx * (W / 2 + EPS), AY0 + 0.008, sz * AC], rot=[0, 0, -90 * sx]),
+               node(f"nu-{s}{e}r", "lib:ikea-113153", [sx * (AX - 0.025), RY0 - EPS, sz * AC], rot=[180, 0, 0]),
+               node(f"bs-{s}{e}r", "lib:ikea-113134", [sx * (W / 2 + EPS), RY0 + 0.008, sz * AC], rot=[0, 0, -90 * sx])]
 
 body = node("body", "group", children=[top, apron("ap-n", -1), apron("ap-s", 1), unit("lu-l", -1), unit("lu-r", 1), rail("rl-n", -1), rail("rl-s", 1), *hw])
 model = [
