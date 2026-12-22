@@ -1,0 +1,32 @@
+{
+  "subtitle": "Dossier de canapé d'extérieur, teinté brun clair",
+  "parts": {
+    "panel": "Dossier",
+    "leg-r": "Support",
+    "leg-l": "Support"
+  },
+  "labels": {},
+  "notes": {
+    "joiner": "Les deux pattes et les quatre vis à bois servent à fixer le dossier au module : elles ne sont pas utilisées ici.",
+    "knee": "L'extrémité étroite de chaque support dépasse du bas du dossier.",
+    "loose": "Ne serrez pas à fond : la tête doit dépasser légèrement."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Sur une surface souple, posez le dossier face vers le bas et fixez un support de chaque côté avec un boulon 114575, à la main."
+    },
+    "paso-2": {
+      "title": "Retournez-le et insérez à la main deux autres boulons 114575 par l'avant."
+    },
+    "paso-3": {
+      "title": "Mettez-le debout et serrez les quatre boulons avec la clé en Z jusqu'à ce que la tête affleure."
+    },
+    "fin": {
+      "title": "Terminé ! Le dossier est monté."
+    }
+  }
+}

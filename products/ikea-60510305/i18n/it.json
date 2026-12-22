@@ -1,0 +1,32 @@
+{
+  "subtitle": "Schienale per divano da esterno, tinta marrone chiaro",
+  "parts": {
+    "panel": "Schienale",
+    "leg-r": "Supporto",
+    "leg-l": "Supporto"
+  },
+  "labels": {},
+  "notes": {
+    "joiner": "Le due staffe e le quattro viti per legno servono a fissare lo schienale al modulo: non si usano qui.",
+    "knee": "L'estremità stretta di ogni supporto sporge sotto lo schienale.",
+    "loose": "Non stringere a fondo: la testa deve sporgere un po'."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, appoggia lo schienale a faccia in giù e unisci un supporto a ogni lato con un bullone 114575, a mano."
+    },
+    "paso-2": {
+      "title": "Giralo e inserisci a mano altri due bulloni 114575 dal davanti."
+    },
+    "paso-3": {
+      "title": "Mettilo in piedi e stringi i quattro bulloni con la chiave a Z finché la testa è a filo."
+    },
+    "fin": {
+      "title": "Fatto! Lo schienale è montato."
+    }
+  }
+}

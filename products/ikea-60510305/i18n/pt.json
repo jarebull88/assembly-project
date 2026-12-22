@@ -1,0 +1,32 @@
+{
+  "subtitle": "Encosto de sofá de exterior, tingido castanho-claro",
+  "parts": {
+    "panel": "Encosto",
+    "leg-r": "Suporte",
+    "leg-l": "Suporte"
+  },
+  "labels": {},
+  "notes": {
+    "joiner": "As duas chapas e os quatro parafusos para madeira servem para fixar o encosto ao módulo: não se usam aqui.",
+    "knee": "A ponta estreita de cada suporte fica saliente por baixo do encosto.",
+    "loose": "Não apertes até ao fim: a cabeça deve ficar um pouco saliente."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, coloca o encosto virado para baixo e une um suporte a cada lado com um perno 114575, à mão."
+    },
+    "paso-2": {
+      "title": "Vira-o e mete à mão mais dois pernos 114575 pela frente."
+    },
+    "paso-3": {
+      "title": "Põe-o de pé e aperta os quatro pernos com a chave em Z até a cabeça ficar rente."
+    },
+    "fin": {
+      "title": "Pronto! O encosto está montado."
+    }
+  }
+}

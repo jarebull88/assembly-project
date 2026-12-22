@@ -1,0 +1,32 @@
+{
+  "subtitle": "Respaldo sofá exterior, tinte marrón claro",
+  "parts": {
+    "panel": "Respaldo",
+    "leg-r": "Soporte",
+    "leg-l": "Soporte"
+  },
+  "labels": {},
+  "notes": {
+    "joiner": "Las dos pletinas y los cuatro tornillos de madera sirven para fijar el respaldo al módulo: no se usan aquí.",
+    "knee": "La parte estrecha de cada soporte sobresale por abajo del respaldo.",
+    "loose": "No aprietes del todo: la cabeza debe sobresalir un poco."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Sobre una superficie blanda, pon el respaldo boca abajo y une un soporte a cada lado con un perno 114575, a mano."
+    },
+    "paso-2": {
+      "title": "Dale la vuelta y mete a mano otros dos pernos 114575 por delante."
+    },
+    "paso-3": {
+      "title": "Ponlo de pie y aprieta los cuatro pernos con la llave en Z hasta que la cabeza quede a ras."
+    },
+    "fin": {
+      "title": "¡Listo! El respaldo está montado."
+    }
+  }
+}
