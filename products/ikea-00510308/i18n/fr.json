@@ -1,0 +1,35 @@
+{
+  "subtitle": "Table d'extérieur, teinté brun clair, 75x63 cm",
+  "parts": {
+    "top": "Plateau",
+    "leg-a": "Pied",
+    "leg-b": "Pied",
+    "leg-c": "Pied",
+    "leg-d": "Pied"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Il vous faut un tournevis plat (non fourni). La clé plate est dans la boîte.",
+    "mark": "L'encoche de l'écrou est orientée vers le chanfrein. Tenez-le avec le tournevis pendant que vous vissez la tige."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Insérez un écrou à tonneau dans l'extrémité de chaque pied et vissez-y une tige 124419 par le chanfrein."
+    },
+    "paso-2": {
+      "title": "Posez le plateau à l'envers sur une surface souple et placez un pied dans chaque angle, la tige passant par le trou de l'équerre."
+    },
+    "paso-3": {
+      "title": "Placez une rondelle et un écrou sur chaque tige, serrez-les avec la clé plate et retournez la table."
+    },
+    "fin": {
+      "title": "Terminé ! La table est montée."
+    }
+  }
+}

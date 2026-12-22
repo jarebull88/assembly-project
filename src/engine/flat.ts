@@ -15,7 +15,7 @@ export type { FlatIcon };
 
 /** tamaño por defecto (metros): lado mayor de la ilustración; en las personas, el alto */
 export const FLAT_SIZE: Record<FlatIcon, number> = {
-  hammer: 0.22, 'screwdriver-cross': 0.22, 'screwdriver-flat': 0.22, allen: 0.14, 'allen-z': 0.16, level: 0.42, pencil: 0.18, tape: 0.34, person: 1.75,
+  hammer: 0.22, 'screwdriver-cross': 0.22, 'screwdriver-flat': 0.22, allen: 0.14, 'allen-z': 0.16, level: 0.42, pencil: 0.18, tape: 0.34, wrench: 0.17, person: 1.75,
 };
 /** personas: distancia del punto donde se colocan (x = 0) a la punta de las manos, en metros (igual en todas las posturas) */
 const HAND_X = 0.408;

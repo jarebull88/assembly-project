@@ -789,4 +789,10 @@ MEMORY = {
 "Une el segundo lateral a los tres travesaños con tres tuercas de barril y tres pernos 113134.": "Verbinde das zweite Seitenteil mit drei Quermuttern und drei Bolzen 113134 mit den drei Querstreben.",
 "Une el segundo lateral a los dos travesaños bajos con dos tuercas de barril y dos pernos 113134.": "Verbinde das zweite Seitenteil mit zwei Quermuttern und zwei Bolzen 113134 mit den zwei unteren Querstreben.",
 "Dale la vuelta y aprieta los diez pernos con la llave en Z hasta que la cabeza quede a ras.": "Drehe den Tisch um und ziehe die zehn Bolzen mit dem Z-Schlüssel fest, bis der Kopf bündig ist.",
+"Mesa de exterior, tinte marrón claro, 75x63 cm": "Tisch für draußen, hellbraun lasiert, 75x63 cm",
+"Necesitas un destornillador plano (no incluido). La llave fija viene en la caja.": "Du brauchst einen Schlitzschraubendreher (nicht enthalten). Der Schraubenschlüssel liegt in der Verpackung.",
+"La muesca de la tuerca queda hacia el chaflán. Sujétala con el destornillador mientras enroscas la varilla.": "Die Kerbe der Mutter zeigt zur Abschrägung. Halte sie mit dem Schraubendreher fest, während du die Stange eindrehst.",
+"Mete una tuerca de barril en el extremo de cada pata y enrosca en ella una varilla 124419 por el chaflán.": "Stecke in das Ende jedes Beins eine Quermutter und drehe durch die Abschrägung eine Gewindestange 124419 hinein.",
+"Pon el tablero boca abajo sobre una superficie blanda y encaja una pata en cada esquina, con la varilla por el agujero de la escuadra.": "Lege die Tischplatte mit der Unterseite nach oben auf eine weiche Unterlage und setze in jede Ecke ein Bein, sodass die Stange durch das Loch im Winkel geht.",
+"Pon una arandela y una tuerca en cada varilla, apriétalas con la llave fija y dale la vuelta a la mesa.": "Setze auf jede Stange eine Scheibe und eine Mutter, ziehe sie mit dem Schraubenschlüssel fest und drehe den Tisch um.",
 }

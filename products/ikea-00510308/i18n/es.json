@@ -1,0 +1,35 @@
+{
+  "subtitle": "Mesa de exterior, tinte marrón claro, 75x63 cm",
+  "parts": {
+    "top": "Tablero",
+    "leg-a": "Pata",
+    "leg-b": "Pata",
+    "leg-c": "Pata",
+    "leg-d": "Pata"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas un destornillador plano (no incluido). La llave fija viene en la caja.",
+    "mark": "La muesca de la tuerca queda hacia el chaflán. Sujétala con el destornillador mientras enroscas la varilla."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Mete una tuerca de barril en el extremo de cada pata y enrosca en ella una varilla 124419 por el chaflán."
+    },
+    "paso-2": {
+      "title": "Pon el tablero boca abajo sobre una superficie blanda y encaja una pata en cada esquina, con la varilla por el agujero de la escuadra."
+    },
+    "paso-3": {
+      "title": "Pon una arandela y una tuerca en cada varilla, apriétalas con la llave fija y dale la vuelta a la mesa."
+    },
+    "fin": {
+      "title": "¡Listo! La mesa está montada."
+    }
+  }
+}

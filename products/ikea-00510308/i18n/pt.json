@@ -1,0 +1,35 @@
+{
+  "subtitle": "Mesa de exterior, tingido castanho-claro, 75x63 cm",
+  "parts": {
+    "top": "Tampo",
+    "leg-a": "Perna",
+    "leg-b": "Perna",
+    "leg-c": "Perna",
+    "leg-d": "Perna"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas (não incluída). A chave de bocas vem na caixa.",
+    "mark": "O entalhe da porca fica virado para o chanfro. Segura-a com a chave de fendas enquanto enroscas o varão."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Mete uma porca de barril na ponta de cada perna e enrosca nela um varão 124419 pelo chanfro."
+    },
+    "paso-2": {
+      "title": "Coloca o tampo virado ao contrário sobre uma superfície macia e encaixa uma perna em cada canto, com o varão pelo furo do esquadro."
+    },
+    "paso-3": {
+      "title": "Põe uma anilha e uma porca em cada varão, aperta-as com a chave de bocas e vira a mesa."
+    },
+    "fin": {
+      "title": "Pronto! A mesa está montada."
+    }
+  }
+}

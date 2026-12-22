@@ -41,10 +41,10 @@ const boltHoles = (len: number) => [{ at: [0, -len, 0] as [number, number, numbe
  * atraviesa, hueco de verdad, con la rosca de tornillo por dentro. Las superficies se calculan una a una (sin restar mallas),
  * con sus normales exactas, y las aristas se dibujan a propósito para que el borde del agujero salga limpio.
  */
-export function barrelNut() {
+export function barrelNut(o: { R?: number; H?: number; HY?: number; RC?: number; RT?: number; RI?: number; XT?: number } = {}) {
   type V = [number, number, number];
-  const R = 5, H = 15, HY = -8;             // en mm; se escala al final
-  const RC = 3.7, RT = 3, RI = 2.5, XT = 3; // avellanado en la superficie, fondo y cresta de la rosca, media longitud roscada
+  const { R = 5, H = 15, HY = -8 } = o;             // en mm; se escala al final
+  const { RC = 3.7, RT = 3, RI = 2.5, XT = 3 } = o; // avellanado en la superficie, fondo y cresta de la rosca, media longitud roscada
   const W = 0.75, D = 1.8, CH = 0.5;        // media ranura, profundidad y chaflán de los cantos
   const TAU = Math.PI * 2;
   /** malla de parches: cada triángulo se orienta según sus normales */

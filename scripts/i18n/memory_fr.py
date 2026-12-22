@@ -788,4 +788,10 @@ MEMORY = {
 "Une el segundo lateral a los tres travesaños con tres tuercas de barril y tres pernos 113134.": "Fixez le deuxième côté aux trois traverses avec trois écrous à tonneau et trois boulons 113134.",
 "Une el segundo lateral a los dos travesaños bajos con dos tuercas de barril y dos pernos 113134.": "Fixez le deuxième côté aux deux traverses basses avec deux écrous à tonneau et deux boulons 113134.",
 "Dale la vuelta y aprieta los diez pernos con la llave en Z hasta que la cabeza quede a ras.": "Retournez la table et serrez les dix boulons avec la clé en Z jusqu'à ce que la tête affleure.",
+"Mesa de exterior, tinte marrón claro, 75x63 cm": "Table d'extérieur, teinté brun clair, 75x63 cm",
+"Necesitas un destornillador plano (no incluido). La llave fija viene en la caja.": "Il vous faut un tournevis plat (non fourni). La clé plate est dans la boîte.",
+"La muesca de la tuerca queda hacia el chaflán. Sujétala con el destornillador mientras enroscas la varilla.": "L'encoche de l'écrou est orientée vers le chanfrein. Tenez-le avec le tournevis pendant que vous vissez la tige.",
+"Mete una tuerca de barril en el extremo de cada pata y enrosca en ella una varilla 124419 por el chaflán.": "Insérez un écrou à tonneau dans l'extrémité de chaque pied et vissez-y une tige 124419 par le chanfrein.",
+"Pon el tablero boca abajo sobre una superficie blanda y encaja una pata en cada esquina, con la varilla por el agujero de la escuadra.": "Posez le plateau à l'envers sur une surface souple et placez un pied dans chaque angle, la tige passant par le trou de l'équerre.",
+"Pon una arandela y una tuerca en cada varilla, apriétalas con la llave fija y dale la vuelta a la mesa.": "Placez une rondelle et un écrou sur chaque tige, serrez-les avec la clé plate et retournez la table.",
 }

@@ -1,0 +1,35 @@
+{
+  "subtitle": "Tavolo da esterno, tinta marrone chiaro, 75x63 cm",
+  "parts": {
+    "top": "Piano",
+    "leg-a": "Gamba",
+    "leg-b": "Gamba",
+    "leg-c": "Gamba",
+    "leg-d": "Gamba"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave fissa è nella confezione.",
+    "mark": "La tacca del dado è rivolta verso lo smusso. Tienilo fermo con il cacciavite mentre avviti la barra."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Inserisci un dado a botte nell'estremità di ogni gamba e avvitaci una barra 124419 attraverso lo smusso."
+    },
+    "paso-2": {
+      "title": "Appoggia il piano a faccia in giù su una superficie morbida e inserisci una gamba in ogni angolo, con la barra nel foro della squadretta."
+    },
+    "paso-3": {
+      "title": "Metti una rondella e un dado su ogni barra, stringili con la chiave fissa e capovolgi il tavolo."
+    },
+    "fin": {
+      "title": "Fatto! Il tavolo è montato."
+    }
+  }
+}

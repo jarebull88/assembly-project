@@ -1,0 +1,35 @@
+{
+  "subtitle": "Tisch für draußen, hellbraun lasiert, 75x63 cm",
+  "parts": {
+    "top": "Tischplatte",
+    "leg-a": "Bein",
+    "leg-b": "Bein",
+    "leg-c": "Bein",
+    "leg-d": "Bein"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitzschraubendreher (nicht enthalten). Der Schraubenschlüssel liegt in der Verpackung.",
+    "mark": "Die Kerbe der Mutter zeigt zur Abschrägung. Halte sie mit dem Schraubendreher fest, während du die Stange eindrehst."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Stecke in das Ende jedes Beins eine Quermutter und drehe durch die Abschrägung eine Gewindestange 124419 hinein."
+    },
+    "paso-2": {
+      "title": "Lege die Tischplatte mit der Unterseite nach oben auf eine weiche Unterlage und setze in jede Ecke ein Bein, sodass die Stange durch das Loch im Winkel geht."
+    },
+    "paso-3": {
+      "title": "Setze auf jede Stange eine Scheibe und eine Mutter, ziehe sie mit dem Schraubenschlüssel fest und drehe den Tisch um."
+    },
+    "fin": {
+      "title": "Fertig! Der Tisch ist aufgebaut."
+    }
+  }
+}

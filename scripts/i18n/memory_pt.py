@@ -789,4 +789,10 @@ MEMORY = {
 "Une el segundo lateral a los tres travesaños con tres tuercas de barril y tres pernos 113134.": "Une o segundo lado às três travessas com três porcas de barril e três pernos 113134.",
 "Une el segundo lateral a los dos travesaños bajos con dos tuercas de barril y dos pernos 113134.": "Une o segundo lado às duas travessas baixas com duas porcas de barril e dois pernos 113134.",
 "Dale la vuelta y aprieta los diez pernos con la llave en Z hasta que la cabeza quede a ras.": "Vira-a e aperta os dez pernos com a chave em Z até a cabeça ficar rente.",
+"Mesa de exterior, tinte marrón claro, 75x63 cm": "Mesa de exterior, tingido castanho-claro, 75x63 cm",
+"Necesitas un destornillador plano (no incluido). La llave fija viene en la caja.": "Precisas de uma chave de fendas (não incluída). A chave de bocas vem na caixa.",
+"La muesca de la tuerca queda hacia el chaflán. Sujétala con el destornillador mientras enroscas la varilla.": "O entalhe da porca fica virado para o chanfro. Segura-a com a chave de fendas enquanto enroscas o varão.",
+"Mete una tuerca de barril en el extremo de cada pata y enrosca en ella una varilla 124419 por el chaflán.": "Mete uma porca de barril na ponta de cada perna e enrosca nela um varão 124419 pelo chanfro.",
+"Pon el tablero boca abajo sobre una superficie blanda y encaja una pata en cada esquina, con la varilla por el agujero de la escuadra.": "Coloca o tampo virado ao contrário sobre uma superfície macia e encaixa uma perna em cada canto, com o varão pelo furo do esquadro.",
+"Pon una arandela y una tuerca en cada varilla, apriétalas con la llave fija y dale la vuelta a la mesa.": "Põe uma anilha e uma porca em cada varão, aperta-as com a chave de bocas e vira a mesa.",
 }

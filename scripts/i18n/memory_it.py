@@ -789,4 +789,10 @@ MEMORY = {
 "Une el segundo lateral a los tres travesaños con tres tuercas de barril y tres pernos 113134.": "Unisci il secondo lato alle tre traverse con tre dadi a botte e tre bulloni 113134.",
 "Une el segundo lateral a los dos travesaños bajos con dos tuercas de barril y dos pernos 113134.": "Unisci il secondo lato alle due traverse basse con due dadi a botte e due bulloni 113134.",
 "Dale la vuelta y aprieta los diez pernos con la llave en Z hasta que la cabeza quede a ras.": "Capovolgilo e stringi i dieci bulloni con la chiave a Z finché la testa è a filo.",
+"Mesa de exterior, tinte marrón claro, 75x63 cm": "Tavolo da esterno, tinta marrone chiaro, 75x63 cm",
+"Necesitas un destornillador plano (no incluido). La llave fija viene en la caja.": "Ti serve un cacciavite a taglio (non incluso). La chiave fissa è nella confezione.",
+"La muesca de la tuerca queda hacia el chaflán. Sujétala con el destornillador mientras enroscas la varilla.": "La tacca del dado è rivolta verso lo smusso. Tienilo fermo con il cacciavite mentre avviti la barra.",
+"Mete una tuerca de barril en el extremo de cada pata y enrosca en ella una varilla 124419 por el chaflán.": "Inserisci un dado a botte nell'estremità di ogni gamba e avvitaci una barra 124419 attraverso lo smusso.",
+"Pon el tablero boca abajo sobre una superficie blanda y encaja una pata en cada esquina, con la varilla por el agujero de la escuadra.": "Appoggia il piano a faccia in giù su una superficie morbida e inserisci una gamba in ogni angolo, con la barra nel foro della squadretta.",
+"Pon una arandela y una tuerca en cada varilla, apriétalas con la llave fija y dale la vuelta a la mesa.": "Metti una rondella e un dado su ogni barra, stringili con la chiave fissa e capovolgi il tavolo.",
 }

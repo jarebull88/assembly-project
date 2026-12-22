@@ -1,0 +1,35 @@
+{
+  "subtitle": "Outdoor table, light brown stained, 75x63 cm",
+  "parts": {
+    "top": "Table top",
+    "leg-a": "Leg",
+    "leg-b": "Leg",
+    "leg-c": "Leg",
+    "leg-d": "Leg"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat-blade screwdriver (not included). The spanner is in the box.",
+    "mark": "The notch on the nut faces the chamfer. Hold it with the screwdriver while you screw in the rod."
+  },
+  "tools": {
+    "screwdriver-flat": "flat-blade screwdriver"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "Insert a barrel nut into the end of each leg and screw a 124419 rod into it through the chamfer."
+    },
+    "paso-2": {
+      "title": "Lay the table top face down on a soft surface and fit a leg into each corner, with the rod through the hole in the bracket."
+    },
+    "paso-3": {
+      "title": "Put a washer and a nut on each rod, tighten them with the spanner and turn the table over."
+    },
+    "fin": {
+      "title": "Done! The table is assembled."
+    }
+  }
+}
