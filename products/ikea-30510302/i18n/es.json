@@ -2,16 +2,22 @@
   "subtitle": "Banco con respaldo de exterior, tinte marrón claro",
   "parts": {
     "seat": "Asiento",
-    "apron": "Travesaño delantero",
     "back": "Respaldo",
-    "sl": "Lateral izquierdo",
-    "arm-l": "Reposabrazos",
-    "fl-l": "Pata delantera",
-    "sr": "Lateral derecho"
+    "rf": "Travesaño delantero",
+    "rr": "Travesaño trasero",
+    "bar": "Listón central",
+    "sr": "Lateral ya armado",
+    "sl": "Lateral ya armado"
   },
   "labels": {},
   "notes": {
-    "need-tools": "Necesitas un destornillador plano (no incluido). La llave en Z viene en la caja."
+    "need-tools": "Necesitas un destornillador plano (no incluido). La llave en Z viene en la caja.",
+    "rf-side": "Los agujeros grandes de los extremos quedan hacia el lado del respaldo.",
+    "back-side": "Los agujeros de abajo del respaldo quedan por detrás.",
+    "loose": "No aprietes del todo: la cabeza debe sobresalir un poco.",
+    "bar-side": "Los agujeros grandes del listón quedan a la vista, hacia fuera.",
+    "rr-side": "Los agujeros grandes de los extremos quedan hacia dentro, mirando al travesaño delantero.",
+    "frame-side": "El agujero de la esquina del reposabrazos va del lado del respaldo."
   },
   "tools": {
     "screwdriver-flat": "destornillador plano"
@@ -24,37 +30,37 @@
       "title": "Sobre una superficie blanda, pon el asiento boca abajo y atornilla el travesaño delantero con cuatro tornillos 117794 y la llave en Z."
     },
     "paso-2": {
-      "title": "Pon el asiento de pie, mete dos espigas y encaja el respaldo."
+      "title": "Pon el asiento de pie sobre un extremo y encaja el respaldo en el listón del medio con dos espigas."
     },
     "paso-3": {
-      "title": "Une el lateral izquierdo al asiento con dos tuercas de barril y dos pernos 105089."
+      "title": "Mete dos tuercas de barril en el respaldo y atornilla dos pernos 105089 por debajo del asiento."
     },
     "paso-4": {
-      "title": "Sujeta el reposabrazos al respaldo con una tuerca de barril y un tornillo 117794."
+      "title": "Pon el listón central bajo el asiento, mete una tuerca de barril y fíjalo con un tornillo 117794 por el travesaño delantero."
     },
     "paso-5": {
-      "title": "Mete dos espigas en el reposabrazos y encaja la pata delantera."
+      "title": "Mete dos espigas en las puntas del asiento y encaja el travesaño trasero."
     },
     "paso-6": {
-      "title": "Sujeta la pata delantera con una tuerca de barril y un tornillo 117794."
+      "title": "Mete una tuerca de barril en el listón central y fíjalo con un tornillo 117794 por el travesaño trasero."
     },
     "paso-7": {
-      "title": "Acerca el lateral derecho, ya montado, y atornilla un perno 105089 con su arandela."
+      "title": "Pon una arandela entre el lateral y el respaldo, encaja el lateral en las dos lengüetas y atornilla un perno 105089."
     },
     "paso-8": {
-      "title": "Une el lateral derecho al respaldo con dos tuercas de barril y dos tornillos largos 106581."
+      "title": "Mete una tuerca de barril en cada travesaño y atornilla dos tornillos largos 106581 por las patas."
     },
     "paso-9": {
-      "title": "Atornilla el segundo perno 105089 con su arandela."
+      "title": "Dale la vuelta entre dos y pon el otro lateral igual, con su arandela y un perno 105089."
     },
     "paso-10": {
-      "title": "Une la pata delantera derecha con dos tuercas de barril y dos tornillos largos 106581."
+      "title": "Mete las dos últimas tuercas de barril en los travesaños y atornilla dos tornillos largos 106581 por las patas."
     },
     "paso-11": {
-      "title": "Aprieta con la llave en Z los dos tornillos largos de abajo."
+      "title": "Aprieta del todo los dos pernos del respaldo, por debajo del asiento, hasta que la cabeza quede a ras."
     },
     "paso-12": {
-      "title": "Aprieta con la llave en Z los seis tornillos de los laterales."
+      "title": "Pon el banco de pie entre dos y aprieta los seis tornillos de los laterales hasta que queden a ras."
     },
     "fin": {
       "title": "¡Listo! El banco está montado."

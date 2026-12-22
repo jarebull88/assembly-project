@@ -2,16 +2,22 @@
   "subtitle": "Outdoor bench with backrest, light brown stained",
   "parts": {
     "seat": "Seat",
-    "apron": "Front rail",
     "back": "Backrest",
-    "sl": "Left side",
-    "arm-l": "Armrest",
-    "fl-l": "Front leg",
-    "sr": "Right side"
+    "rf": "Front rail",
+    "rr": "Rear rail",
+    "bar": "Centre bar",
+    "sr": "Side frame",
+    "sl": "Side frame"
   },
   "labels": {},
   "notes": {
-    "need-tools": "You need a flat-blade screwdriver (not included). The Z key is in the box."
+    "need-tools": "You need a flat-blade screwdriver (not included). The Z key is in the box.",
+    "rf-side": "The large holes near the ends face the backrest side.",
+    "back-side": "The holes at the bottom of the backrest are at the rear.",
+    "loose": "Do not tighten fully: the head should stick out slightly.",
+    "bar-side": "The large holes in the bar stay visible, facing outwards.",
+    "rr-side": "The large holes near the ends face inwards, towards the front rail.",
+    "frame-side": "The hole in the corner of the armrest goes on the backrest side."
   },
   "tools": {
     "screwdriver-flat": "flat-blade screwdriver"
@@ -24,37 +30,37 @@
       "title": "On a soft surface, put the seat upside down and screw on the front rail with four 117794 screws and the Z key."
     },
     "paso-2": {
-      "title": "Stand the seat up, insert two dowels and fit the backrest."
+      "title": "Stand the seat on one end and fit the backrest onto the middle slat with two dowels."
     },
     "paso-3": {
-      "title": "Join the left side to the seat with two barrel nuts and two 105089 bolts."
+      "title": "Insert two barrel nuts in the backrest and screw in two 105089 bolts from under the seat."
     },
     "paso-4": {
-      "title": "Fix the armrest to the backrest with one barrel nut and one 117794 screw."
+      "title": "Place the centre bar under the seat, insert a barrel nut and fix it with one 117794 screw through the front rail."
     },
     "paso-5": {
-      "title": "Insert two dowels in the armrest and fit the front leg."
+      "title": "Insert two dowels in the ends of the seat and fit the rear rail."
     },
     "paso-6": {
-      "title": "Fix the front leg with one barrel nut and one 117794 screw."
+      "title": "Insert a barrel nut in the centre bar and fix it with one 117794 screw through the rear rail."
     },
     "paso-7": {
-      "title": "Bring in the right side, already assembled, and screw in one 105089 bolt with its washer."
+      "title": "Put a washer between the side frame and the backrest, fit the side frame onto the two tenons and screw in one 105089 bolt."
     },
     "paso-8": {
-      "title": "Join the right side to the backrest with two barrel nuts and two long 106581 screws."
+      "title": "Insert a barrel nut in each rail and screw in two long 106581 screws through the legs."
     },
     "paso-9": {
-      "title": "Screw in the second 105089 bolt with its washer."
+      "title": "Turn it over between two people and fit the other side frame the same way, with its washer and one 105089 bolt."
     },
     "paso-10": {
-      "title": "Join the right front leg with two barrel nuts and two long 106581 screws."
+      "title": "Insert the last two barrel nuts in the rails and screw in two long 106581 screws through the legs."
     },
     "paso-11": {
-      "title": "Tighten the two long screws at the bottom with the Z key."
+      "title": "Fully tighten the two backrest bolts, under the seat, until the head is flush."
     },
     "paso-12": {
-      "title": "Tighten the six screws on the sides with the Z key."
+      "title": "Stand the bench up between two people and tighten the six screws on the side frames until they are flush."
     },
     "fin": {
       "title": "Done! The bench is assembled."

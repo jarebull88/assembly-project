@@ -5,6 +5,7 @@
 import { styledMesh } from '../../src/engine/style';
 import { define } from '../types';
 import { hexHole, lathe, screwThread, topMark } from '../shapes';
+import { boltHoles } from './ikea-nammaro';
 import { neiden } from './ikea-neiden';
 
 const mm = 0.001;
@@ -13,7 +14,8 @@ function flatHead(r: number, h: number, hex: number) {
   g.add(topMark(hexHole(hex), h + 0.0001));
   return g;
 }
-const holesOf = (len: number, r: number) => [{ at: [0, -len, 0] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len, r }];
+/** taladro del vástago y rebaje de la cabeza (solo se ve si la cabeza va hundida en la madera) */
+const holesOf = (len: number, r: number) => boltHoles(len, r);
 const nut = neiden.find(e => e.id === 'lib:ikea-100514')!;
 
 export const nammaroBench = [

@@ -20,6 +20,9 @@ function flatHead(r: number, h: number, hex: number) {
 }
 const holesOf = (len: number, r: number) => [{ at: [0, -len, 0] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len, r }];
 
+/** taladro del vástago más el rebaje de la cabeza Ø15: si la cabeza queda hundida, la cara muestra el rebaje */
+export const boltHoles = (len: number, r: number) => [...holesOf(len, r), { at: [0, 0, 0] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len: 0.003, r: 0.0075 }];
+
 const nut = neiden.find(e => e.id === 'lib:ikea-100514')!;
 
 export const nammaro = [
@@ -43,7 +46,7 @@ export const nammaro = [
       g.add(screwThread(2.4 * mm, 3 * mm, -85 * mm, 0, 1 * mm, 'metal', 2 * mm));
       return g;
     },
-    holes: () => holesOf(0.085, 0.0032),
+    holes: () => boltHoles(0.085, 0.0032),
   }),
   define({
     id: 'lib:ikea-113134', category: 'hardware', ikeaCode: '113134',

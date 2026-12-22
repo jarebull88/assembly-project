@@ -2,16 +2,22 @@
   "subtitle": "Banco com encosto de exterior, tingido castanho-claro",
   "parts": {
     "seat": "Assento",
-    "apron": "Travessão da frente",
     "back": "Encosto",
-    "sl": "Lado esquerdo",
-    "arm-l": "Apoio de braços",
-    "fl-l": "Perna da frente",
-    "sr": "Lado direito"
+    "rf": "Travessa da frente",
+    "rr": "Travessa traseira",
+    "bar": "Ripa central",
+    "sr": "Lado já montado",
+    "sl": "Lado já montado"
   },
   "labels": {},
   "notes": {
-    "need-tools": "Precisas de uma chave de fendas plana (não incluída). A chave em Z vem na caixa."
+    "need-tools": "Precisas de uma chave de fendas plana (não incluída). A chave em Z vem na caixa.",
+    "rf-side": "Os furos grandes das pontas ficam virados para o lado do encosto.",
+    "back-side": "Os furos de baixo do encosto ficam atrás.",
+    "loose": "Não apertes até ao fim: a cabeça deve ficar um pouco saliente.",
+    "bar-side": "Os furos grandes da ripa ficam à vista, virados para fora.",
+    "rr-side": "Os furos grandes das pontas ficam virados para dentro, para a travessa da frente.",
+    "frame-side": "O furo no canto do apoio de braços fica do lado do encosto."
   },
   "tools": {
     "screwdriver-flat": "chave de fendas"
@@ -21,40 +27,40 @@
       "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
     },
     "paso-1": {
-      "title": "Sobre uma superfície macia, coloca o assento virado ao contrário e aparafusa o travessão da frente com quatro parafusos 117794 e a chave em Z."
+      "title": "Sobre uma superfície macia, coloca o assento virado ao contrário e aparafusa a travessa da frente com quatro parafusos 117794 e a chave em Z."
     },
     "paso-2": {
-      "title": "Põe o assento em pé, mete duas cavilhas e encaixa o encosto."
+      "title": "Põe o assento em pé sobre uma ponta e encaixa o encosto na ripa do meio com duas cavilhas."
     },
     "paso-3": {
-      "title": "Une o lado esquerdo ao assento com duas porcas de barril e dois pernos 105089."
+      "title": "Mete duas porcas de barril no encosto e aparafusa dois pernos 105089 por baixo do assento."
     },
     "paso-4": {
-      "title": "Fixa o apoio de braços ao encosto com uma porca de barril e um parafuso 117794."
+      "title": "Põe a ripa central por baixo do assento, mete uma porca de barril e fixa-a com um parafuso 117794 através da travessa da frente."
     },
     "paso-5": {
-      "title": "Mete duas cavilhas no apoio de braços e encaixa a perna da frente."
+      "title": "Mete duas cavilhas nas pontas do assento e encaixa a travessa traseira."
     },
     "paso-6": {
-      "title": "Fixa a perna da frente com uma porca de barril e um parafuso 117794."
+      "title": "Mete uma porca de barril na ripa central e fixa-a com um parafuso 117794 através da travessa traseira."
     },
     "paso-7": {
-      "title": "Aproxima o lado direito, já montado, e aparafusa um perno 105089 com a sua anilha."
+      "title": "Põe uma anilha entre o lado e o encosto, encaixa o lado nas duas linguetas e aparafusa um perno 105089."
     },
     "paso-8": {
-      "title": "Une o lado direito ao encosto com duas porcas de barril e dois parafusos compridos 106581."
+      "title": "Mete uma porca de barril em cada travessa e aparafusa dois parafusos compridos 106581 através das pernas."
     },
     "paso-9": {
-      "title": "Aparafusa o segundo perno 105089 com a sua anilha."
+      "title": "Vira-o entre duas pessoas e põe o outro lado da mesma forma, com a sua anilha e um perno 105089."
     },
     "paso-10": {
-      "title": "Une a perna da frente direita com duas porcas de barril e dois parafusos compridos 106581."
+      "title": "Mete as duas últimas porcas de barril nas travessas e aparafusa dois parafusos compridos 106581 através das pernas."
     },
     "paso-11": {
-      "title": "Aperta com a chave em Z os dois parafusos compridos de baixo."
+      "title": "Aperta até ao fim os dois pernos do encosto, por baixo do assento, até a cabeça ficar rente."
     },
     "paso-12": {
-      "title": "Aperta com a chave em Z os seis parafusos dos lados."
+      "title": "Põe o banco em pé entre duas pessoas e aperta os seis parafusos dos lados até ficarem rentes."
     },
     "fin": {
       "title": "Pronto! O banco está montado."

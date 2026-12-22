@@ -2,16 +2,22 @@
   "subtitle": "Bank mit Rückenlehne für draußen, hellbraun lasiert",
   "parts": {
     "seat": "Sitzfläche",
-    "apron": "Vordere Querstrebe",
     "back": "Rückenlehne",
-    "sl": "Linke Seite",
-    "arm-l": "Armlehne",
-    "fl-l": "Vorderes Bein",
-    "sr": "Rechte Seite"
+    "rf": "Vordere Querstrebe",
+    "rr": "Hintere Querstrebe",
+    "bar": "Mittelleiste",
+    "sr": "Fertig montiertes Seitenteil",
+    "sl": "Fertig montiertes Seitenteil"
   },
   "labels": {},
   "notes": {
-    "need-tools": "Du brauchst einen Schlitzschraubendreher (nicht enthalten). Der Z-Schlüssel liegt im Karton."
+    "need-tools": "Du brauchst einen Schlitzschraubendreher (nicht enthalten). Der Z-Schlüssel liegt im Karton.",
+    "rf-side": "Die großen Löcher an den Enden zeigen zur Seite der Rückenlehne.",
+    "back-side": "Die Löcher unten an der Rückenlehne liegen hinten.",
+    "loose": "Nicht ganz festziehen: Der Kopf soll etwas herausstehen.",
+    "bar-side": "Die großen Löcher der Leiste bleiben sichtbar und zeigen nach außen.",
+    "rr-side": "Die großen Löcher an den Enden zeigen nach innen, zur vorderen Querstrebe.",
+    "frame-side": "Das Loch in der Ecke der Armlehne liegt auf der Seite der Rückenlehne."
   },
   "tools": {
     "screwdriver-flat": "Schlitz-Schraubendreher"
@@ -24,37 +30,37 @@
       "title": "Lege die Sitzfläche auf einer weichen Unterlage mit der Unterseite nach oben und schraube die vordere Querstrebe mit vier Schrauben 117794 und dem Z-Schlüssel an."
     },
     "paso-2": {
-      "title": "Stelle die Sitzfläche hochkant, stecke zwei Holzdübel ein und setze die Rückenlehne auf."
+      "title": "Stelle die Sitzfläche auf ein Ende und setze die Rückenlehne mit zwei Holzdübeln an die mittlere Leiste."
     },
     "paso-3": {
-      "title": "Verbinde die linke Seite mit der Sitzfläche mit zwei Quermuttern und zwei Bolzen 105089."
+      "title": "Stecke zwei Quermuttern in die Rückenlehne und schraube zwei Bolzen 105089 von unten durch die Sitzfläche ein."
     },
     "paso-4": {
-      "title": "Befestige die Armlehne mit einer Quermutter und einer Schraube 117794 an der Rückenlehne."
+      "title": "Setze die Mittelleiste unter die Sitzfläche, stecke eine Quermutter ein und befestige sie mit einer Schraube 117794 durch die vordere Querstrebe."
     },
     "paso-5": {
-      "title": "Stecke zwei Holzdübel in die Armlehne und setze das vordere Bein auf."
+      "title": "Stecke zwei Holzdübel in die Enden der Sitzfläche und setze die hintere Querstrebe auf."
     },
     "paso-6": {
-      "title": "Befestige das vordere Bein mit einer Quermutter und einer Schraube 117794."
+      "title": "Stecke eine Quermutter in die Mittelleiste und befestige sie mit einer Schraube 117794 durch die hintere Querstrebe."
     },
     "paso-7": {
-      "title": "Schiebe die rechte Seite, bereits montiert, heran und schraube einen Bolzen 105089 mit seiner Unterlegscheibe ein."
+      "title": "Lege eine Unterlegscheibe zwischen Seitenteil und Rückenlehne, setze das Seitenteil auf die zwei Zapfen und schraube einen Bolzen 105089 ein."
     },
     "paso-8": {
-      "title": "Verbinde die rechte Seite mit der Rückenlehne mit zwei Quermuttern und zwei langen Schrauben 106581."
+      "title": "Stecke in jede Querstrebe eine Quermutter und schraube zwei lange Schrauben 106581 durch die Beine ein."
     },
     "paso-9": {
-      "title": "Schraube den zweiten Bolzen 105089 mit seiner Unterlegscheibe ein."
+      "title": "Dreht die Bank zu zweit um und setze das andere Seitenteil genauso an, mit Unterlegscheibe und einem Bolzen 105089."
     },
     "paso-10": {
-      "title": "Verbinde das rechte vordere Bein mit zwei Quermuttern und zwei langen Schrauben 106581."
+      "title": "Stecke die letzten zwei Quermuttern in die Querstreben und schraube zwei lange Schrauben 106581 durch die Beine ein."
     },
     "paso-11": {
-      "title": "Ziehe die zwei langen Schrauben unten mit dem Z-Schlüssel fest."
+      "title": "Ziehe die zwei Bolzen der Rückenlehne unter der Sitzfläche ganz fest, bis der Kopf bündig ist."
     },
     "paso-12": {
-      "title": "Ziehe die sechs Schrauben an den Seiten mit dem Z-Schlüssel fest."
+      "title": "Stellt die Bank zu zweit auf und ziehe die sechs Schrauben der Seitenteile fest, bis sie bündig sind."
     },
     "fin": {
       "title": "Fertig! Die Bank ist montiert."

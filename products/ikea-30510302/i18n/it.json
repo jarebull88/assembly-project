@@ -2,16 +2,22 @@
   "subtitle": "Panca con schienale da esterno, tinta marrone chiaro",
   "parts": {
     "seat": "Seduta",
-    "apron": "Traverso anteriore",
     "back": "Schienale",
-    "sl": "Lato sinistro",
-    "arm-l": "Bracciolo",
-    "fl-l": "Gamba anteriore",
-    "sr": "Lato destro"
+    "rf": "Traversa anteriore",
+    "rr": "Traversa posteriore",
+    "bar": "Listello centrale",
+    "sr": "Lato già assemblato",
+    "sl": "Lato già assemblato"
   },
   "labels": {},
   "notes": {
-    "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave a Z è nella confezione."
+    "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave a Z è nella confezione.",
+    "rf-side": "I fori grandi alle estremità sono rivolti verso il lato dello schienale.",
+    "back-side": "I fori in basso nello schienale restano sul retro.",
+    "loose": "Non stringere a fondo: la testa deve sporgere un po'.",
+    "bar-side": "I fori grandi del listello restano in vista, verso l'esterno.",
+    "rr-side": "I fori grandi alle estremità sono rivolti all'interno, verso la traversa anteriore.",
+    "frame-side": "Il foro nell'angolo del bracciolo va dal lato dello schienale."
   },
   "tools": {
     "screwdriver-flat": "cacciavite a taglio"
@@ -21,40 +27,40 @@
       "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
     },
     "paso-1": {
-      "title": "Su una superficie morbida, appoggia la seduta a faccia in giù e avvita il traverso anteriore con quattro viti 117794 e la chiave a Z."
+      "title": "Su una superficie morbida, appoggia la seduta a faccia in giù e avvita la traversa anteriore con quattro viti 117794 e la chiave a Z."
     },
     "paso-2": {
-      "title": "Metti la seduta in piedi, inserisci due spine e incastra lo schienale."
+      "title": "Metti la seduta in piedi su un'estremità e incastra lo schienale sul listello di mezzo con due spine."
     },
     "paso-3": {
-      "title": "Unisci il lato sinistro alla seduta con due dadi a botte e due bulloni 105089."
+      "title": "Inserisci due dadi a botte nello schienale e avvita due bulloni 105089 da sotto la seduta."
     },
     "paso-4": {
-      "title": "Fissa il bracciolo allo schienale con un dado a botte e una vite 117794."
+      "title": "Metti il listello centrale sotto la seduta, inserisci un dado a botte e fissalo con una vite 117794 attraverso la traversa anteriore."
     },
     "paso-5": {
-      "title": "Inserisci due spine nel bracciolo e incastra la gamba anteriore."
+      "title": "Inserisci due spine nelle estremità della seduta e incastra la traversa posteriore."
     },
     "paso-6": {
-      "title": "Fissa la gamba anteriore con un dado a botte e una vite 117794."
+      "title": "Inserisci un dado a botte nel listello centrale e fissalo con una vite 117794 attraverso la traversa posteriore."
     },
     "paso-7": {
-      "title": "Avvicina il lato destro, già montato, e avvita un bullone 105089 con la sua rondella."
+      "title": "Metti una rondella tra il lato e lo schienale, incastra il lato sulle due linguette e avvita un bullone 105089."
     },
     "paso-8": {
-      "title": "Unisci il lato destro allo schienale con due dadi a botte e due viti lunghe 106581."
+      "title": "Inserisci un dado a botte in ogni traversa e avvita due viti lunghe 106581 attraverso le gambe."
     },
     "paso-9": {
-      "title": "Avvita il secondo bullone 105089 con la sua rondella."
+      "title": "Capovolgila in due e monta l'altro lato allo stesso modo, con la sua rondella e un bullone 105089."
     },
     "paso-10": {
-      "title": "Unisci la gamba anteriore destra con due dadi a botte e due viti lunghe 106581."
+      "title": "Inserisci gli ultimi due dadi a botte nelle traverse e avvita due viti lunghe 106581 attraverso le gambe."
     },
     "paso-11": {
-      "title": "Stringi con la chiave a Z le due viti lunghe in basso."
+      "title": "Stringi a fondo i due bulloni dello schienale, sotto la seduta, finché la testa è a filo."
     },
     "paso-12": {
-      "title": "Stringi con la chiave a Z le sei viti dei lati."
+      "title": "Metti in piedi la panca in due e stringi le sei viti dei lati finché sono a filo."
     },
     "fin": {
       "title": "Fatto! La panca è montata."
