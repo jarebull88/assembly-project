@@ -761,4 +761,12 @@ MEMORY = {
 "Los agujeros grandes quedan hacia arriba.": "Les grands trous sont orientés vers le haut.",
 "Encaja los dos travesaños largos sobre las espigas.": "Emboîtez les deux longues traverses sur les chevilles.",
 "Dale la vuelta y aprieta los ocho pernos con la llave en Z hasta que la cabeza quede a ras.": "Retournez le module et serrez les huit boulons avec la clé en Z jusqu'à ce que la tête affleure.",
+"Respaldo sofá exterior, tinte marrón claro": "Dossier de canapé d'extérieur, teinté brun clair",
+"Soporte": "Support",
+"Las dos pletinas y los cuatro tornillos de madera sirven para fijar el respaldo al módulo: no se usan aquí.": "Les deux pattes et les quatre vis à bois servent à fixer le dossier au module : elles ne sont pas utilisées ici.",
+"La parte estrecha de cada soporte sobresale por abajo del respaldo.": "L'extrémité étroite de chaque support dépasse du bas du dossier.",
+"Sobre una superficie blanda, pon el respaldo boca abajo y une un soporte a cada lado con un perno 114575, a mano.": "Sur une surface souple, posez le dossier face vers le bas et fixez un support de chaque côté avec un boulon 114575, à la main.",
+"Dale la vuelta y mete a mano otros dos pernos 114575 por delante.": "Retournez-le et insérez à la main deux autres boulons 114575 par l'avant.",
+"Ponlo de pie y aprieta los cuatro pernos con la llave en Z hasta que la cabeza quede a ras.": "Mettez-le debout et serrez les quatre boulons avec la clé en Z jusqu'à ce que la tête affleure.",
+"¡Listo! El respaldo está montado.": "Terminé ! Le dossier est monté.",
 }

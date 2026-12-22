@@ -762,4 +762,12 @@ MEMORY = {
 "Los agujeros grandes quedan hacia arriba.": "Os furos grandes ficam virados para cima.",
 "Encaja los dos travesaños largos sobre las espigas.": "Encaixa as duas travessas compridas nas cavilhas.",
 "Dale la vuelta y aprieta los ocho pernos con la llave en Z hasta que la cabeza quede a ras.": "Vira-o e aperta os oito pernos com a chave em Z até a cabeça ficar rente.",
+"Respaldo sofá exterior, tinte marrón claro": "Encosto de sofá de exterior, tingido castanho-claro",
+"Soporte": "Suporte",
+"Las dos pletinas y los cuatro tornillos de madera sirven para fijar el respaldo al módulo: no se usan aquí.": "As duas chapas e os quatro parafusos para madeira servem para fixar o encosto ao módulo: não se usam aqui.",
+"La parte estrecha de cada soporte sobresale por abajo del respaldo.": "A ponta estreita de cada suporte fica saliente por baixo do encosto.",
+"Sobre una superficie blanda, pon el respaldo boca abajo y une un soporte a cada lado con un perno 114575, a mano.": "Sobre uma superfície macia, coloca o encosto virado para baixo e une um suporte a cada lado com um perno 114575, à mão.",
+"Dale la vuelta y mete a mano otros dos pernos 114575 por delante.": "Vira-o e mete à mão mais dois pernos 114575 pela frente.",
+"Ponlo de pie y aprieta los cuatro pernos con la llave en Z hasta que la cabeza quede a ras.": "Põe-o de pé e aperta os quatro pernos com a chave em Z até a cabeça ficar rente.",
+"¡Listo! El respaldo está montado.": "Pronto! O encosto está montado.",
 }

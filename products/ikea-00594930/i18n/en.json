@@ -1,0 +1,32 @@
+{
+  "subtitle": "Outdoor sofa backrest, light brown stained",
+  "parts": {
+    "panel": "Backrest",
+    "leg-r": "Support",
+    "leg-l": "Support"
+  },
+  "labels": {},
+  "notes": {
+    "joiner": "The two brackets and the four wood screws are for fixing the backrest to the module: they are not used here.",
+    "knee": "The narrow end of each support extends beyond the bottom of the backrest.",
+    "loose": "Do not tighten fully: the head should stick out slightly."
+  },
+  "tools": {},
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "On a soft surface, lay the backrest face down and join one support to each side with a 114575 bolt, by hand."
+    },
+    "paso-2": {
+      "title": "Turn it over and insert two more 114575 bolts from the front, by hand."
+    },
+    "paso-3": {
+      "title": "Stand it up and tighten the four bolts with the Z key until the head is flush."
+    },
+    "fin": {
+      "title": "Done! The backrest is assembled."
+    }
+  }
+}

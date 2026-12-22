@@ -762,4 +762,12 @@ MEMORY = {
 "Los agujeros grandes quedan hacia arriba.": "I fori grandi sono rivolti verso l'alto.",
 "Encaja los dos travesaños largos sobre las espigas.": "Incastra le due traverse lunghe sulle spine.",
 "Dale la vuelta y aprieta los ocho pernos con la llave en Z hasta que la cabeza quede a ras.": "Capovolgilo e stringi gli otto bulloni con la chiave a Z finché la testa è a filo.",
+"Respaldo sofá exterior, tinte marrón claro": "Schienale per divano da esterno, tinta marrone chiaro",
+"Soporte": "Supporto",
+"Las dos pletinas y los cuatro tornillos de madera sirven para fijar el respaldo al módulo: no se usan aquí.": "Le due staffe e le quattro viti per legno servono a fissare lo schienale al modulo: non si usano qui.",
+"La parte estrecha de cada soporte sobresale por abajo del respaldo.": "L'estremità stretta di ogni supporto sporge sotto lo schienale.",
+"Sobre una superficie blanda, pon el respaldo boca abajo y une un soporte a cada lado con un perno 114575, a mano.": "Su una superficie morbida, appoggia lo schienale a faccia in giù e unisci un supporto a ogni lato con un bullone 114575, a mano.",
+"Dale la vuelta y mete a mano otros dos pernos 114575 por delante.": "Giralo e inserisci a mano altri due bulloni 114575 dal davanti.",
+"Ponlo de pie y aprieta los cuatro pernos con la llave en Z hasta que la cabeza quede a ras.": "Mettilo in piedi e stringi i quattro bulloni con la chiave a Z finché la testa è a filo.",
+"¡Listo! El respaldo está montado.": "Fatto! Lo schienale è montato.",
 }

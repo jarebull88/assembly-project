@@ -762,4 +762,12 @@ MEMORY = {
 "Los agujeros grandes quedan hacia arriba.": "Die großen Löcher zeigen nach oben.",
 "Encaja los dos travesaños largos sobre las espigas.": "Setze die zwei langen Querstreben auf die Holzdübel.",
 "Dale la vuelta y aprieta los ocho pernos con la llave en Z hasta que la cabeza quede a ras.": "Drehe das Modul um und ziehe die acht Bolzen mit dem Z-Schlüssel fest, bis der Kopf bündig ist.",
+"Respaldo sofá exterior, tinte marrón claro": "Rückenlehne für Sofa draußen, hellbraun lasiert",
+"Soporte": "Stütze",
+"Las dos pletinas y los cuatro tornillos de madera sirven para fijar el respaldo al módulo: no se usan aquí.": "Die zwei Verbindungswinkel und die vier Holzschrauben dienen dazu, die Rückenlehne am Modul zu befestigen: Sie werden hier nicht verwendet.",
+"La parte estrecha de cada soporte sobresale por abajo del respaldo.": "Das schmale Ende jeder Stütze ragt unten über die Rückenlehne hinaus.",
+"Sobre una superficie blanda, pon el respaldo boca abajo y une un soporte a cada lado con un perno 114575, a mano.": "Lege die Rückenlehne auf einer weichen Unterlage mit der Vorderseite nach unten und befestige auf jeder Seite von Hand eine Stütze mit einem Bolzen 114575.",
+"Dale la vuelta y mete a mano otros dos pernos 114575 por delante.": "Drehe sie um und schraube von vorne von Hand zwei weitere Bolzen 114575 ein.",
+"Ponlo de pie y aprieta los cuatro pernos con la llave en Z hasta que la cabeza quede a ras.": "Stelle sie auf und ziehe die vier Bolzen mit dem Z-Schlüssel fest, bis der Kopf bündig ist.",
+"¡Listo! El respaldo está montado.": "Fertig! Die Rückenlehne ist montiert.",
 }
