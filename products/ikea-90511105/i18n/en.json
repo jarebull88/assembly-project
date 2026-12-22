@@ -1,0 +1,58 @@
+{
+  "subtitle": "Outdoor chair with armrests, light brown stained",
+  "parts": {
+    "seat": "Seat",
+    "back": "Backrest",
+    "rf": "Front rail",
+    "rr": "Rear rail",
+    "sr": "Side frame",
+    "sl": "Side frame"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat-blade screwdriver (not included). The Z key is in the box.",
+    "rf-side": "The large holes near the ends face the backrest side.",
+    "back-side": "The holes at the bottom of the backrest are at the rear.",
+    "loose": "Do not tighten fully: the head should stick out slightly.",
+    "rr-side": "The large holes near the ends face inwards, towards the front rail.",
+    "frame-side": "The hole in the corner of the armrest goes on the backrest side."
+  },
+  "tools": {
+    "screwdriver-flat": "flat-blade screwdriver"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "On a soft surface, put the seat upside down and screw on the front rail with two 117794 screws and the Z key."
+    },
+    "paso-2": {
+      "title": "Stand the seat on one end and fix the backrest with two barrel nuts and two 105089 bolts from under the seat."
+    },
+    "paso-3": {
+      "title": "Insert two dowels in the ends of the seat and fit the rear rail."
+    },
+    "paso-4": {
+      "title": "Put a washer between the side frame and the backrest, fit the side frame onto the two tenons and screw in one 105089 bolt."
+    },
+    "paso-5": {
+      "title": "Insert a barrel nut in each rail and screw in two long 106581 screws through the legs."
+    },
+    "paso-6": {
+      "title": "Turn it over and fit the other side frame the same way, with its washer and one 105089 bolt."
+    },
+    "paso-7": {
+      "title": "Insert the last two barrel nuts in the rails and screw in two long 106581 screws through the legs."
+    },
+    "paso-8": {
+      "title": "Fully tighten the two backrest bolts, under the seat, until the head is flush."
+    },
+    "paso-9": {
+      "title": "Stand the chair up and tighten the six screws on the side frames until they are flush."
+    },
+    "fin": {
+      "title": "Done! The chair is assembled."
+    }
+  }
+}

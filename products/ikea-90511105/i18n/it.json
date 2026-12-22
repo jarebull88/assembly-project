@@ -1,0 +1,58 @@
+{
+  "subtitle": "Sedia con braccioli da esterno, tinta marrone chiaro",
+  "parts": {
+    "seat": "Seduta",
+    "back": "Schienale",
+    "rf": "Traversa anteriore",
+    "rr": "Traversa posteriore",
+    "sr": "Lato già assemblato",
+    "sl": "Lato già assemblato"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave a Z è nella confezione.",
+    "rf-side": "I fori grandi alle estremità sono rivolti verso il lato dello schienale.",
+    "back-side": "I fori in basso nello schienale restano sul retro.",
+    "loose": "Non stringere a fondo: la testa deve sporgere un po'.",
+    "rr-side": "I fori grandi alle estremità sono rivolti all'interno, verso la traversa anteriore.",
+    "frame-side": "Il foro nell'angolo del bracciolo va dal lato dello schienale."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, appoggia la seduta a faccia in giù e avvita la traversa anteriore con due viti 117794 e la chiave a Z."
+    },
+    "paso-2": {
+      "title": "Metti la seduta in piedi su un'estremità e fissa lo schienale con due dadi a botte e due bulloni 105089 da sotto la seduta."
+    },
+    "paso-3": {
+      "title": "Inserisci due spine nelle estremità della seduta e incastra la traversa posteriore."
+    },
+    "paso-4": {
+      "title": "Metti una rondella tra il lato e lo schienale, incastra il lato sulle due linguette e avvita un bullone 105089."
+    },
+    "paso-5": {
+      "title": "Inserisci un dado a botte in ogni traversa e avvita due viti lunghe 106581 attraverso le gambe."
+    },
+    "paso-6": {
+      "title": "Capovolgila e monta l'altro lato allo stesso modo, con la sua rondella e un bullone 105089."
+    },
+    "paso-7": {
+      "title": "Inserisci gli ultimi due dadi a botte nelle traverse e avvita due viti lunghe 106581 attraverso le gambe."
+    },
+    "paso-8": {
+      "title": "Stringi a fondo i due bulloni dello schienale, sotto la seduta, finché la testa è a filo."
+    },
+    "paso-9": {
+      "title": "Metti in piedi la sedia e stringi le sei viti dei lati finché sono a filo."
+    },
+    "fin": {
+      "title": "Fatto! La sedia è montata."
+    }
+  }
+}

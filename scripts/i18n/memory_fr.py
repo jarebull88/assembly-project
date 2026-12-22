@@ -794,4 +794,10 @@ MEMORY = {
 "Mete una tuerca de barril en el extremo de cada pata y enrosca en ella una varilla 124419 por el chaflán.": "Insérez un écrou à tonneau dans l'extrémité de chaque pied et vissez-y une tige 124419 par le chanfrein.",
 "Pon el tablero boca abajo sobre una superficie blanda y encaja una pata en cada esquina, con la varilla por el agujero de la escuadra.": "Posez le plateau à l'envers sur une surface souple et placez un pied dans chaque angle, la tige passant par le trou de l'équerre.",
 "Pon una arandela y una tuerca en cada varilla, apriétalas con la llave fija y dale la vuelta a la mesa.": "Placez une rondelle et un écrou sur chaque tige, serrez-les avec la clé plate et retournez la table.",
+"Silla con reposabrazos de exterior, tinte marrón claro": "Chaise avec accoudoirs d'extérieur, teinté brun clair",
+"Sobre una superficie blanda, pon el asiento boca abajo y atornilla el travesaño delantero con dos tornillos 117794 y la llave en Z.": "Sur une surface souple, posez l'assise à l'envers et vissez la traverse avant avec deux vis 117794 et la clé en Z.",
+"Pon el asiento de pie sobre un extremo y fija el respaldo con dos tuercas de barril y dos pernos 105089 por debajo del asiento.": "Mettez l'assise debout sur une extrémité et fixez le dossier avec deux écrous à tonneau et deux boulons 105089 par le dessous de l'assise.",
+"Dale la vuelta y pon el otro lateral igual, con su arandela y un perno 105089.": "Retournez l'ensemble et posez l'autre côté de la même façon, avec sa rondelle et un boulon 105089.",
+"Pon la silla de pie y aprieta los seis tornillos de los laterales hasta que queden a ras.": "Mettez la chaise debout et serrez les six vis des côtés jusqu'à ce qu'elles affleurent.",
+"¡Listo! La silla está montada.": "Terminé ! La chaise est montée.",
 }

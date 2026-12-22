@@ -1,0 +1,58 @@
+{
+  "subtitle": "Armlehnstuhl für draußen, hellbraun lasiert",
+  "parts": {
+    "seat": "Sitzfläche",
+    "back": "Rückenlehne",
+    "rf": "Vordere Querstrebe",
+    "rr": "Hintere Querstrebe",
+    "sr": "Fertig montiertes Seitenteil",
+    "sl": "Fertig montiertes Seitenteil"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitzschraubendreher (nicht enthalten). Der Z-Schlüssel liegt im Karton.",
+    "rf-side": "Die großen Löcher an den Enden zeigen zur Seite der Rückenlehne.",
+    "back-side": "Die Löcher unten an der Rückenlehne liegen hinten.",
+    "loose": "Nicht ganz festziehen: Der Kopf soll etwas herausstehen.",
+    "rr-side": "Die großen Löcher an den Enden zeigen nach innen, zur vorderen Querstrebe.",
+    "frame-side": "Das Loch in der Ecke der Armlehne liegt auf der Seite der Rückenlehne."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Lege die Sitzfläche auf einer weichen Unterlage mit der Unterseite nach oben und schraube die vordere Querstrebe mit zwei Schrauben 117794 und dem Z-Schlüssel an."
+    },
+    "paso-2": {
+      "title": "Stelle die Sitzfläche auf ein Ende und befestige die Rückenlehne mit zwei Quermuttern und zwei Bolzen 105089 von unten durch die Sitzfläche."
+    },
+    "paso-3": {
+      "title": "Stecke zwei Holzdübel in die Enden der Sitzfläche und setze die hintere Querstrebe auf."
+    },
+    "paso-4": {
+      "title": "Lege eine Unterlegscheibe zwischen Seitenteil und Rückenlehne, setze das Seitenteil auf die zwei Zapfen und schraube einen Bolzen 105089 ein."
+    },
+    "paso-5": {
+      "title": "Stecke in jede Querstrebe eine Quermutter und schraube zwei lange Schrauben 106581 durch die Beine ein."
+    },
+    "paso-6": {
+      "title": "Drehe den Stuhl um und setze das andere Seitenteil genauso an, mit Unterlegscheibe und einem Bolzen 105089."
+    },
+    "paso-7": {
+      "title": "Stecke die letzten zwei Quermuttern in die Querstreben und schraube zwei lange Schrauben 106581 durch die Beine ein."
+    },
+    "paso-8": {
+      "title": "Ziehe die zwei Bolzen der Rückenlehne unter der Sitzfläche ganz fest, bis der Kopf bündig ist."
+    },
+    "paso-9": {
+      "title": "Stelle den Stuhl auf und ziehe die sechs Schrauben der Seitenteile fest, bis sie bündig sind."
+    },
+    "fin": {
+      "title": "Fertig! Der Stuhl ist montiert."
+    }
+  }
+}

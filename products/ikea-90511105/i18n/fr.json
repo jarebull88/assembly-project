@@ -1,0 +1,58 @@
+{
+  "subtitle": "Chaise avec accoudoirs d'extérieur, teinté brun clair",
+  "parts": {
+    "seat": "Assise",
+    "back": "Dossier",
+    "rf": "Traverse avant",
+    "rr": "Traverse arrière",
+    "sr": "Côté déjà assemblé",
+    "sl": "Côté déjà assemblé"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Vous avez besoin d'un tournevis plat (non fourni). La clé en Z est dans la boîte.",
+    "rf-side": "Les grands trous des extrémités sont orientés du côté du dossier.",
+    "back-side": "Les trous du bas du dossier se trouvent à l'arrière.",
+    "loose": "Ne serrez pas à fond : la tête doit dépasser légèrement.",
+    "rr-side": "Les grands trous des extrémités sont orientés vers l'intérieur, face à la traverse avant.",
+    "frame-side": "Le trou dans l'angle de l'accoudoir se place du côté du dossier."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Sur une surface souple, posez l'assise à l'envers et vissez la traverse avant avec deux vis 117794 et la clé en Z."
+    },
+    "paso-2": {
+      "title": "Mettez l'assise debout sur une extrémité et fixez le dossier avec deux écrous à tonneau et deux boulons 105089 par le dessous de l'assise."
+    },
+    "paso-3": {
+      "title": "Insérez deux chevilles dans les extrémités de l'assise et emboîtez la traverse arrière."
+    },
+    "paso-4": {
+      "title": "Placez une rondelle entre le côté et le dossier, emboîtez le côté sur les deux tenons et vissez un boulon 105089."
+    },
+    "paso-5": {
+      "title": "Insérez un écrou à tonneau dans chaque traverse et vissez deux longues vis 106581 à travers les pieds."
+    },
+    "paso-6": {
+      "title": "Retournez l'ensemble et posez l'autre côté de la même façon, avec sa rondelle et un boulon 105089."
+    },
+    "paso-7": {
+      "title": "Insérez les deux derniers écrous à tonneau dans les traverses et vissez deux longues vis 106581 à travers les pieds."
+    },
+    "paso-8": {
+      "title": "Serrez à fond les deux boulons du dossier, sous l'assise, jusqu'à ce que la tête affleure."
+    },
+    "paso-9": {
+      "title": "Mettez la chaise debout et serrez les six vis des côtés jusqu'à ce qu'elles affleurent."
+    },
+    "fin": {
+      "title": "Terminé ! La chaise est montée."
+    }
+  }
+}

@@ -795,4 +795,10 @@ MEMORY = {
 "Mete una tuerca de barril en el extremo de cada pata y enrosca en ella una varilla 124419 por el chaflán.": "Inserisci un dado a botte nell'estremità di ogni gamba e avvitaci una barra 124419 attraverso lo smusso.",
 "Pon el tablero boca abajo sobre una superficie blanda y encaja una pata en cada esquina, con la varilla por el agujero de la escuadra.": "Appoggia il piano a faccia in giù su una superficie morbida e inserisci una gamba in ogni angolo, con la barra nel foro della squadretta.",
 "Pon una arandela y una tuerca en cada varilla, apriétalas con la llave fija y dale la vuelta a la mesa.": "Metti una rondella e un dado su ogni barra, stringili con la chiave fissa e capovolgi il tavolo.",
+"Silla con reposabrazos de exterior, tinte marrón claro": "Sedia con braccioli da esterno, tinta marrone chiaro",
+"Sobre una superficie blanda, pon el asiento boca abajo y atornilla el travesaño delantero con dos tornillos 117794 y la llave en Z.": "Su una superficie morbida, appoggia la seduta a faccia in giù e avvita la traversa anteriore con due viti 117794 e la chiave a Z.",
+"Pon el asiento de pie sobre un extremo y fija el respaldo con dos tuercas de barril y dos pernos 105089 por debajo del asiento.": "Metti la seduta in piedi su un'estremità e fissa lo schienale con due dadi a botte e due bulloni 105089 da sotto la seduta.",
+"Dale la vuelta y pon el otro lateral igual, con su arandela y un perno 105089.": "Capovolgila e monta l'altro lato allo stesso modo, con la sua rondella e un bullone 105089.",
+"Pon la silla de pie y aprieta los seis tornillos de los laterales hasta que queden a ras.": "Metti in piedi la sedia e stringi le sei viti dei lati finché sono a filo.",
+"¡Listo! La silla está montada.": "Fatto! La sedia è montata.",
 }

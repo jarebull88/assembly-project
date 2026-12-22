@@ -795,4 +795,10 @@ MEMORY = {
 "Mete una tuerca de barril en el extremo de cada pata y enrosca en ella una varilla 124419 por el chaflán.": "Mete uma porca de barril na ponta de cada perna e enrosca nela um varão 124419 pelo chanfro.",
 "Pon el tablero boca abajo sobre una superficie blanda y encaja una pata en cada esquina, con la varilla por el agujero de la escuadra.": "Coloca o tampo virado ao contrário sobre uma superfície macia e encaixa uma perna em cada canto, com o varão pelo furo do esquadro.",
 "Pon una arandela y una tuerca en cada varilla, apriétalas con la llave fija y dale la vuelta a la mesa.": "Põe uma anilha e uma porca em cada varão, aperta-as com a chave de bocas e vira a mesa.",
+"Silla con reposabrazos de exterior, tinte marrón claro": "Cadeira com apoio de braços de exterior, tingida castanho-claro",
+"Sobre una superficie blanda, pon el asiento boca abajo y atornilla el travesaño delantero con dos tornillos 117794 y la llave en Z.": "Sobre uma superfície macia, coloca o assento virado ao contrário e aparafusa a travessa da frente com dois parafusos 117794 e a chave em Z.",
+"Pon el asiento de pie sobre un extremo y fija el respaldo con dos tuercas de barril y dos pernos 105089 por debajo del asiento.": "Põe o assento em pé sobre uma ponta e fixa o encosto com duas porcas de barril e dois pernos 105089 por baixo do assento.",
+"Dale la vuelta y pon el otro lateral igual, con su arandela y un perno 105089.": "Vira-a e põe o outro lado da mesma forma, com a sua anilha e um perno 105089.",
+"Pon la silla de pie y aprieta los seis tornillos de los laterales hasta que queden a ras.": "Põe a cadeira em pé e aperta os seis parafusos dos lados até ficarem rentes.",
+"¡Listo! La silla está montada.": "Pronto! A cadeira está montada.",
 }

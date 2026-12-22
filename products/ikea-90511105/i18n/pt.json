@@ -1,0 +1,58 @@
+{
+  "subtitle": "Cadeira com apoio de braços de exterior, tingida castanho-claro",
+  "parts": {
+    "seat": "Assento",
+    "back": "Encosto",
+    "rf": "Travessa da frente",
+    "rr": "Travessa traseira",
+    "sr": "Lado já montado",
+    "sl": "Lado já montado"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas plana (não incluída). A chave em Z vem na caixa.",
+    "rf-side": "Os furos grandes das pontas ficam virados para o lado do encosto.",
+    "back-side": "Os furos de baixo do encosto ficam atrás.",
+    "loose": "Não apertes até ao fim: a cabeça deve ficar um pouco saliente.",
+    "rr-side": "Os furos grandes das pontas ficam virados para dentro, para a travessa da frente.",
+    "frame-side": "O furo no canto do apoio de braços fica do lado do encosto."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, coloca o assento virado ao contrário e aparafusa a travessa da frente com dois parafusos 117794 e a chave em Z."
+    },
+    "paso-2": {
+      "title": "Põe o assento em pé sobre uma ponta e fixa o encosto com duas porcas de barril e dois pernos 105089 por baixo do assento."
+    },
+    "paso-3": {
+      "title": "Mete duas cavilhas nas pontas do assento e encaixa a travessa traseira."
+    },
+    "paso-4": {
+      "title": "Põe uma anilha entre o lado e o encosto, encaixa o lado nas duas linguetas e aparafusa um perno 105089."
+    },
+    "paso-5": {
+      "title": "Mete uma porca de barril em cada travessa e aparafusa dois parafusos compridos 106581 através das pernas."
+    },
+    "paso-6": {
+      "title": "Vira-a e põe o outro lado da mesma forma, com a sua anilha e um perno 105089."
+    },
+    "paso-7": {
+      "title": "Mete as duas últimas porcas de barril nas travessas e aparafusa dois parafusos compridos 106581 através das pernas."
+    },
+    "paso-8": {
+      "title": "Aperta até ao fim os dois pernos do encosto, por baixo do assento, até a cabeça ficar rente."
+    },
+    "paso-9": {
+      "title": "Põe a cadeira em pé e aperta os seis parafusos dos lados até ficarem rentes."
+    },
+    "fin": {
+      "title": "Pronto! A cadeira está montada."
+    }
+  }
+}

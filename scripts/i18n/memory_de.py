@@ -795,4 +795,10 @@ MEMORY = {
 "Mete una tuerca de barril en el extremo de cada pata y enrosca en ella una varilla 124419 por el chaflán.": "Stecke in das Ende jedes Beins eine Quermutter und drehe durch die Abschrägung eine Gewindestange 124419 hinein.",
 "Pon el tablero boca abajo sobre una superficie blanda y encaja una pata en cada esquina, con la varilla por el agujero de la escuadra.": "Lege die Tischplatte mit der Unterseite nach oben auf eine weiche Unterlage und setze in jede Ecke ein Bein, sodass die Stange durch das Loch im Winkel geht.",
 "Pon una arandela y una tuerca en cada varilla, apriétalas con la llave fija y dale la vuelta a la mesa.": "Setze auf jede Stange eine Scheibe und eine Mutter, ziehe sie mit dem Schraubenschlüssel fest und drehe den Tisch um.",
+"Silla con reposabrazos de exterior, tinte marrón claro": "Armlehnstuhl für draußen, hellbraun lasiert",
+"Sobre una superficie blanda, pon el asiento boca abajo y atornilla el travesaño delantero con dos tornillos 117794 y la llave en Z.": "Lege die Sitzfläche auf einer weichen Unterlage mit der Unterseite nach oben und schraube die vordere Querstrebe mit zwei Schrauben 117794 und dem Z-Schlüssel an.",
+"Pon el asiento de pie sobre un extremo y fija el respaldo con dos tuercas de barril y dos pernos 105089 por debajo del asiento.": "Stelle die Sitzfläche auf ein Ende und befestige die Rückenlehne mit zwei Quermuttern und zwei Bolzen 105089 von unten durch die Sitzfläche.",
+"Dale la vuelta y pon el otro lateral igual, con su arandela y un perno 105089.": "Drehe den Stuhl um und setze das andere Seitenteil genauso an, mit Unterlegscheibe und einem Bolzen 105089.",
+"Pon la silla de pie y aprieta los seis tornillos de los laterales hasta que queden a ras.": "Stelle den Stuhl auf und ziehe die sechs Schrauben der Seitenteile fest, bis sie bündig sind.",
+"¡Listo! La silla está montada.": "Fertig! Der Stuhl ist montiert.",
 }

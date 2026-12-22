@@ -1,0 +1,58 @@
+{
+  "subtitle": "Silla con reposabrazos de exterior, tinte marrón claro",
+  "parts": {
+    "seat": "Asiento",
+    "back": "Respaldo",
+    "rf": "Travesaño delantero",
+    "rr": "Travesaño trasero",
+    "sr": "Lateral ya armado",
+    "sl": "Lateral ya armado"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas un destornillador plano (no incluido). La llave en Z viene en la caja.",
+    "rf-side": "Los agujeros grandes de los extremos quedan hacia el lado del respaldo.",
+    "back-side": "Los agujeros de abajo del respaldo quedan por detrás.",
+    "loose": "No aprietes del todo: la cabeza debe sobresalir un poco.",
+    "rr-side": "Los agujeros grandes de los extremos quedan hacia dentro, mirando al travesaño delantero.",
+    "frame-side": "El agujero de la esquina del reposabrazos va del lado del respaldo."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Sobre una superficie blanda, pon el asiento boca abajo y atornilla el travesaño delantero con dos tornillos 117794 y la llave en Z."
+    },
+    "paso-2": {
+      "title": "Pon el asiento de pie sobre un extremo y fija el respaldo con dos tuercas de barril y dos pernos 105089 por debajo del asiento."
+    },
+    "paso-3": {
+      "title": "Mete dos espigas en las puntas del asiento y encaja el travesaño trasero."
+    },
+    "paso-4": {
+      "title": "Pon una arandela entre el lateral y el respaldo, encaja el lateral en las dos lengüetas y atornilla un perno 105089."
+    },
+    "paso-5": {
+      "title": "Mete una tuerca de barril en cada travesaño y atornilla dos tornillos largos 106581 por las patas."
+    },
+    "paso-6": {
+      "title": "Dale la vuelta y pon el otro lateral igual, con su arandela y un perno 105089."
+    },
+    "paso-7": {
+      "title": "Mete las dos últimas tuercas de barril en los travesaños y atornilla dos tornillos largos 106581 por las patas."
+    },
+    "paso-8": {
+      "title": "Aprieta del todo los dos pernos del respaldo, por debajo del asiento, hasta que la cabeza quede a ras."
+    },
+    "paso-9": {
+      "title": "Pon la silla de pie y aprieta los seis tornillos de los laterales hasta que queden a ras."
+    },
+    "fin": {
+      "title": "¡Listo! La silla está montada."
+    }
+  }
+}
