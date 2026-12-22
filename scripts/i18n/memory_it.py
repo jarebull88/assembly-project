@@ -758,4 +758,8 @@ MEMORY = {
 "Mete las dos últimas tuercas de barril en los travesaños y atornilla dos tornillos largos 106581 por las patas.": "Inserisci gli ultimi due dadi a botte nelle traverse e avvita due viti lunghe 106581 attraverso le gambe.",
 "Aprieta del todo los dos pernos del respaldo, por debajo del asiento, hasta que la cabeza quede a ras.": "Stringi a fondo i due bulloni dello schienale, sotto la seduta, finché la testa è a filo.",
 "Pon el banco de pie entre dos y aprieta los seis tornillos de los laterales hasta que queden a ras.": "Metti in piedi la panca in due e stringi le sei viti dei lati finché sono a filo.",
+"Los agujeros grandes quedan hacia arriba, y la marca C del travesaño, hacia dentro.": "I fori grandi sono rivolti verso l'alto e il segno C della traversa verso l'interno.",
+"Los agujeros grandes quedan hacia arriba.": "I fori grandi sono rivolti verso l'alto.",
+"Encaja los dos travesaños largos sobre las espigas.": "Incastra le due traverse lunghe sulle spine.",
+"Dale la vuelta y aprieta los ocho pernos con la llave en Z hasta que la cabeza quede a ras.": "Capovolgilo e stringi gli otto bulloni con la chiave a Z finché la testa è a filo.",
 }

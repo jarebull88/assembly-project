@@ -4,13 +4,17 @@
     "top": "Tablero",
     "ap-n": "Travesaño largo",
     "lu-l": "Lateral con dos patas",
-    "rl-n": "Travesaño bajo"
+    "rl-n": "Travesaño bajo",
+    "lu-r": "Lateral con dos patas"
   },
   "labels": {},
   "notes": {
     "need-tools": "Necesitas un destornillador plano (no incluido). La llave en Z viene en la caja.",
     "joiner": "Las dos escuadras en U y los cuatro tornillos pequeños sirven para unir este módulo con otros de la serie: no se usan aquí.",
-    "dowels": "Usa las espigas cortas (128995), no las largas (128832)."
+    "dowels": "Usa las espigas cortas (128995), no las largas (128832).",
+    "mark-c": "Los agujeros grandes quedan hacia arriba, y la marca C del travesaño, hacia dentro.",
+    "rail-side": "Los agujeros grandes quedan hacia arriba.",
+    "loose": "No aprietes del todo: la cabeza debe sobresalir un poco."
   },
   "tools": {
     "screwdriver-flat": "destornillador plano"
@@ -23,7 +27,7 @@
       "title": "Sobre una superficie blanda, pon el tablero boca abajo y mete cuatro espigas cortas en los agujeros de los bordes."
     },
     "paso-2": {
-      "title": "Encaja los dos travesaños largos sobre las espigas, haciendo coincidir la C del travesaño con la C del tablero."
+      "title": "Encaja los dos travesaños largos sobre las espigas."
     },
     "paso-3": {
       "title": "Atornilla los travesaños al tablero con seis tornillos 117794 y la llave en Z."
@@ -56,7 +60,7 @@
       "title": "Une el segundo lateral a los travesaños largos y a los bajos con cuatro tuercas de barril y cuatro pernos 113134."
     },
     "paso-13": {
-      "title": "Dale la vuelta a la mesa y aprieta los ocho pernos con la llave en Z."
+      "title": "Dale la vuelta y aprieta los ocho pernos con la llave en Z hasta que la cabeza quede a ras."
     },
     "fin": {
       "title": "¡Listo! El módulo está montado."

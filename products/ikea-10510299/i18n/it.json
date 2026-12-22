@@ -4,13 +4,17 @@
     "top": "Piano",
     "ap-n": "Traversa lunga",
     "lu-l": "Fianco con due gambe",
-    "rl-n": "Traversa bassa"
+    "rl-n": "Traversa bassa",
+    "lu-r": "Fianco con due gambe"
   },
   "labels": {},
   "notes": {
     "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave a Z è nella confezione.",
     "joiner": "Le due squadrette a U e le quattro viti piccole servono per unire questo modulo ad altri della serie: qui non si usano.",
-    "dowels": "Usa i tasselli corti (128995), non quelli lunghi (128832)."
+    "dowels": "Usa i tasselli corti (128995), non quelli lunghi (128832).",
+    "mark-c": "I fori grandi sono rivolti verso l'alto e il segno C della traversa verso l'interno.",
+    "rail-side": "I fori grandi sono rivolti verso l'alto.",
+    "loose": "Non stringere a fondo: la testa deve sporgere un po'."
   },
   "tools": {
     "screwdriver-flat": "cacciavite a taglio"
@@ -23,7 +27,7 @@
       "title": "Su una superficie morbida, appoggia il piano capovolto e inserisci quattro tasselli corti nei fori dei bordi."
     },
     "paso-2": {
-      "title": "Incastra le due traverse lunghe sui tasselli, facendo coincidere la C della traversa con la C del piano."
+      "title": "Incastra le due traverse lunghe sulle spine."
     },
     "paso-3": {
       "title": "Avvita le traverse al piano con sei viti 117794 e la chiave a Z."
@@ -56,7 +60,7 @@
       "title": "Unisci il secondo fianco alle traverse lunghe e a quelle basse con quattro dadi a barilotto e quattro bulloni 113134."
     },
     "paso-13": {
-      "title": "Gira il tavolo e stringi gli otto bulloni con la chiave a Z."
+      "title": "Capovolgilo e stringi gli otto bulloni con la chiave a Z finché la testa è a filo."
     },
     "fin": {
       "title": "Fatto! Il modulo è montato."

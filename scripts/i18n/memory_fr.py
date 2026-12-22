@@ -757,4 +757,8 @@ MEMORY = {
 "Mete las dos últimas tuercas de barril en los travesaños y atornilla dos tornillos largos 106581 por las patas.": "Insérez les deux derniers écrous à tonneau dans les traverses et vissez deux longues vis 106581 à travers les pieds.",
 "Aprieta del todo los dos pernos del respaldo, por debajo del asiento, hasta que la cabeza quede a ras.": "Serrez à fond les deux boulons du dossier, sous l'assise, jusqu'à ce que la tête affleure.",
 "Pon el banco de pie entre dos y aprieta los seis tornillos de los laterales hasta que queden a ras.": "Mettez le banc debout à deux et serrez les six vis des côtés jusqu'à ce qu'elles affleurent.",
+"Los agujeros grandes quedan hacia arriba, y la marca C del travesaño, hacia dentro.": "Les grands trous sont orientés vers le haut et le repère C de la traverse vers l'intérieur.",
+"Los agujeros grandes quedan hacia arriba.": "Les grands trous sont orientés vers le haut.",
+"Encaja los dos travesaños largos sobre las espigas.": "Emboîtez les deux longues traverses sur les chevilles.",
+"Dale la vuelta y aprieta los ocho pernos con la llave en Z hasta que la cabeza quede a ras.": "Retournez le module et serrez les huit boulons avec la clé en Z jusqu'à ce que la tête affleure.",
 }

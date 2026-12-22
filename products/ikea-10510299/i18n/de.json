@@ -4,13 +4,17 @@
     "top": "Tischplatte",
     "ap-n": "Lange Querstrebe",
     "lu-l": "Seitenteil mit zwei Beinen",
-    "rl-n": "Untere Querstrebe"
+    "rl-n": "Untere Querstrebe",
+    "lu-r": "Seitenteil mit zwei Beinen"
   },
   "labels": {},
   "notes": {
     "need-tools": "Du brauchst einen Schlitzschraubendreher (nicht enthalten). Der Z-Schlüssel liegt im Karton.",
     "joiner": "Die zwei U-Winkel und die vier kleinen Schrauben dienen dazu, dieses Modul mit anderen der Serie zu verbinden: Hier werden sie nicht gebraucht.",
-    "dowels": "Verwende die kurzen Dübel (128995), nicht die langen (128832)."
+    "dowels": "Verwende die kurzen Dübel (128995), nicht die langen (128832).",
+    "mark-c": "Die großen Löcher zeigen nach oben und die Markierung C der Querstrebe nach innen.",
+    "rail-side": "Die großen Löcher zeigen nach oben.",
+    "loose": "Nicht ganz festziehen: Der Kopf soll etwas herausstehen."
   },
   "tools": {
     "screwdriver-flat": "Schlitz-Schraubendreher"
@@ -23,7 +27,7 @@
       "title": "Lege die Platte auf einer weichen Unterlage mit der Unterseite nach oben und stecke vier kurze Dübel in die Löcher an den Rändern."
     },
     "paso-2": {
-      "title": "Setze die beiden langen Querstreben auf die Dübel, sodass das C der Querstrebe auf dem C der Platte liegt."
+      "title": "Setze die zwei langen Querstreben auf die Holzdübel."
     },
     "paso-3": {
       "title": "Schraube die Querstreben mit sechs Schrauben 117794 und dem Z-Schlüssel an die Platte."
@@ -56,7 +60,7 @@
       "title": "Verbinde das zweite Seitenteil mit den langen und den unteren Querstreben mit vier Quermuttern und vier Bolzen 113134."
     },
     "paso-13": {
-      "title": "Drehe den Tisch um und ziehe alle acht Bolzen mit dem Z-Schlüssel fest."
+      "title": "Drehe das Modul um und ziehe die acht Bolzen mit dem Z-Schlüssel fest, bis der Kopf bündig ist."
     },
     "fin": {
       "title": "Fertig! Das Modul ist montiert."

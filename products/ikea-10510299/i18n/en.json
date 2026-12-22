@@ -4,13 +4,17 @@
     "top": "Top",
     "ap-n": "Long rail",
     "lu-l": "Side with two legs",
-    "rl-n": "Lower rail"
+    "rl-n": "Lower rail",
+    "lu-r": "Side with two legs"
   },
   "labels": {},
   "notes": {
     "need-tools": "You need a flat-blade screwdriver (not included). The Z key is in the box.",
     "joiner": "The two U-shaped brackets and the four small screws are for joining this module to others in the series: they are not used here.",
-    "dowels": "Use the short dowels (128995), not the long ones (128832)."
+    "dowels": "Use the short dowels (128995), not the long ones (128832).",
+    "mark-c": "The large holes face up and the C mark on the rail faces inwards.",
+    "rail-side": "The large holes face up.",
+    "loose": "Do not tighten fully: the head should stick out slightly."
   },
   "tools": {
     "screwdriver-flat": "flat-blade screwdriver"
@@ -23,7 +27,7 @@
       "title": "On a soft surface, lay the top upside down and insert four short dowels into the holes along its edges."
     },
     "paso-2": {
-      "title": "Fit the two long rails onto the dowels, matching the C on the rail with the C on the top."
+      "title": "Fit the two long rails onto the dowels."
     },
     "paso-3": {
       "title": "Screw the rails to the top with six 117794 screws and the Z key."
@@ -56,7 +60,7 @@
       "title": "Join the second side to the long and lower rails with four barrel nuts and four 113134 bolts."
     },
     "paso-13": {
-      "title": "Turn the table over and tighten all eight bolts with the Z key."
+      "title": "Turn it over and tighten the eight bolts with the Z key until the head is flush."
     },
     "fin": {
       "title": "Done! The module is assembled."

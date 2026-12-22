@@ -758,4 +758,8 @@ MEMORY = {
 "Mete las dos últimas tuercas de barril en los travesaños y atornilla dos tornillos largos 106581 por las patas.": "Stecke die letzten zwei Quermuttern in die Querstreben und schraube zwei lange Schrauben 106581 durch die Beine ein.",
 "Aprieta del todo los dos pernos del respaldo, por debajo del asiento, hasta que la cabeza quede a ras.": "Ziehe die zwei Bolzen der Rückenlehne unter der Sitzfläche ganz fest, bis der Kopf bündig ist.",
 "Pon el banco de pie entre dos y aprieta los seis tornillos de los laterales hasta que queden a ras.": "Stellt die Bank zu zweit auf und ziehe die sechs Schrauben der Seitenteile fest, bis sie bündig sind.",
+"Los agujeros grandes quedan hacia arriba, y la marca C del travesaño, hacia dentro.": "Die großen Löcher zeigen nach oben und die Markierung C der Querstrebe nach innen.",
+"Los agujeros grandes quedan hacia arriba.": "Die großen Löcher zeigen nach oben.",
+"Encaja los dos travesaños largos sobre las espigas.": "Setze die zwei langen Querstreben auf die Holzdübel.",
+"Dale la vuelta y aprieta los ocho pernos con la llave en Z hasta que la cabeza quede a ras.": "Drehe das Modul um und ziehe die acht Bolzen mit dem Z-Schlüssel fest, bis der Kopf bündig ist.",
 }

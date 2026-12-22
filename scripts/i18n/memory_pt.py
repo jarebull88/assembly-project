@@ -758,4 +758,8 @@ MEMORY = {
 "Mete las dos últimas tuercas de barril en los travesaños y atornilla dos tornillos largos 106581 por las patas.": "Mete as duas últimas porcas de barril nas travessas e aparafusa dois parafusos compridos 106581 através das pernas.",
 "Aprieta del todo los dos pernos del respaldo, por debajo del asiento, hasta que la cabeza quede a ras.": "Aperta até ao fim os dois pernos do encosto, por baixo do assento, até a cabeça ficar rente.",
 "Pon el banco de pie entre dos y aprieta los seis tornillos de los laterales hasta que queden a ras.": "Põe o banco em pé entre duas pessoas e aperta os seis parafusos dos lados até ficarem rentes.",
+"Los agujeros grandes quedan hacia arriba, y la marca C del travesaño, hacia dentro.": "Os furos grandes ficam virados para cima e a marca C da travessa para dentro.",
+"Los agujeros grandes quedan hacia arriba.": "Os furos grandes ficam virados para cima.",
+"Encaja los dos travesaños largos sobre las espigas.": "Encaixa as duas travessas compridas nas cavilhas.",
+"Dale la vuelta y aprieta los ocho pernos con la llave en Z hasta que la cabeza quede a ras.": "Vira-o e aperta os oito pernos com a chave em Z até a cabeça ficar rente.",
 }
