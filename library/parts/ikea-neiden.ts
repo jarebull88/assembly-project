@@ -3,7 +3,7 @@
  * Convención: eje principal en +Y; el origen es la cara que apoya (bajo la cabeza), vástago hacia −Y.
  */
 import * as THREE from 'three';
-import { styledMesh } from '../../src/engine/style';
+import { edgeMaterial, styledMesh } from '../../src/engine/style';
 import { define } from '../types';
 import { crossSlot, domeHead, hexHole, lathe, screwThread, topMark } from '../shapes';
 import { dowel, dowelHoles } from './ikea-hardware';
@@ -36,38 +36,97 @@ const boltHoles = (len: number) => [{ at: [0, -len, 0] as [number, number, numbe
 
 
 /**
- * Tuerca de barril como las de las fotos: cilindro Ø10 × 15 con la cara de arriba plana y una ranura para destornillador,
- * y un agujero que lo atraviesa por el medio (hueco de verdad, con la rosca de tornillo por dentro).
+ * Tuerca de barril como las de las fotos de Jorge: cilindro Ø10 × 15 con los cantos achaflanados, una ranura tallada de lado
+ * a lado en la cara de arriba (paralela al agujero: indica hacia dónde mira la rosca) y un agujero avellanado que lo
+ * atraviesa, hueco de verdad, con la rosca de tornillo por dentro. Las superficies se calculan una a una (sin restar mallas),
+ * con sus normales exactas, y las aristas se dibujan a propósito para que el borde del agujero salga limpio.
  */
 export function barrelNut() {
-  const R = 5 * mm, H = 15 * mm, HY = -8 * mm, HR = 3 * mm, N = 192, M = 90;
-  const pos: number[] = [], idx: number[] = [];
-  const vert = (x: number, y: number, z: number) => { pos.push(x, y, z); return pos.length / 3 - 1; };
-  const inHole = (th: number, y: number) => { const z = R * Math.sin(th); return Math.abs(Math.cos(th)) > 0.3 && (y - HY) ** 2 + z * z < HR * HR; };
-  const grid: number[][] = [];
-  for (let j = 0; j <= M; j++) { grid.push([]); for (let i = 0; i < N; i++) { const th = (i / N) * Math.PI * 2; grid[j].push(vert(R * Math.cos(th), -(j / M) * H, R * Math.sin(th))); } }
-  for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) {
-    const i2 = (i + 1) % N, thc = ((i + 0.5) / N) * Math.PI * 2, yc = -((j + 0.5) / M) * H;
-    if (inHole(thc, yc)) continue;
-    idx.push(grid[j][i], grid[j][i2], grid[j + 1][i], grid[j][i2], grid[j + 1][i2], grid[j + 1][i]);
+  type V = [number, number, number];
+  const R = 5, H = 15, HY = -8;             // en mm; se escala al final
+  const RC = 3.7, RT = 3, RI = 2.5, XT = 3; // avellanado en la superficie, fondo y cresta de la rosca, media longitud roscada
+  const W = 0.75, D = 1.8, CH = 0.5;        // media ranura, profundidad y chaflán de los cantos
+  const TAU = Math.PI * 2;
+  /** malla de parches: cada triángulo se orienta según sus normales */
+  const patches = () => {
+    const pos: number[] = [], nor: number[] = [];
+    const tri = (p: [V, V, V], n: [V, V, V]) => {
+      const [a, b, c] = p, u = [0, 1, 2].map(k => b[k] - a[k]), v = [0, 1, 2].map(k => c[k] - a[k]);
+      const f = [u[1] * v[2] - u[2] * v[1], u[2] * v[0] - u[0] * v[2], u[0] * v[1] - u[1] * v[0]];
+      const m = [0, 1, 2].reduce((t, k) => t + f[k] * (n[0][k] + n[1][k] + n[2][k]), 0);
+      for (const k of m >= 0 ? [0, 1, 2] : [0, 2, 1]) { pos.push(...p[k]); nor.push(...n[k]); }
+    };
+    /** superficie reglada en u, v ∈ [0, 1] con su normal */
+    const surf = (nu: number, nv: number, f: (u: number, v: number) => [V, V]) => {
+      for (let i = 0; i < nu; i++) for (let j = 0; j < nv; j++) {
+        const [a, b, c, d] = [f(i / nu, j / nv), f((i + 1) / nu, j / nv), f((i + 1) / nu, (j + 1) / nv), f(i / nu, (j + 1) / nv)];
+        tri([a[0], b[0], c[0]], [a[1], b[1], c[1]]); tri([a[0], c[0], d[0]], [a[1], c[1], d[1]]);
+      }
+    };
+    const geometry = () => {
+      const g = new THREE.BufferGeometry();
+      g.setAttribute('position', new THREE.Float32BufferAttribute(pos.map(v => v * mm), 3));
+      g.setAttribute('normal', new THREE.Float32BufferAttribute(nor, 3));
+      return g;
+    };
+    return { surf, geometry };
+  };
+  const lines: number[] = [];
+  const line = (n: number, f: (t: number) => V) => { for (let i = 0; i < n; i++) lines.push(...f(i / n), ...f((i + 1) / n)); };
+  const lerp = (a: number, b: number, t: number) => a + (b - a) * t;
+  const unit = (v: V): V => { const l = Math.hypot(...v); return [v[0] / l, v[1] / l, v[2] / l]; };
+  const cyl = (th: number, y: number, rad = R): V => [rad * Math.cos(th), y, rad * Math.sin(th)];
+  /** borde del agujero sobre el cilindro */
+  const rim = (s: number, phi: number): V => { const z = RC * Math.cos(phi); return [s * Math.sqrt(R * R - z * z), HY + RC * Math.sin(phi), z]; };
+
+  const out = patches();
+  const y0 = -H + CH, y1 = -D;
+  for (const s of [-1, 1]) {
+    // media pared con el agujero: anillos que van del borde del agujero al rectángulo (ángulo × altura) de esa mitad
+    const half = Math.PI / 2, corners = [Math.atan2(y1 - HY, R * half), Math.PI - Math.atan2(y1 - HY, R * half), Math.PI + Math.atan2(HY - y0, R * half), TAU - Math.atan2(HY - y0, R * half)];
+    const seg = [corners[3] - TAU, ...corners];
+    for (let q = 0; q < 4; q++) out.surf(24, 14, (u, v) => {
+      const phi = lerp(seg[q], seg[q + 1], u), c = Math.cos(phi), k = Math.sin(phi);
+      const t = Math.min(Math.abs(c) > 1e-9 ? R * half / Math.abs(c) : Infinity, Math.abs(k) > 1e-9 ? (k > 0 ? y1 - HY : HY - y0) / Math.abs(k) : Infinity);
+      const a = lerp(Math.asin(RC * c / R), t * c / R, v), y = lerp(HY + RC * k, HY + t * k, v);
+      const x = s * Math.cos(a), z = Math.sin(a);
+      return [[x * R, y, z * R], [x, 0, z]];
+    });
+    // corona: a cada lado de la ranura, pared, chaflán, cara de arriba y pared de la ranura
+    const ang = (rad: number, u: number) => { const e = Math.asin(W / rad); return s * lerp(e, Math.PI - e, u); };
+    out.surf(40, 1, (u, v) => { const a = ang(R, u); return [cyl(a, lerp(-D - 0.1, -CH, v)), [Math.cos(a), 0, Math.sin(a)]]; });
+    out.surf(40, 1, (u, v) => { const rad = R - CH * v, a = ang(rad, u); return [cyl(a, -CH + CH * v, rad), unit([Math.cos(a), 1, Math.sin(a)])]; });
+    out.surf(40, 1, (u, v) => { const p = cyl(ang(R - CH, u), 0, R - CH); return [[p[0], 0, lerp(p[2], s * W, v)], [0, 1, 0]]; });
+    const xo = Math.sqrt(R * R - W * W), xi = Math.sqrt((R - CH) ** 2 - W * W);
+    out.surf(1, 1, (u, v) => [[lerp(-xo, xo, u), lerp(-D, -CH, v), s * W], [0, 0, -s]]);
+    out.surf(1, 1, (u, v) => [[lerp(-1, 1, u) * lerp(xo, xi, v), lerp(-CH, 0, v), s * W], [0, 0, -s]]);
+    line(40, t => cyl(ang(R - CH, t), 0, R - CH)); line(40, t => cyl(ang(R, t), -CH));
+    line(1, t => [lerp(-xi, xi, t), 0, s * W]); line(1, t => [lerp(-xo, xo, t), -D, s * W]);
+    for (const e of [-1, 1]) { line(1, t => [e * lerp(xi, xo, t), -CH * t, s * W]); line(1, t => [e * xo, lerp(-CH, -D, t), s * W]); line(8, t => { const z = lerp(-W, W, t); return [e * Math.sqrt(R * R - z * z), -D, z]; }); }
+    line(96, t => rim(s, t * TAU)); line(64, t => [s * XT, HY + RT * Math.sin(t * TAU), RT * Math.cos(t * TAU)]);
   }
-  for (const [y, up] of [[0, true], [-H, false]] as [number, boolean][]) {
-    const c = vert(0, y, 0), row = y === 0 ? grid[0] : grid[M];
-    for (let i = 0; i < N; i++) { const a = row[i], b = row[(i + 1) % N]; idx.push(...(up ? [c, b, a] : [c, a, b])); }
-  }
-  const geo = new THREE.BufferGeometry();
-  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
-  const g = styledMesh(geo, { tone: 'metal', edges: 40 });
-  g.add(topMark(new THREE.PlaneGeometry(7 * mm, 1.2 * mm), 0.0001));
-  // rosca por dentro del agujero (eje X): un tubo con filetes que se asoma a los dos lados
-  const wall = new THREE.CylinderGeometry(HR, HR, 10 * mm, 32, 1, true);
-  const wi = wall.index!.array as unknown as number[];
-  for (let k = 0; k < wi.length; k += 3) { const t = wi[k + 1]; wi[k + 1] = wi[k + 2]; wi[k + 2] = t; }       // cara hacia dentro
-  wall.computeVertexNormals();
-  const tube = styledMesh(wall, { tone: 'dark', edges: false, outline: false });
-  tube.rotation.z = Math.PI / 2; tube.position.set(0, HY, 0); g.add(tube);
-  const th = screwThread(2.4 * mm, HR - 0.1 * mm, -4.4 * mm, 4.4 * mm, 0.8 * mm, 'metal', 0, false);
-  th.rotation.z = Math.PI / 2; th.position.set(0, HY, 0); g.add(th);
+  out.surf(1, 12, (u, v) => { const z = lerp(-W, W, v); return [[lerp(-1, 1, u) * Math.sqrt(R * R - z * z), -D, z], [0, 1, 0]]; });   // fondo de la ranura
+  out.surf(80, 1, (u, v) => { const a = u * TAU; return [cyl(a, y0 - CH * v, R - CH * v), unit([Math.cos(a), -1, Math.sin(a)])]; });
+  out.surf(80, 1, (u, v) => [cyl(u * TAU, -H, (R - CH) * (1 - v)), [0, -1, 0]]);
+  line(80, t => cyl(t * TAU, y0)); line(80, t => cyl(t * TAU, -H, R - CH));
+
+  // por dentro: el avellanado de cada boca y la rosca (filete en V que avanza en hélice)
+  const ins = patches(), P = 1;
+  for (const s of [-1, 1]) ins.surf(96, 1, (u, v) => {
+    const a = u * TAU, o = rim(s, a), i: V = [s * XT, HY + RT * Math.sin(a), RT * Math.cos(a)];
+    return [[lerp(o[0], i[0], v), lerp(o[1], i[1], v), lerp(o[2], i[2], v)], unit([s * 0.6, -Math.sin(a), -Math.cos(a)])];
+  });
+  const turns = 2 * XT / P;
+  for (let k = -1; k < turns; k++) for (const up of [0, 1]) ins.surf(48, 1, (u, v) => {
+    const a = u * TAU, x = Math.max(-XT, Math.min(XT, -XT + (k + u + (up + v) / 2) * P));
+    const w = up ? 1 - v : v, rad = lerp(RT, RI, w);
+    return [[x, HY + rad * Math.sin(a), rad * Math.cos(a)], unit([up ? 1 : -1, -Math.sin(a), -Math.cos(a)])];
+  });
+  line(48 * (turns - 1), t => { const n = t * (turns - 1), a = n * TAU; return [-XT + (n + 0.5) * P, HY + RI * Math.sin(a), RI * Math.cos(a)]; });
+
+  const g = styledMesh(out.geometry(), { tone: 'metal', edges: false });
+  g.add(styledMesh(ins.geometry(), { tone: 'metal', edges: false, outline: false }));
+  g.add(new THREE.LineSegments(new THREE.BufferGeometry().setAttribute('position', new THREE.Float32BufferAttribute(lines.map(v => v * mm), 3)), edgeMaterial));
   return g;
 }
 

@@ -63,22 +63,22 @@ hw += [node(f"a{k}", B117, [x, 0.41, 0.275 + EPS], rot=[90, 0, 0]) for k, x in e
 hw += [node(f"dw{k}", DW, [x, 0.40, -0.19]) for k, x in enumerate((-0.01, 0.01))]
 # paso 3: dos pernos 105089 con tuerca de barril, del lateral izquierdo al asiento
 hw += [node(f"b3{k}", B105, [-HW_SIDE - EPS, 0.3775, z], rot=[0, 0, 90]) for k, z in enumerate((-0.12, 0.2))]
-hw += [node(f"n3{k}", NUT, [-0.4675, 0.385, z]) for k, z in enumerate((-0.12, 0.2))]
+hw += [node(f"n3{k}", NUT, [-0.4675, 0.3855, z]) for k, z in enumerate((-0.12, 0.2))]
 # paso 4: tornillo 117794 del reposabrazos al respaldo
-hw += [node("b4", B117, [-HW_SIDE - EPS, 0.60, -0.255], rot=[0, 0, 90]), node("n4", NUT, [-0.4675, 0.6075, -0.255])]
+hw += [node("b4", B117, [-HW_SIDE - EPS, 0.60, -0.255], rot=[0, 0, 90]), node("n4", NUT, [-0.4675, 0.608, -0.255])]
 # paso 5: dos espigas entre la pata delantera y el reposabrazos
 hw += [node(f"d5{k}", DW, [-XS, 0.585, z]) for k, z in enumerate((0.28, 0.30))]
 # paso 6: tornillo 117794 por la pata delantera hacia el reposabrazos
-hw += [node("b6", B117, [-HW_SIDE - EPS, 0.55, 0.29], rot=[0, 0, 90]), node("n6", NUT, [-XS, 0.5575, 0.29])]
+hw += [node("b6", B117, [-HW_SIDE - EPS, 0.55, 0.29], rot=[0, 0, 90]), node("n6", NUT, [-XS, 0.558, 0.29])]
 # pasos 7 y 9: pernos 105089 con arandela, del lateral derecho al asiento
 hw += [node(f"b7{k}", B105, [HW_SIDE + 0.002, 0.3775, z], rot=[0, 0, -90]) for k, z in enumerate((-0.12, 0.2))]
 hw += [node(f"w7{k}", "lib:ikea-10089384", [HW_SIDE, 0.3775, z], rot=[0, 0, -90]) for k, z in enumerate((-0.12, 0.2))]
 # paso 8: dos tornillos largos 106581 con tuerca (reposabrazos y respaldo)
 hw += [node(f"b8{k}", B106, [HW_SIDE + EPS, y, -0.255], rot=[0, 0, -90]) for k, y in enumerate((0.60, 0.50))]
-hw += [node(f"n8{k}", NUT, [0.4675, y + 0.0075, -0.255]) for k, y in enumerate((0.60, 0.50))]
+hw += [node(f"n8{k}", NUT, [0.4675, y + 0.008, -0.255]) for k, y in enumerate((0.60, 0.50))]
 # paso 10: dos tornillos largos 106581 con tuerca (pata delantera)
 hw += [node(f"b10{k}", B106, [HW_SIDE + EPS, y, 0.29], rot=[0, 0, -90]) for k, y in enumerate((0.55, 0.08))]
-hw += [node(f"n10{k}", NUT, [XS, y + 0.0075, 0.29]) for k, y in enumerate((0.55, 0.08))]
+hw += [node(f"n10{k}", NUT, [XS, y + 0.008, 0.29]) for k, y in enumerate((0.55, 0.08))]
 
 body = node("body", "group", children=[seat, apron, back, sl, armL, flL, sr, *hw])
 model = [
