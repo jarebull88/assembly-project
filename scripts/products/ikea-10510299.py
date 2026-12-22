@@ -186,7 +186,7 @@ BA = [f"ba-{e}{k}" for e, _ in NS for k in range(3)]
 st = pose(["top", "ap-n", "ap-s"], **vis(D1)); s_, a_ = run(BA, 0.4, 0.5, dur=0.7, turns=4, dist=0.06); st.update(s_)
 a_.append(tool("allen-z", [0.3, 0.45, 0.0], [0.3, None], size=0.16))
 step("paso-3", 0.4 + 6 * 0.5 + 0.8, "work", st, a_, parts=[{"part": "ba-n0", "qty": 6}],
-     zoom=[{"in": "ba-n1", "at": [0, 0.02, 0], "radius": 0.04, "t": [0.9, 2.2], "view": [0.6, 0.6, 0.4]}])
+     zoom=[{"in": "ba-n1", "at": [0, 0, 0], "radius": 0.045, "t": [0.9, 2.2], "view": [0.45, -0.75, -0.5]}])
 D3 = D1 + BA
 # --- 4 ocho espigas largas, dos en cada extremo de los travesaños
 D4 = [f"d4-{e}{s}{k}" for e, _ in NS for s, _ in LRS for k in range(2)]
@@ -216,7 +216,8 @@ for k in range(2):
     s_, a_ = screw_in(BS_L[k], 1.6 + 1.2 * k, dur=0.9, turns=6, dist=0.12); st.update(s_); acts += a_
 acts += [tool("screwdriver-flat", [-0.35, 0.4, 0.25], [0.3, 1.6], size=0.16), tool("allen-z", [-0.55, 0.3, 0.25], [1.5, None], size=0.16)]
 step("paso-7", 4.2, "work", st, acts, parts=[{"part": "nu-lna", "qty": 2}, {"part": "bs-lna", "qty": 2}],
-     zoom=[{"in": "bs-lna", "at": [0, -0.05, 0], "radius": 0.05, "t": [1.6, 4.2], "view": [0.6, -0.5, 0.5]}])
+     zoom=[{"in": "nu-lna", "at": [0, 0, 0], "radius": 0.045, "t": [0.3, 1.6], "view": [0.3, -0.8, -0.5]},
+           {"in": "bs-lna", "at": [0, 0, 0], "radius": 0.05, "t": [1.6, 4.2], "view": [0.6, -0.45, -0.5]}])
 D7 = D6 + NA_L + BS_L
 # --- 8 los dos travesaños bajos se deslizan en las patas
 st = pose(["top", "ap-n", "ap-s", "lu-l", "rl-n", "rl-s"], **vis(D7)); acts = []
@@ -232,7 +233,8 @@ for k in range(2):
     s_, a_ = screw_in(BR_L[k], 1.6 + 1.2 * k, dur=0.9, turns=6, dist=0.12); st.update(s_); acts += a_
 acts += [tool("screwdriver-flat", [-0.35, 0.4, 0.25], [0.3, 1.6], size=0.16), tool("allen-z", [-0.55, 0.3, 0.25], [1.5, None], size=0.16)]
 step("paso-9", 4.2, "work", st, acts, parts=[{"part": "nu-lnr", "qty": 2}, {"part": "bs-lnr", "qty": 2}],
-     zoom=[{"in": "bs-lnr", "at": [0, -0.05, 0], "radius": 0.05, "t": [1.6, 4.2], "view": [0.6, -0.5, 0.5]}])
+     zoom=[{"in": "nu-lnr", "at": [0, 0, 0], "radius": 0.045, "t": [0.3, 1.6], "view": [0.3, -0.8, -0.5]},
+           {"in": "bs-lnr", "at": [0, 0, 0], "radius": 0.05, "t": [1.6, 4.2], "view": [0.6, -0.45, -0.5]}])
 D9 = D7 + NR_L + BR_L
 # --- 10 el segundo lateral se desliza por el otro extremo
 st = pose(PARTS, **vis(D9)); s_, a_ = slide("lu-r", [0.15, 0, 0], 0.4, 1.4); st["lu-r"] = s_
@@ -252,7 +254,8 @@ for k in range(4):
     s_, a_ = screw_in(BS_R[k], 1.6 + 1.1 * k, dur=0.8, turns=6, dist=0.12); st.update(s_); acts += a_
 acts += [tool("screwdriver-flat", [0.35, 0.4, 0.25], [0.3, 1.6], size=0.16), tool("allen-z", [0.55, 0.3, 0.25], [1.5, None], size=0.16)]
 step("paso-12", 6.4, "work", st, acts, parts=[{"part": "nu-lna", "qty": 4}, {"part": "bs-lna", "qty": 4}],
-     zoom=[{"in": "bs-rsr", "at": [0, -0.05, 0], "radius": 0.05, "t": [4.2, 6.4], "view": [-0.6, -0.5, 0.5]}])
+     zoom=[{"in": "nu-rsr", "at": [0, 0, 0], "radius": 0.045, "t": [1.05, 1.9], "view": [-0.3, -0.8, 0.5]},
+           {"in": "bs-rsr", "at": [0, 0, 0], "radius": 0.05, "t": [4.85, 6.4], "view": [-0.6, -0.45, 0.5]}])
 D12 = D11 + NA_R + BS_R
 # --- 13 se le da la vuelta y se aprietan los ocho pernos
 BS_ALL = BS_L + BR_L + BS_R

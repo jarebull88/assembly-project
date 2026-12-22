@@ -116,7 +116,7 @@ Biblioteca disponible: `library/index.ts` (cada entrada tiene `description` y `d
 
 Círculo ampliado arriba a la izquierda, con borde negro y una línea guía hasta el punto, como las lupas del manual. `at` está en el marco del nodo `in` (sigue a la pieza mientras se mueve), `radius` es el tamaño de la zona en metros y `t` cuándo se muestra (si falta, todo el paso). Se ven **hasta dos a la vez** (el segundo, a la derecha del primero). Úsalo en pivotes que entran en ranuras, clips, excéntricas, tornillos y en los avisos con lupa del manual.
 
-**«Sí / no» del manual** (lo que NO hay que hacer: este tornillo no, no apretarlo del todo…): dos círculos, el correcto y el incorrecto con `"mark": "no"` (aspa negra encima). Los ejemplos son nodos sueltos lejos de la escena (p. ej. a `y = −50`, visibles solo en ese paso) y el círculo los pinta aislados con `"only": [ids]` (sin línea guía); `"view"` fija la dirección de la mirada.
+**«Sí / no» del manual** (lo que NO hay que hacer: este tornillo no, no apretarlo del todo…): dos círculos, el correcto y el incorrecto con `"mark": "no"` (aspa negra encima). Los ejemplos son nodos sueltos lejos de la escena (p. ej. a `y = −50`, visibles solo en ese paso) y el círculo los pinta aislados con `"only": [ids]` (sin línea guía); `"view"` fija la dirección de la mirada (hacia dónde mira la cámara, en coordenadas del mundo, no del mueble tumbado).
 
 ```json
 "zoom": [{ "in": "ex-ws-ok", "at": [0, 0, 0.004], "radius": 0.028, "only": ["ex-ws-ok"], "view": [-1, -0.3, -0.45] },
