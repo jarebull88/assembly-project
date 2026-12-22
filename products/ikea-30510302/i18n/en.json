@@ -1,0 +1,63 @@
+{
+  "subtitle": "Outdoor bench with backrest, light brown stained",
+  "parts": {
+    "seat": "Seat",
+    "apron": "Front rail",
+    "back": "Backrest",
+    "sl": "Left side",
+    "arm-l": "Armrest",
+    "fl-l": "Front leg",
+    "sr": "Right side"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat-blade screwdriver (not included). The Z key is in the box."
+  },
+  "tools": {
+    "screwdriver-flat": "flat-blade screwdriver"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "On a soft surface, put the seat upside down and screw on the front rail with four 117794 screws and the Z key."
+    },
+    "paso-2": {
+      "title": "Stand the seat up, insert two dowels and fit the backrest."
+    },
+    "paso-3": {
+      "title": "Join the left side to the seat with two barrel nuts and two 105089 bolts."
+    },
+    "paso-4": {
+      "title": "Fix the armrest to the backrest with one barrel nut and one 117794 screw."
+    },
+    "paso-5": {
+      "title": "Insert two dowels in the armrest and fit the front leg."
+    },
+    "paso-6": {
+      "title": "Fix the front leg with one barrel nut and one 117794 screw."
+    },
+    "paso-7": {
+      "title": "Bring in the right side, already assembled, and screw in one 105089 bolt with its washer."
+    },
+    "paso-8": {
+      "title": "Join the right side to the backrest with two barrel nuts and two long 106581 screws."
+    },
+    "paso-9": {
+      "title": "Screw in the second 105089 bolt with its washer."
+    },
+    "paso-10": {
+      "title": "Join the right front leg with two barrel nuts and two long 106581 screws."
+    },
+    "paso-11": {
+      "title": "Tighten the two long screws at the bottom with the Z key."
+    },
+    "paso-12": {
+      "title": "Tighten the six screws on the sides with the Z key."
+    },
+    "fin": {
+      "title": "Done! The bench is assembled."
+    }
+  }
+}

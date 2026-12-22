@@ -1,0 +1,63 @@
+{
+  "subtitle": "Banco com encosto de exterior, tingido castanho-claro",
+  "parts": {
+    "seat": "Assento",
+    "apron": "Travessão da frente",
+    "back": "Encosto",
+    "sl": "Lado esquerdo",
+    "arm-l": "Apoio de braços",
+    "fl-l": "Perna da frente",
+    "sr": "Lado direito"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas plana (não incluída). A chave em Z vem na caixa."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, coloca o assento virado ao contrário e aparafusa o travessão da frente com quatro parafusos 117794 e a chave em Z."
+    },
+    "paso-2": {
+      "title": "Põe o assento em pé, mete duas cavilhas e encaixa o encosto."
+    },
+    "paso-3": {
+      "title": "Une o lado esquerdo ao assento com duas porcas de barril e dois pernos 105089."
+    },
+    "paso-4": {
+      "title": "Fixa o apoio de braços ao encosto com uma porca de barril e um parafuso 117794."
+    },
+    "paso-5": {
+      "title": "Mete duas cavilhas no apoio de braços e encaixa a perna da frente."
+    },
+    "paso-6": {
+      "title": "Fixa a perna da frente com uma porca de barril e um parafuso 117794."
+    },
+    "paso-7": {
+      "title": "Aproxima o lado direito, já montado, e aparafusa um perno 105089 com a sua anilha."
+    },
+    "paso-8": {
+      "title": "Une o lado direito ao encosto com duas porcas de barril e dois parafusos compridos 106581."
+    },
+    "paso-9": {
+      "title": "Aparafusa o segundo perno 105089 com a sua anilha."
+    },
+    "paso-10": {
+      "title": "Une a perna da frente direita com duas porcas de barril e dois parafusos compridos 106581."
+    },
+    "paso-11": {
+      "title": "Aperta com a chave em Z os dois parafusos compridos de baixo."
+    },
+    "paso-12": {
+      "title": "Aperta com a chave em Z os seis parafusos dos lados."
+    },
+    "fin": {
+      "title": "Pronto! O banco está montado."
+    }
+  }
+}

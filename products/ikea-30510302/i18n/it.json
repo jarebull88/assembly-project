@@ -1,0 +1,63 @@
+{
+  "subtitle": "Panca con schienale da esterno, tinta marrone chiaro",
+  "parts": {
+    "seat": "Seduta",
+    "apron": "Traverso anteriore",
+    "back": "Schienale",
+    "sl": "Lato sinistro",
+    "arm-l": "Bracciolo",
+    "fl-l": "Gamba anteriore",
+    "sr": "Lato destro"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave a Z è nella confezione."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, appoggia la seduta a faccia in giù e avvita il traverso anteriore con quattro viti 117794 e la chiave a Z."
+    },
+    "paso-2": {
+      "title": "Metti la seduta in piedi, inserisci due spine e incastra lo schienale."
+    },
+    "paso-3": {
+      "title": "Unisci il lato sinistro alla seduta con due dadi a botte e due bulloni 105089."
+    },
+    "paso-4": {
+      "title": "Fissa il bracciolo allo schienale con un dado a botte e una vite 117794."
+    },
+    "paso-5": {
+      "title": "Inserisci due spine nel bracciolo e incastra la gamba anteriore."
+    },
+    "paso-6": {
+      "title": "Fissa la gamba anteriore con un dado a botte e una vite 117794."
+    },
+    "paso-7": {
+      "title": "Avvicina il lato destro, già montato, e avvita un bullone 105089 con la sua rondella."
+    },
+    "paso-8": {
+      "title": "Unisci il lato destro allo schienale con due dadi a botte e due viti lunghe 106581."
+    },
+    "paso-9": {
+      "title": "Avvita il secondo bullone 105089 con la sua rondella."
+    },
+    "paso-10": {
+      "title": "Unisci la gamba anteriore destra con due dadi a botte e due viti lunghe 106581."
+    },
+    "paso-11": {
+      "title": "Stringi con la chiave a Z le due viti lunghe in basso."
+    },
+    "paso-12": {
+      "title": "Stringi con la chiave a Z le sei viti dei lati."
+    },
+    "fin": {
+      "title": "Fatto! La panca è montata."
+    }
+  }
+}

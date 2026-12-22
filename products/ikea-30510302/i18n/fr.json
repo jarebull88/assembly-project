@@ -1,0 +1,63 @@
+{
+  "subtitle": "Banc avec dossier d'extérieur, teinté brun clair",
+  "parts": {
+    "seat": "Assise",
+    "apron": "Traverse avant",
+    "back": "Dossier",
+    "sl": "Côté gauche",
+    "arm-l": "Accoudoir",
+    "fl-l": "Pied avant",
+    "sr": "Côté droit"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Vous avez besoin d'un tournevis plat (non fourni). La clé en Z est dans la boîte."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Sur une surface souple, posez l'assise à l'envers et vissez la traverse avant avec quatre vis 117794 et la clé en Z."
+    },
+    "paso-2": {
+      "title": "Mettez l'assise debout, insérez deux chevilles et emboîtez le dossier."
+    },
+    "paso-3": {
+      "title": "Assemblez le côté gauche à l'assise avec deux écrous à tonneau et deux boulons 105089."
+    },
+    "paso-4": {
+      "title": "Fixez l'accoudoir au dossier avec un écrou à tonneau et une vis 117794."
+    },
+    "paso-5": {
+      "title": "Insérez deux chevilles dans l'accoudoir et emboîtez le pied avant."
+    },
+    "paso-6": {
+      "title": "Fixez le pied avant avec un écrou à tonneau et une vis 117794."
+    },
+    "paso-7": {
+      "title": "Rapprochez le côté droit, déjà monté, et vissez un boulon 105089 avec sa rondelle."
+    },
+    "paso-8": {
+      "title": "Assemblez le côté droit au dossier avec deux écrous à tonneau et deux longues vis 106581."
+    },
+    "paso-9": {
+      "title": "Vissez le deuxième boulon 105089 avec sa rondelle."
+    },
+    "paso-10": {
+      "title": "Assemblez le pied avant droit avec deux écrous à tonneau et deux longues vis 106581."
+    },
+    "paso-11": {
+      "title": "Serrez avec la clé en Z les deux longues vis du bas."
+    },
+    "paso-12": {
+      "title": "Serrez avec la clé en Z les six vis des côtés."
+    },
+    "fin": {
+      "title": "Terminé ! Le banc est monté."
+    }
+  }
+}

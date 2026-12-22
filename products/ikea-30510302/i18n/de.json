@@ -1,0 +1,63 @@
+{
+  "subtitle": "Bank mit Rückenlehne für draußen, hellbraun lasiert",
+  "parts": {
+    "seat": "Sitzfläche",
+    "apron": "Vordere Querstrebe",
+    "back": "Rückenlehne",
+    "sl": "Linke Seite",
+    "arm-l": "Armlehne",
+    "fl-l": "Vorderes Bein",
+    "sr": "Rechte Seite"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitzschraubendreher (nicht enthalten). Der Z-Schlüssel liegt im Karton."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Lege die Sitzfläche auf einer weichen Unterlage mit der Unterseite nach oben und schraube die vordere Querstrebe mit vier Schrauben 117794 und dem Z-Schlüssel an."
+    },
+    "paso-2": {
+      "title": "Stelle die Sitzfläche hochkant, stecke zwei Holzdübel ein und setze die Rückenlehne auf."
+    },
+    "paso-3": {
+      "title": "Verbinde die linke Seite mit der Sitzfläche mit zwei Quermuttern und zwei Bolzen 105089."
+    },
+    "paso-4": {
+      "title": "Befestige die Armlehne mit einer Quermutter und einer Schraube 117794 an der Rückenlehne."
+    },
+    "paso-5": {
+      "title": "Stecke zwei Holzdübel in die Armlehne und setze das vordere Bein auf."
+    },
+    "paso-6": {
+      "title": "Befestige das vordere Bein mit einer Quermutter und einer Schraube 117794."
+    },
+    "paso-7": {
+      "title": "Schiebe die rechte Seite, bereits montiert, heran und schraube einen Bolzen 105089 mit seiner Unterlegscheibe ein."
+    },
+    "paso-8": {
+      "title": "Verbinde die rechte Seite mit der Rückenlehne mit zwei Quermuttern und zwei langen Schrauben 106581."
+    },
+    "paso-9": {
+      "title": "Schraube den zweiten Bolzen 105089 mit seiner Unterlegscheibe ein."
+    },
+    "paso-10": {
+      "title": "Verbinde das rechte vordere Bein mit zwei Quermuttern und zwei langen Schrauben 106581."
+    },
+    "paso-11": {
+      "title": "Ziehe die zwei langen Schrauben unten mit dem Z-Schlüssel fest."
+    },
+    "paso-12": {
+      "title": "Ziehe die sechs Schrauben an den Seiten mit dem Z-Schlüssel fest."
+    },
+    "fin": {
+      "title": "Fertig! Die Bank ist montiert."
+    }
+  }
+}

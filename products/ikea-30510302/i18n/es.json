@@ -1,0 +1,63 @@
+{
+  "subtitle": "Banco con respaldo de exterior, tinte marrón claro",
+  "parts": {
+    "seat": "Asiento",
+    "apron": "Travesaño delantero",
+    "back": "Respaldo",
+    "sl": "Lateral izquierdo",
+    "arm-l": "Reposabrazos",
+    "fl-l": "Pata delantera",
+    "sr": "Lateral derecho"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas un destornillador plano (no incluido). La llave en Z viene en la caja."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Sobre una superficie blanda, pon el asiento boca abajo y atornilla el travesaño delantero con cuatro tornillos 117794 y la llave en Z."
+    },
+    "paso-2": {
+      "title": "Pon el asiento de pie, mete dos espigas y encaja el respaldo."
+    },
+    "paso-3": {
+      "title": "Une el lateral izquierdo al asiento con dos tuercas de barril y dos pernos 105089."
+    },
+    "paso-4": {
+      "title": "Sujeta el reposabrazos al respaldo con una tuerca de barril y un tornillo 117794."
+    },
+    "paso-5": {
+      "title": "Mete dos espigas en el reposabrazos y encaja la pata delantera."
+    },
+    "paso-6": {
+      "title": "Sujeta la pata delantera con una tuerca de barril y un tornillo 117794."
+    },
+    "paso-7": {
+      "title": "Acerca el lateral derecho, ya montado, y atornilla un perno 105089 con su arandela."
+    },
+    "paso-8": {
+      "title": "Une el lateral derecho al respaldo con dos tuercas de barril y dos tornillos largos 106581."
+    },
+    "paso-9": {
+      "title": "Atornilla el segundo perno 105089 con su arandela."
+    },
+    "paso-10": {
+      "title": "Une la pata delantera derecha con dos tuercas de barril y dos tornillos largos 106581."
+    },
+    "paso-11": {
+      "title": "Aprieta con la llave en Z los dos tornillos largos de abajo."
+    },
+    "paso-12": {
+      "title": "Aprieta con la llave en Z los seis tornillos de los laterales."
+    },
+    "fin": {
+      "title": "¡Listo! El banco está montado."
+    }
+  }
+}
