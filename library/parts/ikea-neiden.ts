@@ -5,7 +5,7 @@
 import * as THREE from 'three';
 import { styledMesh } from '../../src/engine/style';
 import { define } from '../types';
-import { crossSlot, decalMark, domeHead, hexHole, lathe, screwThread, topMark } from '../shapes';
+import { crossSlot, domeHead, hexHole, lathe, screwThread, topMark } from '../shapes';
 import { dowel, dowelHoles } from './ikea-hardware';
 
 const mm = 0.001;
@@ -33,6 +33,43 @@ function longBolt(len: number) {
   return g;
 }
 const boltHoles = (len: number) => [{ at: [0, -len, 0] as [number, number, number], dir: [0, 1, 0] as [number, number, number], len, r: 0.0035 }];
+
+
+/**
+ * Tuerca de barril como las de las fotos: cilindro Ø10 × 15 con la cara de arriba plana y una ranura para destornillador,
+ * y un agujero que lo atraviesa por el medio (hueco de verdad, con la rosca de tornillo por dentro).
+ */
+export function barrelNut() {
+  const R = 5 * mm, H = 15 * mm, HY = -8 * mm, HR = 3 * mm, N = 192, M = 90;
+  const pos: number[] = [], idx: number[] = [];
+  const vert = (x: number, y: number, z: number) => { pos.push(x, y, z); return pos.length / 3 - 1; };
+  const inHole = (th: number, y: number) => { const z = R * Math.sin(th); return Math.abs(Math.cos(th)) > 0.3 && (y - HY) ** 2 + z * z < HR * HR; };
+  const grid: number[][] = [];
+  for (let j = 0; j <= M; j++) { grid.push([]); for (let i = 0; i < N; i++) { const th = (i / N) * Math.PI * 2; grid[j].push(vert(R * Math.cos(th), -(j / M) * H, R * Math.sin(th))); } }
+  for (let j = 0; j < M; j++) for (let i = 0; i < N; i++) {
+    const i2 = (i + 1) % N, thc = ((i + 0.5) / N) * Math.PI * 2, yc = -((j + 0.5) / M) * H;
+    if (inHole(thc, yc)) continue;
+    idx.push(grid[j][i], grid[j][i2], grid[j + 1][i], grid[j][i2], grid[j + 1][i2], grid[j + 1][i]);
+  }
+  for (const [y, up] of [[0, true], [-H, false]] as [number, boolean][]) {
+    const c = vert(0, y, 0), row = y === 0 ? grid[0] : grid[M];
+    for (let i = 0; i < N; i++) { const a = row[i], b = row[(i + 1) % N]; idx.push(...(up ? [c, b, a] : [c, a, b])); }
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.Float32BufferAttribute(pos, 3)); geo.setIndex(idx); geo.computeVertexNormals();
+  const g = styledMesh(geo, { tone: 'metal', edges: 40 });
+  g.add(topMark(new THREE.PlaneGeometry(7 * mm, 1.2 * mm), 0.0001));
+  // rosca por dentro del agujero (eje X): un tubo con filetes que se asoma a los dos lados
+  const wall = new THREE.CylinderGeometry(HR, HR, 10 * mm, 32, 1, true);
+  const wi = wall.index!.array as unknown as number[];
+  for (let k = 0; k < wi.length; k += 3) { const t = wi[k + 1]; wi[k + 1] = wi[k + 2]; wi[k + 2] = t; }       // cara hacia dentro
+  wall.computeVertexNormals();
+  const tube = styledMesh(wall, { tone: 'dark', edges: false, outline: false });
+  tube.rotation.z = Math.PI / 2; tube.position.set(0, HY, 0); g.add(tube);
+  const th = screwThread(2.4 * mm, HR - 0.1 * mm, -4.4 * mm, 4.4 * mm, 0.8 * mm, 'metal', 0, false);
+  th.rotation.z = Math.PI / 2; th.position.set(0, HY, 0); g.add(th);
+  return g;
+}
 
 export const neiden = [
   define({
@@ -90,15 +127,7 @@ export const neiden = [
   define({
     id: 'lib:ikea-100514', category: 'hardware', ikeaCode: '100514',
     description: 'Tuerca de barril Ø10 × 15 mm: cilindro de acero con una ranura para destornillador plano en la cara de arriba y un agujero roscado que lo atraviesa por el medio (ahí entra el perno). Origen en la cara de arriba, cuerpo hacia −Y; el agujero roscado va en X',
-    build: () => {
-      const g = styledMesh(lathe([[0, 0], [4.4 * mm, 0], [5 * mm, -0.6 * mm], [5 * mm, -15 * mm], [0, -15 * mm]], 28), { tone: 'metal', edges: 40 });
-      g.add(topMark(new THREE.PlaneGeometry(7 * mm, 1.2 * mm), 0.0001));
-      for (const s of [-1, 1]) {
-        const d = decalMark(new THREE.CircleGeometry(3 * mm, 20));
-        d.rotation.y = s * Math.PI / 2; d.position.set(s * 5.05 * mm, -8 * mm, 0); g.add(d);
-      }
-      return g;
-    },
+    build: () => barrelNut(),
     holes: () => [{ at: [0, -0.015, 0], dir: [0, 1, 0], len: 0.0155, r: 0.005 }],
   }),
   define({
