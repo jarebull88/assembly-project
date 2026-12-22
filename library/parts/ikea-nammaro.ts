@@ -61,6 +61,17 @@ export const nammaro = [
   }),
   define({ ...nut, id: 'lib:ikea-113153', ikeaCode: '113153', description: 'Tuerca de barril Ø10 × 15 mm (como la 100514 de la NEIDEN): ranura para destornillador plano en la cara de arriba y un agujero roscado que la atraviesa por el medio, donde entra el perno 113134. Origen en la cara de arriba, cuerpo hacia −Y; el agujero roscado va en X' }),
   define({
+    id: 'lib:ikea-113004', category: 'hardware', ikeaCode: '113004',
+    description: 'Pasador liso de Ø6 × 55 mm (alinea las dos mitades del tablero de la mesa de 81 × 81). Origen en el centro, eje Y',
+    build: () => styledMesh(lathe([[0, -27.5 * mm], [2.7 * mm, -27.5 * mm], [3 * mm, -27 * mm], [3 * mm, 27 * mm], [2.7 * mm, 27.5 * mm], [0, 27.5 * mm]], 24), { tone: 'metal', edges: 50 }),
+    holes: () => dowelHoles(0.003, 0.055),
+  }),
+  define({
+    id: 'lib:ikea-10065753', category: 'hardware', ikeaCode: '10065753',
+    description: 'Arandela separadora de plástico Ø18 × 4 mm con agujero de Ø6,4 (va en el pasador 113004 y deja el hueco entre las dos mitades del tablero). Origen en la cara de abajo, eje Y',
+    build: () => styledMesh(lathe([[3.2 * mm, 0], [9 * mm, 0], [9 * mm, 4 * mm], [3.2 * mm, 4 * mm], [3.2 * mm, 0]], 32), { tone: 'body', edges: 40 }),
+  }),
+  define({
     id: 'lib:ikea-10089543', category: 'hardware', ikeaCode: '10089543',
     description: 'Escuadra en U de acero (para unir este módulo con otros de la serie, no se usa aquí): pletina de 2 mm doblada en U, con dos orejas redondeadas de 45 × 40 mm con un agujero de Ø 9 mm cada una. Origen en el centro de la base',
     build: () => {

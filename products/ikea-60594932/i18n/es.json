@@ -1,0 +1,80 @@
+{
+  "subtitle": "Mesa de centro modular exterior, tinte marrón claro, 81x81 cm",
+  "parts": {
+    "top-a": "Media parte del tablero",
+    "ap-n": "Travesaño largo",
+    "ap-m": "Travesaño del medio",
+    "lu-r": "Lateral con dos patas",
+    "lu-l": "Lateral con dos patas",
+    "rl-n": "Travesaño bajo"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas un destornillador plano (no incluido). La llave en Z viene en la caja.",
+    "joiner": "Las dos escuadras en U y los cuatro tornillos pequeños sirven para unir la mesa con otras piezas de la serie: no se usan aquí.",
+    "dowels": "Usa las espigas cortas (128995), no las largas (128832).",
+    "mark-c": "Los agujeros grandes quedan hacia arriba, y la marca C del travesaño, hacia dentro.",
+    "not-long": "Usa los dos travesaños iguales. El tercero, algo más largo, va después en el medio.",
+    "rail-side": "Los agujeros grandes quedan hacia arriba.",
+    "loose": "No aprietes del todo: la cabeza debe sobresalir un poco."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Sobre una superficie blanda, pon las dos mitades del tablero boca abajo. Mete dos pasadores en una de ellas y una arandela en cada pasador."
+    },
+    "paso-2": {
+      "title": "Junta la otra mitad, haciendo entrar los pasadores en sus agujeros."
+    },
+    "paso-3": {
+      "title": "Mete seis espigas cortas en los agujeros del tablero."
+    },
+    "paso-4": {
+      "title": "Encaja dos travesaños largos sobre las espigas de los bordes."
+    },
+    "paso-5": {
+      "title": "Encaja el travesaño del medio sobre las otras dos espigas."
+    },
+    "paso-6": {
+      "title": "Atornilla los tres travesaños al tablero con diez tornillos 117794 y la llave en Z."
+    },
+    "paso-7": {
+      "title": "Mete dos espigas largas en cada extremo de los tres travesaños."
+    },
+    "paso-8": {
+      "title": "Desliza el primer lateral, con las dos patas unidas, sobre las espigas."
+    },
+    "paso-9": {
+      "title": "Atornilla el travesaño del lateral al tablero con cuatro tornillos 117794."
+    },
+    "paso-10": {
+      "title": "Mete una tuerca de barril en cada uno de los tres travesaños y únelos al lateral con tres pernos 113134."
+    },
+    "paso-11": {
+      "title": "Desliza los dos travesaños bajos en las patas y sujeta cada uno con una tuerca de barril y un perno 113134."
+    },
+    "paso-12": {
+      "title": "Desliza el segundo lateral por el otro extremo."
+    },
+    "paso-13": {
+      "title": "Atornilla el travesaño del segundo lateral al tablero con cuatro tornillos 117794."
+    },
+    "paso-14": {
+      "title": "Une el segundo lateral a los tres travesaños con tres tuercas de barril y tres pernos 113134."
+    },
+    "paso-15": {
+      "title": "Une el segundo lateral a los dos travesaños bajos con dos tuercas de barril y dos pernos 113134."
+    },
+    "paso-16": {
+      "title": "Dale la vuelta y aprieta los diez pernos con la llave en Z hasta que la cabeza quede a ras."
+    },
+    "fin": {
+      "title": "¡Listo! La mesa está montada."
+    }
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "subtitle": "Tavolino modulare da esterno, tinta marrone chiaro, 81x81 cm",
+  "parts": {
+    "top-a": "Metà del piano",
+    "ap-n": "Traversa lunga",
+    "ap-m": "Traversa centrale",
+    "lu-r": "Fianco con due gambe",
+    "lu-l": "Fianco con due gambe",
+    "rl-n": "Traversa bassa"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave a Z è nella confezione.",
+    "joiner": "Le due squadrette a U e le quattro viti piccole servono a unire il tavolino ad altri elementi della serie: non si usano qui.",
+    "dowels": "Usa i tasselli corti (128995), non quelli lunghi (128832).",
+    "mark-c": "I fori grandi sono rivolti verso l'alto e il segno C della traversa verso l'interno.",
+    "not-long": "Usa le due traverse uguali. La terza, un po' più lunga, va dopo al centro.",
+    "rail-side": "I fori grandi sono rivolti verso l'alto.",
+    "loose": "Non stringere a fondo: la testa deve sporgere un po'."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, appoggia le due metà del piano a faccia in giù. Inserisci due perni in una di esse e una rondella su ogni perno."
+    },
+    "paso-2": {
+      "title": "Accosta l'altra metà facendo entrare i perni nei loro fori."
+    },
+    "paso-3": {
+      "title": "Inserisci sei spine corte nei fori del piano."
+    },
+    "paso-4": {
+      "title": "Incastra due traverse lunghe sulle spine dei bordi."
+    },
+    "paso-5": {
+      "title": "Incastra la traversa centrale sulle altre due spine."
+    },
+    "paso-6": {
+      "title": "Avvita le tre traverse al piano con dieci viti 117794 e la chiave a Z."
+    },
+    "paso-7": {
+      "title": "Inserisci due spine lunghe in ogni estremità delle tre traverse."
+    },
+    "paso-8": {
+      "title": "Fai scorrere il primo fianco, con le due gambe già unite, sui tasselli."
+    },
+    "paso-9": {
+      "title": "Avvita la traversa del lato al piano con quattro viti 117794."
+    },
+    "paso-10": {
+      "title": "Inserisci un dado a botte in ognuna delle tre traverse e uniscile al lato con tre bulloni 113134."
+    },
+    "paso-11": {
+      "title": "Infila le due traverse basse nelle gambe e fissa ognuna con un dado a botte e un bullone 113134."
+    },
+    "paso-12": {
+      "title": "Fai scorrere il secondo fianco dall'altra estremità."
+    },
+    "paso-13": {
+      "title": "Avvita la traversa del secondo lato al piano con quattro viti 117794."
+    },
+    "paso-14": {
+      "title": "Unisci il secondo lato alle tre traverse con tre dadi a botte e tre bulloni 113134."
+    },
+    "paso-15": {
+      "title": "Unisci il secondo lato alle due traverse basse con due dadi a botte e due bulloni 113134."
+    },
+    "paso-16": {
+      "title": "Capovolgilo e stringi i dieci bulloni con la chiave a Z finché la testa è a filo."
+    },
+    "fin": {
+      "title": "Fatto! Il tavolo è montato."
+    }
+  }
+}

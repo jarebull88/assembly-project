@@ -1,0 +1,80 @@
+{
+  "subtitle": "Outdoor modular coffee table, light brown stained, 81x81 cm",
+  "parts": {
+    "top-a": "Table top half",
+    "ap-n": "Long rail",
+    "ap-m": "Middle rail",
+    "lu-r": "Side with two legs",
+    "lu-l": "Side with two legs",
+    "rl-n": "Lower rail"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat-blade screwdriver (not included). The Z key is in the box.",
+    "joiner": "The two U-shaped brackets and the four small screws are for joining the table to other pieces in the series: they are not used here.",
+    "dowels": "Use the short dowels (128995), not the long ones (128832).",
+    "mark-c": "The large holes face up and the C mark on the rail faces inwards.",
+    "not-long": "Use the two rails of equal length. The third one, slightly longer, goes in the middle afterwards.",
+    "rail-side": "The large holes face up.",
+    "loose": "Do not tighten fully: the head should stick out slightly."
+  },
+  "tools": {
+    "screwdriver-flat": "flat-blade screwdriver"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "On a soft surface, lay the two halves of the table top face down. Insert two pins into one of them and put a washer on each pin."
+    },
+    "paso-2": {
+      "title": "Push the other half up against it so the pins go into their holes."
+    },
+    "paso-3": {
+      "title": "Insert six short dowels in the holes of the table top."
+    },
+    "paso-4": {
+      "title": "Fit two long rails onto the dowels along the edges."
+    },
+    "paso-5": {
+      "title": "Fit the middle rail onto the other two dowels."
+    },
+    "paso-6": {
+      "title": "Screw the three rails to the table top with ten 117794 screws and the Z key."
+    },
+    "paso-7": {
+      "title": "Insert two long dowels in each end of the three rails."
+    },
+    "paso-8": {
+      "title": "Slide the first side, with its two legs already joined, onto the dowels."
+    },
+    "paso-9": {
+      "title": "Screw the rail of the side to the table top with four 117794 screws."
+    },
+    "paso-10": {
+      "title": "Insert a barrel nut in each of the three rails and join them to the side with three 113134 bolts."
+    },
+    "paso-11": {
+      "title": "Slide the two lower rails into the legs and secure each one with a barrel nut and a 113134 bolt."
+    },
+    "paso-12": {
+      "title": "Slide the second side on from the other end."
+    },
+    "paso-13": {
+      "title": "Screw the rail of the second side to the table top with four 117794 screws."
+    },
+    "paso-14": {
+      "title": "Join the second side to the three rails with three barrel nuts and three 113134 bolts."
+    },
+    "paso-15": {
+      "title": "Join the second side to the two lower rails with two barrel nuts and two 113134 bolts."
+    },
+    "paso-16": {
+      "title": "Turn it over and tighten the ten bolts with the Z key until the head is flush."
+    },
+    "fin": {
+      "title": "Done! The table is assembled."
+    }
+  }
+}

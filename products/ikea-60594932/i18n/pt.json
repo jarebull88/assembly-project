@@ -1,0 +1,80 @@
+{
+  "subtitle": "Mesa de centro modular de exterior, tingido castanho-claro, 81x81 cm",
+  "parts": {
+    "top-a": "Metade do tampo",
+    "ap-n": "Travessa comprida",
+    "ap-m": "Travessa do meio",
+    "lu-r": "Lateral com duas pernas",
+    "lu-l": "Lateral com duas pernas",
+    "rl-n": "Travessa baixa"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas plana (não incluída). A chave em Z vem na caixa.",
+    "joiner": "Os dois esquadros em U e os quatro parafusos pequenos servem para unir a mesa a outras peças da série: não se usam aqui.",
+    "dowels": "Usa as cavilhas curtas (128995), não as compridas (128832).",
+    "mark-c": "Os furos grandes ficam virados para cima e a marca C da travessa para dentro.",
+    "not-long": "Usa as duas travessas iguais. A terceira, um pouco mais comprida, vai depois no meio.",
+    "rail-side": "Os furos grandes ficam virados para cima.",
+    "loose": "Não apertes até ao fim: a cabeça deve ficar um pouco saliente."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, coloca as duas metades do tampo viradas ao contrário. Mete dois pinos numa delas e uma anilha em cada pino."
+    },
+    "paso-2": {
+      "title": "Junta a outra metade, fazendo entrar os pinos nos seus furos."
+    },
+    "paso-3": {
+      "title": "Mete seis cavilhas curtas nos furos do tampo."
+    },
+    "paso-4": {
+      "title": "Encaixa duas travessas compridas nas cavilhas das bordas."
+    },
+    "paso-5": {
+      "title": "Encaixa a travessa do meio nas outras duas cavilhas."
+    },
+    "paso-6": {
+      "title": "Aparafusa as três travessas ao tampo com dez parafusos 117794 e a chave em Z."
+    },
+    "paso-7": {
+      "title": "Mete duas cavilhas compridas em cada ponta das três travessas."
+    },
+    "paso-8": {
+      "title": "Desliza a primeira lateral, com as duas pernas já unidas, sobre as cavilhas."
+    },
+    "paso-9": {
+      "title": "Aparafusa a travessa do lado ao tampo com quatro parafusos 117794."
+    },
+    "paso-10": {
+      "title": "Mete uma porca de barril em cada uma das três travessas e une-as ao lado com três pernos 113134."
+    },
+    "paso-11": {
+      "title": "Desliza as duas travessas baixas para dentro das pernas e fixa cada uma com uma porca de barril e um perno 113134."
+    },
+    "paso-12": {
+      "title": "Desliza a segunda lateral pela outra ponta."
+    },
+    "paso-13": {
+      "title": "Aparafusa a travessa do segundo lado ao tampo com quatro parafusos 117794."
+    },
+    "paso-14": {
+      "title": "Une o segundo lado às três travessas com três porcas de barril e três pernos 113134."
+    },
+    "paso-15": {
+      "title": "Une o segundo lado às duas travessas baixas com duas porcas de barril e dois pernos 113134."
+    },
+    "paso-16": {
+      "title": "Vira-a e aperta os dez pernos com a chave em Z até a cabeça ficar rente."
+    },
+    "fin": {
+      "title": "Pronto! A mesa está montada."
+    }
+  }
+}
