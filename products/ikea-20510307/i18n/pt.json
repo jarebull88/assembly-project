@@ -1,0 +1,82 @@
+{
+  "subtitle": "Mesa de jardim, tingida castanho-claro, 140x75 cm",
+  "parts": {
+    "top-a": "Metade do tampo",
+    "top-b": "Metade do tampo",
+    "ap-n": "Travessa comprida",
+    "lu-r": "Lateral com duas pernas",
+    "lu-l": "Lateral com duas pernas",
+    "br-r": "Escora diagonal",
+    "br-l": "Escora diagonal",
+    "lk-a": "Tábua curta"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas plana (não incluída). A chave em Z e a chave de luneta vêm na caixa.",
+    "mark-c": "Os furos grandes ficam virados para cima e a marca C da travessa para dentro.",
+    "nut-hole": "A ranhura da porca fica à vista: roda-a com a chave de fendas até a rosca ficar virada para o perno.",
+    "link-side": "Os cantos cortados das tábuas ficam virados para o tampo."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, coloca as duas metades do tampo viradas ao contrário. Mete quatro pinos numa delas e uma anilha em cada pino."
+    },
+    "paso-2": {
+      "title": "Junta a outra metade, fazendo entrar os pinos nos seus furos."
+    },
+    "paso-3": {
+      "title": "Mete quatro cavilhas curtas nos furos do tampo."
+    },
+    "paso-4": {
+      "title": "Encaixa as duas travessas compridas nas cavilhas."
+    },
+    "paso-5": {
+      "title": "Aparafusa as duas travessas ao tampo com doze parafusos 117794 e a chave em Z."
+    },
+    "paso-6": {
+      "title": "Mete duas cavilhas compridas em cada ponta das duas travessas."
+    },
+    "paso-7": {
+      "title": "Desliza a primeira lateral, com as duas pernas já unidas, sobre as cavilhas."
+    },
+    "paso-8": {
+      "title": "Mete uma porca de barril em cada travessa comprida e une a lateral com dois pernos 113134."
+    },
+    "paso-9": {
+      "title": "Aparafusa a travessa da lateral ao tampo com três parafusos 117794."
+    },
+    "paso-10": {
+      "title": "Desliza a segunda lateral pela outra ponta."
+    },
+    "paso-11": {
+      "title": "Une a segunda lateral às duas travessas com duas porcas de barril e dois pernos 113134."
+    },
+    "paso-12": {
+      "title": "Aparafusa a travessa da segunda lateral ao tampo com três parafusos 117794."
+    },
+    "paso-13": {
+      "title": "Apoia as duas escoras diagonais na ripa do centro e aparafusa cada uma com um perno curto 105089."
+    },
+    "paso-14": {
+      "title": "Mete uma porca de barril curta na ponta de cada escora e une-a à travessa baixa da lateral com um perno curto 105089."
+    },
+    "paso-15": {
+      "title": "Põe uma tábua curta de cada lado das escoras, com um espaçador no meio, e passa o perno 10089487 pela escora direita. Fecha-o com uma anilha e uma porca, com as duas chaves."
+    },
+    "paso-16": {
+      "title": "Mete os outros dois espaçadores junto à escora esquerda e passa o segundo perno 10089487. Fecha-o da mesma forma, com a sua anilha e a sua porca."
+    },
+    "paso-17": {
+      "title": "Vira a mesa e põe-na de pé."
+    },
+    "fin": {
+      "title": "Pronto! A mesa está montada."
+    }
+  }
+}

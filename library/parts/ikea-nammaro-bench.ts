@@ -6,7 +6,7 @@ import { styledMesh } from '../../src/engine/style';
 import { define } from '../types';
 import { hexHole, lathe, screwThread, topMark } from '../shapes';
 import { boltHoles } from './ikea-nammaro';
-import { neiden } from './ikea-neiden';
+import { barrelNut, neiden } from './ikea-neiden';
 
 const mm = 0.001;
 function flatHead(r: number, h: number, hex: number) {
@@ -41,7 +41,7 @@ export const nammaroBench = [
     },
     holes: () => holesOf(0.055, 0.0032),
   }),
-  define({ ...nut, id: 'lib:ikea-113107', ikeaCode: '113107', description: 'Tuerca de barril Ø10 × 15 mm (como la 100514 de la NEIDEN): ranura para destornillador plano en la cara de arriba y un agujero roscado que la atraviesa. Origen en la cara de arriba, cuerpo hacia −Y; el agujero roscado va en X' }),
+  define({ ...nut, id: 'lib:ikea-113107', ikeaCode: '113107', build: () => barrelNut({ H: 12.5 }), description: 'Tuerca de barril Ø10 × 12,5 mm (más corta que la 113153): ranura para destornillador plano en la cara de arriba y un agujero roscado que la atraviesa. Origen en la cara de arriba, cuerpo hacia −Y; el agujero roscado va en X' }),
   define({
     id: 'lib:ikea-10089384', category: 'hardware', ikeaCode: '10089384',
     description: 'Arandela plana de acero Ø18 × 2 mm con agujero de Ø7. Origen en la cara de abajo, eje Y',

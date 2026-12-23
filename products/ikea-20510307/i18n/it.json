@@ -1,0 +1,82 @@
+{
+  "subtitle": "Tavolo da giardino, tinta marrone chiaro, 140x75 cm",
+  "parts": {
+    "top-a": "Metà del piano",
+    "top-b": "Metà del piano",
+    "ap-n": "Traversa lunga",
+    "lu-r": "Fianco con due gambe",
+    "lu-l": "Fianco con due gambe",
+    "br-r": "Saetta diagonale",
+    "br-l": "Saetta diagonale",
+    "lk-a": "Asse corta"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave a Z e la chiave ad anello sono nella confezione.",
+    "mark-c": "I fori grandi sono rivolti verso l'alto e il segno C della traversa verso l'interno.",
+    "nut-hole": "La fessura del dado resta in vista: giralo con il cacciavite finché la filettatura è rivolta verso il bullone.",
+    "link-side": "Gli angoli tagliati delle assi sono rivolti verso il piano."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, appoggia le due metà del piano a faccia in giù. Inserisci quattro perni in una di esse e una rondella su ogni perno."
+    },
+    "paso-2": {
+      "title": "Accosta l'altra metà facendo entrare i perni nei loro fori."
+    },
+    "paso-3": {
+      "title": "Inserisci quattro spine corte nei fori del piano."
+    },
+    "paso-4": {
+      "title": "Incastra le due traverse lunghe sulle spine."
+    },
+    "paso-5": {
+      "title": "Avvita le due traverse al piano con dodici viti 117794 e la chiave a Z."
+    },
+    "paso-6": {
+      "title": "Inserisci due spine lunghe in ogni estremità delle due traverse."
+    },
+    "paso-7": {
+      "title": "Fai scorrere il primo fianco, con le due gambe già unite, sui tasselli."
+    },
+    "paso-8": {
+      "title": "Inserisci un dado a botte in ogni traversa lunga e unisci il fianco con due bulloni 113134."
+    },
+    "paso-9": {
+      "title": "Avvita la traversa del fianco al piano con tre viti 117794."
+    },
+    "paso-10": {
+      "title": "Fai scorrere il secondo fianco dall'altra estremità."
+    },
+    "paso-11": {
+      "title": "Unisci il secondo fianco alle due traverse con due dadi a botte e due bulloni 113134."
+    },
+    "paso-12": {
+      "title": "Avvita la traversa del secondo fianco al piano con tre viti 117794."
+    },
+    "paso-13": {
+      "title": "Appoggia le due saette diagonali sul listello centrale e fissa ognuna con un bullone corto 105089."
+    },
+    "paso-14": {
+      "title": "Inserisci un dado a botte corto nell'estremità di ogni saetta e uniscila alla traversa bassa del fianco con un bullone corto 105089."
+    },
+    "paso-15": {
+      "title": "Metti un'asse corta su ogni lato delle saette, con un distanziatore in mezzo, e fai passare il bullone 10089487 nella saetta destra. Bloccalo con una rondella e un dado, usando le due chiavi."
+    },
+    "paso-16": {
+      "title": "Inserisci gli altri due distanziatori accanto alla saetta sinistra e fai passare il secondo bullone 10089487. Bloccalo allo stesso modo, con la sua rondella e il suo dado."
+    },
+    "paso-17": {
+      "title": "Gira il tavolo e mettilo in piedi."
+    },
+    "fin": {
+      "title": "Fatto! Il tavolo è montato."
+    }
+  }
+}

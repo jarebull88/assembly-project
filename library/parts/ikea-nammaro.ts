@@ -7,7 +7,7 @@ import { styledMesh } from '../../src/engine/style';
 import { define } from '../types';
 import { hexHole, lathe, screwThread, topMark, crossSlot } from '../shapes';
 import { dowel, dowelHoles } from './ikea-hardware';
-import { neiden } from './ikea-neiden';
+import { barrelNut, neiden } from './ikea-neiden';
 
 const mm = 0.001;
 const hole = (x: number, y: number, r: number) => new THREE.Path().absarc(x, y, r, 0, Math.PI * 2, true);
@@ -59,7 +59,7 @@ export const nammaro = [
     },
     holes: () => holesOf(0.095, 0.0034),
   }),
-  define({ ...nut, id: 'lib:ikea-113153', ikeaCode: '113153', description: 'Tuerca de barril Ø10 × 15 mm (como la 100514 de la NEIDEN): ranura para destornillador plano en la cara de arriba y un agujero roscado que la atraviesa por el medio, donde entra el perno 113134. Origen en la cara de arriba, cuerpo hacia −Y; el agujero roscado va en X' }),
+  define({ ...nut, id: 'lib:ikea-113153', ikeaCode: '113153', build: () => barrelNut({ H: 18 }), description: 'Tuerca de barril Ø10 × 18 mm (más larga que la 113107; el manual de la mesa de jardín avisa de no confundirlas): ranura para destornillador plano en la cara de arriba y un agujero roscado que la atraviesa por el medio, donde entra el perno 113134. Origen en la cara de arriba, cuerpo hacia −Y; el agujero roscado va en X' }),
   define({
     id: 'lib:ikea-113004', category: 'hardware', ikeaCode: '113004',
     description: 'Pasador liso de Ø6 × 55 mm (alinea las dos mitades del tablero de la mesa de 81 × 81). Origen en el centro, eje Y',

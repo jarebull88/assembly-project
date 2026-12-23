@@ -1,0 +1,82 @@
+{
+  "subtitle": "Table de jardin, teinté brun clair, 140x75 cm",
+  "parts": {
+    "top-a": "Demi-plateau",
+    "top-b": "Demi-plateau",
+    "ap-n": "Longue traverse",
+    "lu-r": "Côté à deux pieds",
+    "lu-l": "Côté à deux pieds",
+    "br-r": "Jambe de force",
+    "br-l": "Jambe de force",
+    "lk-a": "Planche courte"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Vous avez besoin d'un tournevis plat (non fourni). La clé en Z et la clé polygonale sont dans la boîte.",
+    "mark-c": "Les grands trous sont orientés vers le haut et le repère C de la traverse vers l'intérieur.",
+    "nut-hole": "La fente de l'écrou reste visible : tournez-le avec le tournevis jusqu'à ce que le filetage soit face au boulon.",
+    "link-side": "Les angles coupés des planches sont orientés vers le plateau."
+  },
+  "tools": {
+    "screwdriver-flat": "tournevis plat"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Sur une surface souple, posez les deux moitiés du plateau à l'envers. Insérez quatre goupilles dans l'une d'elles et une rondelle sur chaque goupille."
+    },
+    "paso-2": {
+      "title": "Rapprochez l'autre moitié en faisant entrer les goupilles dans leurs trous."
+    },
+    "paso-3": {
+      "title": "Insérez quatre chevilles courtes dans les trous du plateau."
+    },
+    "paso-4": {
+      "title": "Emboîtez les deux longues traverses sur les chevilles."
+    },
+    "paso-5": {
+      "title": "Vissez les deux traverses au plateau avec douze vis 117794 et la clé en Z."
+    },
+    "paso-6": {
+      "title": "Insérez deux chevilles longues dans chaque extrémité des deux traverses."
+    },
+    "paso-7": {
+      "title": "Glissez le premier côté, avec ses deux pieds déjà assemblés, sur les chevilles."
+    },
+    "paso-8": {
+      "title": "Insérez un écrou à tonneau dans chaque longue traverse et fixez le côté avec deux boulons 113134."
+    },
+    "paso-9": {
+      "title": "Vissez la traverse du côté au plateau avec trois vis 117794."
+    },
+    "paso-10": {
+      "title": "Glissez le deuxième côté par l'autre extrémité."
+    },
+    "paso-11": {
+      "title": "Fixez le deuxième côté aux deux traverses avec deux écrous à tonneau et deux boulons 113134."
+    },
+    "paso-12": {
+      "title": "Vissez la traverse du deuxième côté au plateau avec trois vis 117794."
+    },
+    "paso-13": {
+      "title": "Posez les deux jambes de force sur le tasseau central et fixez chacune avec un boulon court 105089."
+    },
+    "paso-14": {
+      "title": "Insérez un écrou à tonneau court dans l'extrémité de chaque jambe de force et fixez-la à la traverse basse du côté avec un boulon court 105089."
+    },
+    "paso-15": {
+      "title": "Placez une planche courte de chaque côté des jambes de force, avec une entretoise entre les deux, et passez le boulon 10089487 dans la jambe de force droite. Bloquez-le avec une rondelle et un écrou, à l'aide des deux clés."
+    },
+    "paso-16": {
+      "title": "Insérez les deux autres entretoises contre la jambe de force gauche et passez le deuxième boulon 10089487. Bloquez-le de la même façon, avec sa rondelle et son écrou."
+    },
+    "paso-17": {
+      "title": "Retournez la table et mettez-la debout."
+    },
+    "fin": {
+      "title": "Terminé ! La table est montée."
+    }
+  }
+}
