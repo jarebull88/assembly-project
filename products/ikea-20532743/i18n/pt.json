@@ -1,0 +1,71 @@
+{
+  "subtitle": "Ecrã de privacidade, tingido castanho-claro interior/exterior, 140x80x50 cm",
+  "parts": {
+    "s1": "Ripa",
+    "s0": "Ripa com etiqueta",
+    "cl-lf": "Suporte do pé",
+    "in-l": "Taco de madeira"
+  },
+  "labels": {},
+  "notes": {
+    "no-tools": "Não precisas de ferramentas: as duas chaves em Z vêm na caixa.",
+    "loose": "Não apertes até ao fim: a cabeça deve ficar um pouco saliente.",
+    "tag-in": "A etiqueta fica virada para o lado por onde saem os varões.",
+    "repeat": "Repete até colocares as 19 ripas.",
+    "tag-out": "A etiqueta fica virada para dentro e os furos largos para fora.",
+    "flat-out": "Coloca-os aos pares, com a face lisa virada para fora.",
+    "loose-turn": "Deixa os parafusos soltos: os suportes têm de poder rodar.",
+    "bevel-out": "O canto inclinado e os furos largos ficam virados para fora.",
+    "count": "Os suportes ficam um em cada face das ripas."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, enrosca um parafuso curto 10094481 numa ponta de cada varão."
+    },
+    "paso-2": {
+      "title": "Passa os três varões por uma ripa com etiqueta, até os parafusos fazerem batente."
+    },
+    "paso-3": {
+      "title": "Mete um espaçador em cada varão e depois uma ripa sem etiqueta."
+    },
+    "paso-4": {
+      "title": "Mete os três últimos espaçadores e a outra ripa com etiqueta."
+    },
+    "paso-5": {
+      "title": "Enrosca um parafuso curto 10094481 na outra ponta de cada varão."
+    },
+    "paso-6": {
+      "title": "Mete duas cavilhas compridas na base de cada suporte."
+    },
+    "paso-7": {
+      "title": "Mete uma porca de barril em cada suporte e une-o à base do pé com um parafuso 105092."
+    },
+    "paso-8": {
+      "title": "Roda cada suporte meia volta."
+    },
+    "paso-9": {
+      "title": "Empurra os suportes até as cavilhas entrarem na base e aperta os parafusos até ficarem rentes."
+    },
+    "paso-10": {
+      "title": "Mete um taco de madeira entre os dois suportes de cada pé."
+    },
+    "paso-11": {
+      "title": "Une cada taco aos seus suportes com dois parafusos 105092 e duas porcas de casquilho."
+    },
+    "paso-12": {
+      "title": "Contando a partir de cada borda, encaixa um pé entre a quinta e a sexta ripa."
+    },
+    "paso-13": {
+      "title": "Aperta os parafusos dos pés por uma face e as porcas pela outra, até ficarem rentes."
+    },
+    "paso-14": {
+      "title": "Põe o ecrã em pé e aperta os seis parafusos dos varões, três de cada lado, até ficarem rentes."
+    },
+    "fin": {
+      "title": "Pronto! O ecrã está montado."
+    }
+  }
+}

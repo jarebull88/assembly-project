@@ -1,0 +1,71 @@
+{
+  "subtitle": "Écran d'intimité, teinté brun clair intérieur/extérieur, 140x80x50 cm",
+  "parts": {
+    "s1": "Latte",
+    "s0": "Latte avec étiquette",
+    "cl-lf": "Support du pied",
+    "in-l": "Cale en bois"
+  },
+  "labels": {},
+  "notes": {
+    "no-tools": "Aucun outil nécessaire : les deux clés en Z sont dans la boîte.",
+    "loose": "Ne serrez pas à fond : la tête doit dépasser légèrement.",
+    "tag-in": "L'étiquette est tournée du côté où sortent les tiges.",
+    "repeat": "Répétez jusqu'à ce que les 19 lattes soient en place.",
+    "tag-out": "L'étiquette est tournée vers l'intérieur et les trous larges vers l'extérieur.",
+    "flat-out": "Placez-les par paires, la face lisse vers l'extérieur.",
+    "loose-turn": "Laissez les vis desserrées : les supports doivent pouvoir tourner.",
+    "bevel-out": "Le bord incliné et les trous larges sont tournés vers l'extérieur.",
+    "count": "Les supports se placent de part et d'autre des lattes."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Vérifiez que vous avez toutes les pièces. Touchez-en une pour la voir en 3D et savoir combien il y en a."
+    },
+    "paso-1": {
+      "title": "Sur une surface souple, vissez une vis courte 10094481 à une extrémité de chaque tige."
+    },
+    "paso-2": {
+      "title": "Passez les trois tiges dans une latte avec étiquette, jusqu'à ce que les vis soient en butée."
+    },
+    "paso-3": {
+      "title": "Enfilez une entretoise sur chaque tige, puis une latte sans étiquette."
+    },
+    "paso-4": {
+      "title": "Enfilez les trois dernières entretoises et l'autre latte avec étiquette."
+    },
+    "paso-5": {
+      "title": "Vissez une vis courte 10094481 à l'autre extrémité de chaque tige."
+    },
+    "paso-6": {
+      "title": "Insérez deux chevilles longues dans la base de chaque support."
+    },
+    "paso-7": {
+      "title": "Insérez un écrou à tonneau dans chaque support et fixez-le à la base du pied avec une vis 105092."
+    },
+    "paso-8": {
+      "title": "Tournez chaque support d'un demi-tour."
+    },
+    "paso-9": {
+      "title": "Poussez les supports jusqu'à ce que les chevilles entrent dans la base, puis serrez les vis jusqu'à ce qu'elles affleurent."
+    },
+    "paso-10": {
+      "title": "Insérez une cale en bois entre les deux supports de chaque pied."
+    },
+    "paso-11": {
+      "title": "Fixez chaque cale à ses supports avec deux vis 105092 et deux écrous à manchon."
+    },
+    "paso-12": {
+      "title": "En comptant depuis chaque bord, emboîtez un pied entre la cinquième et la sixième latte."
+    },
+    "paso-13": {
+      "title": "Serrez les vis des pieds d'un côté et les écrous de l'autre jusqu'à ce qu'ils affleurent."
+    },
+    "paso-14": {
+      "title": "Mettez l'écran debout et serrez les six vis des tiges, trois de chaque côté, jusqu'à ce qu'elles affleurent."
+    },
+    "fin": {
+      "title": "Terminé ! L'écran est monté."
+    }
+  }
+}

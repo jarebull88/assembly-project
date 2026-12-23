@@ -1,0 +1,71 @@
+{
+  "subtitle": "Schermo divisorio per la privacy, tinta marrone chiaro interno/esterno, 140x80x50 cm",
+  "parts": {
+    "s1": "Listello",
+    "s0": "Listello con etichetta",
+    "cl-lf": "Supporto del piede",
+    "in-l": "Blocchetto di legno"
+  },
+  "labels": {},
+  "notes": {
+    "no-tools": "Non servono attrezzi: le due chiavi a Z sono nella confezione.",
+    "loose": "Non stringere a fondo: la testa deve sporgere un po'.",
+    "tag-in": "L'etichetta è rivolta verso il lato da cui escono le aste.",
+    "repeat": "Ripeti fino a sistemare tutti i 19 listelli.",
+    "tag-out": "L'etichetta è rivolta verso l'interno e i fori larghi verso l'esterno.",
+    "flat-out": "Mettili a coppie, con la faccia liscia verso l'esterno.",
+    "loose-turn": "Lascia le viti allentate: i supporti devono poter girare.",
+    "bevel-out": "Il bordo inclinato e i fori larghi sono rivolti verso l'esterno.",
+    "count": "I supporti restano uno per ogni faccia dei listelli."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, avvita una vite corta 10094481 a un'estremità di ogni asta."
+    },
+    "paso-2": {
+      "title": "Fai passare le tre aste in un listello con etichetta, finché le viti si fermano."
+    },
+    "paso-3": {
+      "title": "Infila un distanziatore su ogni asta e poi un listello senza etichetta."
+    },
+    "paso-4": {
+      "title": "Infila gli ultimi tre distanziatori e l'altro listello con etichetta."
+    },
+    "paso-5": {
+      "title": "Avvita una vite corta 10094481 all'altra estremità di ogni asta."
+    },
+    "paso-6": {
+      "title": "Inserisci due spine lunghe nella base di ogni supporto."
+    },
+    "paso-7": {
+      "title": "Inserisci un dado a botte in ogni supporto e uniscilo alla base del piede con una vite 105092."
+    },
+    "paso-8": {
+      "title": "Gira ogni supporto di mezzo giro."
+    },
+    "paso-9": {
+      "title": "Spingi i supporti finché le spine entrano nella base e stringi le viti finché sono a filo."
+    },
+    "paso-10": {
+      "title": "Inserisci un blocchetto di legno tra i due supporti di ogni piede."
+    },
+    "paso-11": {
+      "title": "Unisci ogni blocchetto ai suoi supporti con due viti 105092 e due dadi a bussola."
+    },
+    "paso-12": {
+      "title": "Contando da ogni bordo, incastra un piede tra il quinto e il sesto listello."
+    },
+    "paso-13": {
+      "title": "Stringi le viti dei piedi da una parte e i dadi dall'altra finché sono a filo."
+    },
+    "paso-14": {
+      "title": "Metti in piedi lo schermo e stringi le sei viti delle aste, tre per lato, finché sono a filo."
+    },
+    "fin": {
+      "title": "Fatto! Lo schermo è montato."
+    }
+  }
+}

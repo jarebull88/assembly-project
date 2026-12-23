@@ -25,6 +25,7 @@ import { neiden } from './parts/ikea-neiden';
 import { nammaro } from './parts/ikea-nammaro';
 import { nammaroTable } from './parts/ikea-nammaro-table';
 import { nammaroDining } from './parts/ikea-nammaro-dining';
+import { nammaroScreen } from './parts/ikea-nammaro-screen';
 import { nammaroBack } from './parts/ikea-nammaro-back';
 import { nammaroBench } from './parts/ikea-nammaro-bench';
 import { people } from './parts/people';
@@ -32,7 +33,7 @@ import type { LibEntry } from './types';
 
 export type { LibEntry, BuildCtx } from './types';
 
-const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...bollpojke, ...altillo, ...billyMesa, ...knarrevik, ...lack, ...clips, ...sonhult, ...gladom, ...kronoren, ...raggbergShelf, ...neiden, ...nammaro, ...nammaroBench, ...nammaroBack, ...nammaroTable, ...nammaroDining, ...people];
+const all: LibEntry[] = [...generators, ...hardware, ...electrical, ...ikeaHardware, ...pax, ...kallax, ...kallaxFrame, ...billy, ...bollpojke, ...altillo, ...billyMesa, ...knarrevik, ...lack, ...clips, ...sonhult, ...gladom, ...kronoren, ...raggbergShelf, ...neiden, ...nammaro, ...nammaroBench, ...nammaroBack, ...nammaroTable, ...nammaroDining, ...nammaroScreen, ...people];
 
 export const LIBRARY = new Map<string, LibEntry>();
 for (const e of all) {

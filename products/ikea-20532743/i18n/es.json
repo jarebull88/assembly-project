@@ -1,0 +1,71 @@
+{
+  "subtitle": "Pantalla para privacidad, tinte marrón claro interior/exterior, 140x80x50 cm",
+  "parts": {
+    "s1": "Listón",
+    "s0": "Listón con etiqueta",
+    "cl-lf": "Soporte del pie",
+    "in-l": "Taco de madera"
+  },
+  "labels": {},
+  "notes": {
+    "no-tools": "No necesitas herramientas: las dos llaves en Z vienen en la caja.",
+    "loose": "No aprietes del todo: la cabeza debe sobresalir un poco.",
+    "tag-in": "La etiqueta mira hacia el lado por el que salen las varillas.",
+    "repeat": "Repítelo hasta colocar los 19 listones.",
+    "tag-out": "La etiqueta queda hacia dentro, y los agujeros anchos, hacia fuera.",
+    "flat-out": "Ponlos por parejas, con la cara lisa hacia fuera.",
+    "loose-turn": "Deja los tornillos flojos: los soportes tienen que poder girar.",
+    "bevel-out": "El canto inclinado y los agujeros anchos quedan hacia fuera.",
+    "count": "Los soportes quedan uno por cada cara de los listones."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Sobre una superficie blanda, enrosca un tornillo corto 10094481 en un extremo de cada varilla."
+    },
+    "paso-2": {
+      "title": "Pasa las tres varillas por un listón con etiqueta, hasta que los tornillos hagan tope."
+    },
+    "paso-3": {
+      "title": "Mete un separador en cada varilla y después un listón sin etiqueta."
+    },
+    "paso-4": {
+      "title": "Mete los tres últimos separadores y el otro listón con etiqueta."
+    },
+    "paso-5": {
+      "title": "Enrosca un tornillo corto 10094481 en el otro extremo de cada varilla."
+    },
+    "paso-6": {
+      "title": "Mete dos espigas largas en la base de cada soporte."
+    },
+    "paso-7": {
+      "title": "Mete una tuerca de barril en cada soporte y únelo a la base del pie con un tornillo 105092."
+    },
+    "paso-8": {
+      "title": "Gira cada soporte media vuelta."
+    },
+    "paso-9": {
+      "title": "Empuja los soportes hasta que las espigas entren en la base y aprieta los tornillos hasta que queden a ras."
+    },
+    "paso-10": {
+      "title": "Mete un taco de madera entre los dos soportes de cada pie."
+    },
+    "paso-11": {
+      "title": "Une cada taco a sus soportes con dos tornillos 105092 y dos tuercas de casquillo."
+    },
+    "paso-12": {
+      "title": "Contando desde cada borde, encaja un pie entre el quinto y el sexto listón."
+    },
+    "paso-13": {
+      "title": "Aprieta los tornillos de los pies por una cara y las tuercas por la otra, hasta que queden a ras."
+    },
+    "paso-14": {
+      "title": "Pon la pantalla de pie y aprieta los seis tornillos de las varillas, tres en cada lado, hasta que queden a ras."
+    },
+    "fin": {
+      "title": "¡Listo! La pantalla está montada."
+    }
+  }
+}

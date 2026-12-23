@@ -1,0 +1,71 @@
+{
+  "subtitle": "Privacy screen, light brown stained indoor/outdoor, 140x80x50 cm",
+  "parts": {
+    "s1": "Slat",
+    "s0": "Slat with label",
+    "cl-lf": "Foot support",
+    "in-l": "Wooden block"
+  },
+  "labels": {},
+  "notes": {
+    "no-tools": "You don't need any tools: the two Z keys are in the box.",
+    "loose": "Do not tighten fully: the head should stick out slightly.",
+    "tag-in": "The label faces the side where the rods come out.",
+    "repeat": "Repeat until all 19 slats are in place.",
+    "tag-out": "The label faces inwards and the wide holes face outwards.",
+    "flat-out": "Place them in pairs, with the plain side facing outwards.",
+    "loose-turn": "Leave the screws loose: the supports must be able to turn.",
+    "bevel-out": "The slanted edge and the wide holes face outwards.",
+    "count": "The supports sit on either face of the slats."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "On a soft surface, screw a short 10094481 screw into one end of each rod."
+    },
+    "paso-2": {
+      "title": "Push the three rods through a slat with a label until the screws stop against it."
+    },
+    "paso-3": {
+      "title": "Slide a spacer onto each rod and then a slat without a label."
+    },
+    "paso-4": {
+      "title": "Slide on the last three spacers and the other slat with a label."
+    },
+    "paso-5": {
+      "title": "Screw a short 10094481 screw into the other end of each rod."
+    },
+    "paso-6": {
+      "title": "Insert two long dowels in the base of each support."
+    },
+    "paso-7": {
+      "title": "Insert a barrel nut in each support and join it to the foot base with a 105092 screw."
+    },
+    "paso-8": {
+      "title": "Turn each support half a turn."
+    },
+    "paso-9": {
+      "title": "Push the supports until the dowels go into the base, then tighten the screws until they are flush."
+    },
+    "paso-10": {
+      "title": "Insert a wooden block between the two supports of each foot."
+    },
+    "paso-11": {
+      "title": "Join each block to its supports with two 105092 screws and two sleeve nuts."
+    },
+    "paso-12": {
+      "title": "Counting from each edge, fit a foot between the fifth and sixth slats."
+    },
+    "paso-13": {
+      "title": "Tighten the screws on the feet from one side and the nuts from the other until they are flush."
+    },
+    "paso-14": {
+      "title": "Stand the screen up and tighten the six rod screws, three on each side, until they are flush."
+    },
+    "fin": {
+      "title": "Done! The screen is assembled."
+    }
+  }
+}

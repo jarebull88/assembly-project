@@ -111,6 +111,7 @@ FLIP = {"pos": [0, TY1 + 0.003, 0], "rot": [180, 0, 0]}        # boca abajo: el 
 def world(p, pose_):
     x, y, z = p; a, b, c = (math.radians(v) for v in pose_["rot"])
     x, y = x * math.cos(c) - y * math.sin(c), x * math.sin(c) + y * math.cos(c)
+    x, z = x * math.cos(b) + z * math.sin(b), -x * math.sin(b) + z * math.cos(b)
     y, z = y * math.cos(a) - z * math.sin(a), y * math.sin(a) + z * math.cos(a)
     return [x + pose_["pos"][0], y + pose_["pos"][1], z + pose_["pos"][2]]
 def out(i, dist): return [r(P(i)[k] - DIR[i][k] * dist) for k in range(3)]

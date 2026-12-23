@@ -1,0 +1,71 @@
+{
+  "subtitle": "Sichtschutz, hellbraun lasiert drinnen/draußen, 140x80x50 cm",
+  "parts": {
+    "s1": "Leiste",
+    "s0": "Leiste mit Etikett",
+    "cl-lf": "Fußhalterung",
+    "in-l": "Holzklotz"
+  },
+  "labels": {},
+  "notes": {
+    "no-tools": "Du brauchst kein Werkzeug: Die zwei Z-Schlüssel liegen im Karton.",
+    "loose": "Nicht ganz festziehen: Der Kopf soll etwas herausstehen.",
+    "tag-in": "Das Etikett zeigt zu der Seite, an der die Stangen herauskommen.",
+    "repeat": "Wiederhole das, bis alle 19 Leisten sitzen.",
+    "tag-out": "Das Etikett zeigt nach innen, die weiten Löcher zeigen nach außen.",
+    "flat-out": "Lege sie paarweise hin, mit der glatten Seite nach außen.",
+    "loose-turn": "Lass die Schrauben locker: Die Halterungen müssen sich drehen können.",
+    "bevel-out": "Die abgeschrägte Kante und die weiten Löcher zeigen nach außen.",
+    "count": "Die Halterungen liegen an beiden Seiten der Leisten an."
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Drehe auf einer weichen Unterlage eine kurze Schraube 10094481 in ein Ende jeder Stange."
+    },
+    "paso-2": {
+      "title": "Schiebe die drei Stangen durch eine Leiste mit Etikett, bis die Schrauben anstoßen."
+    },
+    "paso-3": {
+      "title": "Schiebe auf jede Stange einen Abstandshalter und danach eine Leiste ohne Etikett."
+    },
+    "paso-4": {
+      "title": "Schiebe die letzten drei Abstandshalter und die andere Leiste mit Etikett auf."
+    },
+    "paso-5": {
+      "title": "Drehe eine kurze Schraube 10094481 in das andere Ende jeder Stange."
+    },
+    "paso-6": {
+      "title": "Stecke zwei lange Holzdübel in die Unterseite jeder Halterung."
+    },
+    "paso-7": {
+      "title": "Stecke eine Quermutter in jede Halterung und verbinde sie mit einer Schraube 105092 mit der Fußleiste."
+    },
+    "paso-8": {
+      "title": "Drehe jede Halterung um eine halbe Umdrehung."
+    },
+    "paso-9": {
+      "title": "Schiebe die Halterungen an, bis die Dübel in der Fußleiste sitzen, und ziehe die Schrauben fest, bis sie bündig sind."
+    },
+    "paso-10": {
+      "title": "Stecke einen Holzklotz zwischen die zwei Halterungen jedes Fußes."
+    },
+    "paso-11": {
+      "title": "Verbinde jeden Klotz mit zwei Schrauben 105092 und zwei Hülsenmuttern mit seinen Halterungen."
+    },
+    "paso-12": {
+      "title": "Zähle von jedem Rand aus und setze zwischen die fünfte und die sechste Leiste einen Fuß."
+    },
+    "paso-13": {
+      "title": "Ziehe die Schrauben der Füße von einer Seite und die Muttern von der anderen fest, bis sie bündig sind."
+    },
+    "paso-14": {
+      "title": "Stelle den Sichtschutz auf und ziehe die sechs Schrauben der Stangen fest, drei auf jeder Seite, bis sie bündig sind."
+    },
+    "fin": {
+      "title": "Fertig! Der Sichtschutz ist aufgebaut."
+    }
+  }
+}

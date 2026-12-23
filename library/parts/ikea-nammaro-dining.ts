@@ -17,7 +17,7 @@ const ring = (n: number, r: (i: number) => number) => {
 };
 
 /** caras de un tirante con sus agujeros huecos; todo en mm, con los triángulos orientados hacia fuera */
-function solid() {
+export function solid() {
   const pos: number[] = [], N = 32;
   const tri = (a: V3, b: V3, d: V3, n: V3) => {
     const x = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)).cross(new THREE.Vector3(...d).sub(new THREE.Vector3(...a)));
