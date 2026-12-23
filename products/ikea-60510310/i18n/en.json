@@ -1,0 +1,65 @@
+{
+  "subtitle": "Garden bench, light brown stained, 120 cm",
+  "parts": {
+    "top": "Seat",
+    "ap-n": "Long rail",
+    "lu-r": "Side with two legs",
+    "lu-l": "Side with two legs",
+    "br-r": "Diagonal brace",
+    "br-l": "Diagonal brace",
+    "mid": "Centre bar"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "You need a flat-blade screwdriver (not included). The Z key and the ring spanner are in the box.",
+    "mark-c": "The large holes face up and the C mark on the rail faces inwards.",
+    "mid-holes": "The wide holes in the centre bar face up.",
+    "loose": "Do not tighten fully: the head should stick out slightly.",
+    "nut-hole": "The slot in the nut stays visible: turn it with the screwdriver until the thread faces the bolt.",
+    "flip": "When you have finished, turn the bench over and stand it on its legs."
+  },
+  "tools": {
+    "screwdriver-flat": "flat-blade screwdriver"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Check that you have all the parts. Tap one to see it in 3D and how many there are."
+    },
+    "paso-1": {
+      "title": "On a soft surface, put the seat upside down and insert four short dowels into the holes along its edges."
+    },
+    "paso-2": {
+      "title": "Fit the two long rails onto the dowels."
+    },
+    "paso-3": {
+      "title": "Screw the two rails to the seat with eight 117794 screws and the Z key."
+    },
+    "paso-4": {
+      "title": "Insert two long dowels into each end of the long rails."
+    },
+    "paso-5": {
+      "title": "Slide one side onto the dowels at each end."
+    },
+    "paso-6": {
+      "title": "Separately, place a brace on each side of the centre bar and join them with the 10089487 bolt, a washer and a nut."
+    },
+    "paso-7": {
+      "title": "Lower the assembly between the two long rails and screw the centre bar to the seat with two 117794 screws."
+    },
+    "paso-8": {
+      "title": "Insert a short barrel nut in the end of each brace and join it to the lower rail of the side with one 117794 screw."
+    },
+    "paso-9": {
+      "title": "Fully tighten the bolt that joins the two braces."
+    },
+    "paso-10": {
+      "title": "Screw the sides to the seat with four 117794 screws."
+    },
+    "paso-11": {
+      "title": "Insert four barrel nuts in the ends of the long rails and join them to the legs with four 113134 bolts."
+    },
+    "fin": {
+      "title": "Done! The bench is assembled."
+    }
+  }
+}

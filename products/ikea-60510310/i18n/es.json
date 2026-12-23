@@ -1,0 +1,65 @@
+{
+  "subtitle": "Banco jardín, tinte marrón claro, 120 cm",
+  "parts": {
+    "top": "Asiento",
+    "ap-n": "Travesaño largo",
+    "lu-r": "Lateral con dos patas",
+    "lu-l": "Lateral con dos patas",
+    "br-r": "Tirante en diagonal",
+    "br-l": "Tirante en diagonal",
+    "mid": "Listón central"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Necesitas un destornillador plano (no incluido). La llave en Z y la llave de estrella vienen en la caja.",
+    "mark-c": "Los agujeros grandes quedan hacia arriba, y la marca C del travesaño, hacia dentro.",
+    "mid-holes": "Los agujeros anchos del listón central quedan hacia arriba.",
+    "loose": "No aprietes del todo: la cabeza debe sobresalir un poco.",
+    "nut-hole": "La ranura de la tuerca queda a la vista: gírala con el destornillador hasta que la rosca mire al perno.",
+    "flip": "Al terminar, dale la vuelta al banco y ponlo de pie."
+  },
+  "tools": {
+    "screwdriver-flat": "destornillador plano"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Comprueba que tienes todas las piezas. Toca una para verla en 3D y saber cuántas vienen."
+    },
+    "paso-1": {
+      "title": "Sobre una superficie blanda, pon el asiento boca abajo y mete cuatro espigas cortas en los agujeros de los bordes."
+    },
+    "paso-2": {
+      "title": "Encaja los dos travesaños largos sobre las espigas."
+    },
+    "paso-3": {
+      "title": "Atornilla los dos travesaños al asiento con ocho tornillos 117794 y la llave en Z."
+    },
+    "paso-4": {
+      "title": "Mete dos espigas largas en cada extremo de los travesaños largos."
+    },
+    "paso-5": {
+      "title": "Desliza un lateral por cada extremo, sobre las espigas."
+    },
+    "paso-6": {
+      "title": "Aparte, pon un tirante a cada lado del listón central y únelos con el perno 10089487, una arandela y una tuerca."
+    },
+    "paso-7": {
+      "title": "Baja el conjunto entre los dos travesaños largos y atornilla el listón central al asiento con dos tornillos 117794."
+    },
+    "paso-8": {
+      "title": "Mete una tuerca de barril corta en la punta de cada tirante y únelo al travesaño bajo del lateral con un tornillo 117794."
+    },
+    "paso-9": {
+      "title": "Aprieta del todo el perno que une los dos tirantes."
+    },
+    "paso-10": {
+      "title": "Atornilla los laterales al asiento con cuatro tornillos 117794."
+    },
+    "paso-11": {
+      "title": "Mete cuatro tuercas de barril en los extremos de los travesaños largos y únelos a las patas con cuatro pernos 113134."
+    },
+    "fin": {
+      "title": "¡Listo! El banco está montado."
+    }
+  }
+}

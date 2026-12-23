@@ -12,7 +12,7 @@ Coordenadas (de pie): x a lo largo de la mesa, y arriba, z a través. Las seccio
 """
 import math, sys
 import nammaro_module as m
-from nammaro_module import node, box, r, merge, vis, step, put, tl, zm, slide, P, D995, D832, B117, B113, NUT, LEG, AH, AT, UP, FLIP
+from nammaro_module import node, box, r, merge, vis, step, put, tl, zm, slide, choose, nutpick, P, D995, D832, B117, B113, NUT, LEG, AH, AT, UP, FLIP
 from sino import sino
 
 W, D, TY1 = 1.40, 0.75, 0.75
@@ -98,17 +98,6 @@ HW = [n["id"] for n in hw]
 states = {"bare": {"nodes": vis(HW + [n["id"] for n in m.DRILL], False)}}
 pose = m.pose
 
-_g = {}
-def choose(s, ok, no, t, c=0.05, radius=0.07):
-    """«este sí, estos no»: el bueno en un círculo y, en el otro, los que el manual tacha, juntos"""
-    k = (ok, tuple(no))
-    if k not in _g:
-        n = len(_g); _g[k] = (f"pick{n}-ok", f"pick{n}-no")
-        for j, (id_, us) in enumerate(zip(_g[k], ((ok,), no))):
-            m.model.append(node(id_, "group", [-40 - 2 * n + 0.7 * j, 12, 0], visible=False, children=[node(f"{id_}-{q}", u, [(q - (len(us) - 1) / 2) * 0.032, c, 0]) for q, u in enumerate(us)]))
-    sino(s, *_g[k], [0, 0, 0], radius, [0.2, -0.15, -1], t=[r(v) for v in t])
-nutpick = lambda s, ok, no, t: choose(s, ok, [no], t, c=0.008, radius=0.02)
-
 # --- comprobar piezas
 st = {"blanket": {"visible": True}, "body": dict(UP)}
 merge(st, vis([n["id"] for n in m.model if n["id"].startswith("show-")]))
@@ -159,7 +148,7 @@ def lateral(n, s_, cam):
     shown = shown + [u]; K = [f"{s_}n", f"{s_}s"]
     st = pose(shown, done); acts = []
     for k, i in enumerate(K): acts += put(st, f"nu-{i}", 3.2 + 0.4 * k, dur=0.6, turns=0, dist=0.08) + put(st, f"bs-{i}", 4.4 + 1.0 * k, dist=0.14)
-    acts += [tl("screwdriver-flat", f"nu-{K[0]}", [0.02, 0.19, 0.02], [3.1, None]), tl("allen-z", f"bs-{K[0]}", [sx * 0.16, 0.10, 0.04], [4.4, None])]
+    acts += [tl("screwdriver-flat", f"nu-{K[0]}", [0.02, 0.19, 0.02], [3.1, None]), tl("allen-z", f"bs-{K[0]}", [sx * 0.16, 0.04, -0.12], [4.4, None])]
     s = step(f"paso-{n + 1}", 6.9, cam, st, acts, parts=[(f"nu-{K[0]}", 2), (f"bs-{K[0]}", 2)],
              zoom=[zm(f"nu-{K[0]}", [3.1, 4.4], [-sx * 0.4, -0.7, -0.55]), zm(f"bs-{K[0]}", [4.4, 6.9], [sx * 0.75, -0.4, -0.5])], notes=["nut-hole"])
     choose(s, B113, [B487, B117, B105], (1.6, 3.1)); nutpick(s, NUT, NUT2, (0, 1.6))

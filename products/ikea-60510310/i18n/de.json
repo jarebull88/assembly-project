@@ -1,0 +1,65 @@
+{
+  "subtitle": "Gartenbank, hellbraun lasiert, 120 cm",
+  "parts": {
+    "top": "Sitzfläche",
+    "ap-n": "Lange Querstrebe",
+    "lu-r": "Seitenteil mit zwei Beinen",
+    "lu-l": "Seitenteil mit zwei Beinen",
+    "br-r": "Diagonalstrebe",
+    "br-l": "Diagonalstrebe",
+    "mid": "Mittelleiste"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Du brauchst einen Schlitzschraubendreher (nicht enthalten). Der Z-Schlüssel und der Ringschlüssel liegen im Karton.",
+    "mark-c": "Die großen Löcher zeigen nach oben und die Markierung C der Querstrebe nach innen.",
+    "mid-holes": "Die weiten Löcher der Mittelleiste zeigen nach oben.",
+    "loose": "Nicht ganz festziehen: Der Kopf soll etwas herausstehen.",
+    "nut-hole": "Der Schlitz der Mutter bleibt sichtbar: Drehe sie mit dem Schraubendreher, bis das Gewinde zum Bolzen zeigt.",
+    "flip": "Drehe die Bank zum Schluss um und stelle sie auf die Beine."
+  },
+  "tools": {
+    "screwdriver-flat": "Schlitz-Schraubendreher"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Prüfe, ob du alle Teile hast. Tippe ein Teil an, um es in 3D zu sehen und zu erfahren, wie viele es davon gibt."
+    },
+    "paso-1": {
+      "title": "Lege die Sitzfläche auf einer weichen Unterlage mit der Unterseite nach oben und stecke vier kurze Holzdübel in die Löcher an den Rändern."
+    },
+    "paso-2": {
+      "title": "Setze die zwei langen Querstreben auf die Holzdübel."
+    },
+    "paso-3": {
+      "title": "Schraube die zwei Querstreben mit acht Schrauben 117794 und dem Z-Schlüssel an die Sitzfläche."
+    },
+    "paso-4": {
+      "title": "Stecke zwei lange Dübel in jedes Ende der langen Querstreben."
+    },
+    "paso-5": {
+      "title": "Schiebe an jedem Ende ein Seitenteil auf die Dübel."
+    },
+    "paso-6": {
+      "title": "Setze separat an jede Seite der Mittelleiste eine Diagonalstrebe und verbinde sie mit dem Bolzen 10089487, einer Unterlegscheibe und einer Mutter."
+    },
+    "paso-7": {
+      "title": "Senke die Baugruppe zwischen die zwei langen Querstreben und schraube die Mittelleiste mit zwei Schrauben 117794 an die Sitzfläche."
+    },
+    "paso-8": {
+      "title": "Stecke eine kurze Quermutter in das Ende jeder Diagonalstrebe und verbinde sie mit einer Schraube 117794 mit der unteren Querstrebe des Seitenteils."
+    },
+    "paso-9": {
+      "title": "Ziehe den Bolzen, der die zwei Diagonalstreben verbindet, ganz fest."
+    },
+    "paso-10": {
+      "title": "Schraube die Seitenteile mit vier Schrauben 117794 an die Sitzfläche."
+    },
+    "paso-11": {
+      "title": "Stecke vier Quermuttern in die Enden der langen Querstreben und verbinde sie mit vier Bolzen 113134 mit den Beinen."
+    },
+    "fin": {
+      "title": "Fertig! Die Bank ist montiert."
+    }
+  }
+}

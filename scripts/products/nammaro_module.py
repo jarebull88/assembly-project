@@ -154,6 +154,17 @@ def pick(s, ok, no, t, center=0.05, radius=0.062):
             model.append(node(id_, "group", [-40 - 2 * n + 0.5 * j, 12, 0], visible=False, children=[node(f"{id_}-s", u, [0, center, 0])]))
     sino(s, *_ex[k], [0, 0, 0], radius, [0.2, -0.15, -1], t=[r(v) for v in t])
 
+_g = {}
+def choose(s, ok, no, t, c=0.05, radius=0.07):
+    """«este sí, estos no»: el bueno en un círculo y, en el otro, los que el manual tacha, juntos"""
+    k = (ok, tuple(no))
+    if k not in _g:
+        n = len(_g); _g[k] = (f"pick{n}-ok", f"pick{n}-no")
+        for j, (id_, us) in enumerate(zip(_g[k], ((ok,), no))):
+            model.append(node(id_, "group", [-40 - 2 * n + 0.7 * j, 12, 0], visible=False, children=[node(f"{id_}-{q}", u, [(q - (len(us) - 1) / 2) * 0.032, c, 0]) for q, u in enumerate(us)]))
+    sino(s, *_g[k], [0, 0, 0], radius, [0.2, -0.15, -1], t=[r(v) for v in t])
+nutpick = lambda s, ok, no, t: choose(s, ok, [no], t, c=0.008, radius=0.02)
+
 def build():
     """comprobar piezas y los 13 pasos; deja el módulo de pie con los pernos apretados"""
     st = {"blanket": {"visible": True}, "body": dict(UP)}

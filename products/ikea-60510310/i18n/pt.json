@@ -1,0 +1,65 @@
+{
+  "subtitle": "Banco de jardim, tingido castanho-claro, 120 cm",
+  "parts": {
+    "top": "Assento",
+    "ap-n": "Travessa comprida",
+    "lu-r": "Lateral com duas pernas",
+    "lu-l": "Lateral com duas pernas",
+    "br-r": "Escora diagonal",
+    "br-l": "Escora diagonal",
+    "mid": "Ripa central"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Precisas de uma chave de fendas plana (não incluída). A chave em Z e a chave de luneta vêm na caixa.",
+    "mark-c": "Os furos grandes ficam virados para cima e a marca C da travessa para dentro.",
+    "mid-holes": "Os furos largos da ripa central ficam virados para cima.",
+    "loose": "Não apertes até ao fim: a cabeça deve ficar um pouco saliente.",
+    "nut-hole": "A ranhura da porca fica à vista: roda-a com a chave de fendas até a rosca ficar virada para o perno.",
+    "flip": "No fim, vira o banco e põe-no de pé."
+  },
+  "tools": {
+    "screwdriver-flat": "chave de fendas"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Verifica se tens todas as peças. Toca numa peça para a veres em 3D e saberes quantas vêm."
+    },
+    "paso-1": {
+      "title": "Sobre uma superfície macia, coloca o assento virado ao contrário e mete quatro cavilhas curtas nos furos das bordas."
+    },
+    "paso-2": {
+      "title": "Encaixa as duas travessas compridas nas cavilhas."
+    },
+    "paso-3": {
+      "title": "Aparafusa as duas travessas ao assento com oito parafusos 117794 e a chave em Z."
+    },
+    "paso-4": {
+      "title": "Coloca duas cavilhas compridas em cada ponta das travessas compridas."
+    },
+    "paso-5": {
+      "title": "Desliza uma lateral sobre as cavilhas em cada ponta."
+    },
+    "paso-6": {
+      "title": "À parte, põe uma escora de cada lado da ripa central e une-as com o perno 10089487, uma anilha e uma porca."
+    },
+    "paso-7": {
+      "title": "Baixa o conjunto entre as duas travessas compridas e aparafusa a ripa central ao assento com dois parafusos 117794."
+    },
+    "paso-8": {
+      "title": "Mete uma porca de barril curta na ponta de cada escora e une-a à travessa baixa da lateral com um parafuso 117794."
+    },
+    "paso-9": {
+      "title": "Aperta até ao fim o perno que une as duas escoras."
+    },
+    "paso-10": {
+      "title": "Aparafusa as laterais ao assento com quatro parafusos 117794."
+    },
+    "paso-11": {
+      "title": "Mete quatro porcas de barril nas pontas das travessas compridas e une-as às pernas com quatro pernos 113134."
+    },
+    "fin": {
+      "title": "Pronto! O banco está montado."
+    }
+  }
+}

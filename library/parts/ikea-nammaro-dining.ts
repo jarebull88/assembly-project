@@ -16,6 +16,21 @@ const ring = (n: number, r: (i: number) => number) => {
   return p;
 };
 
+/** caras de un tirante con sus agujeros huecos; todo en mm, con los triángulos orientados hacia fuera */
+function solid() {
+  const pos: number[] = [], N = 32;
+  const tri = (a: V3, b: V3, d: V3, n: V3) => {
+    const x = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)).cross(new THREE.Vector3(...d).sub(new THREE.Vector3(...a)));
+    pos.push(...a, ...(x.dot(new THREE.Vector3(...n)) >= 0 ? [...b, ...d] : [...d, ...b]));
+  };
+  const cap = (outer: THREE.Vector2[], holes: THREE.Vector2[][], at: (p: THREE.Vector2) => V3, n: V3) => {
+    const all = [...outer, ...holes.flat()];
+    for (const [a, b, d] of THREE.ShapeUtils.triangulateShape(outer, holes)) tri(at(all[a]), at(all[b]), at(all[d]), n);
+  };
+  const circle = (u: number, v: number, r: number) => Array.from({ length: N }, (_, i) => new THREE.Vector2(u + r * Math.cos(i / N * 2 * Math.PI), v + r * Math.sin(i / N * 2 * Math.PI)));
+  return { pos, tri, cap, circle };
+}
+
 /**
  * Tirante en diagonal, de la tabla de unión del tablero al travesaño bajo del lateral. Los agujeros son huecos de verdad:
  * el rebaje de abajo (por donde baja el perno 105089), el que atraviesa el tirante (perno 10089487) y el de la tuerca de barril.
@@ -26,18 +41,7 @@ function brace() {
   const U = 596, VB = -650, SEAT = -22, R = 8;                                               // cara del travesaño, corte de abajo, asiento y radio del rebaje
   const low = (u: number) => (-hw - s * u) / c;                                              // cara de abajo (la que mira al suelo)
   const P: [number, number][] = [[-hw / s, 0], [hw / s, 0], [U, (hw - s * U) / c], [U, VB], [(-hw - c * VB) / s, VB]];
-  const N = 32, circle = (u: number, v: number, r: number) => Array.from({ length: N }, (_, i) => new THREE.Vector2(u + r * Math.cos(i / N * 2 * Math.PI), v + r * Math.sin(i / N * 2 * Math.PI)));
-  const pos: number[] = [];
-  /** triángulo orientado hacia `n` */
-  const tri = (a: V3, b: V3, d: V3, n: V3) => {
-    const x = new THREE.Vector3(...b).sub(new THREE.Vector3(...a)).cross(new THREE.Vector3(...d).sub(new THREE.Vector3(...a)));
-    pos.push(...a, ...(x.dot(new THREE.Vector3(...n)) >= 0 ? [...b, ...d] : [...d, ...b]));
-  };
-  /** cara plana con agujeros */
-  const cap = (outer: THREE.Vector2[], holes: THREE.Vector2[][], at: (p: THREE.Vector2) => V3, n: V3) => {
-    const all = [...outer, ...holes.flat()];
-    for (const [a, b, d] of THREE.ShapeUtils.triangulateShape(outer, holes)) tri(at(all[a]), at(all[b]), at(all[d]), n);
-  };
+  const { pos, tri, cap, circle } = solid(), N = 32;
   const outline = P.map(p => new THREE.Vector2(...p));
   const t = 100, link = circle(t * c, -t * s, 3.5), nut = circle(U - 22, -621, 5.3), nutEnd = Z - 8;
   cap(outline, [link, nut], p => [p.x, p.y, -Z], [0, 0, -1]);
@@ -69,7 +73,43 @@ function brace() {
   return out;
 }
 
+/**
+ * Tirante del banco de jardín de 120 cm (manual AA-2317312-4): del listón cruzado del centro al travesaño bajo del lateral. La punta
+ * que apoya en el listón lleva un escalón, donde queda la cabeza (o la tuerca) del perno 10089487. Origen en el eje de ese perno, en la
+ * cara que toca el listón; baja hacia +X. Las medidas las comparte scripts/products/ikea-60510310.py.
+ */
+function benchBrace() {
+  const Z = 13.5, { pos, tri, cap, circle } = solid();
+  const P: [number, number][] = [[0, 24], [16, 24], [43, 8], [43, -11.5], [76.3, -11.5], [563, -333.6], [563, -368], [533.4, -368], [0, -15]];
+  const outline = P.map(p => new THREE.Vector2(...p)), cu = 537, cv = -343, nut = circle(cu, cv, 5.3), end = Z - 8;
+  cap(outline, [nut], p => [p.x, p.y, -Z], [0, 0, -1]);
+  cap(outline, [], p => [p.x, p.y, Z], [0, 0, 1]);
+  cap(nut, [], p => [p.x, p.y, end], [0, 0, -1]);
+  nut.forEach((p, i) => {
+    const o = nut[(i + 1) % nut.length], n: V3 = [cu - p.x, cv - p.y, 0];
+    tri([p.x, p.y, -Z], [o.x, o.y, -Z], [o.x, o.y, end], n); tri([p.x, p.y, -Z], [o.x, o.y, end], [p.x, p.y, end], n);
+  });
+  // canto: el contorno va en el sentido de las agujas del reloj, así que la normal de fuera queda a la izquierda
+  P.forEach((a, i) => {
+    const b = P[(i + 1) % P.length], n: V3 = [-(b[1] - a[1]), b[0] - a[0], 0];
+    tri([a[0], a[1], -Z], [b[0], b[1], -Z], [b[0], b[1], Z], n); tri([a[0], a[1], -Z], [b[0], b[1], Z], [a[0], a[1], Z], n);
+  });
+  const g = new THREE.BufferGeometry();
+  g.setAttribute('position', new THREE.Float32BufferAttribute(pos.map(v => v * mm), 3)); g.computeVertexNormals();
+  const out = styledMesh(g, { tone: 'body', edges: 28 });
+  // agujeros del perno (a los dos lados de la punta) y del tornillo del travesaño
+  for (const [x, y, s] of [[-0.2, 0, -1], [43.2, 0, 1], [563.2, cv, 1]]) {
+    const h = decalMark(new THREE.CircleGeometry(3.4 * mm, 24).rotateY(s * Math.PI / 2)); h.position.set(x * mm, y * mm, 0); out.add(h);
+  }
+  return out;
+}
+
 export const nammaroDining = [
+  define({
+    id: 'lib:nammaro-bench-brace', category: 'special',
+    description: 'Tirante en diagonal del banco de jardín NÄMMARÖ de 120 cm: listón de 45 × 27 mm inclinado 33,5°, con un escalón en la punta del centro para la cabeza del perno 10089487 y el agujero de la tuerca de barril 113107 en la cara −Z de la otra. Origen en el eje del perno, en la cara que apoya; baja hacia +X',
+    build: benchBrace,
+  }),
   define({
     id: 'lib:nammaro-table-brace', category: 'special',
     description: 'Tirante en diagonal de la mesa de jardín NÄMMARÖ: listón de 45 × 27 mm inclinado 47°, con un rebaje abajo para el perno 105089, un agujero que lo atraviesa para el 10089487 y el de la tuerca de barril 113107 en la cara −Z. Origen en el centro del apoyo contra la tabla de unión; baja hacia +X',

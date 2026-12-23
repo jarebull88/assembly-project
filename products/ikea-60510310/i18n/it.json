@@ -1,0 +1,65 @@
+{
+  "subtitle": "Panca da giardino, tinta marrone chiaro, 120 cm",
+  "parts": {
+    "top": "Seduta",
+    "ap-n": "Traversa lunga",
+    "lu-r": "Fianco con due gambe",
+    "lu-l": "Fianco con due gambe",
+    "br-r": "Saetta diagonale",
+    "br-l": "Saetta diagonale",
+    "mid": "Listello centrale"
+  },
+  "labels": {},
+  "notes": {
+    "need-tools": "Ti serve un cacciavite a taglio (non incluso). La chiave a Z e la chiave ad anello sono nella confezione.",
+    "mark-c": "I fori grandi sono rivolti verso l'alto e il segno C della traversa verso l'interno.",
+    "mid-holes": "I fori larghi del listello centrale sono rivolti verso l'alto.",
+    "loose": "Non stringere a fondo: la testa deve sporgere un po'.",
+    "nut-hole": "La fessura del dado resta in vista: giralo con il cacciavite finché la filettatura è rivolta verso il bullone.",
+    "flip": "Alla fine, capovolgi la panca e mettila in piedi."
+  },
+  "tools": {
+    "screwdriver-flat": "cacciavite a taglio"
+  },
+  "steps": {
+    "piezas": {
+      "title": "Controlla di avere tutti i pezzi. Tocca un pezzo per vederlo in 3D e sapere quanti ce ne sono."
+    },
+    "paso-1": {
+      "title": "Su una superficie morbida, appoggia la seduta a faccia in giù e inserisci quattro spine corte nei fori dei bordi."
+    },
+    "paso-2": {
+      "title": "Incastra le due traverse lunghe sulle spine."
+    },
+    "paso-3": {
+      "title": "Avvita le due traverse alla seduta con otto viti 117794 e la chiave a Z."
+    },
+    "paso-4": {
+      "title": "Inserisci due tasselli lunghi a ogni estremità delle traverse lunghe."
+    },
+    "paso-5": {
+      "title": "Fai scorrere un fianco sulle spine a ogni estremità."
+    },
+    "paso-6": {
+      "title": "A parte, metti una saetta su ogni lato del listello centrale e uniscile con il bullone 10089487, una rondella e un dado."
+    },
+    "paso-7": {
+      "title": "Abbassa il gruppo tra le due traverse lunghe e avvita il listello centrale alla seduta con due viti 117794."
+    },
+    "paso-8": {
+      "title": "Inserisci un dado a botte corto nell'estremità di ogni saetta e uniscila alla traversa bassa del fianco con una vite 117794."
+    },
+    "paso-9": {
+      "title": "Stringi a fondo il bullone che unisce le due saette."
+    },
+    "paso-10": {
+      "title": "Avvita i fianchi alla seduta con quattro viti 117794."
+    },
+    "paso-11": {
+      "title": "Inserisci quattro dadi a botte nelle estremità delle traverse lunghe e uniscile alle gambe con quattro bulloni 113134."
+    },
+    "fin": {
+      "title": "Fatto! La panca è montata."
+    }
+  }
+}
